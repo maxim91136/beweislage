@@ -204,10 +204,35 @@ export function md(text) {
   return out.join("\n");
 }
 
+// Regelseite als Schachtelpuppe: Kapitel (##) zugeklappt, Unterpunkte (###) darin noch einmal. Der Text bleibt vollständig.
+export function falte(html) {
+  const teile = (h, stufe) => h.split(new RegExp(`(?=<h${stufe}>)`));
+  const klapp = (stueck, stufe, klasse) => {
+    const m = new RegExp(`^<h${stufe}>([\\s\\S]*?)</h${stufe}>\\n?([\\s\\S]*)$`).exec(stueck);
+    if (!m) return stueck;
+    let rumpf = m[2], kurz = "";
+    if (stufe === 2) {
+      const ersterSatz = /^<p>([\s\S]*?)<\/p>/.exec(rumpf);
+      if (ersterSatz) { let s = ersterSatz[1].replace(/<[^>]+>/g, "").split(/(?<=[.!?])\s/)[0]; if (s.length > 120) s = s.slice(0, 118).replace(/\s+\S*$/, "") + " …"; kurz = `<span class="kurz">${s}</span>`; }
+      const [kopf, ...unter] = teile(rumpf, 3);
+      rumpf = kopf + unter.map((u) => klapp(u, 3, "sub")).join("");
+    }
+    return `<details class="${klasse}"><summary><h${stufe}>${m[1]}</h${stufe}>${kurz}</summary>\n<div class="innen">${rumpf}</div></details>\n`;
+  };
+  const [kopf, ...kapitel] = teile(html, 2);
+  return { kopf, kapitel: kapitel.map((k) => klapp(k, 2, "kap")).join("") };
+}
+
+const REGELN_KURZ = {
+  de: ["Das Wichtigste", ["Jede Akte bekommt vier getrennte Fragen. Die Antworten werden nie zusammengezählt.", "Jeder Eintrag braucht Quelle und Datum.", "„Formal geprüft“ gilt erst, wenn jemand Unabhängiges den Beweis nachgerechnet hat.", "Ein Rechenergebnis ist ein Indiz, nie ein Beweis.", "Die Seite ist unabhängig vom Clay Mathematics Institute."], "Der volle Wortlaut steht darunter. Tippe auf ein Kapitel, um es aufzuklappen."],
+  en: ["In short", ["Every file gets four separate questions. The answers are never added up.", "Every entry needs a source and a date.", "“Formally checked” only counts once someone independent of the authors has replayed the proof.", "A computed result is evidence, never a proof.", "The site is independent of the Clay Mathematics Institute."], "The full rules follow below, in German, the working language of the project. Tap a chapter to open it."],
+};
+
 function regeln(t) {
-  const roh = md(readFileSync(join(wurzel, "REGELN.md"), "utf8"));
-  const vor = t.lang === "en" ? `<p class="hinweis">The rules are kept in German, the working language of the project. In short: four separate questions per file, never added up; every entry needs a source and a date; “formally checked” only counts once someone independent of the authors has replayed the proof; a computed result is evidence, never a proof; the site is independent of the Clay Mathematics Institute.</p><div lang="de">` : "<div>";
-  const inhalt = `<article class="blatt text">${vor}${roh}</div></article>`;
+  const { kopf, kapitel } = falte(md(readFileSync(join(wurzel, "REGELN.md"), "utf8")));
+  const [h, punkte, hinweis] = REGELN_KURZ[t.lang];
+  const kurz = `<section class="kern" aria-labelledby="kern"><h2 id="kern">${h}</h2><ol>${punkte.map((x) => `<li>${x}</li>`).join("")}</ol><p class="hinweis">${hinweis}</p></section>`;
+  const inhalt = `<article class="blatt text regeln"><div${t.lang === "en" ? ' lang="de"' : ""}>${kopf}</div>${kurz}<div class="puppe"${t.lang === "en" ? ' lang="de"' : ""}>${kapitel}</div></article>`;
   return seite(t, { titel: `${t.regelnTitel} – Beweislage`, tiefe: 0, aktiv: "regeln", gegen: (t.lang === "de" ? T.en : T.de).pfad.regeln, inhalt, beschreibung: t.regelnTitel, pfad: t.pfad.regeln });
 }
 function labor(t) {

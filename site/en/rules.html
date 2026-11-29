@@ -17,44 +17,54 @@
 <div class="rahmen">
 <header class="kopf"><a class="marke" href="index.html">Beweislage</a><nav class="wege" aria-label="Main"><a href="index.html">Files</a><a href="rules.html" aria-current="page">Rules</a><a href="lab.html">Lab</a><a href="../regeln.html" lang="de" hreflang="de">Deutsch</a></nav></header>
 <main id="inhalt">
-<article class="blatt text"><p class="hinweis">The rules are kept in German, the working language of the project. In short: four separate questions per file, never added up; every entry needs a source and a date; “formally checked” only counts once someone independent of the authors has replayed the proof; a computed result is evidence, never a proof; the site is independent of the Clay Mathematics Institute.</p><div lang="de"><h1>REGELN – Beweislage</h1>
+<article class="blatt text regeln"><div lang="de"><h1>REGELN – Beweislage</h1>
 <p><b>Regelversion 1.5 · 29.11.2026 · Status: gilt.</b> Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.</p>
 <p>Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).</p>
-<h2>1. Was die Seite tut</h2>
-<p>Beweislage zeigt für jede Akte (zum Start: die sieben Millennium-Probleme), <b>wie weit ein Lösungsanspruch wirklich ist</b>. Sie trennt vier Stufen, belegt jede Angabe mit Quelle und Datum und erklärt den Stand so, dass ihn ein Laie versteht.</p>
+</div><section class="kern" aria-labelledby="kern"><h2 id="kern">In short</h2><ol><li>Every file gets four separate questions. The answers are never added up.</li><li>Every entry needs a source and a date.</li><li>“Formally checked” only counts once someone independent of the authors has replayed the proof.</li><li>A computed result is evidence, never a proof.</li><li>The site is independent of the Clay Mathematics Institute.</li></ol><p class="hinweis">The full rules follow below, in German, the working language of the project. Tap a chapter to open it.</p></section><div class="puppe" lang="de"><details class="kap"><summary><h2>1. Was die Seite tut</h2><span class="kurz">Beweislage zeigt für jede Akte (zum Start: die sieben Millennium-Probleme), wie weit ein Lösungsanspruch wirklich ist.</span></summary>
+<div class="innen"><p>Beweislage zeigt für jede Akte (zum Start: die sieben Millennium-Probleme), <b>wie weit ein Lösungsanspruch wirklich ist</b>. Sie trennt vier Stufen, belegt jede Angabe mit Quelle und Datum und erklärt den Stand so, dass ihn ein Laie versteht.</p>
 <p>Die Seite entscheidet nichts selbst. Sie berichtet, was andere behauptet, geprüft, verstanden und anerkannt haben, und sagt dazu, woher sie es weiß.</p>
-<h2>2. Die vier Stufen</h2>
-<p>Die Stufen sind <b>vier getrennte Fragen, keine Leiter</b>. Eine Akte kann Stufe 3 und 4 haben, aber nicht Stufe 2 (Beispiel: ein anerkannter Beweis, den nie jemand maschinell geprüft hat). Die Stufen werden nie zusammengezählt und nie zu einer Prozentzahl verrechnet.</p>
+</div></details>
+<details class="kap"><summary><h2>2. Die vier Stufen</h2><span class="kurz">Die Stufen sind vier getrennte Fragen, keine Leiter.</span></summary>
+<div class="innen"><p>Die Stufen sind <b>vier getrennte Fragen, keine Leiter</b>. Eine Akte kann Stufe 3 und 4 haben, aber nicht Stufe 2 (Beispiel: ein anerkannter Beweis, den nie jemand maschinell geprüft hat). Die Stufen werden nie zusammengezählt und nie zu einer Prozentzahl verrechnet.</p>
 <div class="tabelle"><table><thead><tr><th scope="col">Stufe</th><th scope="col">Frage</th><th scope="col">Gilt als erfüllt, wenn</th></tr></thead><tbody><tr><td>1 Behauptet</td><td>Sagt jemand öffentlich: gelöst?</td><td>Der Anspruch ist öffentlich, einer Person oder Stelle zuordenbar, und es gibt einen einsehbaren Text oder Code. Gerüchte, Ankündigungen ohne Text und Wettmärkte zählen nicht.</td></tr><tr><td>2 Formal geprüft</td><td>Hat eine Maschine den Beweis nachgerechnet?</td><td>(a) Der Beweiscode ist öffentlich. (b) Eine unabhängige Stelle hat ihn mit einem üblichen Prüfer (etwa Lean) nachgerechnet: keine Lücken (<code>sorry</code>), nur Standardaxiome. (c) Diese Stelle hat öffentlich gesagt, welcher Satz bewiesen ist.</td></tr><tr><td>3 Von Menschen verstanden</td><td>Können Fachleute den Beweis lesen und haben sie ihn begutachtet?</td><td>Ein für Menschen lesbarer Beweis ist in einer begutachteten Fachzeitschrift erschienen.</td></tr><tr><td>4 Von Clay anerkannt</td><td>Hat das Clay Mathematics Institute entschieden?</td><td>Clay hat den Preis zuerkannt oder führt das Problem als gelöst. Stellungnahmen ohne Preisentscheid zählen nicht.</td></tr></tbody></table></div>
 <p><b>Unabhängig</b> heißt: weder Autor noch von den Autoren oder ihrem Arbeitgeber berufen, beauftragt oder bezahlt. Ein Gremium, das die Autoren selbst einsetzen, zählt nicht; sein Ergebnis steht als „laut Autoren“ in der Akte, mit Hinweis auf das Gremium.</p>
-<h3>Werte je Stufe</h3>
-<ul><li><b>ja</b>: Kriterium erfüllt, mit Quelle und Datum.</li><li><b>Teilfall</b>: erfüllt, aber nur für einen Teil des Problems. Der Teil wird genannt.</li><li><b>laut Autoren</b>: nur die Autoren sagen es; unabhängige Bestätigung fehlt. Nur bei Stufe 2 zulässig.</li><li><b>in Arbeit</b>: nur bei Stufe 3, wenn ein lesbarer Text vorliegt, aber noch nicht begutachtet erschienen ist.</li><li><b>nein</b>: belegt nicht erfüllt.</li><li><b>nicht belegt</b>: wir haben keine tragfähige Quelle gefunden. Das ist eine Lücke, kein Nein.</li></ul>
-<h3>Zusatzmerker zu Stufe 2: „Aussage geprüft“</h3>
-<p>Ein maschinell geprüfter Beweis beweist nur den Satz, der im Code steht. Ob dieser Satz dem Problem entspricht, müssen Menschen prüfen. Die Akte führt deshalb getrennt: <b>Aussage geprüft: ja / nein / nicht belegt</b>, mit Quelle.</p>
-<h3>Teilfälle und Varianten</h3>
-<p>Jeder Anspruch wird gegen die <b>offizielle Problembeschreibung von Clay</b> gehalten. Die Akte nennt, welche Aussage genau behauptet wird (etwa „mit äußerer Kraft“ oder „nur Existenz, ohne Massenlücke“). Verwandte Ergebnisse, die das Problem nicht selbst betreffen, stehen als <b>Nebenakte</b> und ändern den Stempel nicht.</p>
-<h2>3. Der Stempel</h2>
-<p>Jede Akte trägt genau einen Stempel. Er folgt mechanisch aus den Stufen:</p>
+<details class="sub"><summary><h3>Werte je Stufe</h3></summary>
+<div class="innen"><ul><li><b>ja</b>: Kriterium erfüllt, mit Quelle und Datum.</li><li><b>Teilfall</b>: erfüllt, aber nur für einen Teil des Problems. Der Teil wird genannt.</li><li><b>laut Autoren</b>: nur die Autoren sagen es; unabhängige Bestätigung fehlt. Nur bei Stufe 2 zulässig.</li><li><b>in Arbeit</b>: nur bei Stufe 3, wenn ein lesbarer Text vorliegt, aber noch nicht begutachtet erschienen ist.</li><li><b>nein</b>: belegt nicht erfüllt.</li><li><b>nicht belegt</b>: wir haben keine tragfähige Quelle gefunden. Das ist eine Lücke, kein Nein.</li></ul>
+</div></details>
+<details class="sub"><summary><h3>Zusatzmerker zu Stufe 2: „Aussage geprüft“</h3></summary>
+<div class="innen"><p>Ein maschinell geprüfter Beweis beweist nur den Satz, der im Code steht. Ob dieser Satz dem Problem entspricht, müssen Menschen prüfen. Die Akte führt deshalb getrennt: <b>Aussage geprüft: ja / nein / nicht belegt</b>, mit Quelle.</p>
+</div></details>
+<details class="sub"><summary><h3>Teilfälle und Varianten</h3></summary>
+<div class="innen"><p>Jeder Anspruch wird gegen die <b>offizielle Problembeschreibung von Clay</b> gehalten. Die Akte nennt, welche Aussage genau behauptet wird (etwa „mit äußerer Kraft“ oder „nur Existenz, ohne Massenlücke“). Verwandte Ergebnisse, die das Problem nicht selbst betreffen, stehen als <b>Nebenakte</b> und ändern den Stempel nicht.</p>
+</div></details>
+</div></details>
+<details class="kap"><summary><h2>3. Der Stempel</h2><span class="kurz">Jede Akte trägt genau einen Stempel.</span></summary>
+<div class="innen"><p>Jede Akte trägt genau einen Stempel. Er folgt mechanisch aus den Stufen:</p>
 <div class="tabelle"><table><thead><tr><th scope="col">Stempel</th><th scope="col">Bedingung</th></tr></thead><tbody><tr><td>OFFEN</td><td>Kein Anspruch auf das volle Problem (Stufe 1 nein oder nur Teilfall).</td></tr><tr><td>BEHAUPTET</td><td>Stufe 1 ja für das volle Problem, Stufe 4 nein.</td></tr><tr><td>ANERKANNT</td><td>Stufe 4 ja.</td></tr></tbody></table></div>
 <p>Unter dem Stempel stehen immer alle vier Stufen einzeln. Der Stempel ersetzt sie nicht.</p>
-<h2>4. Welche Quellen zählen</h2>
-<p>Jede Tatsachenbehauptung nennt Quelle, Datum der Quelle und „geprüft am“.</p>
+</div></details>
+<details class="kap"><summary><h2>4. Welche Quellen zählen</h2><span class="kurz">Jede Tatsachenbehauptung nennt Quelle, Datum der Quelle und „geprüft am“.</span></summary>
+<div class="innen"><p>Jede Tatsachenbehauptung nennt Quelle, Datum der Quelle und „geprüft am“.</p>
 <ol><li><b>Primär</b>: Clay-Website und Clay-Erklärungen; die Arbeit selbst (Preprint, Zeitschrift, Code-Repository); Erklärungen der prüfenden Stelle.</li><li><b>Fachlich</b>: begutachtete Zeitschriften, Fachgesellschaften, namentliche Einschätzungen von Fachleuten an eigener Stelle.</li><li><b>Sekundär</b>: Nachschlagewerke und seriöse Presse. Zulässig, wird aber als sekundär gekennzeichnet. Eine Stufe gilt nur dann als „ja“ auf Sekundärbasis, wenn zwei unabhängige Quellen übereinstimmen; in der Akte steht dann „Primärquelle nicht eingesehen“.</li><li><b>Zählt nicht</b>: soziale Medien ohne Primärbeleg, Wettmärkte, anonyme Quellen, Seiten ohne Datum, eigene Erinnerung.</li></ol>
 <p>Widersprechen sich Quellen, zeigt die Akte beide und entscheidet nicht.</p>
-<h2>5. Aktualität</h2>
-<ul><li>Jede Akte zeigt „geprüft am“.</li><li>Vor jeder Änderung einer Stufe wird neu nachgesehen, nie aus dem Gedächtnis geschrieben.</li><li>Ist eine Akte länger als 14 Tage nicht geprüft, zeigt die Seite das sichtbar an („Stand kann veraltet sein“).</li><li>Jede Stufenänderung steht mit Datum im Verlauf der Akte. Alte Einträge werden nicht gelöscht, sondern als überholt markiert.</li></ul>
-<h2>6. Was die Seite ausdrücklich nicht tut</h2>
-<ul><li>Sie beurteilt nicht, ob ein Beweis stimmt.</li><li>Sie gibt kein Rechenergebnis als Beweis aus. Ein Rechenergebnis ist ein Indiz.</li><li>Sie sagt nichts voraus und nennt keine Wahrscheinlichkeiten.</li><li>Sie vergibt keine Verdienste und entscheidet keinen Streit über Urheberschaft.</li><li>Sie spricht nicht für Clay. Sie ist unabhängig und sagt das auf jeder Seite.</li><li>Sie sammelt nichts über Besucher: kein Tracking, keine Cookies, kein Konto.</li><li>Sie kopiert keine fremden Texte. Quellen werden verlinkt und in eigenen Worten wiedergegeben.</li></ul>
-<h2>7. Wann Spur 1 „fertig“ ist</h2>
-<p>Version 1 von Spur 1 ist fertig, wenn alles Folgende gilt:</p>
+</div></details>
+<details class="kap"><summary><h2>5. Aktualität</h2></summary>
+<div class="innen"><ul><li>Jede Akte zeigt „geprüft am“.</li><li>Vor jeder Änderung einer Stufe wird neu nachgesehen, nie aus dem Gedächtnis geschrieben.</li><li>Ist eine Akte länger als 14 Tage nicht geprüft, zeigt die Seite das sichtbar an („Stand kann veraltet sein“).</li><li>Jede Stufenänderung steht mit Datum im Verlauf der Akte. Alte Einträge werden nicht gelöscht, sondern als überholt markiert.</li></ul>
+</div></details>
+<details class="kap"><summary><h2>6. Was die Seite ausdrücklich nicht tut</h2></summary>
+<div class="innen"><ul><li>Sie beurteilt nicht, ob ein Beweis stimmt.</li><li>Sie gibt kein Rechenergebnis als Beweis aus. Ein Rechenergebnis ist ein Indiz.</li><li>Sie sagt nichts voraus und nennt keine Wahrscheinlichkeiten.</li><li>Sie vergibt keine Verdienste und entscheidet keinen Streit über Urheberschaft.</li><li>Sie spricht nicht für Clay. Sie ist unabhängig und sagt das auf jeder Seite.</li><li>Sie sammelt nichts über Besucher: kein Tracking, keine Cookies, kein Konto.</li><li>Sie kopiert keine fremden Texte. Quellen werden verlinkt und in eigenen Worten wiedergegeben.</li></ul>
+</div></details>
+<details class="kap"><summary><h2>7. Wann Spur 1 „fertig“ ist</h2><span class="kurz">Version 1 von Spur 1 ist fertig, wenn alles Folgende gilt:</span></summary>
+<div class="innen"><p>Version 1 von Spur 1 ist fertig, wenn alles Folgende gilt:</p>
 <ol><li>Für alle sieben Akten sind alle vier Stufen gesetzt, jede mit Wert, Quelle, Quellendatum und „geprüft am“.</li><li>Keine Stufe steht auf „ja“ oder „Teilfall“ ohne Quelle nach Abschnitt 4.</li><li>Jede Akte hat eine Erklärung in einfachen Worten (Lehrling), die ein Laie in zwei Minuten liest.</li><li>Jede Akte nennt die genaue behauptete Aussage und ihren Abstand zur Clay-Formulierung.</li><li>Ein Test prüft automatisch: keine Stufe ohne Quelle, kein Datum in der Zukunft, Stempel passt zu den Stufen.</li><li>Seite läuft auf Desktop und 390 px, Deutsch und Englisch, ohne fremde Skripte.</li><li>Der Unabhängigkeitshinweis steht auf jeder Seite.</li></ol>
 <p>Die Werkzeuge für große Maschinenbeweise gehören zu Spur 1, aber nicht zu Version 1. Sie bekommen eigene Regeln.</p>
-<h2>8. Experimente (Spur 2 und 3)</h2>
-<p>Ein Experiment darf erst laufen, wenn hier steht:</p>
+</div></details>
+<details class="kap"><summary><h2>8. Experimente (Spur 2 und 3)</h2><span class="kurz">Ein Experiment darf erst laufen, wenn hier steht:</span></summary>
+<div class="innen"><p>Ein Experiment darf erst laufen, wenn hier steht:</p>
 <ul><li>die Frage in einem Satz,</li><li>die Daten und ihre Nutzungsbedingungen. Fremde Daten werden nur übernommen, wenn die Bedingungen belegt sind; sonst rechnet das Labor selbst und verweist nur per Link,</li><li>was gemessen wird, mit welchem Programm und welchem festen Zufallswert,</li><li>was als <b>Fund</b> gilt und was nicht, vorher festgelegt,</li><li>der Vergleichswert aus der Literatur mit Quelle,</li><li>wo das Protokoll liegt (<code>labor/</code>).</li></ul>
 <p>Ein Fund ist ein Indiz und wird so genannt. Kein Fund wird ebenfalls veröffentlicht. Die Festlegung wird committet, <b>bevor</b> gerechnet wird; der Verlauf des Repos belegt die Reihenfolge.</p>
-<h3>Experiment P1: der kleinste Schaltkreis (Spur 2, festgelegt am 29.11.2026)</h3>
-<p><b>Frage.</b> Wie viele Gatter braucht jede der 65 536 Booleschen Funktionen mit vier Eingängen mindestens, und wie viele Funktionen entfallen auf jede Gatterzahl?</p>
+<details class="sub"><summary><h3>Experiment P1: der kleinste Schaltkreis (Spur 2, festgelegt am 29.11.2026)</h3></summary>
+<div class="innen"><p><b>Frage.</b> Wie viele Gatter braucht jede der 65 536 Booleschen Funktionen mit vier Eingängen mindestens, und wie viele Funktionen entfallen auf jede Gatterzahl?</p>
 <p><b>Was gezählt wird.</b> Ein Schaltkreis ist eine Kette von Gattern. Jedes Gatter verknüpft zwei frühere Werte (Eingänge oder Gatter) mit einer beliebigen der 16 zweistelligen Verknüpfungen. Zwischenergebnisse dürfen mehrfach verwendet werden. Die Kosten einer Funktion sind die kleinste Zahl von Gattern, mit der sie sich berechnen lässt. Konstanten, einzelne Eingänge und verneinte einzelne Eingänge haben Kosten 0. Das ist die Zählweise der Fachliteratur (kombinatorische Komplexität C(f)).</p>
 <p><b>Daten.</b> Keine fremden. Alle Funktionen werden vollständig erfasst, kein Zufall. Fester Zufallswert für die Löser: 0.</p>
 <p><b>Verfahren.</b></p>
@@ -66,8 +76,9 @@
 <p><b>Fund.</b> Jede Abweichung von der Knuth-Tabelle, in Klassen oder Funktionen, die Schritt 3 und 4 übersteht. Ein möglicher Fund wird zuerst als eigener Fehler behandelt.</p>
 <p><b>Kein Fund.</b> Übereinstimmung mit der Knuth-Tabelle. Sie wird als Bestätigung berichtet, zusammen mit der Angabe, welche der beiden Literaturtabellen die Rechnung stützt.</p>
 <p><b>Grenze der Aussage.</b> Das Ergebnis gilt für vier Eingänge. Es sagt nichts über P gegen NP. Es zeigt nur im Kleinen, was „kleinster Schaltkreis“ heißt und warum die Frage bei mehr Eingängen schnell unbeherrschbar wird.</p>
-<h3>Experiment B1: eine Quadratzahl (Spur 3, festgelegt am 29.11.2026)</h3>
-<p><b>Frage.</b> Die Vermutung von Birch und Swinnerton-Dyer sagt für jede elliptische Kurve eine Zahl S voraus (die Ordnung der Tate-Shafarevich-Gruppe). Stimmt die Vermutung, ist S eine ganze Quadratzahl. Ist der berechnete Wert S für jede Kurve einer selbst erzeugten Familie eine ganze Quadratzahl?</p>
+</div></details>
+<details class="sub"><summary><h3>Experiment B1: eine Quadratzahl (Spur 3, festgelegt am 29.11.2026)</h3></summary>
+<div class="innen"><p><b>Frage.</b> Die Vermutung von Birch und Swinnerton-Dyer sagt für jede elliptische Kurve eine Zahl S voraus (die Ordnung der Tate-Shafarevich-Gruppe). Stimmt die Vermutung, ist S eine ganze Quadratzahl. Ist der berechnete Wert S für jede Kurve einer selbst erzeugten Familie eine ganze Quadratzahl?</p>
 <p><b>Daten.</b> Keine fremden. Die Familie sind alle Gleichungen y² + a1·xy + a3·y = x³ + a2·x² + a4·x + a6 mit a1, a3 ∈ {0, 1}, a2 ∈ {−1, 0, 1}, |a4| ≤ 20, |a6| ≤ 100, die eine elliptische Kurve beschreiben, mit ihrem eigenen reduzierten Minimalmodell übereinstimmen (so zählt jede Kurve einmal) und deren Führer höchstens 100 000 ist. Dazu eine Kontrollkurve außerhalb der Familie: [0, −1, 1, −929, −10595] mit Führer 571. Kein Zufall, kein Zufallswert.</p>
 <p><b>Messung.</b> Werkzeug: PARI/GP 2.19 über cypari2, 38 Dezimalstellen. Je Kurve: analytischer Rang r und L⁽ʳ⁾(1)/r! mit <code>ellanalyticrank</code>, der Faktor c mit <code>ellbsd</code>.</p>
 <ul><li>r = 0: S = L(1) / c.</li><li>r = 1: ein Punkt aus <code>ellrank</code>, gesättigt mit <code>ellsaturation</code> für Primzahlen bis 100, Regulator R mit <code>ellheight</code>; S = L′(1) / (c · R). Liefert <code>ellrank</code> nicht genau Rang 1 mit einem Punkt, gilt die Kurve als nicht geprüft.</li><li>r ≥ 2: nicht geprüft, nur gezählt.</li></ul>
@@ -77,23 +88,26 @@
 <p><b>Kein Fund.</b> Alle geprüften Kurven liefern Quadratzahlen. Berichtet wird dann, wie oft welcher Wert vorkommt und wie viele Kurven nicht geprüft wurden.</p>
 <p><b>Vor der Festlegung gerechnet (offengelegt).</b> Um das Werkzeug zu prüfen: die Kontrollkurve einmal (Ergebnis 4,000), die Kurve [0, 0, 1, −1, 0] zur Klärung, wie <code>ellbsd</code> und <code>ellheight</code> normiert sind, sowie Anzahl und Führer der Familie und die Laufzeit an drei Kurven. S-Werte von Kurven der Familie wurden nicht angesehen.</p>
 <p><b>Grenze der Aussage.</b> Ein Werkzeug, keine unabhängige Zweitrechnung: Der zweite Lauf nutzt dasselbe Programm mit höherer Genauigkeit. Auch tausende passende Kurven sind ein Indiz, kein Beweis.</p>
-<h3>Experiment P3: Beweise für „geht nicht“ (Spur 2, festgelegt am 29.11.2026)</h3>
-<p><b>Frage.</b> In P1 beruhen die unteren Schranken auf 879 Antworten „kein Schaltkreis mit k Gattern“ zweier SAT-Löser. Lässt sich jede dieser Antworten durch ein Beweisprotokoll belegen, das ein unabhängiges Prüfprogramm annimmt?</p>
+</div></details>
+<details class="sub"><summary><h3>Experiment P3: Beweise für „geht nicht“ (Spur 2, festgelegt am 29.11.2026)</h3></summary>
+<div class="innen"><p><b>Frage.</b> In P1 beruhen die unteren Schranken auf 879 Antworten „kein Schaltkreis mit k Gattern“ zweier SAT-Löser. Lässt sich jede dieser Antworten durch ein Beweisprotokoll belegen, das ein unabhängiges Prüfprogramm annimmt?</p>
 <p><b>Daten.</b> Die 879 Fälle aus <code>labor/p1/ergebnis.json</code>: für jede Klasse mit Kosten k alle Gatterzahlen von 1 bis k − 1. Kein Zufall.</p>
 <p><b>Messung.</b> Für jeden Fall erzeugt <code>labor/p1/p1.py</code> dieselbe Formel wie in P1. Der Löser CaDiCaL 1.5.3 schreibt ein Beweisprotokoll im DRAT-Format. Das Programm <code>drat-trim</code> (M. Heule, Stand <code>2e3b2dc</code>), das mit dem Löser nichts gemein hat, prüft Formel und Protokoll. Zeitgrenze je Fall: 20 Minuten.</p>
 <p><b>Fund.</b> Ein Fall, in dem der Löser doch einen Schaltkreis findet, oder ein Protokoll, das <code>drat-trim</code> ablehnt.</p>
 <p><b>Kein Fund.</b> Alle 879 Protokolle werden angenommen. Fälle, die an der Zeitgrenze scheitern, zählen als offen und werden genannt.</p>
 <p><b>Grenze der Aussage.</b> Geprüft wird, dass die Formel unerfüllbar ist. Dass die Formel die Frage richtig wiedergibt, bleibt eine Annahme über unser eigenes Programm; für sie spricht, dass dieselbe Kodierung in P1 alle 220 Schaltkreise richtig geliefert hat.</p>
-<h3>Experiment B2: der L-Wert, selbst gerechnet (Spur 3, festgelegt am 29.11.2026)</h3>
-<p><b>Frage.</b> B1 hat sich ganz auf PARI verlassen. Liefert ein eigenes, von PARI unabhängiges Programm für jede Kurve aus B1 mit Rang 0 denselben Wert L(E, 1)?</p>
+</div></details>
+<details class="sub"><summary><h3>Experiment B2: der L-Wert, selbst gerechnet (Spur 3, festgelegt am 29.11.2026)</h3></summary>
+<div class="innen"><p><b>Frage.</b> B1 hat sich ganz auf PARI verlassen. Liefert ein eigenes, von PARI unabhängiges Programm für jede Kurve aus B1 mit Rang 0 denselben Wert L(E, 1)?</p>
 <p><b>Daten.</b> Die Kurven aus <code>labor/b1/ergebnis.json</code> mit Rang 0 und einem Ergebnis, einschließlich der Kontrollkurve. Kein Zufall.</p>
 <p><b>Messung.</b> Eigenes Programm in Python mit numpy, ohne PARI: Für jede Primzahl p bis zur Schranke M wird die Zahl der Lösungen der Kurvengleichung modulo p direkt gezählt, daraus a_p und daraus alle a_n bis M. Dann L(E, 1) = 2 · Σ a_n / n · exp(−2πn / √N) über n bis M. M wird je Kurve so gewählt, dass der abgeschnittene Rest kleiner als 10⁻¹² bleibt: M = ⌈√N · 5⌉. Von PARI übernommen werden nur der Führer N und der Vergleichswert.</p>
 <p><b>Vergleich.</b> Bestanden, wenn die relative Abweichung zwischen eigenem Wert und PARI-Wert kleiner als 10⁻⁹ ist.</p>
 <p><b>Fund.</b> Eine Kurve mit größerer Abweichung, die auch mit verdoppeltem M bestehen bleibt.</p>
 <p><b>Kein Fund.</b> Alle Kurven bestehen.</p>
 <p><b>Grenze der Aussage.</b> Unabhängig nachgerechnet wird nur der L-Wert. Der Faktor c (Perioden, Tamagawa-Zahlen, Torsion) und der Führer stammen weiter aus PARI. Rang 1 bleibt ungeprüft.</p>
-<h3>Experiment P4: dieselbe Tabelle ohne SAT-Löser (Spur 2, festgelegt am 29.11.2026)</h3>
-<p><b>Anlass.</b> P3 konnte nicht laufen, weil die Arbeitsumgebung das fremde Prüfprogramm nicht ausführt. P4 sichert die unteren Schranken aus P1 auf einem anderen Weg: mit einem eigenen Programm, das keinen SAT-Löser und kein fremdes Prüfprogramm braucht. P3 bleibt festgelegt und offen.</p>
+</div></details>
+<details class="sub"><summary><h3>Experiment P4: dieselbe Tabelle ohne SAT-Löser (Spur 2, festgelegt am 29.11.2026)</h3></summary>
+<div class="innen"><p><b>Anlass.</b> P3 konnte nicht laufen, weil die Arbeitsumgebung das fremde Prüfprogramm nicht ausführt. P4 sichert die unteren Schranken aus P1 auf einem anderen Weg: mit einem eigenen Programm, das keinen SAT-Löser und kein fremdes Prüfprogramm braucht. P3 bleibt festgelegt und offen.</p>
 <p><b>Frage.</b> Liefert eine erschöpfende Suche über alle Schaltkreise mit höchstens 6 Gattern dieselbe Verteilung wie P1, und bleiben genau 2 720 Funktionen übrig, die damit nicht erreichbar sind?</p>
 <p><b>Daten.</b> Keine fremden. Kein Zufall.</p>
 <p><b>Verfahren.</b> Eigenes Programm in C (<code>labor/p4/p4.c</code>). Es baut alle Ketten aus höchstens 6 Gattern auf. Jedes Gatter verknüpft zwei frühere Knoten mit einer der fünf Verknüpfungen, die bei zwei Nullen null ergeben und von beiden Eingängen abhängen (und, und-nicht in beiden Richtungen, oder, entweder-oder). Verneinungen sind damit wie in P1 kostenlos; eine Funktion und ihre Verneinung haben dieselben Kosten. Für jede Funktion wird die kleinste Gatterzahl vermerkt, bei der sie als Knoten auftritt.</p>
@@ -102,8 +116,11 @@
 <p><b>Fund.</b> Jede Abweichung von dieser Tabelle.</p>
 <p><b>Kein Fund.</b> Übereinstimmung in allen acht Zahlen. Zusammen mit den 12 nachgerechneten Schaltkreisen mit 7 Gattern aus P1 sind die Kosten dann auf zwei unabhängigen Wegen bestimmt.</p>
 <p><b>Grenze der Aussage.</b> Auch P4 ist ein eigenes Programm, kein maschinell geprüfter Beweis. Es teilt mit P1 keine Zeile Code, wohl aber dieselbe Zählweise.</p>
-<h2>Änderungsprotokoll</h2>
-<div class="tabelle"><table><thead><tr><th scope="col">Version</th><th scope="col">Datum</th><th scope="col">Änderung</th><th scope="col">Begründung</th></tr></thead><tbody><tr><td>1.0</td><td>29.11.2026</td><td>Erste Fassung</td><td>Start des Projekts</td></tr><tr><td>1.5</td><td>29.11.2026</td><td>Experiment P4 festgelegt</td><td>P3 nicht ausführbar; untere Schranken auf anderem Weg sichern</td></tr><tr><td>1.4</td><td>29.11.2026</td><td>Experimente P3 und B2 festgelegt</td><td>Schwächen von P1 und B1 schließen: Beweisprotokolle, zweites Programm</td></tr><tr><td>1.3</td><td>29.11.2026</td><td>Experiment B1 festgelegt</td><td>Erstes Experiment für Spur 3; Kurven selbst erzeugt, Werkzeugproben offengelegt</td></tr><tr><td>1.2</td><td>29.11.2026</td><td>Experiment P1 festgelegt; Festlegung wird vor der Rechnung committet</td><td>Erstes Experiment für Spur 2; Vergleichswert belegt</td></tr><tr><td>1.1</td><td>29.11.2026</td><td>„Unabhängig“ definiert; fremde Daten nur mit belegten Bedingungen; Regeln in Kraft</td><td>Fall Yang–Mills (Gremium von den Autoren berufen); LMFDB-Bedingungen nicht abrufbar; Steve überträgt die Entscheidungen</td></tr></tbody></table></div></div></article>
+</div></details>
+</div></details>
+<details class="kap"><summary><h2>Änderungsprotokoll</h2></summary>
+<div class="innen"><div class="tabelle"><table><thead><tr><th scope="col">Version</th><th scope="col">Datum</th><th scope="col">Änderung</th><th scope="col">Begründung</th></tr></thead><tbody><tr><td>1.0</td><td>29.11.2026</td><td>Erste Fassung</td><td>Start des Projekts</td></tr><tr><td>1.5</td><td>29.11.2026</td><td>Experiment P4 festgelegt</td><td>P3 nicht ausführbar; untere Schranken auf anderem Weg sichern</td></tr><tr><td>1.4</td><td>29.11.2026</td><td>Experimente P3 und B2 festgelegt</td><td>Schwächen von P1 und B1 schließen: Beweisprotokolle, zweites Programm</td></tr><tr><td>1.3</td><td>29.11.2026</td><td>Experiment B1 festgelegt</td><td>Erstes Experiment für Spur 3; Kurven selbst erzeugt, Werkzeugproben offengelegt</td></tr><tr><td>1.2</td><td>29.11.2026</td><td>Experiment P1 festgelegt; Festlegung wird vor der Rechnung committet</td><td>Erstes Experiment für Spur 2; Vergleichswert belegt</td></tr><tr><td>1.1</td><td>29.11.2026</td><td>„Unabhängig“ definiert; fremde Daten nur mit belegten Bedingungen; Regeln in Kraft</td><td>Fall Yang–Mills (Gremium von den Autoren berufen); LMFDB-Bedingungen nicht abrufbar; Steve überträgt die Entscheidungen</td></tr></tbody></table></div></div></details>
+</div></article>
 </main>
 <p class="fuss">Beweislage (German for “state of the evidence”) is independent and not a service of the Clay Mathematics Institute. The site does not decide whether a proof is right; it reports who has checked what. No cookies, no tracking, no account.<br><a href="legal-notice.html">Legal notice</a> <a href="privacy.html">Privacy</a></p>
 </div>

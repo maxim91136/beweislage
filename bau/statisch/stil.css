@@ -164,3 +164,25 @@ a:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
 .logbuch{margin-top:34px}
 .blatt.text ul{padding-left:20px}
 .blatt.text li{margin:3px 0}
+
+/* Regelseite: Kapitel zum Aufklappen, Unterpunkte darin noch einmal */
+.regeln .kern{margin:22px 0 30px;padding:18px 22px;border:1.5px solid var(--tinte);background:rgba(255,255,255,.14)}
+.regeln .kern h2{margin:0 0 8px}
+.regeln .kern ol{margin:0;padding-left:24px}
+.regeln .kern .hinweis{margin:12px 0 0}
+.puppe details{border-top:1.5px solid rgba(27,23,18,.55)}
+.puppe>details:last-child{border-bottom:1.5px solid rgba(27,23,18,.55)}
+.puppe summary{cursor:pointer;list-style:none;padding:14px 34px 14px 0;position:relative}
+.puppe summary::-webkit-details-marker{display:none}
+.puppe summary::after{content:"+";position:absolute;right:4px;top:12px;font:700 24px/1 var(--schreib);color:var(--stempel)}
+.puppe details[open]>summary::after{content:"\2212"}
+.puppe summary:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+.puppe summary h2,.puppe summary h3{margin:0;display:inline}
+.puppe summary .kurz{display:block;margin-top:4px;font-size:14.5px;color:var(--blass)}
+.puppe details[open]>summary .kurz{display:none}
+.puppe .innen{padding:0 0 18px}
+.puppe .sub{margin-left:18px;border-top:1px dashed rgba(27,23,18,.5)}
+.puppe .sub summary{padding:10px 34px 10px 0}
+.puppe .sub summary::after{top:8px;font-size:20px}
+@media(max-width:700px){.puppe .sub{margin-left:8px}}
+@media print{.puppe details>.innen{display:block}}
