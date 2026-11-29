@@ -2,6 +2,16 @@
 
 Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei schiefging. Neueste Einträge oben. Einzelheiten stehen im Protokoll des jeweiligen Experiments.
 
+## 29.11.2026 · B4 · B1 für Rang 0 ganz ohne PARI (Birch und Swinnerton-Dyer)
+
+- **Frage:** Kommt ein eigenes Programm ohne PARI bei jeder Kurve mit Rang 0 auf denselben Führer, denselben Faktor c und dieselbe Quadratzahl?
+- **Festgelegt:** Regeln 1.6, vor der Rechnung committet.
+- **Ergebnis:** Kein Fund. Alle 7 759 Kurven bestehen alle drei Prüfungen.
+- **Absicherung:** Eigener Tate-Algorithmus, eigene Periode, eigene Torsion, eigener L-Wert.
+- **Schiefgegangen:** Bei der Entwicklung an fremden Kurven fielen drei eigene Fehler auf und wurden behoben, bevor das Experiment festgelegt wurde. Ein erster Lauf lief in die Zeitgrenze, ohne Ergebnis.
+- **Schwächen:** Vorzeichen der Funktionalgleichung vorausgesetzt. Rang 1 weiter nur mit PARI.
+- **Unterlagen:** `labor/b4/`
+
 ## 29.11.2026 · P3 · Beweise für „geht nicht“ (P gegen NP)
 
 - **Frage:** Lassen sich die 879 Antworten „kein Schaltkreis mit k Gattern“ aus P1 durch Beweisprotokolle belegen, die ein unabhängiges Prüfprogramm annimmt?
@@ -50,5 +60,5 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 ## Ideen, noch nicht festgelegt
 
 - **P2:** P1 mit dreistelligen Gattern wiederholen. Dazu gibt es eine veröffentlichte Tabelle zum Vergleich.
-- **B4:** Auch den Faktor c aus B1 (Perioden, Tamagawa-Zahlen, Torsion) unabhängig nachrechnen.
+- **B5:** Rang 1 aus B1 unabhängig nachrechnen (Ableitung des L-Werts und Regulator ohne PARI).
 - **B3:** B1 auf Kurven mit Rang 2 ausdehnen. Dort ist der Regulator schwerer zu sichern.

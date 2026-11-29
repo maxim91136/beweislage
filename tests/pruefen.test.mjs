@@ -197,3 +197,10 @@ test("Labor P4: vollständige Suche trifft die Tabelle aus P1", () => {
   assert.equal(e.nicht_erreicht, p1.tabelle[7].funktionen);
   assert.equal(e.nicht_erreicht, 2720);
 });
+
+test("Labor B4: alle Kurven bestehen, Führer und S passen zu B1", () => {
+  const e = JSON.parse(readFileSync(join(site, "..", "labor", "b4", "ergebnis.json"), "utf8"));
+  assert.equal(e.kurven, 7759); assert.equal(e.bestanden, 7759); assert.equal(e.moegliche_funde.length, 0);
+  assert.deepEqual(e.werte, { "S = 1": 7604, "S = 4": 132, "S = 9": 23 });
+  for (const z of e.zeilen) { assert.ok(z.abw_c < 1e-9 && z.abw_S < 1e-8, JSON.stringify(z.kurve)); assert.ok(Number.isInteger(z.fuehrer) && z.torsion >= 1 && z.tamagawa >= 1); }
+});
