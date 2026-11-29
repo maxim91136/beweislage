@@ -1,6 +1,6 @@
 # REGELN – Beweislage
 
-**Regelversion 1.2 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
+**Regelversion 1.3 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -145,10 +145,34 @@ Eine zweite veröffentlichte Tabelle weicht ab: B. A. Seidler, „Minimal Circui
 
 **Grenze der Aussage.** Das Ergebnis gilt für vier Eingänge. Es sagt nichts über P gegen NP. Es zeigt nur im Kleinen, was „kleinster Schaltkreis“ heißt und warum die Frage bei mehr Eingängen schnell unbeherrschbar wird.
 
+### Experiment B1: eine Quadratzahl (Spur 3, festgelegt am 29.11.2026)
+
+**Frage.** Die Vermutung von Birch und Swinnerton-Dyer sagt für jede elliptische Kurve eine Zahl S voraus (die Ordnung der Tate-Shafarevich-Gruppe). Stimmt die Vermutung, ist S eine ganze Quadratzahl. Ist der berechnete Wert S für jede Kurve einer selbst erzeugten Familie eine ganze Quadratzahl?
+
+**Daten.** Keine fremden. Die Familie sind alle Gleichungen y² + a1·xy + a3·y = x³ + a2·x² + a4·x + a6 mit a1, a3 ∈ {0, 1}, a2 ∈ {−1, 0, 1}, |a4| ≤ 20, |a6| ≤ 100, die eine elliptische Kurve beschreiben, mit ihrem eigenen reduzierten Minimalmodell übereinstimmen (so zählt jede Kurve einmal) und deren Führer höchstens 100 000 ist. Dazu eine Kontrollkurve außerhalb der Familie: [0, −1, 1, −929, −10595] mit Führer 571. Kein Zufall, kein Zufallswert.
+
+**Messung.** Werkzeug: PARI/GP 2.19 über cypari2, 38 Dezimalstellen. Je Kurve: analytischer Rang r und L⁽ʳ⁾(1)/r! mit `ellanalyticrank`, der Faktor c mit `ellbsd`.
+- r = 0: S = L(1) / c.
+- r = 1: ein Punkt aus `ellrank`, gesättigt mit `ellsaturation` für Primzahlen bis 100, Regulator R mit `ellheight`; S = L′(1) / (c · R). Liefert `ellrank` nicht genau Rang 1 mit einem Punkt, gilt die Kurve als nicht geprüft.
+- r ≥ 2: nicht geprüft, nur gezählt.
+
+Eine Kurve besteht, wenn |S − n| < 10⁻⁸ für eine ganze Zahl n ≥ 1 gilt und n eine Quadratzahl ist. Der gesamte Lauf wird mit 77 Dezimalstellen wiederholt; beide Läufe müssen dieselben ganzen Zahlen liefern.
+
+**Vergleichswert.** Für die Kontrollkurve S = 4 (J. Cremona, Algorithms for Modular Elliptic Curves, Tabelle 4: S = 4 für 571A; ebenso die Dokumentation von SageMath). Allgemein nach derselben Tabelle: Für alle dort erfassten Kurven mit Führer bis 1000 ist S auf zehn Stellen ganzzahlig, mit den Werten 1, 4 und 9.
+
+**Fund.** (a) Ein S, das in beiden Läufen nicht innerhalb der Toleranz ganzzahlig ist. (b) Eine ganze Zahl, die keine Quadratzahl ist. (c) Die Kontrollkurve liefert nicht 4. Jeder mögliche Fund gilt zuerst als eigener Fehler. Bekannte Fehlerquelle bei r = 1: Ist der gefundene Punkt kein Erzeuger, kommt S um ein Quadrat zu klein heraus.
+
+**Kein Fund.** Alle geprüften Kurven liefern Quadratzahlen. Berichtet wird dann, wie oft welcher Wert vorkommt und wie viele Kurven nicht geprüft wurden.
+
+**Vor der Festlegung gerechnet (offengelegt).** Um das Werkzeug zu prüfen: die Kontrollkurve einmal (Ergebnis 4,000), die Kurve [0, 0, 1, −1, 0] zur Klärung, wie `ellbsd` und `ellheight` normiert sind, sowie Anzahl und Führer der Familie und die Laufzeit an drei Kurven. S-Werte von Kurven der Familie wurden nicht angesehen.
+
+**Grenze der Aussage.** Ein Werkzeug, keine unabhängige Zweitrechnung: Der zweite Lauf nutzt dasselbe Programm mit höherer Genauigkeit. Auch tausende passende Kurven sind ein Indiz, kein Beweis.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 1.3 | 29.11.2026 | Experiment B1 festgelegt | Erstes Experiment für Spur 3; Kurven selbst erzeugt, Werkzeugproben offengelegt |
 | 1.2 | 29.11.2026 | Experiment P1 festgelegt; Festlegung wird vor der Rechnung committet | Erstes Experiment für Spur 2; Vergleichswert belegt |
 | 1.1 | 29.11.2026 | „Unabhängig“ definiert; fremde Daten nur mit belegten Bedingungen; Regeln in Kraft | Fall Yang–Mills (Gremium von den Autoren berufen); LMFDB-Bedingungen nicht abrufbar; Steve überträgt die Entscheidungen |
