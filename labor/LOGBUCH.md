@@ -2,8 +2,11 @@
 
 Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei schiefging. Neueste Einträge oben. Einzelheiten stehen im Protokoll des jeweiligen Experiments.
 
-## 29.11.2026 · B4 · B1 für Rang 0 ganz ohne PARI (Birch und Swinnerton-Dyer)
+Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 29.11.2026, 23:22 Uhr · B4 · B1 für Rang 0 ganz ohne PARI (Birch und Swinnerton-Dyer)
+
+- **Zeit:** festgelegt um 22:55 Uhr (Commit `3bdac0d`), Ergebnis eingetragen um 23:22 Uhr (Commit `beb50b6`).
 - **Frage:** Kommt ein eigenes Programm ohne PARI bei jeder Kurve mit Rang 0 auf denselben Führer, denselben Faktor c und dieselbe Quadratzahl?
 - **Festgelegt:** Regeln 1.6, vor der Rechnung committet.
 - **Ergebnis:** Kein Fund. Alle 7 759 Kurven bestehen alle drei Prüfungen.
@@ -12,18 +15,20 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 - **Schwächen:** Vorzeichen der Funktionalgleichung vorausgesetzt. Rang 1 weiter nur mit PARI.
 - **Unterlagen:** `labor/b4/`
 
-## 29.11.2026 · P3 · Beweise für „geht nicht“ (P gegen NP)
+## 29.11.2026, 22:16 Uhr · P3 · Beweise für „geht nicht“ (P gegen NP)
 
+- **Zeit:** festgelegt um 21:49 Uhr (Commit `62a9af7`), Ergebnis eingetragen um 22:16 Uhr (Commit `d7a45e6`).
 - **Frage:** Lassen sich die 879 Antworten „kein Schaltkreis mit k Gattern“ aus P1 durch Beweisprotokolle belegen, die ein unabhängiges Prüfprogramm annimmt?
 - **Festgelegt:** Regeln 1.4, vor der Rechnung committet.
 - **Ergebnis:** Kein Fund. Alle 879 Beweisprotokolle angenommen, zusammen rund 10 Millionen Zeilen, Laufzeit 107 Sekunden.
-- **Wo gerechnet:** Auf Steves Mac. In der Arbeitsumgebung von DL 17 ließ sich das Prüfprogramm nicht ausführen.
+- **Wo gerechnet:** Auf Steves Mac, Ausgabe um 22:16 Uhr. In der Arbeitsumgebung von DL 17 ließ sich das Prüfprogramm nicht ausführen.
 - **Schiefgegangen:** Drei Fehlstarts ohne Ergebnis, zwei davon wegen Fehlern im eigenen Programm. Einzelheiten im Protokoll.
 - **Schwächen:** Die Zahlen sind aus einem Bildschirmfoto abgeschrieben; die vollständige Ergebnisdatei liegt nicht im Repo.
 - **Unterlagen:** `labor/p3/`
 
-## 29.11.2026 · P4 · Dieselbe Tabelle ohne SAT-Löser (P gegen NP)
+## 29.11.2026, 21:55 Uhr · P4 · Dieselbe Tabelle ohne SAT-Löser (P gegen NP)
 
+- **Zeit:** festgelegt um 21:54 Uhr (Commit `ae2f6fe`), Ergebnis eingetragen um 21:55 Uhr (Commit `92eba6c`).
 - **Frage:** Bestätigt eine vollständige Suche mit einem eigenen Programm die Tabelle aus P1, vor allem die unteren Schranken?
 - **Festgelegt:** Regeln 1.5, vor der Rechnung committet. Anlass: P3 lief nicht.
 - **Ergebnis:** Kein Fund. Rund 5 Milliarden Ketten durchsucht; alle acht Zahlen stimmen mit P1 überein, genau 2 720 Funktionen sind mit 6 Gattern nicht erreichbar.
@@ -31,16 +36,18 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 - **Schwächen:** Eigenes Programm, kein maschinell geprüfter Beweis. Zählt Funktionen, nicht Klassen.
 - **Unterlagen:** `labor/p4/`
 
-## 29.11.2026 · B2 · Der L-Wert, selbst gerechnet (Birch und Swinnerton-Dyer)
+## 29.11.2026, 21:51 Uhr · B2 · Der L-Wert, selbst gerechnet (Birch und Swinnerton-Dyer)
 
+- **Zeit:** festgelegt um 21:49 Uhr (Commit `62a9af7`), Ergebnis eingetragen um 21:51 Uhr (Commit `a470111`).
 - **Frage:** B1 hat sich ganz auf ein Werkzeug verlassen. Liefert ein eigenes Programm denselben L-Wert?
 - **Festgelegt:** Regeln 1.4, vor der Rechnung committet. Alle 7 759 Kurven aus B1 mit Rang 0.
 - **Ergebnis:** Kein Fund. Eigener Wert und PARI-Wert stimmen bei jeder Kurve überein, größte relative Abweichung 1,9 · 10⁻¹⁴.
 - **Schwächen:** Nur der L-Wert ist unabhängig. Führer und der übrige Faktor kommen weiter aus PARI. Rang 1 bleibt ungeprüft.
 - **Unterlagen:** `labor/b2/`
 
-## 29.11.2026 · B1 · Eine Quadratzahl (Birch und Swinnerton-Dyer)
+## 29.11.2026, 21:39 Uhr · B1 · Eine Quadratzahl (Birch und Swinnerton-Dyer)
 
+- **Zeit:** festgelegt um 21:34 Uhr (Commit `6299afc`), Ergebnis eingetragen um 21:39 Uhr (Commit `aed9a31`).
 - **Frage:** Ist der von der Vermutung vorhergesagte Wert S für jede Kurve einer selbst erzeugten Familie eine ganze Quadratzahl?
 - **Festgelegt:** Regeln 1.3, vor der Rechnung committet. 22 902 Kurven mit kleinen Koeffizienten, Führer bis 100 000, dazu eine Kontrollkurve aus der Literatur.
 - **Ergebnis:** Kein Fund. 19 394 Kurven geprüft, alle liefern Quadratzahlen: 19 238-mal die 1, 133-mal die 4, 23-mal die 9. Die Kontrollkurve liefert 4 wie in der Literatur.
@@ -48,8 +55,9 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 - **Schwächen:** Nur ein Werkzeug (PARI). Vor der Festlegung wurden Werkzeugproben gerechnet; sie sind in den Regeln offengelegt.
 - **Unterlagen:** `labor/b1/`
 
-## 29.11.2026 · P1 · Der kleinste Schaltkreis (P gegen NP)
+## 29.11.2026, 21:22 Uhr · P1 · Der kleinste Schaltkreis (P gegen NP)
 
+- **Zeit:** festgelegt um 21:17 Uhr (Commit `4b8f51c`), Ergebnis eingetragen um 21:22 Uhr (Commit `2cac08f`).
 - **Frage:** Wie viele Gatter braucht jede der 65 536 Rechenregeln mit vier Eingängen mindestens?
 - **Festgelegt:** Regeln 1.2, vor der Rechnung committet. Vergleichswert: die Tabelle von Knuth. Eine zweite veröffentlichte Tabelle weicht bei 6 und 7 Gattern ab.
 - **Ergebnis:** Kein Fund. Höchstens 7 Gatter; die Verteilung stimmt in jeder Zeile mit Knuth überein und nicht mit der zweiten Tabelle.
