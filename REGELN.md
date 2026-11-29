@@ -1,6 +1,6 @@
 # REGELN – Beweislage
 
-**Regelversion 1.4 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
+**Regelversion 1.5 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -198,11 +198,32 @@ Eine Kurve besteht, wenn |S − n| < 10⁻⁸ für eine ganze Zahl n ≥ 1 gilt 
 
 **Grenze der Aussage.** Unabhängig nachgerechnet wird nur der L-Wert. Der Faktor c (Perioden, Tamagawa-Zahlen, Torsion) und der Führer stammen weiter aus PARI. Rang 1 bleibt ungeprüft.
 
+### Experiment P4: dieselbe Tabelle ohne SAT-Löser (Spur 2, festgelegt am 29.11.2026)
+
+**Anlass.** P3 konnte nicht laufen, weil die Arbeitsumgebung das fremde Prüfprogramm nicht ausführt. P4 sichert die unteren Schranken aus P1 auf einem anderen Weg: mit einem eigenen Programm, das keinen SAT-Löser und kein fremdes Prüfprogramm braucht. P3 bleibt festgelegt und offen.
+
+**Frage.** Liefert eine erschöpfende Suche über alle Schaltkreise mit höchstens 6 Gattern dieselbe Verteilung wie P1, und bleiben genau 2 720 Funktionen übrig, die damit nicht erreichbar sind?
+
+**Daten.** Keine fremden. Kein Zufall.
+
+**Verfahren.** Eigenes Programm in C (`labor/p4/p4.c`). Es baut alle Ketten aus höchstens 6 Gattern auf. Jedes Gatter verknüpft zwei frühere Knoten mit einer der fünf Verknüpfungen, die bei zwei Nullen null ergeben und von beiden Eingängen abhängen (und, und-nicht in beiden Richtungen, oder, entweder-oder). Verneinungen sind damit wie in P1 kostenlos; eine Funktion und ihre Verneinung haben dieselben Kosten. Für jede Funktion wird die kleinste Gatterzahl vermerkt, bei der sie als Knoten auftritt.
+
+Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn ein Gatter einen Wert liefert, den es in der Kette schon gibt oder der konstant null ist. Und von zwei aufeinanderfolgenden Gattern, von denen das spätere das frühere nicht verwendet, muss das spätere die größere Wertetabelle haben; jede kürzeste Kette lässt sich so umordnen.
+
+**Vergleichswert.** Die Tabelle aus P1 (gleich der Knuth-Tabelle): 10, 60, 456, 2 474, 10 624, 24 184, 25 008 Funktionen bei 0 bis 6 Gattern, 2 720 nicht erreichbar.
+
+**Fund.** Jede Abweichung von dieser Tabelle.
+
+**Kein Fund.** Übereinstimmung in allen acht Zahlen. Zusammen mit den 12 nachgerechneten Schaltkreisen mit 7 Gattern aus P1 sind die Kosten dann auf zwei unabhängigen Wegen bestimmt.
+
+**Grenze der Aussage.** Auch P4 ist ein eigenes Programm, kein maschinell geprüfter Beweis. Es teilt mit P1 keine Zeile Code, wohl aber dieselbe Zählweise.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 1.5 | 29.11.2026 | Experiment P4 festgelegt | P3 nicht ausführbar; untere Schranken auf anderem Weg sichern |
 | 1.4 | 29.11.2026 | Experimente P3 und B2 festgelegt | Schwächen von P1 und B1 schließen: Beweisprotokolle, zweites Programm |
 | 1.3 | 29.11.2026 | Experiment B1 festgelegt | Erstes Experiment für Spur 3; Kurven selbst erzeugt, Werkzeugproben offengelegt |
 | 1.2 | 29.11.2026 | Experiment P1 festgelegt; Festlegung wird vor der Rechnung committet | Erstes Experiment für Spur 2; Vergleichswert belegt |
