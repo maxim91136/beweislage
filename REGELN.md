@@ -1,6 +1,6 @@
 # REGELN – Beweislage
 
-**Regelversion 1.3 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
+**Regelversion 1.4 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -168,11 +168,42 @@ Eine Kurve besteht, wenn |S − n| < 10⁻⁸ für eine ganze Zahl n ≥ 1 gilt 
 
 **Grenze der Aussage.** Ein Werkzeug, keine unabhängige Zweitrechnung: Der zweite Lauf nutzt dasselbe Programm mit höherer Genauigkeit. Auch tausende passende Kurven sind ein Indiz, kein Beweis.
 
+### Experiment P3: Beweise für „geht nicht“ (Spur 2, festgelegt am 29.11.2026)
+
+**Frage.** In P1 beruhen die unteren Schranken auf 879 Antworten „kein Schaltkreis mit k Gattern“ zweier SAT-Löser. Lässt sich jede dieser Antworten durch ein Beweisprotokoll belegen, das ein unabhängiges Prüfprogramm annimmt?
+
+**Daten.** Die 879 Fälle aus `labor/p1/ergebnis.json`: für jede Klasse mit Kosten k alle Gatterzahlen von 1 bis k − 1. Kein Zufall.
+
+**Messung.** Für jeden Fall erzeugt `labor/p1/p1.py` dieselbe Formel wie in P1. Der Löser CaDiCaL 1.5.3 schreibt ein Beweisprotokoll im DRAT-Format. Das Programm `drat-trim` (M. Heule, Stand `2e3b2dc`), das mit dem Löser nichts gemein hat, prüft Formel und Protokoll. Zeitgrenze je Fall: 20 Minuten.
+
+**Fund.** Ein Fall, in dem der Löser doch einen Schaltkreis findet, oder ein Protokoll, das `drat-trim` ablehnt.
+
+**Kein Fund.** Alle 879 Protokolle werden angenommen. Fälle, die an der Zeitgrenze scheitern, zählen als offen und werden genannt.
+
+**Grenze der Aussage.** Geprüft wird, dass die Formel unerfüllbar ist. Dass die Formel die Frage richtig wiedergibt, bleibt eine Annahme über unser eigenes Programm; für sie spricht, dass dieselbe Kodierung in P1 alle 220 Schaltkreise richtig geliefert hat.
+
+### Experiment B2: der L-Wert, selbst gerechnet (Spur 3, festgelegt am 29.11.2026)
+
+**Frage.** B1 hat sich ganz auf PARI verlassen. Liefert ein eigenes, von PARI unabhängiges Programm für jede Kurve aus B1 mit Rang 0 denselben Wert L(E, 1)?
+
+**Daten.** Die Kurven aus `labor/b1/ergebnis.json` mit Rang 0 und einem Ergebnis, einschließlich der Kontrollkurve. Kein Zufall.
+
+**Messung.** Eigenes Programm in Python mit numpy, ohne PARI: Für jede Primzahl p bis zur Schranke M wird die Zahl der Lösungen der Kurvengleichung modulo p direkt gezählt, daraus a_p und daraus alle a_n bis M. Dann L(E, 1) = 2 · Σ a_n / n · exp(−2πn / √N) über n bis M. M wird je Kurve so gewählt, dass der abgeschnittene Rest kleiner als 10⁻¹² bleibt: M = ⌈√N · 5⌉. Von PARI übernommen werden nur der Führer N und der Vergleichswert.
+
+**Vergleich.** Bestanden, wenn die relative Abweichung zwischen eigenem Wert und PARI-Wert kleiner als 10⁻⁹ ist.
+
+**Fund.** Eine Kurve mit größerer Abweichung, die auch mit verdoppeltem M bestehen bleibt.
+
+**Kein Fund.** Alle Kurven bestehen.
+
+**Grenze der Aussage.** Unabhängig nachgerechnet wird nur der L-Wert. Der Faktor c (Perioden, Tamagawa-Zahlen, Torsion) und der Führer stammen weiter aus PARI. Rang 1 bleibt ungeprüft.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 1.4 | 29.11.2026 | Experimente P3 und B2 festgelegt | Schwächen von P1 und B1 schließen: Beweisprotokolle, zweites Programm |
 | 1.3 | 29.11.2026 | Experiment B1 festgelegt | Erstes Experiment für Spur 3; Kurven selbst erzeugt, Werkzeugproben offengelegt |
 | 1.2 | 29.11.2026 | Experiment P1 festgelegt; Festlegung wird vor der Rechnung committet | Erstes Experiment für Spur 2; Vergleichswert belegt |
 | 1.1 | 29.11.2026 | „Unabhängig“ definiert; fremde Daten nur mit belegten Bedingungen; Regeln in Kraft | Fall Yang–Mills (Gremium von den Autoren berufen); LMFDB-Bedingungen nicht abrufbar; Steve überträgt die Entscheidungen |
