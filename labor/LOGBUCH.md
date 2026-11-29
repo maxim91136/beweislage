@@ -2,6 +2,22 @@
 
 Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei schiefging. Neueste Einträge oben. Einzelheiten stehen im Protokoll des jeweiligen Experiments.
 
+## 29.11.2026 · B2 · Der L-Wert, selbst gerechnet (Birch und Swinnerton-Dyer)
+
+- **Frage:** B1 hat sich ganz auf ein Werkzeug verlassen. Liefert ein eigenes Programm denselben L-Wert?
+- **Festgelegt:** Regeln 1.4, vor der Rechnung committet. Alle 7 759 Kurven aus B1 mit Rang 0.
+- **Ergebnis:** Kein Fund. Eigener Wert und PARI-Wert stimmen bei jeder Kurve überein, größte relative Abweichung 1,9 · 10⁻¹⁴.
+- **Schwächen:** Nur der L-Wert ist unabhängig. Führer und der übrige Faktor kommen weiter aus PARI. Rang 1 bleibt ungeprüft.
+- **Unterlagen:** `labor/b2/`
+
+## 29.11.2026 · P3 · Beweise für „geht nicht“ (P gegen NP)
+
+- **Frage:** Lassen sich die 879 Antworten „kein Schaltkreis mit k Gattern“ aus P1 durch Beweisprotokolle belegen, die ein unabhängiges Prüfprogramm annimmt?
+- **Festgelegt:** Regeln 1.4.
+- **Ergebnis:** Keines. **Nicht gerechnet.** Das Programm steht, aber die Arbeitsumgebung hat das Ausführen des fremden Prüfprogramms nicht zugelassen.
+- **Folge:** Die Schwäche von P1 bleibt bestehen.
+- **Unterlagen:** `labor/p3/`
+
 ## 29.11.2026 · B1 · Eine Quadratzahl (Birch und Swinnerton-Dyer)
 
 - **Frage:** Ist der von der Vermutung vorhergesagte Wert S für jede Kurve einer selbst erzeugten Familie eine ganze Quadratzahl?
@@ -23,6 +39,5 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 ## Ideen, noch nicht festgelegt
 
 - **P2:** P1 mit dreistelligen Gattern wiederholen. Dazu gibt es eine veröffentlichte Tabelle zum Vergleich.
-- **P3:** Für P1 die Antworten „geht nicht“ mit Beweisprotokollen der Löser absichern und diese unabhängig prüfen lassen.
-- **B2:** B1 mit einem zweiten, unabhängigen Werkzeug nachrechnen.
+- **B4:** Auch den Faktor c aus B1 (Perioden, Tamagawa-Zahlen, Torsion) unabhängig nachrechnen.
 - **B3:** B1 auf Kurven mit Rang 2 ausdehnen. Dort ist der Regulator schwerer zu sichern.

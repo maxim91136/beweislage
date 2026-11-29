@@ -175,3 +175,16 @@ test("Labor B1: kein möglicher Fund, Kontrollkurve liefert 4, Zahlen passen zum
   assert.deepEqual(e.ungeprueft, { "Rang ab 2": 3508 });
   for (const z of e.zeilen) if (z.n !== undefined) { assert.ok(Math.abs(z.S38 - z.n) < 1e-8 && Math.abs(z.S77 - z.n) < 1e-8); assert.equal(Math.sqrt(z.n) % 1, 0); }
 });
+
+test("Labor B2: kein möglicher Fund, alle Abweichungen unter der festgelegten Toleranz", () => {
+  const e = JSON.parse(readFileSync(join(site, "..", "labor", "b2", "ergebnis.json"), "utf8"));
+  assert.equal(e.kurven, 7759);
+  assert.equal(e.moegliche_funde.length, 0);
+  for (const z of e.zeilen) assert.ok(z.abweichung < 1e-9, JSON.stringify(z.kurve));
+});
+
+test("Labor P3: als nicht gerechnet ausgewiesen, solange kein Ergebnis vorliegt", () => {
+  const da = existsSync(join(site, "..", "labor", "p3", "ergebnis.json"));
+  const prot = readFileSync(join(site, "..", "labor", "p3", "PROTOKOLL.md"), "utf8");
+  assert.equal(/nicht gerechnet/.test(prot), !da);
+});
