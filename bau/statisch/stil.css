@@ -214,3 +214,13 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
 .schluss{border-top:1px solid rgba(243,216,152,.3);padding-top:30px}
 .schluss .erfunden{color:#b9b092;font-size:15px}
 @media(max-width:820px){.szene{grid-template-columns:1fr;gap:18px;margin-bottom:46px}.szene.rechts figure{order:0}.szene:nth-of-type(2) figure{max-width:220px}}
+
+/* Legende der Werte, Laborbericht, Textblätter mittig */
+.legende{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 28px;margin:22px 0 0;padding-top:14px;border-top:1px dashed rgba(27,23,18,.5);font-size:14.5px}
+.legende div{display:flex;gap:10px;align-items:baseline}.legende dt{flex:none;min-width:9.5em}.legende dd{margin:0;color:var(--blass)}
+@media(max-width:700px){.legende{grid-template-columns:1fr}.legende dt{min-width:8.5em}}
+.blatt.text{margin-left:auto;margin-right:auto}
+.versuch .leitfrage{font-weight:700}
+.versuch .ergebnis{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0}
+.versuch .ergebnis .stempel{transform:rotate(-1.5deg)}
+.versuch .wann{color:var(--blass);font-size:14.5px}

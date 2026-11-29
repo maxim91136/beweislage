@@ -40,3 +40,14 @@ test("Büro-Geschichte: als erfunden gekennzeichnet; Figuren stehen in jeder Akt
     assert.equal((h.match(/bilder\/kopf-(inspektor|folio|epsilon)\.svg/g) || []).length, 3, f);
   }
 });
+
+test("Labor: Ergebnis hervorgehoben, Wortlaut vollständig", async () => {
+  const { versuch } = await import("../bau/bau.mjs");
+  const x = "Wie viele? Festgelegt und gerechnet am 29.11.2026. Ergebnis: kein Fund. Höchstens sieben. Mehr dazu.";
+  const h = versuch(x);
+  assert.match(h, /class="stempel offen">Ergebnis: kein Fund</);
+  for (const w of ["Wie viele?", "Festgelegt und gerechnet am 29.11.2026.", "Höchstens sieben. Mehr dazu."]) assert.ok(h.includes(w), w);
+  assert.equal(versuch("Ohne Muster."), "<p>Ohne Muster.</p>");
+  const l = readFileSync(new URL("../site/labor.html", import.meta.url), "utf8");
+  assert.ok((l.match(/class="ergebnis"/g) || []).length >= 2);
+});

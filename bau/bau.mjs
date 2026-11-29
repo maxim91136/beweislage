@@ -15,6 +15,7 @@ export const T = {
   de: {
     lang: "de", fragen: ["Behauptet", "Formal geprüft", "Von Menschen verstanden", "Von Clay anerkannt"], fragenKurz: ["Behauptet", "Formal geprüft", "Verstanden", "Von Clay anerkannt"],
     wert: { ja: "ja", teil: "Teilfall", autoren: "laut Autoren", arbeit: "in Arbeit", nein: "nein", unbelegt: "nicht belegt" },
+    legende: [["ja", "ja", "belegt, mit Quelle und Datum."], ["Teilfall", "teil", "gilt nur für einen Teil des Problems."], ["laut Autoren", "offen", "nur die Autoren sagen es; niemand Unabhängiges hat es bestätigt."], ["nein", "nein", "belegt nicht erfüllt."]],
     stempel: { offen: "Offen", behauptet: "Behauptet", anerkannt: "Anerkannt" },
     art: { primaer: "Erste Hand", fach: "Fachquelle", sekundaer: "Presse oder Nachschlagewerk" },
     nav: ["Akten", "Regeln", "Labor"], andere: "English", sprung: "Zum Inhalt",
@@ -39,6 +40,7 @@ export const T = {
   en: {
     lang: "en", fragen: ["Claimed", "Formally checked", "Understood by humans", "Recognised by Clay"], fragenKurz: ["Claimed", "Formally checked", "Understood", "Recognised by Clay"],
     wert: { ja: "yes", teil: "partial case", autoren: "per the authors", arbeit: "in progress", nein: "no", unbelegt: "not documented" },
+    legende: [["yes", "ja", "documented, with source and date."], ["partial case", "teil", "holds only for part of the problem."], ["per the authors", "offen", "only the authors say so; nobody independent has confirmed it."], ["no", "nein", "documented as not met."]],
     stempel: { offen: "Open", behauptet: "Claimed", anerkannt: "Recognised" },
     art: { primaer: "First hand", fach: "Specialist source", sekundaer: "Press or reference work" },
     nav: ["Files", "Rules", "Lab"], andere: "Deutsch", sprung: "Skip to content",
@@ -203,7 +205,8 @@ ${streifen(t)}
 <p class="veraltet" hidden>${t.alt}</p>
 <table class="register"><thead><tr><th scope="col">${t.akte}</th>${t.fragenKurz.map((f) => `<th scope="col">${f}</th>`).join("")}<th scope="col"><span class="vh">${t.lang === "de" ? "Stempel" : "Stamp"}</span></th></tr></thead><tbody>
 ${zeilen}
-</tbody></table></section>
+</tbody></table>
+<dl class="legende">${t.legende.map(([w, k, x]) => `<div><dt><span class="w ${k}">${w}</span></dt><dd>${x}</dd></div>`).join("")}</dl></section>
 `;
   return seite(t, { titel: t.titel, tiefe: 0, aktiv: "akten", gegen: (t.lang === "de" ? T.en : T.de).pfad.start, inhalt, beschreibung: t.unter, pfad: t.pfad.start });
 }
@@ -301,8 +304,16 @@ function regeln(t) {
   const inhalt = `<article class="blatt text regeln"><div${t.lang === "en" ? ' lang="de"' : ""}>${kopf}</div>${kurz}<div class="puppe"${t.lang === "en" ? ' lang="de"' : ""}>${kapitel}</div></article>`;
   return seite(t, { titel: `${t.regelnTitel} – Beweislage`, tiefe: 0, aktiv: "regeln", gegen: (t.lang === "de" ? T.en : T.de).pfad.regeln, inhalt, beschreibung: t.regelnTitel, pfad: t.pfad.regeln });
 }
+// Laborbericht lesbar machen: Frage vorn, „Festgelegt und gerechnet“ als kleine Zeile, das Ergebnis als Stempel. Der Wortlaut bleibt vollständig.
+export function versuch(x) {
+  const saetze = x.split(/(?<=[.?])\s+(?=[A-ZÄÖÜ])/);
+  const iErg = saetze.findIndex((z) => /^(Ergebnis|Result): /.test(z)), iFest = saetze.findIndex((z) => /^(Festgelegt und gerechnet|Fixed and computed)/.test(z));
+  if (iErg < 0 || iFest < 0 || iFest > iErg) return `<p>${x}</p>`;
+  const erg = saetze[iErg].replace(/^(Ergebnis|Result): /, "").replace(/\.$/, "");
+  return `<p class="leitfrage">${saetze.slice(0, iFest).join(" ")}</p><p class="ergebnis"><span class="stempel offen">${saetze[iErg].split(":")[0]}: ${erg}</span> <span class="wann">${saetze.slice(iFest, iErg).join(" ")}</span></p><p>${saetze.slice(iErg + 1).join(" ")}</p>`;
+}
 function labor(t) {
-  const inhalt = `<article class="blatt text"><h1>${t.laborTitel}</h1><p>${t.labor[0]}</p>${t.labor[1].map(([h, x]) => `<h2>${h}</h2><p>${x}</p>`).join("")}</article>
+  const inhalt = `<article class="blatt text"><h1>${t.laborTitel}</h1><p>${t.labor[0]}</p>${t.labor[1].map(([h, x]) => `<section class="versuch"><h2>${h}</h2>${versuch(x)}</section>`).join("")}</article>
 <article class="blatt text logbuch" lang="de">${t.lang === "en" ? '<p class="hinweis" lang="en">The lab log is kept in German.</p>' : ""}${md(readFileSync(join(wurzel, "labor/LOGBUCH.md"), "utf8"))}</article>`;
   return seite(t, { titel: `${t.laborTitel} – Beweislage`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0], pfad: t.pfad.labor });
 }
