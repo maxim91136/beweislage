@@ -13,6 +13,12 @@ ZEITGRENZE = 20 * 60
 DRAT = None
 
 
+def init(pfad):
+    """Gibt jedem Arbeitsprozess den Pfad zum Prüfprogramm (auf dem Mac starten die Prozesse frisch)."""
+    global DRAT
+    DRAT = pfad
+
+
 def fall(arg):
     funktion, k = arg
     kl, _, _ = p1.kodierung(funktion, k)
@@ -41,10 +47,6 @@ if __name__ == "__main__":
     faelle = [(int(a["vertreter"], 16), k) for a in p1erg["akten"] for k in range(1, a["gatter"])]
     faelle.sort(key=lambda x: x[1])
     t0 = time.time()
-
-    def init(pfad):
-        global DRAT
-        DRAT = pfad
     with Pool(prozesse, initializer=init, initargs=(DRAT,)) as pool:
         erg = pool.map(fall, faelle, chunksize=1)
     zaehl = {}
