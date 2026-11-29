@@ -79,7 +79,7 @@ export function datum(iso, lang) {
 const MON = { Januar: "January", Februar: "February", März: "March", Mai: "May", Juni: "June", Juli: "July", Oktober: "October", Dezember: "December" };
 export function qdatum(d, lang) {
   if (lang === "de") return d;
-  return d.replace("abgerufen", "retrieved").replace("geändert", "edited").replace("ergänzt", "updated").replace("Stand", "as of")
+  return d.replace("abgerufen", "retrieved").replace("geändert", "edited").replace("ergänzt", "updated").replace("überarbeitet", "revised").replace("Stand", "as of")
     .replace(/(\d{2})\.\/(\d{2})\.(\d{2})\.(\d{4})/, (_, a, b, m, j) => `${Number(a)}/${datum(`${j}-${m}-${b}`, "en")}`)
     .replace(/(\d{2})\.(\d{2})\.(\d{4})/g, (_, t, m, j) => datum(`${j}-${m}-${t}`, "en"))
     .replace(/Januar|Februar|März|Mai|Juni|Juli|Oktober|Dezember/g, (m) => MON[m]);
