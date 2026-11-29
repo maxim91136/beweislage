@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<defs>
+<radialGradient id="g" cx="78%" cy="30%" r="75%"><stop offset="0" stop-color="#f3d898" stop-opacity=".5"/><stop offset=".55" stop-color="#f3d898" stop-opacity=".1"/><stop offset="1" stop-color="#f3d898" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><rect width="600" height="700"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="600" height="700" fill="#0b1310"/><rect width="600" height="700" fill="url(#g)"/>
+<g fill="#f3d898" opacity=".16" transform="rotate(-14 300 350)"><rect x="-100" y="40" width="800" height="26"/><rect x="-100" y="104" width="800" height="26"/><rect x="-100" y="168" width="800" height="26"/><rect x="-100" y="232" width="800" height="26"/><rect x="-100" y="296" width="800" height="26"/><rect x="-100" y="360" width="800" height="26"/><rect x="-100" y="424" width="800" height="26"/><rect x="-100" y="488" width="800" height="26"/><rect x="-100" y="552" width="800" height="26"/><rect x="-100" y="616" width="800" height="26"/></g>
+
+<path fill="#060a08" d="M90 700 118 600 200 546 268 520 300 544 334 520 404 546 484 600 508 700z"/>
+<path fill="#f3d898" d="M404 546 484 600 508 700 482 700 462 614 396 562z"/>
+<!-- Schal -->
+<path fill="#a3261d" d="M236 470 366 462 384 520 300 552 222 524z"/>
+<path fill="#6e1a14" d="M236 470 300 482 300 552 222 524z"/>
+<path fill="#a3261d" d="M330 530 372 520 392 660 352 668z"/><path fill="#060a08" d="M354 640 392 632 392 660 352 668z" opacity=".35"/>
+<!-- Gesicht: jung, rund-kantig -->
+<path fill="#060a08" d="M222 300 226 380 250 440 290 472 322 472 362 438 382 380 384 300z"/>
+<path fill="#f3d898" d="M344 322 382 312 380 382 360 438 324 470 312 470 340 426 350 380z"/>
+<path fill="#f3d898" d="M312 348 322 348 336 388 316 394 320 382z"/>
+<path fill="#060a08" d="M298 420 340 412 340 420 300 430z"/>
+<path fill="#060a08" d="M334 344 366 338 365 347 336 352z"/><path fill="#fffbe9" d="M346 342 354 341 353 346 347 347z"/>
+<!-- Sommersprossen, Ohr -->
+<g fill="#8d7a4c"><circle cx="356" cy="372" r="2.5"/><circle cx="366" cy="364" r="2.5"/><circle cx="364" cy="380" r="2.5"/></g>
+<path fill="#f3d898" d="M384 330 400 326 398 366 384 374z"/>
+<!-- Ballonmütze schief, mit Epsilon -->
+<path fill="#060a08" d="M196 300 190 230 232 186 310 172 380 190 412 240 400 296 300 280z"/>
+<path fill="#f3d898" d="M380 190 412 240 400 296 384 292 392 244 366 204z"/>
+<path fill="#060a08" d="M300 280 400 296 470 330 452 344 380 322 290 304z"/>
+<path fill="#f3d898" d="M400 296 470 330 452 344 446 334 396 306z"/>
+<text x="268" y="262" font-family="Georgia,serif" font-style="italic" font-size="64" fill="#f3d898">ε</text>
+<!-- Lupe in der Hand -->
+<circle cx="170" cy="560" r="52" fill="#f3d898" opacity=".22"/><circle cx="170" cy="560" r="52" fill="none" stroke="#f3d898" stroke-width="9"/>
+<path stroke="#f3d898" stroke-width="14" stroke-linecap="square" d="M206 598 250 650"/>
+<path fill="#060a08" d="M226 620 280 606 296 660 250 700 214 690z"/><path fill="#f3d898" d="M280 606 296 660 284 672 272 614z"/>
+</g></svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<defs>
+<radialGradient id="g" cx="78%" cy="30%" r="75%"><stop offset="0" stop-color="#f3d898" stop-opacity=".5"/><stop offset=".55" stop-color="#f3d898" stop-opacity=".1"/><stop offset="1" stop-color="#f3d898" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><rect width="600" height="700"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="600" height="700" fill="#0b1310"/><rect width="600" height="700" fill="url(#g)"/>
+<g fill="#f3d898" opacity=".16" transform="rotate(-14 300 350)"><rect x="-100" y="40" width="800" height="26"/><rect x="-100" y="104" width="800" height="26"/><rect x="-100" y="168" width="800" height="26"/><rect x="-100" y="232" width="800" height="26"/><rect x="-100" y="296" width="800" height="26"/><rect x="-100" y="360" width="800" height="26"/><rect x="-100" y="424" width="800" height="26"/><rect x="-100" y="488" width="800" height="26"/><rect x="-100" y="552" width="800" height="26"/><rect x="-100" y="616" width="800" height="26"/></g>
+
+<path fill="#060a08" d="M70 700 96 580 190 510 262 470 300 500 340 470 420 506 506 580 530 700z"/>
+<path fill="#f3d898" d="M420 506 506 580 530 700 502 700 482 596 410 524z"/>
+<!-- hoher Kragen, Brosche -->
+<path fill="#cdbb8a" d="M268 430 334 430 340 474 300 500 262 474z"/>
+<path fill="#060a08" d="M268 430 300 452 334 430 334 440 300 464 268 440z"/>
+<rect x="290" y="470" width="20" height="20" fill="#a3261d" transform="rotate(45 300 480)"/>
+<!-- Gesicht -->
+<path fill="#060a08" d="M232 240 232 330 254 396 290 432 326 432 364 392 384 330 388 240z"/>
+<path fill="#f3d898" d="M350 262 386 250 384 332 364 392 328 430 314 430 344 384 354 330z"/>
+<path fill="#f3d898" d="M318 300 328 300 346 346 322 352 327 338z"/>
+<path fill="#060a08" d="M300 380 346 373 344 381 302 388z"/>
+<path fill="#a3261d" d="M318 376 346 372 344 380 320 384z"/>
+<!-- Haar: strenger Knoten, zwei Bleistifte -->
+<path fill="#060a08" d="M226 300 214 220 240 160 300 136 362 150 396 204 392 262 360 232 300 222 250 240z"/>
+<path fill="#f3d898" d="M362 150 396 204 392 262 376 246 378 208 350 166z"/>
+<path fill="#060a08" d="M262 150 256 96 300 66 346 92 342 150z"/>
+<path fill="#f3d898" d="M346 92 342 150 326 146 328 100 312 80z"/>
+<path stroke="#f3d898" stroke-width="7" stroke-linecap="square" d="M236 132 372 70"/><path stroke="#a3261d" stroke-width="7" d="M236 132 252 125"/>
+<path stroke="#cdbb8a" stroke-width="7" stroke-linecap="square" d="M240 74 366 136"/>
+<!-- Brille: beide Gläser im Licht, Kette -->
+<path fill="#f3d898" stroke="#060a08" stroke-width="5" d="M252 292 300 286 304 316 284 328 258 322z"/>
+<path fill="#f3d898" stroke="#060a08" stroke-width="5" d="M322 284 372 278 378 306 356 322 326 314z"/>
+<path stroke="#060a08" stroke-width="4" d="M302 296 322 294"/>
+<path fill="none" stroke="#f3d898" stroke-width="2" d="M376 300C420 360 400 440 350 470" opacity=".7"/>
+<!-- Akte vor der Brust -->
+<path fill="#dbc898" d="M150 540 380 520 392 700 160 700z"/>
+<path fill="#b9a46e" d="M150 540 380 520 382 548 152 566z"/>
+<path fill="#a3261d" d="M330 506 372 502 374 524 332 528z"/>
+<g stroke="#1b1712" stroke-width="5"><path d="M186 610 350 598M188 640 352 628M190 670 300 664"/></g>
+<path fill="#060a08" d="M120 600 176 580 186 640 150 690 110 680z"/><path fill="#f3d898" d="M176 580 186 640 172 660 164 590z"/>
+</g></svg>

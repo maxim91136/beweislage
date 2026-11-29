@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700">
+<defs>
+<radialGradient id="g" cx="78%" cy="30%" r="75%"><stop offset="0" stop-color="#f3d898" stop-opacity=".5"/><stop offset=".55" stop-color="#f3d898" stop-opacity=".1"/><stop offset="1" stop-color="#f3d898" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><rect width="600" height="700"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+<rect width="600" height="700" fill="#0b1310"/><rect width="600" height="700" fill="url(#g)"/>
+<g fill="#f3d898" opacity=".16" transform="rotate(-14 300 350)"><rect x="-100" y="40" width="800" height="26"/><rect x="-100" y="104" width="800" height="26"/><rect x="-100" y="168" width="800" height="26"/><rect x="-100" y="232" width="800" height="26"/><rect x="-100" y="296" width="800" height="26"/><rect x="-100" y="360" width="800" height="26"/><rect x="-100" y="424" width="800" height="26"/><rect x="-100" y="488" width="800" height="26"/><rect x="-100" y="552" width="800" height="26"/><rect x="-100" y="616" width="800" height="26"/></g>
+<!-- Mantel -->
+<path fill="#060a08" d="M40 700 62 566 150 492 246 440 300 474 356 438 452 486 540 560 566 700z"/>
+<path fill="#f3d898" d="M452 486 540 560 566 700 536 700 512 578 440 506z"/>
+<path fill="#8d7a4c" d="M440 506 512 578 536 700 500 700 486 600 428 530z" opacity=".55"/>
+<!-- Hemd, Krawatte -->
+<path fill="#cdbb8a" d="M272 452 336 452 306 560z"/>
+<path fill="#a3261d" d="M296 470 316 470 324 580 306 632 290 580z"/>
+<path fill="#060a08" d="M296 470 316 470 312 492 300 492z"/>
+<!-- Kragen hochgeschlagen -->
+<path fill="#060a08" d="M226 386 176 470 232 600 300 474z"/>
+<path fill="#060a08" d="M396 384 446 466 384 600 314 474z"/>
+<path fill="#f3d898" d="M396 384 446 466 384 600 392 560 418 468 388 410z"/>
+<path fill="none" stroke="#f3d898" stroke-width="2.5" d="M232 600 300 474M176 470 226 386" opacity=".45"/>
+<!-- Hals, Gesicht -->
+<path fill="#060a08" d="M224 258 228 340 248 402 288 444 332 444 374 400 394 340 398 258z"/>
+<path fill="#f3d898" d="M356 296 394 286 392 342 372 398 336 440 322 440 350 392 362 344z"/>
+<path fill="#8d7a4c" d="M300 420 334 410 350 392 336 440 296 444z" opacity=".8"/>
+<path fill="#f3d898" d="M322 286 334 286 356 344 328 352 334 336z"/>
+<path fill="#060a08" d="M298 380 352 372 350 380 300 388z"/>
+<circle cx="356" cy="308" r="17" fill="#f3d898" stroke="#060a08" stroke-width="5"/><path stroke="#060a08" stroke-width="4" d="M373 304 398 296M339 310 300 314"/><path fill="#fffbe9" d="M348 298 358 296 352 316z" opacity=".9"/>
+<!-- Hut -->
+<path fill="#060a08" d="M92 262 196 226 330 214 462 230 520 262 440 276 320 262 190 274z"/>
+<path fill="#f3d898" d="M330 214 462 230 520 262 484 256 446 240 332 225z"/>
+<path fill="#060a08" d="M204 232 214 128 250 92 300 106 352 88 394 128 404 226z"/>
+<path fill="#f3d898" d="M352 88 394 128 404 226 378 222 372 136 342 100z"/>
+<path fill="#8d7a4c" d="M300 106 342 100 372 136 378 222 350 220 346 140z" opacity=".45"/>
+<path fill="#6e1a14" d="M206 204 404 200 404 226 204 232z"/>
+<path fill="#a3261d" d="M350 201 404 200 404 226 350 228z"/>
+<path fill="#f4f1e6" d="M236 178 250 176 256 236 242 238z"/><path fill="#b9b4a2" d="M250 176 256 236 252 236 246 177z"/><rect x="222" y="520" width="24" height="24" fill="none" stroke="#f3d898" stroke-width="4" transform="rotate(-8 234 532)"/>
+<!-- Schraffur -->
+<g stroke="#060a08" stroke-width="2" opacity=".55"><path d="M366 330 388 316M364 348 388 332M362 366 384 352M366 384 378 376"/><path d="M400 440 432 470M400 470 424 496M396 500 414 522"/></g>
+<g stroke="#f3d898" stroke-width="2" opacity=".35"><path d="M110 600 150 520M140 640 190 540M176 670 214 590M470 690 500 630"/></g>
+</g></svg>
