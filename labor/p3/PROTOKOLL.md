@@ -6,7 +6,9 @@
 
 Das Programm `p3.py` ist geschrieben. Der Lauf wurde am 29.11.2026 nicht gestartet: Er braucht das Prüfprogramm `drat-trim`, das aus dem Netz geholt und übersetzt werden muss. Die Arbeitsumgebung hat das Ausführen dieses fremden Programms nicht zugelassen. Es gibt deshalb kein Ergebnis, auch kein teilweises.
 
-Offen ist damit weiter, was P1 als Schwäche nennt: Die unteren Schranken beruhen auf der Übereinstimmung zweier SAT-Löser, nicht auf geprüften Beweisprotokollen.
+Ein zweiter Versuch am selben Tag, nach Steves ausdrücklicher Freigabe, wurde von der Arbeitsumgebung ebenfalls abgelehnt.
+
+Die unteren Schranken aus P1 sind inzwischen durch P4 auf einem anderen Weg bestätigt (vollständige Suche ohne SAT-Löser). Geprüfte Beweisprotokolle gibt es weiterhin nicht.
 
 ## Selbst rechnen
 

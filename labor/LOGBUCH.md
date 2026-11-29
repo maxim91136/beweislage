@@ -2,6 +2,15 @@
 
 Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei schiefging. Neueste Einträge oben. Einzelheiten stehen im Protokoll des jeweiligen Experiments.
 
+## 29.11.2026 · P4 · Dieselbe Tabelle ohne SAT-Löser (P gegen NP)
+
+- **Frage:** Bestätigt eine vollständige Suche mit einem eigenen Programm die Tabelle aus P1, vor allem die unteren Schranken?
+- **Festgelegt:** Regeln 1.5, vor der Rechnung committet. Anlass: P3 lief nicht.
+- **Ergebnis:** Kein Fund. Rund 5 Milliarden Ketten durchsucht; alle acht Zahlen stimmen mit P1 überein, genau 2 720 Funktionen sind mit 6 Gattern nicht erreichbar.
+- **Absicherung:** Kein SAT-Löser, keine Zeile Code mit P1 gemeinsam.
+- **Schwächen:** Eigenes Programm, kein maschinell geprüfter Beweis. Zählt Funktionen, nicht Klassen.
+- **Unterlagen:** `labor/p4/`
+
 ## 29.11.2026 · B2 · Der L-Wert, selbst gerechnet (Birch und Swinnerton-Dyer)
 
 - **Frage:** B1 hat sich ganz auf ein Werkzeug verlassen. Liefert ein eigenes Programm denselben L-Wert?
@@ -15,7 +24,7 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 - **Frage:** Lassen sich die 879 Antworten „kein Schaltkreis mit k Gattern“ aus P1 durch Beweisprotokolle belegen, die ein unabhängiges Prüfprogramm annimmt?
 - **Festgelegt:** Regeln 1.4.
 - **Ergebnis:** Keines. **Nicht gerechnet.** Das Programm steht, aber die Arbeitsumgebung hat das Ausführen des fremden Prüfprogramms nicht zugelassen.
-- **Folge:** Die Schwäche von P1 bleibt bestehen.
+- **Folge:** Die Schwäche von P1 wurde stattdessen mit P4 auf anderem Weg angegangen. P3 selbst bleibt offen.
 - **Unterlagen:** `labor/p3/`
 
 ## 29.11.2026 · B1 · Eine Quadratzahl (Birch und Swinnerton-Dyer)

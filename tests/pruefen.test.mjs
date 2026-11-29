@@ -188,3 +188,11 @@ test("Labor P3: als nicht gerechnet ausgewiesen, solange kein Ergebnis vorliegt"
   const prot = readFileSync(join(site, "..", "labor", "p3", "PROTOKOLL.md"), "utf8");
   assert.equal(/nicht gerechnet/.test(prot), !da);
 });
+
+test("Labor P4: vollständige Suche trifft die Tabelle aus P1", () => {
+  const e = JSON.parse(readFileSync(join(site, "..", "labor", "p4", "ergebnis.json"), "utf8"));
+  const p1 = JSON.parse(readFileSync(join(site, "..", "labor", "p1", "ergebnis.json"), "utf8"));
+  for (let k = 0; k <= 6; k++) assert.equal(e.funktionen[k], p1.tabelle[k].funktionen, "Gatter " + k);
+  assert.equal(e.nicht_erreicht, p1.tabelle[7].funktionen);
+  assert.equal(e.nicht_erreicht, 2720);
+});
