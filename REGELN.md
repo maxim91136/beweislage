@@ -1,6 +1,6 @@
 # REGELN – Beweislage
 
-**Regelversion 1.1 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
+**Regelversion 1.2 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -96,7 +96,7 @@ Die Werkzeuge für große Maschinenbeweise gehören zu Spur 1, aber nicht zu Ver
 
 ## 8. Experimente (Spur 2 und 3)
 
-Noch keines festgelegt. Die Vorschläge liegen in `entwurf/experimente-vorschlag.md`. Ein Experiment darf erst laufen, wenn hier steht:
+Ein Experiment darf erst laufen, wenn hier steht:
 
 - die Frage in einem Satz,
 - die Daten und ihre Nutzungsbedingungen. Fremde Daten werden nur übernommen, wenn die Bedingungen belegt sind; sonst rechnet das Labor selbst und verweist nur per Link,
@@ -105,11 +105,50 @@ Noch keines festgelegt. Die Vorschläge liegen in `entwurf/experimente-vorschlag
 - der Vergleichswert aus der Literatur mit Quelle,
 - wo das Protokoll liegt (`labor/`).
 
-Ein Fund ist ein Indiz und wird so genannt. Kein Fund wird ebenfalls veröffentlicht.
+Ein Fund ist ein Indiz und wird so genannt. Kein Fund wird ebenfalls veröffentlicht. Die Festlegung wird committet, **bevor** gerechnet wird; der Verlauf des Repos belegt die Reihenfolge.
+
+### Experiment P1: der kleinste Schaltkreis (Spur 2, festgelegt am 29.11.2026)
+
+**Frage.** Wie viele Gatter braucht jede der 65 536 Booleschen Funktionen mit vier Eingängen mindestens, und wie viele Funktionen entfallen auf jede Gatterzahl?
+
+**Was gezählt wird.** Ein Schaltkreis ist eine Kette von Gattern. Jedes Gatter verknüpft zwei frühere Werte (Eingänge oder Gatter) mit einer beliebigen der 16 zweistelligen Verknüpfungen. Zwischenergebnisse dürfen mehrfach verwendet werden. Die Kosten einer Funktion sind die kleinste Zahl von Gattern, mit der sie sich berechnen lässt. Konstanten, einzelne Eingänge und verneinte einzelne Eingänge haben Kosten 0. Das ist die Zählweise der Fachliteratur (kombinatorische Komplexität C(f)).
+
+**Daten.** Keine fremden. Alle Funktionen werden vollständig erfasst, kein Zufall. Fester Zufallswert für die Löser: 0.
+
+**Verfahren.**
+1. Die Funktionen werden zu Klassen zusammengefasst, die durch Vertauschen und Verneinen der Eingänge und Verneinen des Ergebnisses auseinander hervorgehen. Solche Funktionen haben dieselben Kosten.
+2. Für einen Vertreter jeder Klasse und jede Gatterzahl k = 1, 2, … wird die Frage „gibt es einen Schaltkreis mit k Gattern?“ als Erfüllbarkeitsproblem gestellt und von einem SAT-Löser entschieden. Die kleinste Zahl mit Antwort ja sind die Kosten.
+3. Jeder gefundene Schaltkreis wird von einem getrennt geschriebenen Prüfprogramm auf allen 16 Eingaben nachgerechnet. Das sichert die obere Schranke ohne Vertrauen in den Löser.
+4. Jede Antwort „nein“ (untere Schranke) muss von zwei verschiedenen SAT-Lösern übereinstimmend kommen.
+
+Programm, Löser mit Versionen, Laufzeit und Ergebnis liegen in `labor/p1/`.
+
+**Vergleichswert.** Tabelle nach D. E. Knuth, The Art of Computer Programming, Band 4A (2011), Abschnitt 7.1.2, hier entnommen aus Haaswijk u. a., „Classifying Functions with Exact Synthesis“ (2017), Tabelle I. Das Buch selbst wurde nicht eingesehen.
+
+| Gatter | Klassen | Funktionen |
+|---|---|---|
+| 0 | 2 | 10 |
+| 1 | 2 | 60 |
+| 2 | 5 | 456 |
+| 3 | 20 | 2 474 |
+| 4 | 34 | 10 624 |
+| 5 | 75 | 24 184 |
+| 6 | 72 | 25 008 |
+| 7 | 12 | 2 720 |
+| Summe | 222 | 65 536 |
+
+Eine zweite veröffentlichte Tabelle weicht ab: B. A. Seidler, „Minimal Circuits for Boolean Functions of Few Variables“, nennt 24 784 Funktionen bei 6 Gattern und 2 944 bei 7. Der Autor schreibt selbst, dass ein Abkürzungsschritt seiner Suche Schaltkreise übersehen kann, die ein Gatter mehrfach verwenden.
+
+**Fund.** Jede Abweichung von der Knuth-Tabelle, in Klassen oder Funktionen, die Schritt 3 und 4 übersteht. Ein möglicher Fund wird zuerst als eigener Fehler behandelt.
+
+**Kein Fund.** Übereinstimmung mit der Knuth-Tabelle. Sie wird als Bestätigung berichtet, zusammen mit der Angabe, welche der beiden Literaturtabellen die Rechnung stützt.
+
+**Grenze der Aussage.** Das Ergebnis gilt für vier Eingänge. Es sagt nichts über P gegen NP. Es zeigt nur im Kleinen, was „kleinster Schaltkreis“ heißt und warum die Frage bei mehr Eingängen schnell unbeherrschbar wird.
 
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 1.2 | 29.11.2026 | Experiment P1 festgelegt; Festlegung wird vor der Rechnung committet | Erstes Experiment für Spur 2; Vergleichswert belegt |
 | 1.1 | 29.11.2026 | „Unabhängig“ definiert; fremde Daten nur mit belegten Bedingungen; Regeln in Kraft | Fall Yang–Mills (Gremium von den Autoren berufen); LMFDB-Bedingungen nicht abrufbar; Steve überträgt die Entscheidungen |
