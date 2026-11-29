@@ -6,6 +6,10 @@ import { akten, quellen, geprueft } from "../daten/akten.mjs";
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), "..");
 const ziel = join(wurzel, "site");
+export const BASIS = "https://beweislage.com";
+// Cloudflare Pages liefert Seiten ohne .html aus; die festen Adressen folgen dem.
+export const fest = (pfad) => BASIS + "/" + pfad.replace(/index\.html$/, "").replace(/\.html$/, "");
+export const adressen = [];
 
 export const T = {
   de: {
@@ -80,13 +84,20 @@ export function qdatum(d, lang) {
 }
 const wklasse = { ja: "ja", teil: "teil", autoren: "offen", arbeit: "offen", unbelegt: "offen", nein: "nein" };
 
-function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung }) {
+function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad }) {
   const up = "../".repeat(tiefe);            // zur Wurzel der Sprache
   const root = up + (t.lang === "en" ? "../" : ""); // zur Wurzel der Seite
   const p = t.pfad;
   const nav = [[p.start, t.nav[0], "akten"], [p.regeln, t.nav[1], "regeln"], [p.labor, t.nav[2], "labor"]]
     .map(([h, n, k]) => `<a href="${up}${h}"${k === aktiv ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   const o = t.lang === "de" ? T.en : T.de;
+  let kopf = "";
+  if (pfad) {
+    const hier = fest(p.pre + pfad), dort = fest(o.pfad.pre + gegen);
+    const de = t.lang === "de" ? hier : dort, en = t.lang === "en" ? hier : dort;
+    kopf = `<link rel="canonical" href="${hier}">\n<link rel="alternate" hreflang="de" href="${de}">\n<link rel="alternate" hreflang="en" href="${en}">\n<link rel="alternate" hreflang="x-default" href="${de}">\n`;
+    adressen.push({ hier, de, en });
+  }
   return `<!doctype html>
 <html lang="${t.lang}">
 <head>
@@ -94,7 +105,7 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung }) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(beschreibung)}">
-<link rel="stylesheet" href="${root}stil.css">
+${kopf}<link rel="stylesheet" href="${root}stil.css">
 <script src="${root}alt.js" defer></script>
 </head>
 <body>
@@ -123,11 +134,11 @@ function start(t) {
 <section class="blatt" aria-labelledby="reg" data-geprueft="${geprueft}"><h2 id="reg">${t.register}</h2>
 <p class="hinweis">${t.registerHinweis(d)}</p>
 <p class="veraltet" hidden>${t.alt}</p>
-<table class="register"><thead><tr><th scope="col">${t.akte}</th>${t.fragenKurz.map((f) => `<th scope="col">${f}</th>`).join("")}<th></th></tr></thead><tbody>
+<table class="register"><thead><tr><th scope="col">${t.akte}</th>${t.fragenKurz.map((f) => `<th scope="col">${f}</th>`).join("")}<th scope="col"><span class="vh">${t.lang === "de" ? "Stempel" : "Stamp"}</span></th></tr></thead><tbody>
 ${zeilen}
 </tbody></table></section>
 <section class="buero" aria-label="${t.lang === "de" ? "Das Büro" : "The office"}">${t.rollen.map(([n, x]) => `<div><h2>${n}</h2><p>${x}</p></div>`).join("")}</section>`;
-  return seite(t, { titel: t.titel, tiefe: 0, aktiv: "akten", gegen: (t.lang === "de" ? T.en : T.de).pfad.start, inhalt, beschreibung: t.unter });
+  return seite(t, { titel: t.titel, tiefe: 0, aktiv: "akten", gegen: (t.lang === "de" ? T.en : T.de).pfad.start, inhalt, beschreibung: t.unter, pfad: t.pfad.start });
 }
 
 function qlink(id, t) { const q = quellen[id]; return `<a href="${esc(q.url)}" rel="noopener noreferrer">${esc((t.lang === "en" && q.name_en) || q.name)}</a>`; }
@@ -163,7 +174,7 @@ ${zeugen}
 <h2>${t.hVerlauf}</h2><ul class="verlauf">${a.verlauf.map(([d, de, en]) => `<li><time datetime="${d}">${datum(d, t.lang)}</time><span>${t.lang === "de" ? de : en}</span></li>`).join("")}</ul>
 ${zettel}
 </aside></div></article>`;
-  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang] });
+  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang], pfad: t.pfad.akte(a.slug) });
 }
 
 // Kleiner Umsetzer für REGELN.md: Überschriften, Absätze, Listen, Tabellen, fett, Code.
@@ -195,15 +206,16 @@ function regeln(t) {
   const roh = md(readFileSync(join(wurzel, "REGELN.md"), "utf8"));
   const vor = t.lang === "en" ? `<p class="hinweis">The rules are kept in German, the working language of the project. In short: four separate questions per file, never added up; every entry needs a source and a date; “formally checked” only counts once someone independent of the authors has replayed the proof; a computed result is evidence, never a proof; the site is independent of the Clay Mathematics Institute.</p><div lang="de">` : "<div>";
   const inhalt = `<article class="blatt text">${vor}${roh}</div></article>`;
-  return seite(t, { titel: `${t.regelnTitel} – Beweislage`, tiefe: 0, aktiv: "regeln", gegen: (t.lang === "de" ? T.en : T.de).pfad.regeln, inhalt, beschreibung: t.regelnTitel });
+  return seite(t, { titel: `${t.regelnTitel} – Beweislage`, tiefe: 0, aktiv: "regeln", gegen: (t.lang === "de" ? T.en : T.de).pfad.regeln, inhalt, beschreibung: t.regelnTitel, pfad: t.pfad.regeln });
 }
 function labor(t) {
   const inhalt = `<article class="blatt text"><h1>${t.laborTitel}</h1><p>${t.labor[0]}</p>${t.labor[1].map(([h, x]) => `<h2>${h}</h2><p>${x}</p>`).join("")}</article>`;
-  return seite(t, { titel: `${t.laborTitel} – Beweislage`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0] });
+  return seite(t, { titel: `${t.laborTitel} – Beweislage`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0], pfad: t.pfad.labor });
 }
 
 export function bauen() {
   if (existsSync(ziel)) rmSync(ziel, { recursive: true });
+  adressen.length = 0;
   const schreib = (pfad, text) => { const f = join(ziel, pfad); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text); };
   for (const t of [T.de, T.en]) {
     const pre = t.pfad.pre;
@@ -215,5 +227,7 @@ export function bauen() {
   schreib("404.html", seite(T.de, { titel: "Nicht gefunden – Beweislage", tiefe: 0, aktiv: "", gegen: "index.html", beschreibung: T.de.nf[0],
     inhalt: `<article class="blatt text"><h1>${T.de.nf[0]}</h1><p>${T.de.nf[1]} <a href="/">${T.de.nf[2]}</a></p><p lang="en">${T.en.nf[0]}. <a href="/en/">${T.en.nf[2]}</a></p></article>` }).replaceAll('href="stil.css"', 'href="/stil.css"').replaceAll('src="alt.js"', 'src="/alt.js"').replaceAll('href="index.html"', 'href="/"').replaceAll('href="regeln.html"', 'href="/regeln.html"').replaceAll('href="labor.html"', 'href="/labor.html"').replaceAll('href="en/index.html"', 'href="/en/"'));
   cpSync(join(wurzel, "bau/statisch"), ziel, { recursive: true });
+  schreib("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${adressen.map((a) => `<url><loc>${a.hier}</loc><lastmod>${geprueft}</lastmod><xhtml:link rel="alternate" hreflang="de" href="${a.de}"/><xhtml:link rel="alternate" hreflang="en" href="${a.en}"/></url>`).join("\n")}\n</urlset>\n`);
+  schreib("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASIS}/sitemap.xml\n`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) { bauen(); console.log("site/ gebaut:", akten.length, "Akten, 2 Sprachen"); }

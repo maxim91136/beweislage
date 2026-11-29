@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { akten, quellen, geprueft } from "../daten/akten.mjs";
-import { stempel, T, md, qdatum } from "../bau/bau.mjs";
+import { stempel, T, md, qdatum, BASIS, fest } from "../bau/bau.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const WERTE = ["ja", "teil", "autoren", "arbeit", "nein", "unbelegt"];
@@ -77,7 +77,7 @@ test("jede Seite: Unabhängigkeitshinweis, Sprache, keine Inline-Skripte oder -S
     assert.match(s, /<html lang="(de|en)">/, f);
     assert.doesNotMatch(s, /<script(?![^>]*\bsrc=)[^>]*>/, f + ": Inline-Skript");
     assert.doesNotMatch(s, /<style|\sstyle=|\son[a-z]+=/, f + ": Inline-Stil oder Ereignis");
-    assert.doesNotMatch(s, /(src|<link[^>]*href)="https?:/, f + ": fremde Datei geladen");
+    assert.doesNotMatch(s, /(\ssrc|<link rel="stylesheet"[^>]*href)="https?:/, f + ": fremde Datei geladen");
     assert.doesNotMatch(s, /undefined|\[object Object\]/, f);
   }
 });
@@ -87,7 +87,7 @@ test("interne Verweise führen zu vorhandenen Dateien", () => {
     if (f.endsWith("404.html")) continue;
     const s = readFileSync(f, "utf8");
     for (const m of s.matchAll(/(?:href|src)="([^"#]+)"/g)) {
-      if (/^https?:/.test(m[1])) continue;
+      if (/^https?:/.test(m[1])) continue; // feste Adressen und Quellen
       assert.ok(existsSync(resolve(dirname(f), m[1])), `${f} -> ${m[1]}`);
     }
   }
@@ -116,4 +116,27 @@ test("englische Seiten enthalten keine deutschen Datumswörter in den Quellen", 
   assert.equal(qdatum("geändert 24.11.2026", "en"), "edited 24 Nov 2026");
   assert.equal(qdatum("23./24.11.2026", "en"), "23/24 Nov 2026");
   for (const q of Object.values(quellen)) assert.doesNotMatch(qdatum(q.datum, "en"), /abgerufen|geändert|ergänzt|Stand|Oktober|\d\.\d{2}\.\d{4}/);
+});
+
+test("feste Adressen: canonical und beide Sprachfassungen auf jeder Seite, Sitemap vollständig", () => {
+  assert.equal(fest("index.html"), BASIS + "/");
+  assert.equal(fest("en/file/riemann.html"), BASIS + "/en/file/riemann");
+  const karte = readFileSync(join(site, "sitemap.xml"), "utf8");
+  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 3));
+  for (const f of html) {
+    if (f.endsWith("404.html")) continue;
+    const s = readFileSync(f, "utf8");
+    const c = /<link rel="canonical" href="([^"]+)">/.exec(s);
+    assert.ok(c && c[1].startsWith(BASIS + "/") && !c[1].endsWith(".html"), f);
+    assert.ok(karte.includes(`<loc>${c[1]}</loc>`), f + ": fehlt in der Sitemap");
+    assert.match(s, /hreflang="de" href="https:\/\/beweislage\.com\//); assert.match(s, /hreflang="en" href="https:\/\/beweislage\.com\/en\//);
+  }
+  assert.match(readFileSync(join(site, "robots.txt"), "utf8"), /Sitemap: https:\/\/beweislage\.com\/sitemap\.xml/);
+});
+
+test("Kopfzeilen: HSTS ohne preload, Permissions-Policy vorhanden", () => {
+  const h = readFileSync(join(site, "_headers"), "utf8");
+  assert.match(h, /Strict-Transport-Security: max-age=31536000\n/);
+  assert.doesNotMatch(h, /preload|includeSubDomains/);
+  assert.match(h, /Permissions-Policy: /);
 });
