@@ -186,3 +186,16 @@ a:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
 .puppe .sub summary::after{top:8px;font-size:20px}
 @media(max-width:700px){.puppe .sub{margin-left:8px}}
 @media print{.puppe details>.innen{display:block}}
+
+/* Das Büro als Comic-Streifen */
+.streifen{margin:38px 0 46px}
+.panels{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.panels figure{margin:0;position:relative;border:3px solid #050807;box-shadow:5px 6px 0 rgba(0,0,0,.5);background:#0a120f}
+.panels img{display:block;width:100%;height:auto}
+.panels .kasten{position:absolute;left:4%;max-width:92%;background:var(--lampe);color:#050807;border:2.5px solid #050807;padding:3px 8px 2px;font:700 12.5px/1.3 var(--schreib)}
+.panels .oben{top:5%}.panels .unten{bottom:5%}
+.panels h3{font:italic 500 26px/1.1 var(--display);color:var(--lampe);margin:14px 0 0}
+.panels .rolle{margin:0 0 6px;color:#b9b092;font-size:14.5px}
+.panels .wo{margin:0;color:#b9b092;font-size:14.5px;border-left:2px solid var(--stempel);padding-left:10px}
+.panels .wo b{color:#e9dfc4}
+@media(max-width:900px){.panels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;gap:14px}.panels li{scroll-snap-align:start}.panels .kasten{font-size:12.5px}}

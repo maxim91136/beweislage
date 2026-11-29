@@ -18,3 +18,16 @@ test("Regelseite: Kurzfassung steht oben, Kapitel sind zu", () => {
   assert.ok(h.indexOf('class="kern"') < h.indexOf('class="puppe"'));
   assert.ok(!/<details[^>]* open/.test(h));
 });
+
+test("Startseite: Büro-Streifen mit drei Bildern, Alt-Texten und Zahl aus den Daten", () => {
+  for (const [f, wort] of [["../site/index.html", "Eine ist geschlossen."], ["../site/en/index.html", "One is closed."]]) {
+    const h = readFileSync(new URL(f, import.meta.url), "utf8");
+    assert.equal((h.match(/<img src="[^"]*bilder\/(inspektor|folio|epsilon)\.svg"[^>]* alt="[^"]{20,}"/g) || []).length, 3);
+    assert.ok(h.includes(wort));
+    assert.ok(h.indexOf('class="streifen"') < h.indexOf('class="register"'));
+  }
+  for (const n of ["inspektor", "folio", "epsilon"]) {
+    const s = readFileSync(new URL(`../site/bilder/${n}.svg`, import.meta.url), "utf8");
+    assert.ok(!/<script|href=|url\(\.\./.test(s), n);
+  }
+});

@@ -124,6 +124,23 @@ ${inhalt}
 `;
 }
 
+// Das Büro als Comic-Streifen: drei Bilder, Texte als HTML (übersetzbar, vorlesbar). Die Zahl der geschlossenen Akten kommt aus den Daten.
+const BUERO = {
+  de: { h: "Das Büro", zahl: ["Keine", "Eine", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben"], akten: (n, z) => `Sieben Akten. ${z[n]} ${n === 1 ? "ist" : "sind"} geschlossen.`, in: "In jeder Akte:",
+    p: [["inspektor", "Ein Mann mit kantigem Gesicht und weißer Strähne im Haar sitzt nachts im Büro, hinter ihm ein Fenster mit Jalousie und die Stadt.", ["Büro Beweislage.", "Kurz nach Mitternacht."], null, "Der Inspektor", "Der Ermittler", "Der Ermittler fragt", "die vier Fragen und der Stempel."],
+        ["folio", "Eine Frau mit Bob, runder Brille und Bleistift hinterm Ohr hält eine Akte, hinter ihr ein Regal voller Akten.", ["Das Archiv.", "Hier findet Madame Folio alles."], "„Ohne Beleg kein Eintrag.“", "Madame Folio", "Die Archivarin", "Die Archivarin belegt", "jede Quelle mit Datum."],
+        ["epsilon", "Ein Junge mit Mütze, rotem Schal und Lupe steht vor einer Tafel mit Formeln und Fragezeichen.", ["Der Lehrling heißt Epsilon.", "Er fragt, bis er es versteht."], "„Und das erklär ich in zwei Minuten.“", "Epsilon", "Der Lehrling", "Der Lehrling erklärt", "ganz oben und ohne Formeln."]] },
+  en: { h: "The office", zahl: ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven"], akten: (n, z) => `Seven files. ${z[n]} ${n === 1 ? "is" : "are"} closed.`, in: "In every file:",
+    p: [["inspektor", "A man with an angular face and a white streak in his hair sits in the office at night; behind him a window with blinds and the city.", ["The Beweislage office.", "Just after midnight."], null, "The Inspector", "The investigator", "The investigator asks", "the four questions and the stamp."],
+        ["folio", "A woman with a bob, round glasses and a pencil behind her ear holds a file; behind her a shelf full of files.", ["The archive.", "Madame Folio finds everything here."], "“No source, no entry.”", "Madame Folio", "The archivist", "The archivist's sources", "every source with its date."],
+        ["epsilon", "A boy with a cap, a red scarf and a magnifying glass stands in front of a blackboard with formulas and question marks.", ["The apprentice is called Epsilon.", "He asks until he understands."], "“And I'll explain that in two minutes.”", "Epsilon", "The apprentice", "The apprentice explains", "right at the top, without formulas."]] },
+};
+function streifen(t) {
+  const b = BUERO[t.lang]; const zu = akten.filter((a) => stempel(a) === "anerkannt").length; const pre = t.lang === "en" ? "../" : "";
+  return `<section class="streifen" aria-labelledby="bh"><h2 id="bh" class="vh">${b.h}</h2><ol class="panels">${b.p.map(([bild, alt, oben, unten, name, rolle, wo, was]) =>
+    `<li><figure><img src="${pre}bilder/${bild}.svg" width="808" height="588" alt="${esc(alt)}"><figcaption><span class="kasten oben">${oben.join("<br>")}</span><span class="kasten unten">${unten || b.akten(zu, b.zahl)}</span></figcaption></figure><h3>${name}</h3><p class="rolle">${rolle}</p><p class="wo">${b.in} <b>${wo}</b>, ${was}</p></li>`).join("")}</ol></section>`;
+}
+
 function start(t) {
   const d = datum(geprueft, t.lang);
   const zeilen = akten.map((a) => {
@@ -133,13 +150,14 @@ function start(t) {
   }).join("\n");
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>
+${streifen(t)}
 <section class="blatt" aria-labelledby="reg" data-geprueft="${geprueft}"><h2 id="reg">${t.register}</h2>
 <p class="hinweis">${t.registerHinweis(d)}</p>
 <p class="veraltet" hidden>${t.alt}</p>
 <table class="register"><thead><tr><th scope="col">${t.akte}</th>${t.fragenKurz.map((f) => `<th scope="col">${f}</th>`).join("")}<th scope="col"><span class="vh">${t.lang === "de" ? "Stempel" : "Stamp"}</span></th></tr></thead><tbody>
 ${zeilen}
 </tbody></table></section>
-<section class="buero" aria-label="${t.lang === "de" ? "Das Büro" : "The office"}">${t.rollen.map(([n, x]) => `<div><h2>${n}</h2><p>${x}</p></div>`).join("")}</section>`;
+`;
   return seite(t, { titel: t.titel, tiefe: 0, aktiv: "akten", gegen: (t.lang === "de" ? T.en : T.de).pfad.start, inhalt, beschreibung: t.unter, pfad: t.pfad.start });
 }
 
