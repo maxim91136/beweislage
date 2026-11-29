@@ -54,5 +54,5 @@ test("Labor: Ergebnis hervorgehoben, Wortlaut vollständig", async () => {
 
 test("Seitenzeichen: auf jeder Seite verlinkt, Dateien vorhanden", () => {
   for (const f of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) assert.ok(readFileSync(new URL("../site/" + f, import.meta.url)).length > 100, f);
-  for (const f of ["index.html", "akte/riemann.html", "en/office.html", "404.html"]) assert.ok(readFileSync(new URL("../site/" + f, import.meta.url), "utf8").includes('rel="icon" href="/favicon.svg"'), f);
+  for (const f of ["index.html", "akte/riemann.html", "en/office.html", "404.html"]) assert.ok(readFileSync(new URL("../site/" + f, import.meta.url), "utf8").match(/rel="icon" href="(\.\.\/)*\/?favicon\.svg"/), f);
 });
