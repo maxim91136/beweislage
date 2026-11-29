@@ -2,6 +2,16 @@
 
 Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei schiefging. Neueste Einträge oben. Einzelheiten stehen im Protokoll des jeweiligen Experiments.
 
+## 29.11.2026 · P3 · Beweise für „geht nicht“ (P gegen NP)
+
+- **Frage:** Lassen sich die 879 Antworten „kein Schaltkreis mit k Gattern“ aus P1 durch Beweisprotokolle belegen, die ein unabhängiges Prüfprogramm annimmt?
+- **Festgelegt:** Regeln 1.4, vor der Rechnung committet.
+- **Ergebnis:** Kein Fund. Alle 879 Beweisprotokolle angenommen, zusammen rund 10 Millionen Zeilen, Laufzeit 107 Sekunden.
+- **Wo gerechnet:** Auf Steves Mac. In der Arbeitsumgebung von DL 17 ließ sich das Prüfprogramm nicht ausführen.
+- **Schiefgegangen:** Drei Fehlstarts ohne Ergebnis, zwei davon wegen Fehlern im eigenen Programm. Einzelheiten im Protokoll.
+- **Schwächen:** Die Zahlen sind aus einem Bildschirmfoto abgeschrieben; die vollständige Ergebnisdatei liegt nicht im Repo.
+- **Unterlagen:** `labor/p3/`
+
 ## 29.11.2026 · P4 · Dieselbe Tabelle ohne SAT-Löser (P gegen NP)
 
 - **Frage:** Bestätigt eine vollständige Suche mit einem eigenen Programm die Tabelle aus P1, vor allem die unteren Schranken?
@@ -18,14 +28,6 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 - **Ergebnis:** Kein Fund. Eigener Wert und PARI-Wert stimmen bei jeder Kurve überein, größte relative Abweichung 1,9 · 10⁻¹⁴.
 - **Schwächen:** Nur der L-Wert ist unabhängig. Führer und der übrige Faktor kommen weiter aus PARI. Rang 1 bleibt ungeprüft.
 - **Unterlagen:** `labor/b2/`
-
-## 29.11.2026 · P3 · Beweise für „geht nicht“ (P gegen NP)
-
-- **Frage:** Lassen sich die 879 Antworten „kein Schaltkreis mit k Gattern“ aus P1 durch Beweisprotokolle belegen, die ein unabhängiges Prüfprogramm annimmt?
-- **Festgelegt:** Regeln 1.4.
-- **Ergebnis:** Keines. **Nicht gerechnet.** Das Programm steht, aber die Arbeitsumgebung hat das Ausführen des fremden Prüfprogramms nicht zugelassen. Ein Versuch auf Steves Mac brach ab, weil die Löser-Bibliothek dort kein Beweisprotokoll schreiben konnte.
-- **Folge:** Die Schwäche von P1 wurde stattdessen mit P4 auf anderem Weg angegangen. P3 selbst bleibt offen.
-- **Unterlagen:** `labor/p3/`
 
 ## 29.11.2026 · B1 · Eine Quadratzahl (Birch und Swinnerton-Dyer)
 

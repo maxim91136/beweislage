@@ -183,10 +183,11 @@ test("Labor B2: kein möglicher Fund, alle Abweichungen unter der festgelegten T
   for (const z of e.zeilen) assert.ok(z.abweichung < 1e-9, JSON.stringify(z.kurve));
 });
 
-test("Labor P3: als nicht gerechnet ausgewiesen, solange kein Ergebnis vorliegt", () => {
-  const da = existsSync(join(site, "..", "labor", "p3", "ergebnis.json"));
-  const prot = readFileSync(join(site, "..", "labor", "p3", "PROTOKOLL.md"), "utf8");
-  assert.equal(/nicht gerechnet/.test(prot), !da);
+test("Labor P3: alle 879 Beweisprotokolle angenommen, Zahl passt zu P1", () => {
+  const e = JSON.parse(readFileSync(join(site, "..", "labor", "p3", "zusammenfassung.json"), "utf8"));
+  const p1 = JSON.parse(readFileSync(join(site, "..", "labor", "p1", "ergebnis.json"), "utf8"));
+  assert.equal(e.faelle, p1.neins_doppelt_bestaetigt);
+  assert.deepEqual(e.urteile, { angenommen: 879 });
 });
 
 test("Labor P4: vollständige Suche trifft die Tabelle aus P1", () => {
