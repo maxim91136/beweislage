@@ -31,7 +31,7 @@ export const T = {
     regelnTitel: "Regeln", laborTitel: "Labor",
     labor: ["Im Labor laufen kleine Rechenexperimente zu zwei Akten. Für jedes steht vorher fest, was gemessen wird und was als Fund gilt. Ein Fund ist ein Indiz, kein Beweis.",
       [["P gegen NP: der kleinste Schaltkreis", "Wie viele Gatter braucht man mindestens für jede der 65 536 Rechenregeln mit vier Eingängen? Festgelegt und gerechnet am 29.11.2026. Ergebnis: kein Fund. Höchstens sieben Gatter sind nötig, und die Verteilung stimmt in jeder Zeile mit der Tabelle von Donald Knuth überein (2 720 Regeln brauchen sieben Gatter). Eine zweite veröffentlichte Tabelle weicht davon ab; unsere Rechnung stützt Knuth. Jeder Schaltkreis wurde von einem getrennten Programm nachgerechnet, jedes „geht nicht“ von zwei Lösern bestätigt. Das ist ein Rechenergebnis, kein Beweis, und es sagt nichts über P gegen NP. Festlegung in den Regeln, Programme und Protokoll im Repository unter labor/p1."],
-       ["Birch und Swinnerton-Dyer: eine Quadratzahl", "Die Vermutung sagt für jede Kurve eine Zahl voraus, die eine ganze Quadratzahl sein muss. Das Labor rechnet das für viele kleine Kurven nach. Stand: geplant, noch nicht festgelegt, nichts gerechnet."]]],
+       ["Birch und Swinnerton-Dyer: eine Quadratzahl", "Die Vermutung sagt für jede elliptische Kurve eine Zahl voraus, die eine ganze Quadratzahl sein muss. Festgelegt und gerechnet am 29.11.2026 für 22 902 selbst erzeugte Kurven. Ergebnis: kein Fund. Alle 19 394 geprüften Kurven liefern eine Quadratzahl, fast immer die 1, 133-mal die 4 und 23-mal die 9. Eine Kontrollkurve aus der Literatur liefert wie erwartet 4. Die übrigen 3 508 Kurven haben Rang 2 oder mehr und wurden wie festgelegt nicht geprüft. Gerechnet wurde mit nur einem Werkzeug. Das ist ein Indiz, kein Beweis."]]],
     nf: ["Diese Seite gibt es nicht", "Die Adresse führt zu keiner Akte.", "Zum Register"],
     pfad: { start: "index.html", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
     recht: ["Impressum", "Datenschutz"],
@@ -55,7 +55,7 @@ export const T = {
     regelnTitel: "Rules", laborTitel: "Lab",
     labor: ["The lab runs small computing experiments on two of the files. For each one it is fixed beforehand what is measured and what counts as a finding. A finding is a piece of evidence, not a proof.",
       [["P versus NP: the smallest circuit", "How many gates does it take, at minimum, for each of the 65,536 rules with four inputs? Fixed and computed on 29 Nov 2026. Result: no finding. Seven gates are the most ever needed, and the distribution matches Donald Knuth’s table in every row (2,720 rules need seven gates). A second published table differs; our computation supports Knuth. Every circuit was recomputed by a separate program, and every “impossible” was confirmed by two solvers. This is a computed result, not a proof, and it says nothing about P versus NP. The pre-registration is in the rules; programs and log are in the repository under labor/p1."],
-       ["Birch and Swinnerton-Dyer: a square number", "For every curve the conjecture predicts a number that must be a perfect square. The lab recomputes this for many small curves. Status: planned, not yet fixed, nothing computed."]]],
+       ["Birch and Swinnerton-Dyer: a square number", "For every elliptic curve the conjecture predicts a number that must be a perfect square. Fixed and computed on 29 Nov 2026 for 22,902 curves we generated ourselves. Result: no finding. All 19,394 curves tested give a perfect square: almost always 1, the value 4 in 133 cases and 9 in 23. A control curve from the literature gives 4, as expected. The remaining 3,508 curves have rank 2 or more and, as fixed beforehand, were not tested. Only one tool was used. This is evidence, not a proof."]]],
     nf: ["This page does not exist", "The address leads to no file.", "To the register"],
     pfad: { start: "index.html", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
     recht: ["Legal notice", "Privacy"],
@@ -211,7 +211,8 @@ function regeln(t) {
   return seite(t, { titel: `${t.regelnTitel} – Beweislage`, tiefe: 0, aktiv: "regeln", gegen: (t.lang === "de" ? T.en : T.de).pfad.regeln, inhalt, beschreibung: t.regelnTitel, pfad: t.pfad.regeln });
 }
 function labor(t) {
-  const inhalt = `<article class="blatt text"><h1>${t.laborTitel}</h1><p>${t.labor[0]}</p>${t.labor[1].map(([h, x]) => `<h2>${h}</h2><p>${x}</p>`).join("")}</article>`;
+  const inhalt = `<article class="blatt text"><h1>${t.laborTitel}</h1><p>${t.labor[0]}</p>${t.labor[1].map(([h, x]) => `<h2>${h}</h2><p>${x}</p>`).join("")}</article>
+<article class="blatt text logbuch" lang="de">${t.lang === "en" ? '<p class="hinweis" lang="en">The lab log is kept in German.</p>' : ""}${md(readFileSync(join(wurzel, "labor/LOGBUCH.md"), "utf8"))}</article>`;
   return seite(t, { titel: `${t.laborTitel} – Beweislage`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0], pfad: t.pfad.labor });
 }
 

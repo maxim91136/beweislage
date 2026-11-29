@@ -165,3 +165,13 @@ test("Labor P1: Ergebnis stimmt mit der festgelegten Vergleichstabelle, jeder Sc
     assert.equal(f, parseInt(a.vertreter, 16), a.vertreter);
   }
 });
+
+test("Labor B1: kein möglicher Fund, Kontrollkurve liefert 4, Zahlen passen zum Protokoll", () => {
+  const e = JSON.parse(readFileSync(join(site, "..", "labor", "b1", "ergebnis.json"), "utf8"));
+  assert.equal(e.kurven_in_familie, 22902);
+  assert.equal(e.moegliche_funde.length, 0);
+  assert.equal(e.kontrolle.n, 4);
+  assert.deepEqual(e.werte, { "Rang 0, S = 1": 7604, "Rang 0, S = 4": 132, "Rang 0, S = 9": 23, "Rang 1, S = 1": 11634, "Rang 1, S = 4": 2 });
+  assert.deepEqual(e.ungeprueft, { "Rang ab 2": 3508 });
+  for (const z of e.zeilen) if (z.n !== undefined) { assert.ok(Math.abs(z.S38 - z.n) < 1e-8 && Math.abs(z.S77 - z.n) < 1e-8); assert.equal(Math.sqrt(z.n) % 1, 0); }
+});
