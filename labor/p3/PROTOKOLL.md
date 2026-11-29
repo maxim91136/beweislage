@@ -8,7 +8,7 @@ Das Programm `p3.py` ist geschrieben. Der Lauf wurde am 29.11.2026 nicht gestart
 
 Ein zweiter Versuch am selben Tag, nach Steves ausdrücklicher Freigabe, wurde von der Arbeitsumgebung ebenfalls abgelehnt.
 
-Ein dritter Versuch lief am 29.11.2026 auf Steves Mac (Python 3.9). Zuerst scheiterte der Start an einem Fehler in `p3.py` (behoben in Commit `c85825e`). Danach brach der Lauf ab, bevor ein Fall entschieden war: Die Bibliothek python-sat konnte dort für CaDiCaL kein Beweisprotokoll anlegen („Cannot create proof file pointer“). Auch hier gibt es kein Ergebnis.
+Ein dritter Versuch lief am 29.11.2026 auf Steves Mac (Python 3.9). Zuerst scheiterte der Start an einem Fehler in `p3.py` (behoben in Commit `c85825e`). Danach brach der Lauf ab, bevor ein Fall entschieden war: Die Bibliothek python-sat konnte dort für CaDiCaL kein Beweisprotokoll anlegen („Cannot create proof file pointer“). Auch hier gibt es kein Ergebnis. Ursache nach einer Probe: Ein einzelnes Protokoll lässt sich dort anlegen; der Abbruch kam, weil die Bibliothek die Protokolldateien nicht wieder freigibt und macOS je Prozess nur wenige offene Dateien erlaubt. Behoben, indem die Arbeitsprozesse regelmäßig erneuert werden. Löser und Verfahren sind unverändert.
 
 Die unteren Schranken aus P1 sind inzwischen durch P4 auf einem anderen Weg bestätigt (vollständige Suche ohne SAT-Löser). Geprüfte Beweisprotokolle gibt es weiterhin nicht.
 

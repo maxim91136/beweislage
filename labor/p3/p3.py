@@ -47,7 +47,9 @@ if __name__ == "__main__":
     faelle = [(int(a["vertreter"], 16), k) for a in p1erg["akten"] for k in range(1, a["gatter"])]
     faelle.sort(key=lambda x: x[1])
     t0 = time.time()
-    with Pool(prozesse, initializer=init, initargs=(DRAT,)) as pool:
+    # Arbeitsprozesse nach je 40 Fällen erneuern: Die Löser-Bibliothek gibt die Datei des Beweisprotokolls
+    # nicht wieder frei, und macOS erlaubt nur wenige offene Dateien je Prozess.
+    with Pool(prozesse, initializer=init, initargs=(DRAT,), maxtasksperchild=40) as pool:
         erg = pool.map(fall, faelle, chunksize=1)
     zaehl = {}
     for _, _, u, _, _ in erg:
