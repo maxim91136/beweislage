@@ -1,0 +1,14 @@
+{
+  "name": "beweislage",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "beweislage.com", "custom_domain": true },
+    { "pattern": "www.beweislage.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./site",
+    "not_found_handling": "404-page"
+  }
+}
