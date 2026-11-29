@@ -146,3 +146,22 @@ test("Impressum und Datenschutz: von jeder Seite verlinkt, mit Anschrift und Kon
   for (const f of ["impressum.html", "en/legal-notice.html"]) { const s = readFileSync(join(site, f), "utf8"); assert.match(s, /Steve Dreier/); assert.match(s, /31319 Sehnde/); assert.match(s, /mailto:kontakt@dreierlabs\.com/); assert.match(s, /§ 5 DDG|Section 5 DDG/); }
   assert.match(readFileSync(join(site, "datenschutz.html"), "utf8"), /keine Cookies/);
 });
+
+test("Labor P1: Ergebnis stimmt mit der festgelegten Vergleichstabelle, jeder Schaltkreis rechnet richtig", () => {
+  const e = JSON.parse(readFileSync(join(site, "..", "labor", "p1", "ergebnis.json"), "utf8"));
+  const knuth = { 0: [2, 10], 1: [2, 60], 2: [5, 456], 3: [20, 2474], 4: [34, 10624], 5: [75, 24184], 6: [72, 25008], 7: [12, 2720] };
+  for (const [k, [kl, fu]] of Object.entries(knuth)) assert.deepEqual([e.tabelle[k].klassen, e.tabelle[k].funktionen], [kl, fu], "Gatter " + k);
+  assert.equal(Object.keys(e.tabelle).length, 8);
+  assert.equal(e.akten.length, 222);
+  for (const a of e.akten) {
+    if (a.gatter === 0) continue;
+    assert.equal(a.schaltkreis.length, a.gatter);
+    let f = 0;
+    for (let z = 0; z < 16; z++) {
+      const w = [0, 1, 2, 3].map((i) => (z >> i) & 1);
+      for (const [j, l, t] of a.schaltkreis) { assert.ok(j < l && l < w.length); w.push(t[2 * w[j] + w[l]]); }
+      f |= w[w.length - 1] << z;
+    }
+    assert.equal(f, parseInt(a.vertreter, 16), a.vertreter);
+  }
+});

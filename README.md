@@ -11,6 +11,7 @@ Ein Labor von Dreier Labs (Generation 3: Regeln zuerst, dann rechnen). Unabhäng
 - `bau/bau.mjs`: erzeugt die statische Seite nach `site/` (Deutsch und Englisch). `bau/statisch/` enthält Stil, Schriften, Kopfzeilen.
 - `site/`: die fertige Seite, so wie sie ausgeliefert wird.
 - `tests/`: prüft Daten und gebaute Seite.
+- `labor/`: Rechenexperimente, getrennt von der Seite. Jedes mit Programm, Ergebnis und Protokoll.
 - `entwurf/`: Recherche, Entscheidungen, Gestaltungsentwürfe, Experimentvorschläge.
 
 ## Arbeiten
