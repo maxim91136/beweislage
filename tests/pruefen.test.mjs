@@ -66,7 +66,7 @@ test("Stempel folgt mechanisch aus den Stufen", () => {
 
 test("alle Seiten gebaut, in beiden Sprachen", () => {
   for (const a of akten) { assert.ok(existsSync(join(site, "akte", a.slug + ".html"))); assert.ok(existsSync(join(site, "en", "file", a.slug + ".html"))); }
-  for (const f of ["index.html", "regeln.html", "labor.html", "404.html", "impressum.html", "datenschutz.html", "en/index.html", "en/rules.html", "en/lab.html", "en/legal-notice.html", "en/privacy.html", "stil.css", "alt.js", "_headers"]) assert.ok(existsSync(join(site, f)), f);
+  for (const f of ["index.html", "regeln.html", "labor.html", "buero.html", "en/office.html", "404.html", "impressum.html", "datenschutz.html", "en/index.html", "en/rules.html", "en/lab.html", "en/legal-notice.html", "en/privacy.html", "stil.css", "alt.js", "_headers"]) assert.ok(existsSync(join(site, f)), f);
 });
 
 test("jede Seite: Unabhängigkeitshinweis, Sprache, keine Inline-Skripte oder -Stile, nichts Fremdes geladen", () => {
@@ -122,7 +122,7 @@ test("feste Adressen: canonical und beide Sprachfassungen auf jeder Seite, Sitem
   assert.equal(fest("index.html"), BASIS + "/");
   assert.equal(fest("en/file/riemann.html"), BASIS + "/en/file/riemann");
   const karte = readFileSync(join(site, "sitemap.xml"), "utf8");
-  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 5));
+  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 6));
   for (const f of html) {
     if (f.endsWith("404.html")) continue;
     const s = readFileSync(f, "utf8");

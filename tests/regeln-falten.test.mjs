@@ -31,3 +31,12 @@ test("Startseite: Büro-Streifen mit drei Bildern, Alt-Texten und Zahl aus den D
     assert.ok(!/<script|href=|url\(\.\./.test(s), n);
   }
 });
+
+test("Büro-Geschichte: als erfunden gekennzeichnet; Figuren stehen in jeder Akte", () => {
+  assert.ok(readFileSync(new URL("../site/buero.html", import.meta.url), "utf8").includes("sind erfunden"));
+  assert.ok(readFileSync(new URL("../site/en/office.html", import.meta.url), "utf8").includes("are invented"));
+  for (const f of ["../site/akte/riemann.html", "../site/en/file/riemann.html"]) {
+    const h = readFileSync(new URL(f, import.meta.url), "utf8");
+    assert.equal((h.match(/bilder\/kopf-(inspektor|folio|epsilon)\.svg/g) || []).length, 3, f);
+  }
+});

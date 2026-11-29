@@ -24,7 +24,7 @@ export const T = {
     akte: "Akte", rollen: [["Der Ermittler", "stellt die vier Fragen und hält fest, was offen bleibt."], ["Die Archivarin", "belegt jede Angabe mit Quelle und Datum. Ohne Beleg kein Eintrag."], ["Der Lehrling", "erklärt jede Akte so, dass man sie in zwei Minuten versteht."]],
     fuss: "Beweislage ist unabhängig und kein Angebot des Clay Mathematics Institute. Die Seite entscheidet nicht, ob ein Beweis stimmt; sie berichtet, wer was geprüft hat. Keine Cookies, kein Tracking, kein Konto.",
     zurueck: "Zurück zum Register", kopf: (i, d) => `Akte ${i} von 7, geprüft am ${d}`,
-    hLehrling: "Der Lehrling erklärt", hAnspruch: "Was genau behauptet wird", hErmittler: "Der Ermittler fragt", hArchiv: "Die Archivarin belegt", hOffen: "Noch ungeklärt", hVerlauf: "Verlauf", hNeben: "Nebenakten",
+    hLehrling: "Epsilon erklärt", hAnspruch: "Was genau behauptet wird", hErmittler: "Inspektor Quod fragt", hArchiv: "Madame Folio belegt", hOffen: "Noch ungeklärt", hVerlauf: "Verlauf", hNeben: "Nebenakten",
     nebenHinweis: "Verwandte Meldungen. Sie betreffen nicht das Problem selbst und ändern den Stempel nicht.",
     am: "am", seit: "seit", quelle: "Quelle", aussage: "Entspricht der geprüfte Satz dem Problem?", zettel: "Ein geprüfter Code beweist nur den Satz, der im Code steht. Ob das der richtige Satz ist, müssen Menschen prüfen.",
     alt: "Diese Akte wurde seit mehr als 14 Tagen nicht geprüft. Der Stand kann veraltet sein.",
@@ -33,7 +33,7 @@ export const T = {
       [["P gegen NP: der kleinste Schaltkreis", "Wie viele Gatter braucht man mindestens für jede der 65 536 Rechenregeln mit vier Eingängen? Festgelegt und gerechnet am 29.11.2026. Ergebnis: kein Fund. Höchstens sieben Gatter sind nötig, und die Verteilung stimmt in jeder Zeile mit der Tabelle von Donald Knuth überein (2 720 Regeln brauchen sieben Gatter). Eine zweite veröffentlichte Tabelle weicht davon ab; unsere Rechnung stützt Knuth. Jeder Schaltkreis wurde von einem getrennten Programm nachgerechnet. Dass es mit weniger Gattern nicht geht, ist dreifach gestützt: durch zwei Löser, durch eine vollständige Suche mit einem eigenen Programm über rund 5 Milliarden Schaltkreise und durch 879 Beweisprotokolle, die ein unabhängiges Prüfprogramm angenommen hat. Das ist ein Rechenergebnis, kein Beweis, und es sagt nichts über P gegen NP. Festlegung in den Regeln, Programme und Protokolle im Repository unter labor/p1, labor/p3 und labor/p4."],
        ["Birch und Swinnerton-Dyer: eine Quadratzahl", "Die Vermutung sagt für jede elliptische Kurve eine Zahl voraus, die eine ganze Quadratzahl sein muss. Festgelegt und gerechnet am 29.11.2026 für 22 902 selbst erzeugte Kurven. Ergebnis: kein Fund. Alle 19 394 geprüften Kurven liefern eine Quadratzahl, fast immer die 1, 133-mal die 4 und 23-mal die 9. Eine Kontrollkurve aus der Literatur liefert wie erwartet 4. Die übrigen 3 508 Kurven haben Rang 2 oder mehr und wurden wie festgelegt nicht geprüft. Den wichtigsten Baustein, den L-Wert, hat ein zweites, eigenes Programm für alle 7 759 Kurven mit Rang 0 unabhängig bestätigt. Das ist ein Indiz, kein Beweis."]]],
     nf: ["Diese Seite gibt es nicht", "Die Adresse führt zu keiner Akte.", "Zum Register"],
-    pfad: { start: "index.html", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
+    pfad: { start: "index.html", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", buero: "buero.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
     recht: ["Impressum", "Datenschutz"],
   },
   en: {
@@ -48,7 +48,7 @@ export const T = {
     akte: "File", rollen: [["The investigator", "asks the four questions and records what stays open."], ["The archivist", "backs every entry with a source and a date. No source, no entry."], ["The apprentice", "explains each file so that it takes two minutes to understand."]],
     fuss: "Beweislage (German for “state of the evidence”) is independent and not a service of the Clay Mathematics Institute. The site does not decide whether a proof is right; it reports who has checked what. No cookies, no tracking, no account.",
     zurueck: "Back to the register", kopf: (i, d) => `File ${i} of 7, checked on ${d}`,
-    hLehrling: "The apprentice explains", hAnspruch: "What exactly is claimed", hErmittler: "The investigator asks", hArchiv: "The archivist's sources", hOffen: "Still unresolved", hVerlauf: "Timeline", hNeben: "Side files",
+    hLehrling: "Epsilon explains", hAnspruch: "What exactly is claimed", hErmittler: "Inspector Quod asks", hArchiv: "Madame Folio's sources", hOffen: "Still unresolved", hVerlauf: "Timeline", hNeben: "Side files",
     nebenHinweis: "Related news. It does not concern the problem itself and does not change the stamp.",
     am: "on", seit: "since", quelle: "Source", aussage: "Does the checked statement match the problem?", zettel: "Checked code proves only the statement written in the code. Whether that is the right statement is for humans to check.",
     alt: "This file has not been checked for more than 14 days. The status may be out of date.",
@@ -57,7 +57,7 @@ export const T = {
       [["P versus NP: the smallest circuit", "How many gates does it take, at minimum, for each of the 65,536 rules with four inputs? Fixed and computed on 29 Nov 2026. Result: no finding. Seven gates are the most ever needed, and the distribution matches Donald Knuth’s table in every row (2,720 rules need seven gates). A second published table differs; our computation supports Knuth. Every circuit was recomputed by a separate program. That fewer gates do not suffice is supported three ways: by two solvers, by an exhaustive search with a program of our own over about 5 billion circuits, and by 879 proof logs accepted by an independent checker. This is a computed result, not a proof, and it says nothing about P versus NP. The pre-registration is in the rules; programs and logs are in the repository under labor/p1, labor/p3 and labor/p4."],
        ["Birch and Swinnerton-Dyer: a square number", "For every elliptic curve the conjecture predicts a number that must be a perfect square. Fixed and computed on 29 Nov 2026 for 22,902 curves we generated ourselves. Result: no finding. All 19,394 curves tested give a perfect square: almost always 1, the value 4 in 133 cases and 9 in 23. A control curve from the literature gives 4, as expected. The remaining 3,508 curves have rank 2 or more and, as fixed beforehand, were not tested. The key ingredient, the L-value, was confirmed independently by a second program of our own for all 7,759 curves of rank 0. This is evidence, not a proof."]]],
     nf: ["This page does not exist", "The address leads to no file.", "To the register"],
-    pfad: { start: "index.html", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
+    pfad: { start: "index.html", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", buero: "office.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
     recht: ["Legal notice", "Privacy"],
   },
 };
@@ -126,19 +126,66 @@ ${inhalt}
 
 // Das Büro als Comic-Streifen: drei Bilder, Texte als HTML (übersetzbar, vorlesbar). Die Zahl der geschlossenen Akten kommt aus den Daten.
 const BUERO = {
-  de: { h: "Das Büro", zahl: ["Keine", "Eine", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben"], akten: (n, z) => `Sieben Akten. ${z[n]} ${n === 1 ? "ist" : "sind"} geschlossen.`, in: "In jeder Akte:",
-    p: [["inspektor", "Ein Mann mit kantigem Gesicht und weißer Strähne im Haar sitzt nachts im Büro, hinter ihm ein Fenster mit Jalousie und die Stadt.", ["Büro Beweislage.", "Kurz nach Mitternacht."], null, "Inspektor Quod", "Der Ermittler", "Der Ermittler fragt", "die vier Fragen und der Stempel."],
-        ["folio", "Eine Frau mit Bob, runder Brille und Bleistift hinterm Ohr hält eine Akte, hinter ihr ein Regal voller Akten.", ["Das Archiv.", "Hier findet Madame Folio alles."], "„Ohne Beleg kein Eintrag.“", "Madame Folio", "Die Archivarin", "Die Archivarin belegt", "jede Quelle mit Datum."],
-        ["epsilon", "Ein Junge mit Mütze, rotem Schal und Lupe steht vor einer Tafel mit Formeln und Fragezeichen.", ["Der Lehrling heißt Epsilon.", "Er fragt, bis er es versteht."], "„Und das erklär ich in zwei Minuten.“", "Epsilon", "Der Lehrling", "Der Lehrling erklärt", "ganz oben und ohne Formeln."]] },
-  en: { h: "The office", zahl: ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven"], akten: (n, z) => `Seven files. ${z[n]} ${n === 1 ? "is" : "are"} closed.`, in: "In every file:",
-    p: [["inspektor", "A man with an angular face and a white streak in his hair sits in the office at night; behind him a window with blinds and the city.", ["The Beweislage office.", "Just after midnight."], null, "Inspector Quod", "The investigator", "The investigator asks", "the four questions and the stamp."],
-        ["folio", "A woman with a bob, round glasses and a pencil behind her ear holds a file; behind her a shelf full of files.", ["The archive.", "Madame Folio finds everything here."], "“No source, no entry.”", "Madame Folio", "The archivist", "The archivist's sources", "every source with its date."],
-        ["epsilon", "A boy with a cap, a red scarf and a magnifying glass stands in front of a blackboard with formulas and question marks.", ["The apprentice is called Epsilon.", "He asks until he understands."], "“And I'll explain that in two minutes.”", "Epsilon", "The apprentice", "The apprentice explains", "right at the top, without formulas."]] },
+  de: { h: "Das Büro", weiter: "Die Geschichte des Büros lesen", zahl: ["Keine", "Eine", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben"], akten: (n, z) => `Sieben Akten. ${z[n]} ${n === 1 ? "ist" : "sind"} geschlossen.`, in: "In jeder Akte:",
+    p: [["inspektor", "Ein Mann mit kantigem Gesicht und weißer Strähne im Haar sitzt nachts im Büro, hinter ihm ein Fenster mit Jalousie und die Stadt.", ["Büro Beweislage.", "Kurz nach Mitternacht."], null, "Inspektor Quod", "Der Ermittler", "Inspektor Quod fragt", "die vier Fragen und der Stempel."],
+        ["folio", "Eine Frau mit Bob, runder Brille und Bleistift hinterm Ohr hält eine Akte, hinter ihr ein Regal voller Akten.", ["Das Archiv.", "Hier findet Madame Folio alles."], "„Ohne Beleg kein Eintrag.“", "Madame Folio", "Die Archivarin", "Madame Folio belegt", "jede Quelle mit Datum."],
+        ["epsilon", "Ein Junge mit Mütze, rotem Schal und Lupe steht vor einer Tafel mit Formeln und Fragezeichen.", ["Der Lehrling heißt Epsilon.", "Er fragt, bis er es versteht."], "„Und das erklär ich in zwei Minuten.“", "Epsilon", "Der Lehrling", "Epsilon erklärt", "ganz oben und ohne Formeln."]] },
+  en: { h: "The office", weiter: "Read the story of the office", zahl: ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven"], akten: (n, z) => `Seven files. ${z[n]} ${n === 1 ? "is" : "are"} closed.`, in: "In every file:",
+    p: [["inspektor", "A man with an angular face and a white streak in his hair sits in the office at night; behind him a window with blinds and the city.", ["The Beweislage office.", "Just after midnight."], null, "Inspector Quod", "The investigator", "Inspector Quod asks", "the four questions and the stamp."],
+        ["folio", "A woman with a bob, round glasses and a pencil behind her ear holds a file; behind her a shelf full of files.", ["The archive.", "Madame Folio finds everything here."], "“No source, no entry.”", "Madame Folio", "The archivist", "Madame Folio's sources", "every source with its date."],
+        ["epsilon", "A boy with a cap, a red scarf and a magnifying glass stands in front of a blackboard with formulas and question marks.", ["The apprentice is called Epsilon.", "He asks until he understands."], "“And I'll explain that in two minutes.”", "Epsilon", "The apprentice", "Epsilon explains", "right at the top, without formulas."]] },
 };
 function streifen(t) {
   const b = BUERO[t.lang]; const zu = akten.filter((a) => stempel(a) === "anerkannt").length; const pre = t.lang === "en" ? "../" : "";
   return `<section class="streifen" aria-labelledby="bh"><h2 id="bh" class="vh">${b.h}</h2><ol class="panels">${b.p.map(([bild, alt, oben, unten, name, rolle, wo, was]) =>
-    `<li><figure><img src="${pre}bilder/${bild}.svg" width="808" height="588" alt="${esc(alt)}"><figcaption><span class="kasten oben">${oben.join("<br>")}</span><span class="kasten unten">${unten || b.akten(zu, b.zahl)}</span></figcaption></figure><h3>${name}</h3><p class="rolle">${rolle}</p><p class="wo">${b.in} <b>${wo}</b>, ${was}</p></li>`).join("")}</ol></section>`;
+    `<li><figure><img src="${pre}bilder/${bild}.svg" width="808" height="588" alt="${esc(alt)}"><figcaption><span class="kasten oben">${oben.join("<br>")}</span><span class="kasten unten">${unten || b.akten(zu, b.zahl)}</span></figcaption></figure><h3>${name}</h3><p class="rolle">${rolle}</p><p class="wo">${b.in} <b>${wo}</b>, ${was}</p></li>`).join("")}</ol><p class="weiter"><a href="${t.pfad.buero}">${b.weiter}</a></p></section>`;
+}
+
+// Die Geschichte des Büros. Die Figuren sind erfunden und so gekennzeichnet; Tatsachen stehen nur in den Akten.
+const GESCHICHTE = {
+  de: { titel: "Das Büro", lead: "Eine kurze Geschichte darüber, wer hier arbeitet und warum.",
+    szenen: (akten) => [
+      ["inspektor", "Kurz nach Mitternacht", [`Im Büro Beweislage brennt noch Licht. Auf dem Tisch liegen sieben Fragen der Mathematik. ${akten} Die anderen warten.`,
+        "Immer wieder klopft jemand an und sagt: Ich habe es gelöst. Der Inspektor hört zu. Dann stellt er vier Fragen, immer dieselben. Wer behauptet es? Hat eine Maschine nachgerechnet? Haben Fachleute es verstanden? Hat das Clay-Institut entschieden?",
+        "Er zählt die Antworten nie zusammen. Vier Fragen, vier Antworten, jede für sich."]],
+      ["inspektor", "Warum er Quod heißt", ["Seinen richtigen Namen kennt keiner. Epsilon hat ihn einmal danach gefragt. „Quod“, hat er gesagt. „Das reicht.“",
+        "Epsilon hat nachgeschlagen. <i lang=\"la\">Quod erat demonstrandum</i> heißt: was zu beweisen war. Mit diesen Worten endet ein Beweis. Der Inspektor trägt also das Ende im Namen und wartet auf den Rest.",
+        "Am Revers trägt er ein leeres Quadrat. In Büchern steht ein ausgefülltes Quadrat dort, wo ein Beweis fertig ist. Seines bleibt leer, bis ein Fall wirklich geschlossen ist."]],
+      ["folio", "Madame Folio glaubt niemandem", ["Das Archiv ist ihr Reich. Jede Angabe bekommt bei ihr eine Quelle und ein Datum, auch wenn sie vom Inspektor kommt.",
+        "Was sie nicht belegen kann, schreibt sie nicht auf. Dann bleibt eine Lücke, und die Lücke bekommt ein Schild: nicht belegt. Eine Lücke ist ihr lieber als eine Schätzung.",
+        "Es heißt, sie führe auch eine Akte über den Inspektor. Gesehen hat sie noch niemand."]],
+      ["epsilon", "Epsilon fragt nach", ["Epsilon ist der Lehrling. In der Mathematik steht sein Name für etwas sehr Kleines, das trotzdem zählt.",
+        "Er fragt so lange, bis er es versteht. Dann erklärt er es in zwei Minuten und ohne Formeln. Madame Folio sagt: Wer es nicht in zwei Minuten erklären kann, hat es noch nicht verstanden.",
+        "In jeder Akte hat er deshalb das erste Wort."]],
+    ],
+    schluss: ["So arbeitet das Büro", "Der Inspektor fragt, Madame Folio belegt, Epsilon erklärt. Ob ein Beweis stimmt, entscheiden die drei nicht. Sie halten fest, wer was geprüft hat."],
+    hinweis: "Das Büro und seine drei Figuren sind erfunden. Was in den Akten steht, ist belegt.", zu: "Zu den Akten" },
+  en: { titel: "The office", lead: "A short story about who works here, and why.",
+    szenen: (akten) => [
+      ["inspektor", "Just after midnight", [`The light is still on in the Beweislage office. Seven questions in mathematics lie on the desk. ${akten} The others are waiting.`,
+        "Again and again someone knocks and says: I have solved it. The Inspector listens. Then he asks four questions, always the same. Who claims it? Has a machine replayed the proof? Have experts understood it? Has the Clay Institute decided?",
+        "He never adds the answers up. Four questions, four answers, each on its own."]],
+      ["inspektor", "Why he is called Quod", ["Nobody knows his real name. Epsilon once asked him. “Quod,” he said. “That will do.”",
+        "Epsilon looked it up. <i lang=\"la\">Quod erat demonstrandum</i> means: which was to be proved. A proof ends with these words. So the Inspector carries the ending in his name and waits for the rest.",
+        "On his lapel he wears an empty square. In books a filled square marks the place where a proof is finished. His stays empty until a case is really closed."]],
+      ["folio", "Madame Folio believes no one", ["The archive is her realm. With her, every entry gets a source and a date, even when it comes from the Inspector.",
+        "What she cannot back up, she does not write down. That leaves a gap, and the gap gets a label: not sourced. She prefers a gap to a guess.",
+        "They say she also keeps a file on the Inspector. Nobody has ever seen it."]],
+      ["epsilon", "Epsilon keeps asking", ["Epsilon is the apprentice. In mathematics his name stands for something very small that still counts.",
+        "He asks until he understands. Then he explains it in two minutes, without formulas. Madame Folio says: if you cannot explain it in two minutes, you have not understood it yet.",
+        "That is why he has the first word in every file."]],
+    ],
+    schluss: ["How the office works", "The Inspector asks, Madame Folio provides the sources, Epsilon explains. The three do not decide whether a proof is right. They record who has checked what."],
+    hinweis: "The office and its three characters are invented. What the files say is sourced.", zu: "To the files" },
+};
+function buero(t) {
+  const g = GESCHICHTE[t.lang], b = BUERO[t.lang]; const zu = akten.filter((a) => stempel(a) === "anerkannt").length; const pre = t.lang === "en" ? "../" : "";
+  const alt = Object.fromEntries(b.p.map((x) => [x[0], x[1]]));
+  const szenen = g.szenen(b.akten(zu, b.zahl)).map(([bild, h, abs], i) => `<section class="szene${i % 2 ? " rechts" : ""}"><figure><img src="${pre}bilder/${i === 1 ? "kopf-" : ""}${bild}.svg" width="${i === 1 ? 340 : 808}" height="${i === 1 ? 340 : 588}" alt="${i === 1 ? "" : esc(alt[bild])}"${i ? ' loading="lazy"' : ""}></figure><div><h2>${h}</h2>${abs.map((x) => `<p>${x}</p>`).join("")}</div></section>`).join("\n");
+  const inhalt = `<article class="geschichte"><h1 class="frage">${g.titel}</h1><p class="unter">${g.lead}</p>
+${szenen}
+<section class="schluss"><h2>${g.schluss[0]}</h2><p>${g.schluss[1]}</p><p class="erfunden">${g.hinweis}</p><p class="weiter"><a href="${t.pfad.start}">${g.zu}</a></p></section></article>`;
+  return seite(t, { titel: `${g.titel} – Beweislage`, tiefe: 0, aktiv: "", gegen: (t.lang === "de" ? T.en : T.de).pfad.buero, inhalt, beschreibung: g.lead, pfad: t.pfad.buero });
 }
 
 function start(t) {
@@ -166,6 +213,7 @@ function qlink(id, t) { const q = quellen[id]; return `<a href="${esc(q.url)}" r
 function akte(a, i, t) {
   const o = t.lang === "de" ? T.en : T.de;
   const st = stempel(a);
+  const wurzelpfad = t.lang === "en" ? "../../" : "../";
   const stufen = a.stufen.map((s, k) => {
     const wann = s.datum ? ` ${/^\d{4}$/.test(s.datum) ? t.seit : t.am} ${datum(s.datum, t.lang)}` : "";
     const aus = s.aussage ? `<p class="aussage">${t.aussage} <span class="w ${wklasse[s.aussage]}">${t.wert[s.aussage]}</span></p>` : "";
@@ -181,13 +229,13 @@ function akte(a, i, t) {
 <article class="blatt akte-blatt" data-geprueft="${geprueft}"><header class="akte-kopf"><div><p>${t.kopf(i + 1, datum(geprueft, t.lang))}</p><h1>${a.titel[t.lang]}</h1><p>${a.herkunft[t.lang]}</p></div><span class="stempel gross ${st}">${t.stempel[st]}</span></header>
 <p class="veraltet" hidden>${t.alt}</p>
 <div class="spalten"><div>
-<h2>${t.hLehrling}</h2><p class="einfach">${a.lehrling[t.lang]}</p>
+<h2 class="mit"><img src="${wurzelpfad}bilder/kopf-epsilon.svg" width="54" height="54" alt="">${t.hLehrling}</h2><p class="einfach">${a.lehrling[t.lang]}</p>
 <h2>${t.hAnspruch}</h2><p class="anspruch">${a.anspruch[t.lang]}</p>
-<h2>${t.hErmittler}</h2>
+<h2 class="mit"><img src="${wurzelpfad}bilder/kopf-inspektor.svg" width="54" height="54" alt="">${t.hErmittler}</h2>
 ${stufen}
 ${neben}
 </div><aside>
-<h2>${t.hArchiv}</h2><ul class="zeugen">
+<h2 class="mit"><img src="${wurzelpfad}bilder/kopf-folio.svg" width="54" height="54" alt="">${t.hArchiv}</h2><ul class="zeugen">
 ${zeugen}
 </ul>
 <h2>${t.hOffen}</h2><ul class="unklar">${a.offen[t.lang].map((x) => `<li>${x}</li>`).join("")}</ul>
@@ -321,12 +369,16 @@ export function bauen() {
     akten.forEach((a, i) => schreib(pre + t.pfad.akte(a.slug), akte(a, i, t)));
     schreib(pre + t.pfad.regeln, regeln(t));
     schreib(pre + t.pfad.labor, labor(t));
+    schreib(pre + t.pfad.buero, buero(t));
     schreib(pre + t.pfad.impressum, recht(t, "impressum"));
     schreib(pre + t.pfad.datenschutz, recht(t, "datenschutz"));
   }
   schreib("404.html", seite(T.de, { titel: "Nicht gefunden – Beweislage", tiefe: 0, aktiv: "", gegen: "index.html", beschreibung: T.de.nf[0],
     inhalt: `<article class="blatt text"><h1>${T.de.nf[0]}</h1><p>${T.de.nf[1]} <a href="/">${T.de.nf[2]}</a></p><p lang="en">${T.en.nf[0]}. <a href="/en/">${T.en.nf[2]}</a></p></article>` }).replaceAll('href="stil.css"', 'href="/stil.css"').replaceAll('src="alt.js"', 'src="/alt.js"').replaceAll('href="index.html"', 'href="/"').replaceAll('href="regeln.html"', 'href="/regeln.html"').replaceAll('href="labor.html"', 'href="/labor.html"').replaceAll('href="en/index.html"', 'href="/en/"').replaceAll('href="impressum.html"', 'href="/impressum.html"').replaceAll('href="datenschutz.html"', 'href="/datenschutz.html"'));
   cpSync(join(wurzel, "bau/statisch"), ziel, { recursive: true });
+  // Kopf-Ausschnitte der drei Figuren: dieselbe Zeichnung, engerer Ausschnitt
+  for (const [n, vb] of [["inspektor", "175 100 340 340"], ["folio", "165 165 340 340"], ["epsilon", "180 130 340 340"]])
+    writeFileSync(join(ziel, "bilder", `kopf-${n}.svg`), readFileSync(join(ziel, "bilder", `${n}.svg`), "utf8").replace(/viewBox="[^"]+"/, `viewBox="${vb}"`));
   schreib("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${adressen.map((a) => `<url><loc>${a.hier}</loc><lastmod>${geprueft}</lastmod><xhtml:link rel="alternate" hreflang="de" href="${a.de}"/><xhtml:link rel="alternate" hreflang="en" href="${a.en}"/></url>`).join("\n")}\n</urlset>\n`);
   schreib("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASIS}/sitemap.xml\n`);
 }
