@@ -1,6 +1,6 @@
 # REGELN – Beweislage
 
-**Regelversion 1.5 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
+**Regelversion 1.6 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -218,11 +218,36 @@ Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn e
 
 **Grenze der Aussage.** Auch P4 ist ein eigenes Programm, kein maschinell geprüfter Beweis. Es teilt mit P1 keine Zeile Code, wohl aber dieselbe Zählweise.
 
+### Experiment B4: B1 für Rang 0 ganz ohne PARI (Spur 3, festgelegt am 29.11.2026)
+
+**Frage.** B2 hat den L-Wert unabhängig bestätigt. Liefert ein eigenes Programm ohne PARI für jede Kurve aus B1 mit Rang 0 auch denselben Führer und denselben Faktor c, und ergibt S aus eigenem L-Wert und eigenem c wieder dieselbe Quadratzahl wie in B1?
+
+**Daten.** Die 7 759 Kurven aus B2 (alle Kurven aus B1 mit Rang 0, einschließlich der Kontrollkurve). Kein Zufall.
+
+**Messung.** Eigenes Programm `labor/b4/eigen.py` in Python mit mpmath und sympy, ohne PARI:
+- Führer und Tamagawa-Zahlen mit einem selbst geschriebenen Tate-Algorithmus an jeder Primzahl, die die Diskriminante teilt.
+- Reelle Periode über das arithmetisch-geometrische Mittel, mal Zahl der reellen Komponenten.
+- Ordnung der Torsionsgruppe nach Lutz und Nagell mit exakter Bruchrechnung.
+- c = Periode · Produkt der Tamagawa-Zahlen / Torsionsordnung².
+- L(E, 1) mit dem Programm aus B2, jetzt mit dem selbst bestimmten Führer.
+- S = L / c.
+
+**Vergleich.** Je Kurve drei Prüfungen: eigener Führer gleich dem von PARI; relative Abweichung zwischen eigenem c und `ellbsd` von PARI kleiner als 10⁻⁹; |S − n| < 10⁻⁸ für die ganze Zahl n aus B1.
+
+**Fund.** Eine Kurve, die eine der drei Prüfungen nicht besteht. Jeder mögliche Fund gilt zuerst als Fehler im eigenen Programm.
+
+**Kein Fund.** Alle Kurven bestehen alle drei Prüfungen.
+
+**Vor der Festlegung gerechnet (offengelegt).** Das eigene Programm wurde an Kurven außerhalb der Familie gegen PARI entwickelt (`entwicklung.py`: 1 500 Zufallskurven mit |a4| > 20 oder |a6| > 100, Zufallswert 20261129; `entwicklung_torsion.py`: 1 546 Kurven mit viel Torsion). Dabei fielen drei eigene Fehler auf und wurden behoben: eine Verschiebung im Tate-Algorithmus, die nicht modulo p gekürzt werden darf; ein Nullstellenzähler, der bei großen Primzahlen nicht fertig wurde; eine zu ungenaue numerische Integration der Periode, ersetzt durch das arithmetisch-geometrische Mittel. Nach den Korrekturen gab es auf beiden Entwicklungsmengen keine Abweichung. Zwei Kurven der Torsionsprobe, [1, 1, 1, 0, 0] und [0, 1, 1, 0, 0], liegen im Koeffizientenbereich der Familie; für sie wurde vorab nur die Torsionsordnung mit PARI verglichen. Außerdem wurde die Laufzeit an Kurven der Familie gemessen, ohne Ergebnisse anzusehen.
+
+**Grenze der Aussage.** Die Formel für den L-Wert setzt voraus, dass das Vorzeichen der Funktionalgleichung +1 ist; das wird nicht unabhängig bestimmt. Welche Kurven Rang 0 haben, stammt aus B1. Rang 1 bleibt ungeprüft. Der Tate-Algorithmus ist an den Entwicklungsmengen geprüft, die nicht jeden Reduktionstyp an jeder Primzahl enthalten.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 1.6 | 29.11.2026 | Experiment B4 festgelegt | B1 für Rang 0 ganz ohne PARI nachrechnen; Entwicklung offengelegt |
 | 1.5 | 29.11.2026 | Experiment P4 festgelegt | P3 nicht ausführbar; untere Schranken auf anderem Weg sichern |
 | 1.4 | 29.11.2026 | Experimente P3 und B2 festgelegt | Schwächen von P1 und B1 schließen: Beweisprotokolle, zweites Programm |
 | 1.3 | 29.11.2026 | Experiment B1 festgelegt | Erstes Experiment für Spur 3; Kurven selbst erzeugt, Werkzeugproben offengelegt |
