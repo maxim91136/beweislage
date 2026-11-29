@@ -23,7 +23,7 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 - **Frage:** Lassen sich die 879 Antworten „kein Schaltkreis mit k Gattern“ aus P1 durch Beweisprotokolle belegen, die ein unabhängiges Prüfprogramm annimmt?
 - **Festgelegt:** Regeln 1.4.
-- **Ergebnis:** Keines. **Nicht gerechnet.** Das Programm steht, aber die Arbeitsumgebung hat das Ausführen des fremden Prüfprogramms nicht zugelassen.
+- **Ergebnis:** Keines. **Nicht gerechnet.** Das Programm steht, aber die Arbeitsumgebung hat das Ausführen des fremden Prüfprogramms nicht zugelassen. Ein Versuch auf Steves Mac brach ab, weil die Löser-Bibliothek dort kein Beweisprotokoll schreiben konnte.
 - **Folge:** Die Schwäche von P1 wurde stattdessen mit P4 auf anderem Weg angegangen. P3 selbst bleibt offen.
 - **Unterlagen:** `labor/p3/`
 
