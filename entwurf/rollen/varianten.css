@@ -11,3 +11,4 @@
 .karte .stempel{position:absolute;right:10px;bottom:10px;font-size:13px;padding:6px 8px 4px;border-width:3px}
 .karte .klammer{position:absolute;top:-10px;left:26px;width:14px;height:40px;border:2.5px solid #8d949a;border-radius:8px}
 @media(max-width:820px){.karten{grid-template-columns:1fr}}
+.figuren .bild.gross{height:300px}.figuren .bild.gross svg{height:290px}
