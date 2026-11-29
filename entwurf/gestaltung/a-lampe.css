@@ -1,0 +1,32 @@
+:root{--ink:#e8e0cc;--dim:#8d8672;--paper:#d8ceb0;--paper-ink:#1c1a15;--red:#b3261e;--amber:#e3a94a;--bg:#09090b}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"DejaVu Serif",serif;min-height:100vh;
+ background-image:radial-gradient(ellipse 55% 60% at 78% 0%,rgba(227,169,74,.22),transparent 70%),radial-gradient(ellipse 120% 80% at 50% 120%,#000,transparent)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 24px 64px}
+header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #2a2820;padding-bottom:14px}
+.logo{font:700 20px/1 "DejaVu Sans Mono",monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--amber)}
+nav{font:13px "DejaVu Sans Mono",monospace;color:var(--dim);display:flex;gap:18px}
+h1{font:400 clamp(34px,6vw,64px)/1.05 Georgia,serif;margin:56px 0 14px;max-width:16ch}
+h1 em{color:var(--amber);font-style:normal}
+.lead{color:var(--dim);max-width:52ch;margin-bottom:40px}
+.file{position:relative;background:var(--paper);color:var(--paper-ink);padding:28px 30px 26px;max-width:640px;transform:rotate(-.6deg);
+ box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4);background-image:repeating-linear-gradient(transparent 0 29px,rgba(0,0,0,.06) 29px 30px)}
+.file::before{content:"";position:absolute;left:24px;top:-10px;width:110px;height:22px;background:#c4b78f;border-radius:4px 4px 0 0}
+.file .nr{font:12px "DejaVu Sans Mono",monospace;letter-spacing:.16em;color:#6b634d}
+.file h2{font:700 30px/1.15 Georgia,serif;margin:6px 0 14px}
+.stamp{position:absolute;right:22px;top:26px;border:3px solid var(--red);color:var(--red);padding:4px 12px;font:700 13px "DejaVu Sans Mono",monospace;letter-spacing:.12em;
+ transform:rotate(7deg);text-transform:uppercase;opacity:.88}
+.stages{display:grid;gap:8px;margin-top:14px;font-size:15px}
+.stages div{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed #8a8063;padding-top:6px}
+.stages b{font:600 12px "DejaVu Sans Mono",monospace;letter-spacing:.08em;white-space:nowrap}
+.on{color:#1d5c2a}.off{color:#7b2a24}.mid{color:#8a5a00}
+.src{font:12px "DejaVu Sans Mono",monospace;color:#6b634d;margin-top:14px}
+h3{font:12px "DejaVu Sans Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin:56px 0 14px}
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tab{background:#17160f;border:1px solid #2e2b20;border-top:3px solid var(--amber);padding:12px 14px;font-size:15px}
+.tab small{display:block;font:11px "DejaVu Sans Mono",monospace;color:var(--dim);letter-spacing:.1em;margin-top:4px}
+.roles{display:flex;gap:22px;flex-wrap:wrap;color:var(--dim);font-size:14px;margin-top:8px}
+footer{margin-top:64px;border-top:1px solid #2a2820;padding-top:16px;color:var(--dim);font-size:13px}
+@media(max-width:560px){.wrap{padding:18px 16px 48px}nav{display:none}.file{padding:22px 18px;transform:none}.stamp{position:static;display:inline-block;margin-bottom:10px;transform:rotate(-3deg)}}
+
+.leg{font:12px 'DejaVu Sans Mono',monospace;color:var(--dim);margin-top:12px}.tab small{letter-spacing:.06em}

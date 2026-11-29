@@ -1,0 +1,8 @@
+.file.big{max-width:820px;margin-top:40px;transform:rotate(-.3deg);background-image:none}
+.file h4{font:700 12px "DejaVu Sans Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:#6b634d;margin:26px 0 8px;border-bottom:2px solid #1c1a15;padding-bottom:4px}
+.lehr{background:rgba(0,0,0,.07);padding:10px 12px;border-left:4px solid #b3261e;font-size:16px}
+.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed #8a8063;padding:10px 0}.row p{font-size:14px;color:#3b372b}
+.k{font:700 17px Georgia,serif}.v{text-align:right;white-space:nowrap}.v b{font:700 14px "DejaVu Sans Mono",monospace;display:block}.v small{font:11px "DejaVu Sans Mono",monospace;color:#6b634d}
+.zg,.of{list-style:none;padding:0;font-size:15px}.zg li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dotted #a39875}.zg span{font:12px "DejaVu Sans Mono",monospace;color:#6b634d;text-align:right}
+.of li{padding:4px 0 4px 18px;position:relative}.of li::before{content:"?";position:absolute;left:0;color:#b3261e;font-weight:700}
+@media(max-width:560px){.file.big{transform:none;margin-top:24px}.zg li{flex-direction:column;gap:0}.zg span{text-align:left}}

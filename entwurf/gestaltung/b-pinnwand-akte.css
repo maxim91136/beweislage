@@ -1,0 +1,6 @@
+.nr{font-size:12px;letter-spacing:.14em;color:#8fa39b;margin-top:36px}h1{margin-top:6px}
+.st.big{font:700 14px "DejaVu Sans Mono",monospace;vertical-align:middle;padding:4px 10px;margin-left:8px;background:rgba(0,0,0,.25)}
+.thread::before{display:none}.w{display:block;font-weight:700;font-size:12px;margin-bottom:6px}.w.on{color:#1d5c2a}.w.off{color:#8a241c}
+h3{font:12px "DejaVu Sans Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#8fa39b;margin:34px 0 14px}
+.case.z{font-size:12px}.case.q{background:#f1e6a8;font-size:13px}.case.q h2{color:#c0392b;margin:0 0 2px}
+@media(max-width:700px){.st.big{display:inline-block;margin:8px 0 0}.thread{grid-template-columns:1fr}}
