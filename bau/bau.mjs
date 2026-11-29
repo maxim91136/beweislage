@@ -109,7 +109,8 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad }) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(titel)}</title>
 <meta name="description" content="${esc(beschreibung)}">
-${kopf}<link rel="stylesheet" href="${root}stil.css">
+${kopf}<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b1310">
+<link rel="stylesheet" href="${root}stil.css">
 <script src="${root}alt.js" defer></script>
 </head>
 <body>
