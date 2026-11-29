@@ -8,6 +8,8 @@ Getroffen von DL 17 am 29.11.2026, nachdem Steve die Entscheidungen übertragen 
 4. **Figuren:** der Ermittler, die Archivarin, der Lehrling. Eigene Figuren, bewusst ohne Namen und ohne Bild, bis es eine eigene Bildsprache gibt.
 5. **Unabhängige Prüfung:** Ein von den Autoren berufenes Gremium zählt nicht (REGELN 1.1). Yang–Mills steht bei „Formal geprüft“ deshalb auf „laut Autoren“.
 6. **Daten für Spur 3:** Keine LMFDB-Daten übernehmen, solange die Bedingungen nicht belegt sind. Das Labor erzeugt die Kurven selbst.
-7. **Repo:** Regeln und Entwürfe liegen auf `main`. Die Seite selbst (`site/`) ist noch nicht gebaut.
+8. **Domain:** Steve kauft die .com-Adresse. Eine Domain reicht.
+9. **Bau:** Die Seite wird aus `daten/akten.mjs` erzeugt (`npm run bau`) und liegt fertig in `site/`. Ein Skript gibt es nur für den Hinweis „kann veraltet sein“. Die Kopfzeilen mit CSP stehen in `site/_headers`; einen Worker gibt es noch nicht, den richtet Steve mit Cloudflare ein.
+7. **Repo:** Regeln und Entwürfe liegen auf `main`. Seit dem 29.11.2026 liegt auch die Seite in `site/`.
 
 Nicht entschieden, weil es Steves Ja braucht: Cloudflare, Domain, Konten, Geld.

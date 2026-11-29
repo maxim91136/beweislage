@@ -1,0 +1,119 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
+import { join, dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { akten, quellen, geprueft } from "../daten/akten.mjs";
+import { stempel, T, md, qdatum } from "../bau/bau.mjs";
+
+const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
+const WERTE = ["ja", "teil", "autoren", "arbeit", "nein", "unbelegt"];
+const heute = new Date().toISOString().slice(0, 10);
+const alle = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? alle(p) : [p]; });
+const html = alle(site).filter((f) => f.endsWith(".html"));
+
+test("sieben Akten, je vier Stufen mit Wert, Text und Quelle", () => {
+  assert.equal(akten.length, 7);
+  for (const a of akten) {
+    assert.equal(a.stufen.length, 4, a.slug);
+    a.stufen.forEach((s, i) => {
+      assert.ok(WERTE.includes(s.wert), `${a.slug} Stufe ${i + 1}: Wert`);
+      assert.ok(s.de && s.en, `${a.slug} Stufe ${i + 1}: Text in beiden Sprachen`);
+      assert.ok(s.q.length > 0, `${a.slug} Stufe ${i + 1}: keine Quelle`);
+      s.q.forEach((id) => assert.ok(quellen[id], `${a.slug}: Quelle ${id} fehlt`));
+    });
+    for (const k of ["titel", "herkunft", "lehrling", "anspruch", "offen"]) assert.ok(a[k].de && a[k].en, `${a.slug}: ${k}`);
+  }
+});
+
+test("Werte nur dort, wo die Regeln sie erlauben", () => {
+  for (const a of akten) a.stufen.forEach((s, i) => {
+    if (s.wert === "autoren") assert.equal(i, 1, `${a.slug}: „laut Autoren“ nur bei Stufe 2`);
+    if (s.wert === "arbeit") assert.equal(i, 2, `${a.slug}: „in Arbeit“ nur bei Stufe 3`);
+    if (s.aussage) assert.equal(i, 1, `${a.slug}: Merker „Aussage geprüft“ nur bei Stufe 2`);
+  });
+});
+
+test("ja oder Teilfall nur mit erster Hand oder zwei unabhängigen Quellen", () => {
+  for (const a of akten) a.stufen.forEach((s, i) => {
+    if (s.wert !== "ja" && s.wert !== "teil") return;
+    const erste = s.q.some((id) => quellen[id].art !== "sekundaer");
+    assert.ok(erste || s.q.length >= 2, `${a.slug} Stufe ${i + 1}: braucht erste Hand oder zwei Quellen`);
+  });
+});
+
+test("jede Quelle hat Name, Art, Datum und https-Adresse", () => {
+  for (const [id, q] of Object.entries(quellen)) {
+    assert.ok(q.name && q.datum, id);
+    assert.ok(["primaer", "fach", "sekundaer"].includes(q.art), id);
+    assert.match(q.url, /^https:\/\//, id);
+  }
+});
+
+test("kein Datum liegt in der Zukunft", () => {
+  assert.ok(geprueft <= heute);
+  for (const a of akten) {
+    for (const s of a.stufen) if (s.datum) assert.ok(s.datum <= heute, `${a.slug}: ${s.datum}`);
+    for (const [d] of a.verlauf) assert.ok(d <= heute, `${a.slug}: ${d}`);
+  }
+});
+
+test("Stempel folgt mechanisch aus den Stufen", () => {
+  const soll = { riemann: "behauptet", "navier-stokes": "behauptet", "yang-mills": "offen", "p-gegen-np": "offen", "birch-swinnerton-dyer": "offen", hodge: "offen", poincare: "anerkannt" };
+  for (const a of akten) assert.equal(stempel(a), soll[a.slug], a.slug);
+  for (const a of akten) if (stempel(a) === "anerkannt") assert.equal(a.stufen[3].wert, "ja");
+});
+
+test("alle Seiten gebaut, in beiden Sprachen", () => {
+  for (const a of akten) { assert.ok(existsSync(join(site, "akte", a.slug + ".html"))); assert.ok(existsSync(join(site, "en", "file", a.slug + ".html"))); }
+  for (const f of ["index.html", "regeln.html", "labor.html", "404.html", "en/index.html", "en/rules.html", "en/lab.html", "stil.css", "alt.js", "_headers"]) assert.ok(existsSync(join(site, f)), f);
+});
+
+test("jede Seite: Unabhängigkeitshinweis, Sprache, keine Inline-Skripte oder -Stile, nichts Fremdes geladen", () => {
+  for (const f of html) {
+    const s = readFileSync(f, "utf8");
+    assert.match(s, /Clay Mathematics Institute/, f);
+    assert.match(s, /kein Angebot|not a service/, f);
+    assert.match(s, /<html lang="(de|en)">/, f);
+    assert.doesNotMatch(s, /<script(?![^>]*\bsrc=)[^>]*>/, f + ": Inline-Skript");
+    assert.doesNotMatch(s, /<style|\sstyle=|\son[a-z]+=/, f + ": Inline-Stil oder Ereignis");
+    assert.doesNotMatch(s, /(src|<link[^>]*href)="https?:/, f + ": fremde Datei geladen");
+    assert.doesNotMatch(s, /undefined|\[object Object\]/, f);
+  }
+});
+
+test("interne Verweise führen zu vorhandenen Dateien", () => {
+  for (const f of html) {
+    if (f.endsWith("404.html")) continue;
+    const s = readFileSync(f, "utf8");
+    for (const m of s.matchAll(/(?:href|src)="([^"#]+)"/g)) {
+      if (/^https?:/.test(m[1])) continue;
+      assert.ok(existsSync(resolve(dirname(f), m[1])), `${f} -> ${m[1]}`);
+    }
+  }
+});
+
+test("jede Aktenseite zeigt alle vier Fragen, das Prüfdatum und verweist auf ihre Übersetzung", () => {
+  for (const a of akten) for (const t of [T.de, T.en]) {
+    const s = readFileSync(join(site, t.pfad.pre, t.pfad.akte(a.slug)), "utf8");
+    for (const f of t.fragen) assert.ok(s.includes(`<h3>${f}</h3>`), `${a.slug} ${t.lang}: ${f}`);
+    assert.ok(s.includes(`data-geprueft="${geprueft}"`));
+    assert.match(s, /hreflang="(de|en)"/);
+  }
+});
+
+test("Kopfzeilen: strenge CSP ohne unsafe-inline", () => {
+  const h = readFileSync(join(site, "_headers"), "utf8");
+  assert.match(h, /script-src 'self'/); assert.doesNotMatch(h, /unsafe/);
+});
+
+test("Regeln-Umsetzer: Tabelle, Liste, fett", () => {
+  const h = md("# A\n\n| x | y |\n|---|---|\n| 1 | **2** |\n\n- eins\n- zwei\n");
+  assert.match(h, /<h1>A<\/h1>/); assert.match(h, /<td><b>2<\/b><\/td>/); assert.match(h, /<li>zwei<\/li>/);
+});
+
+test("englische Seiten enthalten keine deutschen Datumswörter in den Quellen", () => {
+  assert.equal(qdatum("geändert 24.11.2026", "en"), "edited 24 Nov 2026");
+  assert.equal(qdatum("23./24.11.2026", "en"), "23/24 Nov 2026");
+  for (const q of Object.values(quellen)) assert.doesNotMatch(qdatum(q.datum, "en"), /abgerufen|geändert|ergänzt|Stand|Oktober|\d\.\d{2}\.\d{4}/);
+});

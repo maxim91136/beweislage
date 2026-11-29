@@ -1,0 +1,159 @@
+/* Beweislage – finaler Entwurf. Schriften: Bodoni Moda, Courier Prime (beide OFL 1.1), lokal eingebunden. */
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda-latin-500-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(fonts/courier-prime-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url(fonts/courier-prime-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{
+  --unterlage:#0f1a16;   /* Schreibunterlage, flaschengrün */
+  --schatten:#070c0a;
+  --lampe:#f3d898;       /* Lampenlicht */
+  --manila:#dbc898;      /* Aktenpapier */
+  --tinte:#1b1712;
+  --blass:#6a5f45;       /* Bleistift auf Papier */
+  --stempel:#a3261d;     /* Stempelrot */
+  --blau:#23406a;        /* Durchschlagblau */
+  --gruen:#24512f;
+  --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
+  --schreib:"Courier Prime","Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{background:var(--schatten)}
+body{margin:0;color:#e9dfc4;font:400 17px/1.55 var(--schreib);background:
+  radial-gradient(ellipse 70% 62% at 30% 34%,rgba(243,216,152,.20),rgba(243,216,152,.05) 55%,transparent 75%),
+  linear-gradient(180deg,var(--unterlage),var(--schatten) 85%);min-height:100vh}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
+.blatt a:focus-visible{outline-color:var(--blau)}
+.rahmen{max-width:1120px;margin:0 auto;padding:26px 28px 70px}
+
+.kopf{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.marke{font:italic 500 28px/1 var(--display);color:var(--lampe);text-decoration:none;letter-spacing:.01em}
+.wege{display:flex;gap:26px;font-size:15px}
+.wege a{text-decoration:none;border-bottom:1px solid rgba(233,223,196,.35);padding-bottom:1px}
+.wege a[aria-current]{border-bottom-color:var(--lampe);color:var(--lampe)}
+
+.frage{font:500 clamp(40px,7.4vw,92px)/.98 var(--display);margin:64px 0 0;letter-spacing:-.012em;color:#f4ead0;max-width:13ch}
+.frage i{font-style:italic}
+.unter{max-width:54ch;margin:22px 0 0;color:#b9b092}
+
+/* Das Blatt: Papier im Lampenlicht */
+.blatt{position:relative;margin-top:54px;background:var(--manila);color:var(--tinte);padding:34px 38px 30px;
+  background-image:linear-gradient(100deg,rgba(255,244,205,.55),transparent 46%),repeating-linear-gradient(0deg,rgba(60,45,10,.035) 0 1px,transparent 1px 3px);
+  box-shadow:0 1px 0 #f0e2b8 inset,0 34px 70px rgba(0,0,0,.65),12px 18px 0 -6px #b9a779,22px 30px 0 -12px #a39164}
+.blatt h2{font:500 30px/1.1 var(--display);margin:0 0 4px}
+.blatt .hinweis{color:var(--blass);font-size:15px;margin:0 0 18px;max-width:62ch}
+
+/* Register der sieben Akten */
+.register{width:100%;border-collapse:collapse}
+.register th{font-weight:400;font-size:14px;color:var(--blass);text-align:left;padding:0 10px 8px 0;border-bottom:2px solid var(--tinte);vertical-align:bottom}
+.register td{padding:13px 10px 13px 0;border-bottom:1px solid rgba(27,23,18,.28);vertical-align:baseline;font-size:15px}
+.register tr:last-child td{border-bottom:0}
+.register .akte a{font:500 23px/1.15 var(--display);text-decoration:none;border-bottom:1px solid rgba(27,23,18,.4)}
+.register .akte a:hover{border-bottom-color:var(--stempel);color:var(--stempel)}
+.register .st{text-align:right;padding-right:0}
+
+/* Werte der Stufen: Worte statt Punkte */
+.w{font-weight:700}
+.w.ja{color:var(--gruen)}
+.w.teil{color:#7a4e00}
+.w.offen{color:var(--blass);font-weight:400;font-style:normal;border-bottom:1px dashed var(--blass)}
+.w.nein{color:#3d382d;font-weight:400}
+.dat{display:block;font-size:13px;color:var(--blass);font-weight:400}
+
+/* Stempel */
+.stempel{display:inline-block;font:700 14px/1 var(--schreib);letter-spacing:.14em;text-transform:uppercase;padding:7px 10px 5px;border:2.5px solid;border-radius:3px;transform:rotate(-4deg);
+  color:var(--stempel);mix-blend-mode:multiply;white-space:nowrap}
+.stempel.offen{color:#4a4436;border-style:dashed;transform:rotate(2deg)}
+.stempel.anerkannt{color:var(--blau);transform:rotate(-2deg);border-style:double;border-width:5px}
+.stempel.gross{font-size:22px;padding:11px 16px 8px;border-width:4px}
+
+.buero{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:70px}
+.buero h3{font:italic 500 26px/1.1 var(--display);margin:0 0 6px;color:var(--lampe)}
+.buero p{margin:0;color:#b9b092;font-size:15px}
+.fuss{margin-top:64px;padding-top:16px;border-top:1px solid rgba(233,223,196,.2);color:#8f8870;font-size:14px;max-width:70ch}
+
+/* Fallakte */
+.zurueck{display:inline-block;margin-top:40px;font-size:15px}
+.akte-blatt{margin-top:18px;padding:44px 52px 40px}
+.akte-kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;border-bottom:2px solid var(--tinte);padding-bottom:18px}
+.akte-kopf h1{font:500 clamp(34px,5.4vw,62px)/1 var(--display);margin:4px 0 8px;letter-spacing:-.01em}
+.akte-kopf p{margin:0;color:var(--blass);font-size:15px}
+.spalten{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:46px;margin-top:8px}
+.akte-blatt h2{font:italic 500 25px/1.1 var(--display);margin:30px 0 10px}
+.einfach{font-size:18px;max-width:58ch;margin:0}
+.stufe{display:grid;grid-template-columns:1fr auto;gap:2px 18px;padding:13px 0;border-bottom:1px solid rgba(27,23,18,.28)}
+.stufe h3{font:700 17px/1.3 var(--schreib);margin:0}
+.stufe .w{text-align:right}
+.stufe p{grid-column:1/-1;margin:2px 0 0;font-size:15px;color:#3d382d;max-width:60ch}
+.stufe .quelle{color:var(--blass)}
+.zeugen,.unklar,.verlauf{list-style:none;margin:0;padding:0;font-size:15px}
+.zeugen li{padding:8px 0;border-bottom:1px dotted rgba(27,23,18,.4)}
+.zeugen b{display:block}
+.zeugen span{color:var(--blass);font-size:14px}
+.art{font-weight:700;color:var(--blau)}
+.unklar li{padding:6px 0 6px 22px;position:relative}
+.unklar li::before{content:"?";position:absolute;left:0;top:3px;font:italic 500 22px/1 var(--display);color:var(--stempel)}
+.verlauf li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:5px 0}
+.verlauf time{color:var(--blass)}
+.zettel{background:#f0e39a;padding:14px 16px;margin-top:30px;font-size:15px;transform:rotate(1.2deg);box-shadow:0 8px 14px rgba(0,0,0,.25)}
+
+@media(max-width:760px){
+  body{font-size:16px;background:radial-gradient(ellipse 120% 40% at 30% 22%,rgba(243,216,152,.2),transparent 75%),linear-gradient(180deg,var(--unterlage),var(--schatten) 85%)}
+  .rahmen{padding:18px 16px 50px}
+  .wege{gap:16px;font-size:14px}.wege .weit{display:none}
+  .frage{margin-top:40px}
+  .blatt{padding:22px 18px 16px;margin-top:36px;box-shadow:0 20px 40px rgba(0,0,0,.6),6px 9px 0 -3px #b9a779}
+  .register thead{position:absolute;left:-9999px}
+  .register tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:16px 0;border-bottom:1px solid rgba(27,23,18,.28)}
+  .register tr:last-child{border-bottom:0}
+  .register td{border:0;padding:0;font-size:14px}
+  .register td.akte{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+  .register td.st{display:none}
+  .register td[data-f]::before{content:attr(data-f);display:block;color:var(--blass);font-size:13px}
+  .mobil-st{display:inline-block!important}
+  .buero{grid-template-columns:1fr;gap:22px;margin-top:46px}
+  .akte-blatt{padding:24px 18px}
+  .akte-kopf{flex-direction:column-reverse;gap:14px}
+  .spalten{grid-template-columns:1fr;gap:0}
+  .verlauf li{grid-template-columns:84px 1fr}
+}
+.mobil-st{display:none}
+@media(prefers-reduced-motion:no-preference){.stempel{transition:transform .15s}}
+
+/* Ergänzungen für die gebaute Seite */
+.sprung{position:absolute;left:-9999px}
+.sprung:focus{left:12px;top:12px;background:var(--lampe);color:var(--tinte);padding:8px 12px;z-index:5}
+.register th.akte{text-align:left;font-weight:400;padding:13px 10px 13px 0;border-bottom:1px solid rgba(27,23,18,.28);vertical-align:baseline}
+.register tr:last-child th.akte{border-bottom:0}
+.register th.akte{color:var(--tinte);font-size:15px}
+.register thead th{white-space:nowrap}
+.buero h2{font:italic 500 26px/1.1 var(--display);margin:0 0 6px;color:var(--lampe)}
+.blatt a{color:inherit;text-decoration-color:rgba(27,23,18,.45);text-underline-offset:2px}
+.blatt a:hover{color:var(--stempel)}
+.stempel.behauptet{color:var(--stempel)}
+.anspruch,.klein{font-size:15px;color:#3d382d;max-width:60ch;margin:0}
+.klein{color:var(--blass);margin-bottom:6px}
+.aussage{font-size:14px!important;color:var(--blass)!important}
+.neben{margin:0;padding-left:20px;font-size:15px;color:#3d382d}
+.neben li{padding:5px 0;max-width:60ch}
+.quelle a{color:var(--blass)}
+.zeugen b a{text-decoration:none;border-bottom:1px solid rgba(27,23,18,.35)}
+.art.erste{font-weight:700;color:var(--blau)}
+.art{font-weight:400;color:var(--blass)}
+.veraltet{background:#f0e39a;border-left:5px solid var(--stempel);padding:10px 14px;margin:14px 0;font-weight:700}
+.blatt.text{padding:40px 52px;max-width:900px}
+.blatt.text h1{font:500 clamp(32px,5vw,52px)/1.05 var(--display);margin:0 0 14px}
+.blatt.text h2{font:italic 500 26px/1.15 var(--display);margin:34px 0 8px}
+.blatt.text h3{font:700 17px/1.3 var(--schreib);margin:22px 0 6px}
+.blatt.text p,.blatt.text li{max-width:68ch;font-size:16px}
+.blatt.text code{background:rgba(27,23,18,.1);padding:0 4px}
+.tabelle{overflow-x:auto;margin:12px 0}
+.tabelle table{border-collapse:collapse;font-size:14px;min-width:560px;width:100%}
+.tabelle th,.tabelle td{border:1px solid rgba(27,23,18,.35);padding:6px 9px;text-align:left;vertical-align:top}
+.tabelle th{background:rgba(27,23,18,.08)}
+@media(max-width:760px){
+  .register th.akte{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;border:0;padding:0}
+  .register thead{display:none}
+  .blatt.text{padding:24px 18px}
+  .wege{flex-wrap:wrap;justify-content:flex-end;gap:8px 14px}
+}

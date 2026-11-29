@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rules – Beweislage</title>
+<meta name="description" content="Rules">
+<link rel="stylesheet" href="../stil.css">
+<script src="../alt.js" defer></script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Skip to content</a>
+<div class="rahmen">
+<header class="kopf"><a class="marke" href="index.html">Beweislage</a><nav class="wege" aria-label="Main"><a href="index.html">Files</a><a href="rules.html" aria-current="page">Rules</a><a href="lab.html">Lab</a><a href="../regeln.html" lang="de" hreflang="de">Deutsch</a></nav></header>
+<main id="inhalt">
+<article class="blatt text"><p class="hinweis">The rules are kept in German, the working language of the project. In short: four separate questions per file, never added up; every entry needs a source and a date; “formally checked” only counts once someone independent of the authors has replayed the proof; a computed result is evidence, never a proof; the site is independent of the Clay Mathematics Institute.</p><div lang="de"><h1>REGELN – Beweislage</h1>
+<p><b>Regelversion 1.1 · 29.11.2026 · Status: gilt.</b> Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.</p>
+<p>Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).</p>
+<h2>1. Was die Seite tut</h2>
+<p>Beweislage zeigt für jede Akte (zum Start: die sieben Millennium-Probleme), <b>wie weit ein Lösungsanspruch wirklich ist</b>. Sie trennt vier Stufen, belegt jede Angabe mit Quelle und Datum und erklärt den Stand so, dass ihn ein Laie versteht.</p>
+<p>Die Seite entscheidet nichts selbst. Sie berichtet, was andere behauptet, geprüft, verstanden und anerkannt haben, und sagt dazu, woher sie es weiß.</p>
+<h2>2. Die vier Stufen</h2>
+<p>Die Stufen sind <b>vier getrennte Fragen, keine Leiter</b>. Eine Akte kann Stufe 3 und 4 haben, aber nicht Stufe 2 (Beispiel: ein anerkannter Beweis, den nie jemand maschinell geprüft hat). Die Stufen werden nie zusammengezählt und nie zu einer Prozentzahl verrechnet.</p>
+<div class="tabelle"><table><thead><tr><th scope="col">Stufe</th><th scope="col">Frage</th><th scope="col">Gilt als erfüllt, wenn</th></tr></thead><tbody><tr><td>1 Behauptet</td><td>Sagt jemand öffentlich: gelöst?</td><td>Der Anspruch ist öffentlich, einer Person oder Stelle zuordenbar, und es gibt einen einsehbaren Text oder Code. Gerüchte, Ankündigungen ohne Text und Wettmärkte zählen nicht.</td></tr><tr><td>2 Formal geprüft</td><td>Hat eine Maschine den Beweis nachgerechnet?</td><td>(a) Der Beweiscode ist öffentlich. (b) Eine unabhängige Stelle hat ihn mit einem üblichen Prüfer (etwa Lean) nachgerechnet: keine Lücken (<code>sorry</code>), nur Standardaxiome. (c) Diese Stelle hat öffentlich gesagt, welcher Satz bewiesen ist.</td></tr><tr><td>3 Von Menschen verstanden</td><td>Können Fachleute den Beweis lesen und haben sie ihn begutachtet?</td><td>Ein für Menschen lesbarer Beweis ist in einer begutachteten Fachzeitschrift erschienen.</td></tr><tr><td>4 Von Clay anerkannt</td><td>Hat das Clay Mathematics Institute entschieden?</td><td>Clay hat den Preis zuerkannt oder führt das Problem als gelöst. Stellungnahmen ohne Preisentscheid zählen nicht.</td></tr></tbody></table></div>
+<p><b>Unabhängig</b> heißt: weder Autor noch von den Autoren oder ihrem Arbeitgeber berufen, beauftragt oder bezahlt. Ein Gremium, das die Autoren selbst einsetzen, zählt nicht; sein Ergebnis steht als „laut Autoren“ in der Akte, mit Hinweis auf das Gremium.</p>
+<h3>Werte je Stufe</h3>
+<ul><li><b>ja</b>: Kriterium erfüllt, mit Quelle und Datum.</li><li><b>Teilfall</b>: erfüllt, aber nur für einen Teil des Problems. Der Teil wird genannt.</li><li><b>laut Autoren</b>: nur die Autoren sagen es; unabhängige Bestätigung fehlt. Nur bei Stufe 2 zulässig.</li><li><b>in Arbeit</b>: nur bei Stufe 3, wenn ein lesbarer Text vorliegt, aber noch nicht begutachtet erschienen ist.</li><li><b>nein</b>: belegt nicht erfüllt.</li><li><b>nicht belegt</b>: wir haben keine tragfähige Quelle gefunden. Das ist eine Lücke, kein Nein.</li></ul>
+<h3>Zusatzmerker zu Stufe 2: „Aussage geprüft“</h3>
+<p>Ein maschinell geprüfter Beweis beweist nur den Satz, der im Code steht. Ob dieser Satz dem Problem entspricht, müssen Menschen prüfen. Die Akte führt deshalb getrennt: <b>Aussage geprüft: ja / nein / nicht belegt</b>, mit Quelle.</p>
+<h3>Teilfälle und Varianten</h3>
+<p>Jeder Anspruch wird gegen die <b>offizielle Problembeschreibung von Clay</b> gehalten. Die Akte nennt, welche Aussage genau behauptet wird (etwa „mit äußerer Kraft“ oder „nur Existenz, ohne Massenlücke“). Verwandte Ergebnisse, die das Problem nicht selbst betreffen, stehen als <b>Nebenakte</b> und ändern den Stempel nicht.</p>
+<h2>3. Der Stempel</h2>
+<p>Jede Akte trägt genau einen Stempel. Er folgt mechanisch aus den Stufen:</p>
+<div class="tabelle"><table><thead><tr><th scope="col">Stempel</th><th scope="col">Bedingung</th></tr></thead><tbody><tr><td>OFFEN</td><td>Kein Anspruch auf das volle Problem (Stufe 1 nein oder nur Teilfall).</td></tr><tr><td>BEHAUPTET</td><td>Stufe 1 ja für das volle Problem, Stufe 4 nein.</td></tr><tr><td>ANERKANNT</td><td>Stufe 4 ja.</td></tr></tbody></table></div>
+<p>Unter dem Stempel stehen immer alle vier Stufen einzeln. Der Stempel ersetzt sie nicht.</p>
+<h2>4. Welche Quellen zählen</h2>
+<p>Jede Tatsachenbehauptung nennt Quelle, Datum der Quelle und „geprüft am“.</p>
+<ol><li><b>Primär</b>: Clay-Website und Clay-Erklärungen; die Arbeit selbst (Preprint, Zeitschrift, Code-Repository); Erklärungen der prüfenden Stelle.</li><li><b>Fachlich</b>: begutachtete Zeitschriften, Fachgesellschaften, namentliche Einschätzungen von Fachleuten an eigener Stelle.</li><li><b>Sekundär</b>: Nachschlagewerke und seriöse Presse. Zulässig, wird aber als sekundär gekennzeichnet. Eine Stufe gilt nur dann als „ja“ auf Sekundärbasis, wenn zwei unabhängige Quellen übereinstimmen; in der Akte steht dann „Primärquelle nicht eingesehen“.</li><li><b>Zählt nicht</b>: soziale Medien ohne Primärbeleg, Wettmärkte, anonyme Quellen, Seiten ohne Datum, eigene Erinnerung.</li></ol>
+<p>Widersprechen sich Quellen, zeigt die Akte beide und entscheidet nicht.</p>
+<h2>5. Aktualität</h2>
+<ul><li>Jede Akte zeigt „geprüft am“.</li><li>Vor jeder Änderung einer Stufe wird neu nachgesehen, nie aus dem Gedächtnis geschrieben.</li><li>Ist eine Akte länger als 14 Tage nicht geprüft, zeigt die Seite das sichtbar an („Stand kann veraltet sein“).</li><li>Jede Stufenänderung steht mit Datum im Verlauf der Akte. Alte Einträge werden nicht gelöscht, sondern als überholt markiert.</li></ul>
+<h2>6. Was die Seite ausdrücklich nicht tut</h2>
+<ul><li>Sie beurteilt nicht, ob ein Beweis stimmt.</li><li>Sie gibt kein Rechenergebnis als Beweis aus. Ein Rechenergebnis ist ein Indiz.</li><li>Sie sagt nichts voraus und nennt keine Wahrscheinlichkeiten.</li><li>Sie vergibt keine Verdienste und entscheidet keinen Streit über Urheberschaft.</li><li>Sie spricht nicht für Clay. Sie ist unabhängig und sagt das auf jeder Seite.</li><li>Sie sammelt nichts über Besucher: kein Tracking, keine Cookies, kein Konto.</li><li>Sie kopiert keine fremden Texte. Quellen werden verlinkt und in eigenen Worten wiedergegeben.</li></ul>
+<h2>7. Wann Spur 1 „fertig“ ist</h2>
+<p>Version 1 von Spur 1 ist fertig, wenn alles Folgende gilt:</p>
+<ol><li>Für alle sieben Akten sind alle vier Stufen gesetzt, jede mit Wert, Quelle, Quellendatum und „geprüft am“.</li><li>Keine Stufe steht auf „ja“ oder „Teilfall“ ohne Quelle nach Abschnitt 4.</li><li>Jede Akte hat eine Erklärung in einfachen Worten (Lehrling), die ein Laie in zwei Minuten liest.</li><li>Jede Akte nennt die genaue behauptete Aussage und ihren Abstand zur Clay-Formulierung.</li><li>Ein Test prüft automatisch: keine Stufe ohne Quelle, kein Datum in der Zukunft, Stempel passt zu den Stufen.</li><li>Seite läuft auf Desktop und 390 px, Deutsch und Englisch, ohne fremde Skripte.</li><li>Der Unabhängigkeitshinweis steht auf jeder Seite.</li></ol>
+<p>Die Werkzeuge für große Maschinenbeweise gehören zu Spur 1, aber nicht zu Version 1. Sie bekommen eigene Regeln.</p>
+<h2>8. Experimente (Spur 2 und 3)</h2>
+<p>Noch keines festgelegt. Die Vorschläge liegen in <code>entwurf/experimente-vorschlag.md</code>. Ein Experiment darf erst laufen, wenn hier steht:</p>
+<ul><li>die Frage in einem Satz,</li><li>die Daten und ihre Nutzungsbedingungen. Fremde Daten werden nur übernommen, wenn die Bedingungen belegt sind; sonst rechnet das Labor selbst und verweist nur per Link,</li><li>was gemessen wird, mit welchem Programm und welchem festen Zufallswert,</li><li>was als <b>Fund</b> gilt und was nicht, vorher festgelegt,</li><li>der Vergleichswert aus der Literatur mit Quelle,</li><li>wo das Protokoll liegt (<code>labor/</code>).</li></ul>
+<p>Ein Fund ist ein Indiz und wird so genannt. Kein Fund wird ebenfalls veröffentlicht.</p>
+<h2>Änderungsprotokoll</h2>
+<div class="tabelle"><table><thead><tr><th scope="col">Version</th><th scope="col">Datum</th><th scope="col">Änderung</th><th scope="col">Begründung</th></tr></thead><tbody><tr><td>1.0</td><td>29.11.2026</td><td>Erste Fassung</td><td>Start des Projekts</td></tr><tr><td>1.1</td><td>29.11.2026</td><td>„Unabhängig“ definiert; fremde Daten nur mit belegten Bedingungen; Regeln in Kraft</td><td>Fall Yang–Mills (Gremium von den Autoren berufen); LMFDB-Bedingungen nicht abrufbar; Steve überträgt die Entscheidungen</td></tr></tbody></table></div></div></article>
+</main>
+<p class="fuss">Beweislage (German for “state of the evidence”) is independent and not a service of the Clay Mathematics Institute. The site does not decide whether a proof is right; it reports who has checked what. No cookies, no tracking, no account.</p>
+</div>
+</body>
+</html>

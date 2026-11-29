@@ -1,0 +1,9 @@
+{
+  "name": "beweislage",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bau": "node bau/bau.mjs",
+    "test": "node bau/bau.mjs && node --test tests/*.test.mjs"
+  }
+}
