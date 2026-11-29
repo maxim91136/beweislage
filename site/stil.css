@@ -159,3 +159,5 @@ a:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
 }
 
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fuss a{margin-right:14px}
+.blatt.text address{font-style:normal;font-size:16px}

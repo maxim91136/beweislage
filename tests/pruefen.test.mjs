@@ -66,7 +66,7 @@ test("Stempel folgt mechanisch aus den Stufen", () => {
 
 test("alle Seiten gebaut, in beiden Sprachen", () => {
   for (const a of akten) { assert.ok(existsSync(join(site, "akte", a.slug + ".html"))); assert.ok(existsSync(join(site, "en", "file", a.slug + ".html"))); }
-  for (const f of ["index.html", "regeln.html", "labor.html", "404.html", "en/index.html", "en/rules.html", "en/lab.html", "stil.css", "alt.js", "_headers"]) assert.ok(existsSync(join(site, f)), f);
+  for (const f of ["index.html", "regeln.html", "labor.html", "404.html", "impressum.html", "datenschutz.html", "en/index.html", "en/rules.html", "en/lab.html", "en/legal-notice.html", "en/privacy.html", "stil.css", "alt.js", "_headers"]) assert.ok(existsSync(join(site, f)), f);
 });
 
 test("jede Seite: Unabhängigkeitshinweis, Sprache, keine Inline-Skripte oder -Stile, nichts Fremdes geladen", () => {
@@ -87,7 +87,7 @@ test("interne Verweise führen zu vorhandenen Dateien", () => {
     if (f.endsWith("404.html")) continue;
     const s = readFileSync(f, "utf8");
     for (const m of s.matchAll(/(?:href|src)="([^"#]+)"/g)) {
-      if (/^https?:/.test(m[1])) continue; // feste Adressen und Quellen
+      if (/^(https?|mailto):/.test(m[1])) continue; // feste Adressen und Quellen
       assert.ok(existsSync(resolve(dirname(f), m[1])), `${f} -> ${m[1]}`);
     }
   }
@@ -122,7 +122,7 @@ test("feste Adressen: canonical und beide Sprachfassungen auf jeder Seite, Sitem
   assert.equal(fest("index.html"), BASIS + "/");
   assert.equal(fest("en/file/riemann.html"), BASIS + "/en/file/riemann");
   const karte = readFileSync(join(site, "sitemap.xml"), "utf8");
-  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 3));
+  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 5));
   for (const f of html) {
     if (f.endsWith("404.html")) continue;
     const s = readFileSync(f, "utf8");
@@ -139,4 +139,10 @@ test("Kopfzeilen: HSTS ohne preload, Permissions-Policy vorhanden", () => {
   assert.match(h, /Strict-Transport-Security: max-age=31536000\n/);
   assert.doesNotMatch(h, /preload|includeSubDomains/);
   assert.match(h, /Permissions-Policy: /);
+});
+
+test("Impressum und Datenschutz: von jeder Seite verlinkt, mit Anschrift und Kontakt", () => {
+  for (const f of html) { const s = readFileSync(f, "utf8"); assert.match(s, /href="[^"]*(impressum|legal-notice)(\.html)?"/, f); assert.match(s, /href="[^"]*(datenschutz|privacy)(\.html)?"/, f); }
+  for (const f of ["impressum.html", "en/legal-notice.html"]) { const s = readFileSync(join(site, f), "utf8"); assert.match(s, /Steve Dreier/); assert.match(s, /31319 Sehnde/); assert.match(s, /mailto:kontakt@dreierlabs\.com/); assert.match(s, /§ 5 DDG|Section 5 DDG/); }
+  assert.match(readFileSync(join(site, "datenschutz.html"), "utf8"), /keine Cookies/);
 });

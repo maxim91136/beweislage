@@ -33,7 +33,8 @@ export const T = {
       [["P gegen NP: der kleinste Schaltkreis", "Wie viele Gatter braucht man mindestens für jede Rechenregel mit vier Eingängen? Das lässt sich vollständig ausrechnen und mit der Fachliteratur vergleichen. Stand: geplant, noch nicht festgelegt, nichts gerechnet."],
        ["Birch und Swinnerton-Dyer: eine Quadratzahl", "Die Vermutung sagt für jede Kurve eine Zahl voraus, die eine ganze Quadratzahl sein muss. Das Labor rechnet das für viele kleine Kurven nach. Stand: geplant, noch nicht festgelegt, nichts gerechnet."]]],
     nf: ["Diese Seite gibt es nicht", "Die Adresse führt zu keiner Akte.", "Zum Register"],
-    pfad: { start: "index.html", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", pre: "" },
+    pfad: { start: "index.html", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
+    recht: ["Impressum", "Datenschutz"],
   },
   en: {
     lang: "en", fragen: ["Claimed", "Formally checked", "Understood by humans", "Recognised by Clay"], fragenKurz: ["Claimed", "Formally checked", "Understood", "Recognised by Clay"],
@@ -56,7 +57,8 @@ export const T = {
       [["P versus NP: the smallest circuit", "How many gates does it take, at minimum, for every rule with four inputs? This can be computed in full and compared with the literature. Status: planned, not yet fixed, nothing computed."],
        ["Birch and Swinnerton-Dyer: a square number", "For every curve the conjecture predicts a number that must be a perfect square. The lab recomputes this for many small curves. Status: planned, not yet fixed, nothing computed."]]],
     nf: ["This page does not exist", "The address leads to no file.", "To the register"],
-    pfad: { start: "index.html", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", pre: "en/" },
+    pfad: { start: "index.html", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
+    recht: ["Legal notice", "Privacy"],
   },
 };
 
@@ -115,7 +117,7 @@ ${kopf}<link rel="stylesheet" href="${root}stil.css">
 <main id="inhalt">
 ${inhalt}
 </main>
-<p class="fuss">${t.fuss}</p>
+<p class="fuss">${t.fuss}<br><a href="${up}${p.impressum}">${t.recht[0]}</a> <a href="${up}${p.datenschutz}">${t.recht[1]}</a></p>
 </div>
 </body>
 </html>
@@ -213,6 +215,58 @@ function labor(t) {
   return seite(t, { titel: `${t.laborTitel} – Beweislage`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0], pfad: t.pfad.labor });
 }
 
+const ANSCHRIFT = ["Steve Dreier", "Straße des Großen Freien 45a", "31319 Sehnde"];
+const MAIL = "kontakt@dreierlabs.com";
+const RECHT = {
+  de: {
+    impressum: ["Impressum", [
+      ["Angaben gemäß § 5 DDG", `<address>${ANSCHRIFT.join("<br>")}<br>Deutschland</address>`],
+      ["Kontakt", `<p>E-Mail: <a href="mailto:${MAIL}">${MAIL}</a></p>`],
+      ["Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV", "<p>Steve Dreier, Anschrift wie oben</p>"],
+      ["Ein Projekt von Dreier Labs", "<p>Beweislage ist ein Labor von Dreier Labs. Die Seite ist unabhängig und kein Angebot des Clay Mathematics Institute.</p>"],
+      ["Fehler melden", `<p>Stimmt eine Angabe nicht oder ist eine Quelle überholt? Schreib an <a href="mailto:${MAIL}">${MAIL}</a>. Korrekturen stehen mit Datum im Verlauf der Akte.</p>`],
+      ["Haftung für Links", "<p>Für Inhalte verlinkter fremder Seiten sind deren Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverstößen werden entsprechende Links entfernt.</p>"],
+      ["Urheberrecht", "<p>Texte, Gestaltung, Figuren und Code dieser Seite sind urheberrechtlich geschützt. Übernahme nur mit Erlaubnis. Die Schriften Bodoni Moda und Courier Prime stehen unter der SIL Open Font License 1.1.</p>"],
+    ]],
+    datenschutz: ["Datenschutzerklärung", [
+      ["Verantwortlich", "<p>Verantwortlich für diese Website ist Steve Dreier. Anschrift und Kontakt stehen im Impressum.</p>"],
+      ["Kurz gesagt", "<p>Beweislage setzt keine Cookies, speichert nichts in deinem Browser, betreibt kein Tracking und bindet keine Analysewerkzeuge und keine Inhalte Dritter ein. Es gibt kein Konto und kein Formular. Schriften und das einzige Skript kommen vom eigenen Server.</p>"],
+      ["Hosting und Server-Protokolle", "<p>Die Seite wird über Cloudflare ausgeliefert (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Beim Aufruf verarbeitet Cloudflare technisch notwendige Daten: IP-Adresse, Zeitpunkt, aufgerufene Adresse, Browser-Kennung. Das dient der Auslieferung, der Sicherheit und der Abwehr von Angriffen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einem sicheren, funktionierenden Angebot). Cloudflare arbeitet in unserem Auftrag (Art. 28 DSGVO) und kann Daten auch in den USA verarbeiten; das Unternehmen ist nach dem EU-US Data Privacy Framework zertifiziert.</p><p>Cloudflare zählt als Auslieferer die Aufrufe auf seinen Servern in zusammengefasster Form. Dafür wird auf der Seite kein Skript geladen und kein Cookie gesetzt. Cloudflare Web Analytics ist für diese Seite nicht eingerichtet.</p>"],
+      ["Das Skript der Seite", "<p>Ein kleines eigenes Skript vergleicht das Prüfdatum einer Akte mit dem heutigen Datum und blendet nach 14 Tagen den Hinweis ein, dass der Stand veraltet sein kann. Es überträgt und speichert nichts.</p>"],
+      ["Links zu Quellen", "<p>Die Akten verlinken auf ihre Quellen. Erst wenn du einem Link folgst, verbindet sich dein Browser mit der fremden Seite; dort gelten deren Regeln. Die Links geben nicht weiter, von welcher Seite du kommst.</p>"],
+      ["E-Mail", "<p>Wenn du uns schreibst, verarbeiten wir deine Angaben nur, um zu antworten (Art. 6 Abs. 1 lit. f DSGVO), und löschen sie, wenn die Sache erledigt ist.</p>"],
+      ["Deine Rechte", "<p>Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Widerspruch sowie das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.</p>"],
+      ["Stand", "<p>29.11.2026</p>"],
+    ]],
+  },
+  en: {
+    impressum: ["Legal notice", [
+      ["Information pursuant to Section 5 DDG (German Digital Services Act)", `<address>${ANSCHRIFT.join("<br>")}<br>Germany</address>`],
+      ["Contact", `<p>Email: <a href="mailto:${MAIL}">${MAIL}</a></p>`],
+      ["Responsible for content under Section 18(2) MStV", "<p>Steve Dreier, address as above</p>"],
+      ["A Dreier Labs project", "<p>Beweislage is a lab run by Dreier Labs. The site is independent and not a service of the Clay Mathematics Institute.</p>"],
+      ["Report an error", `<p>Is an entry wrong or a source out of date? Write to <a href="mailto:${MAIL}">${MAIL}</a>. Corrections are recorded with a date in the file's timeline.</p>`],
+      ["Liability for links", "<p>The operators of linked third-party sites are responsible for their content. Links will be removed once any legal violation becomes known.</p>"],
+      ["Copyright", "<p>Texts, design, characters and code on this site are protected by copyright. Reuse only with permission. The typefaces Bodoni Moda and Courier Prime are licensed under the SIL Open Font License 1.1.</p>"],
+    ]],
+    datenschutz: ["Privacy policy", [
+      ["Controller", "<p>Steve Dreier is responsible for this website. Address and contact are in the legal notice.</p>"],
+      ["In short", "<p>Beweislage sets no cookies, stores nothing in your browser, does no tracking and embeds no analytics tools and no third-party content. There is no account and no form. Fonts and the only script are served from our own server.</p>"],
+      ["Hosting and server logs", "<p>The site is delivered through Cloudflare (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). When you open a page, Cloudflare processes technically necessary data: IP address, time, requested address, browser identifier. This serves delivery, security and defence against attacks. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in a secure, working service). Cloudflare acts on our behalf (Art. 28 GDPR) and may also process data in the USA; the company is certified under the EU-US Data Privacy Framework.</p><p>As the delivering party, Cloudflare counts requests on its servers in aggregated form. No script is loaded and no cookie is set on the site for this. Cloudflare Web Analytics is not set up for this site.</p>"],
+      ["The site's script", "<p>One small script of our own compares a file's check date with today's date and, after 14 days, shows a note that the status may be out of date. It transmits and stores nothing.</p>"],
+      ["Links to sources", "<p>The files link to their sources. Your browser connects to the other site only when you follow a link; that site's rules apply there. The links do not pass on which page you came from.</p>"],
+      ["Email", "<p>If you write to us, we process your details only to reply (Art. 6(1)(f) GDPR) and delete them once the matter is closed.</p>"],
+      ["Your rights", "<p>You have the right to access, rectification, erasure, restriction of processing and objection, and the right to lodge a complaint with a data protection supervisory authority.</p>"],
+      ["Last updated", "<p>29 Nov 2026</p>"],
+    ]],
+  },
+};
+function recht(t, welche) {
+  const [titel, teile] = RECHT[t.lang][welche];
+  const inhalt = `<article class="blatt text"><h1>${titel}</h1>${teile.map(([h, x]) => `<h2>${h}</h2>${x}`).join("")}</article>`;
+  return seite(t, { titel: `${titel} – Beweislage`, tiefe: 0, aktiv: "", gegen: (t.lang === "de" ? T.en : T.de).pfad[welche], inhalt, beschreibung: titel, pfad: t.pfad[welche] });
+}
+
 export function bauen() {
   if (existsSync(ziel)) rmSync(ziel, { recursive: true });
   adressen.length = 0;
@@ -223,9 +277,11 @@ export function bauen() {
     akten.forEach((a, i) => schreib(pre + t.pfad.akte(a.slug), akte(a, i, t)));
     schreib(pre + t.pfad.regeln, regeln(t));
     schreib(pre + t.pfad.labor, labor(t));
+    schreib(pre + t.pfad.impressum, recht(t, "impressum"));
+    schreib(pre + t.pfad.datenschutz, recht(t, "datenschutz"));
   }
   schreib("404.html", seite(T.de, { titel: "Nicht gefunden – Beweislage", tiefe: 0, aktiv: "", gegen: "index.html", beschreibung: T.de.nf[0],
-    inhalt: `<article class="blatt text"><h1>${T.de.nf[0]}</h1><p>${T.de.nf[1]} <a href="/">${T.de.nf[2]}</a></p><p lang="en">${T.en.nf[0]}. <a href="/en/">${T.en.nf[2]}</a></p></article>` }).replaceAll('href="stil.css"', 'href="/stil.css"').replaceAll('src="alt.js"', 'src="/alt.js"').replaceAll('href="index.html"', 'href="/"').replaceAll('href="regeln.html"', 'href="/regeln.html"').replaceAll('href="labor.html"', 'href="/labor.html"').replaceAll('href="en/index.html"', 'href="/en/"'));
+    inhalt: `<article class="blatt text"><h1>${T.de.nf[0]}</h1><p>${T.de.nf[1]} <a href="/">${T.de.nf[2]}</a></p><p lang="en">${T.en.nf[0]}. <a href="/en/">${T.en.nf[2]}</a></p></article>` }).replaceAll('href="stil.css"', 'href="/stil.css"').replaceAll('src="alt.js"', 'src="/alt.js"').replaceAll('href="index.html"', 'href="/"').replaceAll('href="regeln.html"', 'href="/regeln.html"').replaceAll('href="labor.html"', 'href="/labor.html"').replaceAll('href="en/index.html"', 'href="/en/"').replaceAll('href="impressum.html"', 'href="/impressum.html"').replaceAll('href="datenschutz.html"', 'href="/datenschutz.html"'));
   cpSync(join(wurzel, "bau/statisch"), ziel, { recursive: true });
   schreib("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${adressen.map((a) => `<url><loc>${a.hier}</loc><lastmod>${geprueft}</lastmod><xhtml:link rel="alternate" hreflang="de" href="${a.de}"/><xhtml:link rel="alternate" hreflang="en" href="${a.en}"/></url>`).join("\n")}\n</urlset>\n`);
   schreib("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASIS}/sitemap.xml\n`);
