@@ -143,7 +143,7 @@ test("Kopfzeilen: HSTS ohne preload, Permissions-Policy vorhanden", () => {
 
 test("Impressum und Datenschutz: von jeder Seite verlinkt, mit Anschrift und Kontakt", () => {
   for (const f of html) { const s = readFileSync(f, "utf8"); assert.match(s, /href="[^"]*(impressum|legal-notice)(\.html)?"/, f); assert.match(s, /href="[^"]*(datenschutz|privacy)(\.html)?"/, f); }
-  for (const f of ["impressum.html", "en/legal-notice.html"]) { const s = readFileSync(join(site, f), "utf8"); assert.match(s, /Steve Dreier/); assert.match(s, /31319 Sehnde/); assert.match(s, /mailto:kontakt@dreierlabs\.com/); assert.match(s, /§ 5 DDG|Section 5 DDG/); }
+  for (const f of ["impressum.html", "en/legal-notice.html"]) { const s = readFileSync(join(site, f), "utf8"); assert.match(s, /Steve Dreier/); assert.match(s, /87463 Dietmannsried/); assert.match(s, /mailto:kontakt@dreierlabs\.com/); assert.match(s, /§ 5 DDG|Section 5 DDG/); }
   assert.match(readFileSync(join(site, "datenschutz.html"), "utf8"), /keine Cookies/);
 });
 
