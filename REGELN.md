@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 1.7 · 30.11.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 1.8 · 30.11.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -246,11 +246,30 @@ Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn e
 
 **Grenze der Aussage.** Die Formel für den L-Wert setzt voraus, dass das Vorzeichen der Funktionalgleichung +1 ist; das wird nicht unabhängig bestimmt. Welche Kurven Rang 0 haben, stammt aus B1. Rang 1 bleibt ungeprüft. Der Tate-Algorithmus ist an den Entwicklungsmengen geprüft, die nicht jeden Reduktionstyp an jeder Primzahl enthalten.
 
+### Experiment S1: die Zählleiter, erste Sprossen (Spur 2, festgelegt am 30.11.2026)
+
+**Hintergrund.** Wie viele Gatter braucht man, um n Bits zu zählen, also die Anzahl der Einsen als Binärzahl auszugeben (Funktion SUM_n)? Für beliebiges n kennt man nur eine Spanne zwischen 2,5n und 4,5n. Für kleine n nennt die Literatur 5 Gatter (n = 3), 9 (n = 4) und 11 (n = 5); für n = 6 ist nur „höchstens 16“ veröffentlicht.
+
+**Frage.** Bestätigt unser eigenes Programm die Werte 5, 9 und 11, jeweils mit einem gefundenen Schaltkreis und dem Nachweis, dass es mit einem Gatter weniger nicht geht? Und wie stark wächst der Rechenaufwand von Sprosse zu Sprosse?
+
+**Daten.** Keine fremden. Kein Zufall.
+
+**Verfahren.** Wie P1, erweitert auf mehrere Ausgänge (`labor/s1/s1.py`): Für n und k wird die Frage „gibt es einen Schaltkreis mit k Gattern, der alle Ausgabebits von SUM_n berechnet?“ als Erfüllbarkeitsproblem gestellt. Jeder gefundene Schaltkreis wird von einem getrennten Prüfprogramm auf allen 2ⁿ Eingaben nachgerechnet. Jedes „geht nicht“ muss von zwei SAT-Lösern kommen. Zeitgrenze je Frage: 9 Minuten; was daran scheitert, gilt als offen.
+
+**Vergleichswert.** SUM_3 = 5, SUM_4 = 9, SUM_5 = 11 (Knuth, The Art of Computer Programming, Band 4A, nach Kulikov und Slezkin, „SAT-based Circuit Local Improvement“, 2022).
+
+**Fund.** Ein Schaltkreis mit weniger Gattern als der Literaturwert, oder der Nachweis, dass ein Literaturwert nicht erreichbar ist.
+
+**Kein Fund.** Übereinstimmung. Berichtet werden dann die Laufzeiten, als Grundlage für die Entscheidung, ob untere Schranken für SUM_6 in Reichweite sind.
+
+**Grenze der Aussage.** S1 rechnet Bekanntes nach. Neu wäre erst eine Aussage über SUM_6; die braucht eine eigene Festlegung.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 1.8 | 30.11.2026 | Experiment S1 festgelegt | Erster Schritt in Richtung offener Fragen: die Zählfunktion |
 | 1.7 | 30.11.2026 | Abschnitt 1 neu: Akten und Labor als zwei Aufgaben, Ziel des Labors, eigene Ergebnisse durch dieselben vier Fragen; Kopfzeile für Leser | Steve stellt klar: Das Projekt soll nicht nur berichten, sondern selbst an den Problemen arbeiten |
 | 1.6 | 29.11.2026 | Experiment B4 festgelegt | B1 für Rang 0 ganz ohne PARI nachrechnen; Entwicklung offengelegt |
 | 1.5 | 29.11.2026 | Experiment P4 festgelegt | P3 nicht ausführbar; untere Schranken auf anderem Weg sichern |
