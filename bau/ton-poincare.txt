@@ -1,0 +1,9 @@
+Die Poincaré-Vermutung wurde 1904 von dem französischen Mathematiker Henri Poincaré aufgestellt. Sie ist bis heute das einzige der sieben Millennium-Probleme, das als gelöst anerkannt ist.
+
+Es geht um die Gestalt von Räumen. Zum Einstieg eine Fläche: Legt man eine Schlinge aus Gummiband auf eine Kugel, lässt sie sich immer zu einem Punkt zusammenziehen. Auf einem Donut geht das nicht immer, denn eine Schlinge, die durch das Loch läuft, bleibt hängen. Für Flächen gilt: Lässt sich jede Schlinge zusammenziehen, dann ist die Fläche im Kern eine Kugel, auch wenn sie verbeult ist.
+
+Poincaré fragte, ob dasselbe eine Dimension höher gilt, für geschlossene dreidimensionale Räume. Solche Räume kann man sich nicht mehr von außen ansehen, aber man kann in ihnen Schlingen legen. Die Vermutung sagt: Lässt sich in einem geschlossenen dreidimensionalen Raum jede Schlinge zusammenziehen, dann ist er im Kern die dreidimensionale Kugeloberfläche.
+
+Für höhere Dimensionen wurde die entsprechende Aussage früher bewiesen als für die Dimension drei. Gerade der ursprüngliche Fall blieb fast hundert Jahre offen.
+
+Der Weg zur Lösung begann mit Richard Hamilton. Er schlug vor, einen Raum nach einer festen Regel zu verformen, die Unebenheiten ausgleicht, ähnlich wie Wärme sich verteilt. Dieses Verfahren heißt Ricci-Fluss. Grigori Perelman stellte 2002 und 2003 drei Arbeiten ins Netz, die diesen Weg zu Ende führten. Mehrere Gruppen prüften sie über Jahre. Perelman lehnte 2006 die Fields-Medaille ab. Das Clay-Institut erkannte seine Lösung am 18. März 2010 an, auch das Preisgeld nahm er nicht an.

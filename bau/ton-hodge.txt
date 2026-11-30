@@ -1,0 +1,9 @@
+Die Hodge-Vermutung wurde 1950 von dem schottischen Mathematiker William Hodge aufgestellt. Sie gilt als das abstrakteste der sieben Millennium-Probleme.
+
+Es geht um geometrische Formen, die durch Polynomgleichungen beschrieben werden. Ein Kreis ist so eine Form, eine Kugeloberfläche auch, aber es gibt sie in beliebig hohen Dimensionen. Mathematiker nennen sie algebraische Varietäten.
+
+Eine solche Form kann man auf zwei Arten betrachten. Erstens über ihre Gleichungen, das ist die genaue, starre Sicht. Zweitens über ihre grobe Gestalt, als wäre sie aus Knete: Wie viele Löcher hat sie, und welcher Art? Ein Donut hat ein Loch, eine Kugel keines. Diese zweite Sicht heißt Topologie.
+
+Die grobe Gestalt lässt sich in Bausteine zerlegen. Die Frage ist: Welche dieser Bausteine kommen von kleineren Formen, die selbst wieder durch Polynomgleichungen beschrieben sind und in der großen Form liegen? Hodge fand eine Eigenschaft, die solche Bausteine haben müssen. Seine Vermutung sagt: Diese Eigenschaft reicht auch aus. Jeder Baustein mit dieser Eigenschaft lässt sich aus Formen zusammensetzen, die durch Gleichungen gegeben sind.
+
+Die Vermutung schlägt also eine Brücke zwischen zwei Welten, der Welt der Gleichungen und der Welt der Gestalt. Für die einfachsten Fälle ist sie bewiesen. Eine strengere Fassung, die nur ganze Zahlen zulässt, ist widerlegt. Die Fassung mit Brüchen ist das Millennium-Problem.

@@ -1,0 +1,9 @@
+Die Navier-Stokes-Gleichungen stammen aus dem 19. Jahrhundert und sind nach Claude-Louis Navier und George Stokes benannt. Sie beschreiben, wie Flüssigkeiten und Gase strömen: An jedem Punkt geben sie an, wie schnell und in welche Richtung sich das Wasser oder die Luft bewegt und wie hoch der Druck ist.
+
+Mit diesen Gleichungen wird täglich gerechnet, bei der Wettervorhersage, im Flugzeugbau, bei Schiffen und Rohrleitungen. Die Rechnungen sind Näherungen am Computer, und sie passen gut zur Wirklichkeit.
+
+Das mathematische Problem ist grundsätzlicher. Man startet mit einer ruhigen, glatten Strömung im dreidimensionalen Raum. Die Frage lautet: Bleibt die Strömung nach den Gleichungen für alle Zeit glatt? Oder kann es passieren, dass die Geschwindigkeit an einer Stelle nach endlicher Zeit unendlich groß wird? Dann würden die Gleichungen an dieser Stelle zusammenbrechen und nichts mehr aussagen.
+
+In zwei Dimensionen, also für eine flache Strömung, ist bewiesen, dass alles glatt bleibt. In drei Dimensionen ist es schwerer, weil sich Wirbel strecken und verstärken können. Das hängt mit der Turbulenz zusammen, dem unruhigen Verwirbeln, das man hinter einem Brückenpfeiler oder im Rauch einer Kerze sieht.
+
+Die offizielle Problembeschreibung stammt von Charles Fefferman. Als Lösung zählt beides: der Beweis, dass die Strömung immer glatt bleibt, oder ein Beispiel, bei dem sie zusammenbricht.

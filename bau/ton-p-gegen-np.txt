@@ -1,0 +1,11 @@
+P gegen NP ist die wichtigste offene Frage der theoretischen Informatik. Sie wurde 1971 von Stephen Cook formuliert, unabhängig davon auch von Leonid Levin.
+
+Es geht um zwei Arten von Aufgaben. Die Klasse P enthält Aufgaben, die ein Computer schnell lösen kann, zum Beispiel eine Liste sortieren. Die Klasse NP enthält Aufgaben, bei denen man eine vorgeschlagene Lösung schnell nachprüfen kann. Ein Sudoku ist das übliche Beispiel: Ein ausgefülltes Gitter zu kontrollieren dauert Sekunden, es selbst zu lösen kann lange dauern. Dasselbe gilt für einen Stundenplan ohne Überschneidungen oder die kürzeste Rundreise durch viele Städte.
+
+Die Frage lautet: Ist jede Aufgabe, deren Lösung man schnell prüfen kann, auch schnell zu lösen? Ist also P gleich NP? Oder gibt es Aufgaben, bei denen Finden grundsätzlich schwerer ist als Prüfen?
+
+Viele dieser schweren Aufgaben hängen zusammen. Sie heißen NP-vollständig. Fände man für eine einzige von ihnen ein schnelles Verfahren, hätte man eines für alle.
+
+Fast alle Fachleute glauben, dass P und NP verschieden sind, dass Finden also wirklich schwerer ist als Prüfen. Bewiesen hat das niemand. Schwer ist es deshalb, weil man zeigen müsste, dass es kein schnelles Verfahren geben kann, auch keines, auf das noch niemand gekommen ist.
+
+Die offizielle Problembeschreibung stammt von Stephen Cook.

@@ -1,0 +1,9 @@
+Die Vermutung stammt aus den 1960er-Jahren von Bryan Birch und Peter Swinnerton-Dyer. Die beiden kamen darauf, als sie in Cambridge mit einem frühen Computer viele Beispiele durchrechneten.
+
+Es geht um elliptische Kurven. Das sind Gleichungen einer bestimmten Form, etwa: y hoch zwei gleich x hoch drei plus a mal x plus b. Gesucht sind Lösungen, bei denen x und y Brüche sind. Manche dieser Gleichungen haben nur endlich viele solche Lösungen, andere unendlich viele. Aus zwei bekannten Lösungen kann man nach einer festen Regel eine dritte bauen. Die Frage ist, wie viele unabhängige Startlösungen man braucht, um alle zu erzeugen. Diese Zahl heißt Rang. Rang null bedeutet: nur endlich viele Lösungen.
+
+Den Rang direkt zu bestimmen ist schwer. Die Vermutung schlägt einen Umweg vor. Man zählt, wie viele Lösungen die Gleichung hat, wenn man nur mit Resten rechnet, wie bei einer Uhr, und zwar für jede Primzahl einzeln. Aus diesen Zählungen baut man eine Funktion, die L-Funktion der Kurve. Die Vermutung sagt: Wie sich diese Funktion an einer bestimmten Stelle verhält, verrät den Rang. Je stärker sie dort verschwindet, desto mehr Lösungen gibt es.
+
+Das Bild dazu: Man will wissen, wie viele Fische in einem See leben, und liest es an einem Messgerät am Ufer ab, statt den See leerzufischen.
+
+Für Rang null und Rang eins ist die Aussage seit den 1980er-Jahren in vielen Fällen bewiesen. Der allgemeine Fall ist das Millennium-Problem.
