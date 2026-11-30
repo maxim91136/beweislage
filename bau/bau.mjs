@@ -319,7 +319,7 @@ function labor(t) {
   return seite(t, { titel: `${t.laborTitel} – Beweislage.com`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0], pfad: t.pfad.labor });
 }
 
-const ANSCHRIFT = ["Steve Dreier", "c/o MDC#2806", "Welserstraße 3", "87463 Dietmannsried"];
+const ANSCHRIFT = ["Steve Dreier (Dreier Labs)", "c/o MDC#2806", "Welserstraße 3", "87463 Dietmannsried"];
 const MAIL = "kontakt@dreierlabs.com";
 const RECHT = {
   de: {
