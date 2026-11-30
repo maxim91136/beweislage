@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { akten, quellen, geprueft } from "../daten/akten.mjs";
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ziel = join(wurzel, "site");
+const standardziel = join(wurzel, "site");
 export const BASIS = "https://beweislage.com";
 // Cloudflare Pages liefert Seiten ohne .html aus; die festen Adressen folgen dem.
 export const fest = (pfad) => BASIS + "/" + pfad.replace(/index\.html$/, "").replace(/\.html$/, "");
@@ -374,7 +374,7 @@ function recht(t, welche) {
   return seite(t, { titel: `${titel} – Beweislage.com`, tiefe: 0, aktiv: "", gegen: (t.lang === "de" ? T.en : T.de).pfad[welche], inhalt, beschreibung: titel, pfad: t.pfad[welche] });
 }
 
-export function bauen() {
+export function bauen(ziel = standardziel) {
   if (existsSync(ziel)) rmSync(ziel, { recursive: true });
   adressen.length = 0;
   const schreib = (pfad, text) => { const f = join(ziel, pfad); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text); };

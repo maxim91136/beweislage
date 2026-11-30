@@ -4,6 +4,15 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 30.11.2026, 14:45 Uhr · Pflege · Zwei Programme zerlegt, Tests fürs Labor
+
+- **Anlass:** Das Code-Audit meldete zwei zu verschachtelte Funktionen und zu wenig Tests. Kein Experiment, keine neue Rechnung.
+- **Geändert:** `kodierung` in `labor/s1/s1.py` und `tate` in `labor/b4/eigen.py` sind in kleinere Funktionen aufgeteilt. Die Rechenschritte sind dieselben.
+- **Vorher-Nachher:** 123 Formeln (3 bis 6 Bits, bis 12 Gatter, dazu Einzelfunktionen mit vier Eingängen) stimmen Klausel für Klausel überein, zusammen 4.607.320 Klauseln. `tate` liefert für alle 7.759 Kurven aus B4 bei 22.140 Aufrufen dasselbe; alle Typen kommen vor. Nachrechnen: `python3 labor/pflege/vergleich.py .`
+- **Neu:** `tests/test_labor.py` prüft Bausteine mit bekannter Antwort (Halb- und Volladdierer, die Regeln E und X bei drei Bits, bekannte Kurven, eine Stichprobe von 194 Kurven gegen die gespeicherten Vergleichswerte). Die Experimente selbst laufen in den Tests nicht.
+- **Schwächen:** Die Experimente wurden nicht neu gerechnet; gezeigt ist die Gleichheit der Bausteine, nicht ein zweiter Durchlauf. Der laufende Lauf S3 benutzt `s1.kodierung`; die Formel für sechs Bits und 12 Gatter ist im Vergleich enthalten.
+- **Unterlagen:** `labor/pflege/`, `tests/test_labor.py`
+
 ## 30.11.2026, 12:30 Uhr · S2 · Fünf Bits, in Teilfragen zerlegt (P gegen NP)
 
 - **Zeit:** festgelegt um 11:34 Uhr (Commit `9c76a49`), Ergebnis eingetragen um 12:30 Uhr.

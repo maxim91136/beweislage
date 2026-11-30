@@ -1,0 +1,118 @@
+"""Tests für die Bausteine im Labor. Aufruf: python3 -m unittest discover -s tests
+
+Geprüft werden nur Bausteine mit bekannter Antwort, in Sekunden; die Experimente selbst laufen hier nicht.
+Fehlt eine Bibliothek (python-sat, sympy), wird der betreffende Test übersprungen und als übersprungen gemeldet.
+"""
+import importlib.util, json, os, sys, unittest
+
+LABOR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "labor")
+for ordner in ("s1", "s3", "b4", "b2"):
+    sys.path.insert(0, os.path.join(LABOR, ordner))
+
+
+def lade(name, *pfad):
+    sp = importlib.util.spec_from_file_location(name, os.path.join(LABOR, *pfad))
+    modul = importlib.util.module_from_spec(sp); sp.loader.exec_module(modul)
+    return modul
+
+
+HAT_SAT = importlib.util.find_spec("pysat") is not None
+HAT_SYMPY = importlib.util.find_spec("sympy") is not None
+XOR, AND, OR = [0, 1, 1, 0], [0, 0, 0, 1], [0, 1, 1, 1]
+VOLLADDIERER = [(0, 1, XOR), (2, 3, XOR), (0, 1, AND), (2, 3, AND), (5, 6, OR)]   # 5 Gatter, Ausgänge 4 und 7
+
+
+class Pruefprogramme(unittest.TestCase):
+    def test_s1_pruef_erkennt_richtig_und_falsch(self):
+        pruef = lade("pruef_s1", "s1", "pruef.py")
+        self.assertTrue(pruef.summe_stimmt(3, VOLLADDIERER, [4, 7]))
+        self.assertFalse(pruef.summe_stimmt(3, VOLLADDIERER, [7, 4]))
+        self.assertFalse(pruef.summe_stimmt(3, VOLLADDIERER[:-1] + [(5, 6, AND)], [4, 7]))
+        self.assertFalse(pruef.summe_stimmt(3, [(1, 0, XOR)], [3, 3]))               # ungültige Verdrahtung
+
+    def test_p1_pruef_wertetabelle(self):
+        pruef = lade("pruef_p1", "p1", "pruef.py")
+        parity = [(0, 1, XOR), (2, 3, XOR), (4, 5, XOR)]
+        self.assertEqual(pruef.wertetabelle(parity), 0x6996)
+        self.assertTrue(pruef.stimmt(parity, 0x6996))
+        self.assertFalse(pruef.stimmt(parity, 0x6997))
+        self.assertFalse(pruef.stimmt([], 0))
+        with self.assertRaises(ValueError):
+            pruef.wertetabelle([(1, 0, XOR)])
+
+
+@unittest.skipUnless(HAT_SAT, "python-sat fehlt")
+class Formeln(unittest.TestCase):
+    def loesbar(self, klauseln):
+        from pysat.solvers import Solver
+        with Solver(name="cadical153", bootstrap_with=klauseln) as loeser:
+            return loeser.solve()
+
+    def test_summenbits(self):
+        import s1
+        self.assertEqual(s1.summenbits(2), [0b0110, 0b1000])
+        self.assertEqual(len(s1.summenbits(6)), 3)
+
+    def test_s1_bekannte_groessen(self):
+        import s1
+        for n, k in ((2, 2), (3, 5)):                       # Halbaddierer 2 Gatter, Volladdierer 5 Gatter
+            for sym in (True, False):
+                self.assertTrue(self.loesbar(s1.kodierung(n, k, s1.summenbits(n), sym)[0]), (n, k))
+                self.assertFalse(self.loesbar(s1.kodierung(n, k - 1, s1.summenbits(n), sym)[0]), (n, k - 1))
+
+    def test_s1_lehnt_nicht_normale_ziele_ab(self):
+        import s1
+        with self.assertRaises(ValueError):
+            s1.kodierung(2, 2, [0b0111])
+
+    def test_s3_regeln_aendern_die_antwort_nicht(self):
+        import s1, formel
+        for e in (True, False):
+            for x in (True, False):
+                self.assertTrue(self.loesbar(formel.kodierung(3, 5, s1.summenbits(3), e, x)[0]))
+                self.assertFalse(self.loesbar(formel.kodierung(3, 4, s1.summenbits(3), e, x)[0]))
+        self.assertTrue(self.loesbar(formel.kodierung(4, 9, s1.summenbits(4))[0]))
+
+    def test_s3_kinder(self):
+        s3 = lade("s3", "s3", "s3.py")
+        k = s3.kinder(5, [])
+        self.assertTrue(all(i == 6 and j < l < 6 for i, j, l in k))
+        self.assertIn((6, 2, 5), k)                          # Eingang 2 als nächster neuer Eingang
+        self.assertNotIn((6, 3, 5), k)                       # Regel E: Eingang 3 vor Eingang 2
+        self.assertNotIn((6, 3, 4), k)
+        self.assertEqual(len(set(k)), len(k))
+
+
+@unittest.skipUnless(HAT_SYMPY, "sympy fehlt")
+class Kurven(unittest.TestCase):
+    def test_bekannte_kurven(self):
+        import eigen
+        self.assertEqual(eigen.fuehrer_und_tamagawa([0, -1, 1, -10, -20]), (11, 5))     # 11a1
+        self.assertEqual(eigen.torsion([0, -1, 1, -10, -20]), 5)
+        self.assertEqual(eigen.fuehrer_und_tamagawa([0, 0, 1, -1, 0])[0], 37)          # 37a1
+        self.assertEqual(eigen.tate([0, -1, 1, -10, -20], 7), ("I0", 0, 1))
+        with self.assertRaises(ValueError):
+            eigen.tate([0, 0, 0, 0, 2 ** 6], 2)                                         # nicht minimal bei 2
+
+    def test_fuehrer_gegen_gespeicherte_vergleichswerte(self):
+        import eigen
+        with open(os.path.join(LABOR, "b4", "vergleich.json")) as datei:
+            vergleich = json.load(datei)[::40]
+        typen = set()
+        for z in vergleich:
+            N, tam, T, c = eigen.faktor_c(z["kurve"])
+            self.assertEqual(N, z["fuehrer_pari"], z["kurve"])
+            self.assertLess(abs(float(c) - z["c_pari"]) / z["c_pari"], 1e-9, z["kurve"])
+            typen.update(eigen.tate(z["kurve"], p)[0] for p in eigen.factorint(abs(eigen.invarianten(z["kurve"])[6])))
+        self.assertGreaterEqual(len(vergleich), 190)
+        self.assertTrue({"II", "III", "IV", "I0*", "IV*"} <= typen, typen)
+
+    def test_l_wert_ohne_pari(self):
+        import b2
+        self.assertEqual(b2.primzahlen(20), [2, 3, 5, 7, 11, 13, 17, 19])
+        self.assertEqual(b2.a_p([0, -1, 1, -10, -20], 2), -2)                           # 11a1: a_2 = -2
+        self.assertAlmostEqual(b2.l_wert([0, -1, 1, -10, -20], 11), 0.2538418608559107, places=9)
+
+
+if __name__ == "__main__":
+    unittest.main()

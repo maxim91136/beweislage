@@ -228,3 +228,22 @@ test("Labor S2: 210 Teilfragen bei beiden Lösern nein, Restfrage nein, Schaltkr
     assert.equal(e.elf.ausgaenge.reduce((s, a, b) => s + (w[a] << b), 0), w.slice(0, 5).reduce((a, b) => a + b, 0));
   }
 });
+
+test("Bau ist wiederholbar: ein zweiter Bau in einen leeren Ordner ergibt genau die Dateien in site/", async () => {
+  const { bauen } = await import("../bau/bau.mjs");
+  const { mkdtempSync, rmSync } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const probe = mkdtempSync(join(tmpdir(), "beweislage-"));
+  try {
+    bauen(probe);
+    const liste = (wurzel) => {
+      const aus = [];
+      const geh = (d) => { for (const n of readdirSync(d).sort()) { const f = join(d, n); if (statSync(f).isDirectory()) geh(f); else aus.push(f.slice(wurzel.length + 1)); } };
+      geh(wurzel);
+      return aus;
+    };
+    const a = liste(site), b = liste(probe);
+    assert.deepEqual(b, a, "Dateiliste weicht ab");
+    for (const f of a) assert.ok(readFileSync(join(site, f)).equals(readFileSync(join(probe, f))), `${f} weicht ab`);
+  } finally { rmSync(probe, { recursive: true }); }
+});

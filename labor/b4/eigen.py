@@ -100,14 +100,12 @@ def _ord(n, p):
     return e
 
 
-def tate(kurve, p):
-    """Gibt (Typ, Exponent des Führers, Tamagawa-Zahl) bei der Primzahl p zurück. Kurve muss bei p minimal sein."""
-    k = list(kurve)
-    b2, b4, b6, b8, c4, c6, disk = invarianten(k)
-    n = _ord(disk, p)
-    if n == 0:
-        return "I0", 0, 1
-    inv = lambda x: pow(x % p, -1, p)
+def _inv(x, p):
+    return pow(x % p, -1, p)
+
+
+def _erster_wechsel(k, p, b2, b4, b6, c4, c6):
+    """Verschiebung (r, t), die den singulären Punkt modulo p in den Ursprung legt."""
     if p == 2:
         if b2 % 2 == 0:
             r = k[3] % 2; t = (r * (1 + k[1] + k[3]) + k[4]) % 2
@@ -117,8 +115,91 @@ def tate(kurve, p):
         r = (-b6) % 3 if b2 % 3 == 0 else (-b2 * b4) % 3
         t = (k[0] * r + k[2]) % 3
     else:
-        r = (-inv(12) * b2) % p if c4 % p == 0 else (-inv(12 * c4) * (c6 + b2 * c4)) % p
-        t = (-inv(2) * (k[0] * r + k[2])) % p
+        r = (-_inv(12, p) * b2) % p if c4 % p == 0 else (-_inv(12 * c4, p) * (c6 + b2 * c4)) % p
+        t = (-_inv(2, p) * (k[0] * r + k[2])) % p
+    return r, t
+
+
+def _typ_im_stern(k, p, n, b, c, d, x):
+    """Doppelte Nullstelle des Hilfspolynoms: Typ Im*."""
+    if p == 2:
+        r = c
+    elif p == 3:
+        r = b * c
+    else:
+        r = (b * c - 9 * d) * _inv(2 * x, p)
+    k = _wechsel(k, p * (r % p), 0, 0)
+    m, mx, my, cp = 1, p * p, p * p, 0
+    while cp == 0:
+        a1, a2, a3, a4, a6 = k
+        xa2 = a2 // p; xa3 = a3 // my; xa4 = a4 // (p * mx); xa6 = a6 // (mx * my)
+        if (xa3 * xa3 + 4 * xa6) % p != 0:
+            cp = 4 if _hat_wurzel([1, xa3, -xa6], p) else 2
+        else:
+            t = my * xa6 if p == 2 else my * ((-xa3 * _inv(2, p)) % p)
+            k = _wechsel(k, 0, 0, t)
+            my *= p; m += 1
+            a1, a2, a3, a4, a6 = k
+            xa2 = a2 // p; xa3 = a3 // my; xa4 = a4 // (p * mx); xa6 = a6 // (mx * my)
+            if (xa4 * xa4 - 4 * xa2 * xa6) % p != 0:
+                cp = 4 if _hat_wurzel([xa2, xa4, xa6], p) else 2
+            else:
+                r = mx * ((xa6 * xa2) % 2) if p == 2 else mx * ((-xa4 * _inv(2 * xa2, p)) % p)
+                k = _wechsel(k, r, 0, 0)
+                mx *= p; m += 1
+    return f"I{m}*", n - m - 4, cp
+
+
+def _dreifache_nullstelle(k, p, n, b, d):
+    """Dreifache Nullstelle des Hilfspolynoms: Typen IV*, III*, II*."""
+    if p == 2:
+        rp = b
+    elif p == 3:
+        rp = -d
+    else:
+        rp = -b * _inv(3, p)
+    k = _wechsel(k, p * (rp % p), 0, 0)
+    a1, a2, a3, a4, a6 = k
+    x3 = a3 // (p * p); x6 = a6 // p ** 4
+    if (x3 * x3 + 4 * x6) % p != 0:
+        return "IV*", n - 6, (3 if _hat_wurzel([1, x3, -x6], p) else 1)
+    t = x6 if p == 2 else x3 * _inv(2, p)
+    k = _wechsel(k, 0, 0, -p * p * (t % p))
+    a1, a2, a3, a4, a6 = k
+    if a4 % p ** 4 != 0:
+        return "III*", n - 7, 2
+    if a6 % p ** 6 != 0:
+        return "II*", n - 8, 1
+    raise ValueError("Kurve ist bei p nicht minimal")
+
+
+def _ab_stern(k, p, n):
+    """Ab Schritt 6 des Verfahrens: Typen I0*, Im*, IV*, III*, II*."""
+    a1, a2, a3, a4, a6 = k
+    if p == 2:
+        s = a2 % 2; t = 2 * ((a6 // 4) % 2)
+    else:
+        s = -a1 * _inv(2, p); t = -a3 * _inv(2, p)   # bewusst nicht modulo p gekürzt: so wird a3 durch p^2 teilbar
+    k = _wechsel(k, 0, s, t)
+    a1, a2, a3, a4, a6 = k
+    b = a2 // p; c = a4 // (p * p); d = a6 // p ** 3
+    w = 27 * d * d - b * b * c * c + 4 * b ** 3 * d - 18 * b * c * d + 4 * c ** 3
+    x = 3 * c - b * b
+    if w % p != 0:
+        return "I0*", n - 4, 1 + _zahl_wurzeln([1, b, c, d], p)
+    if x % p != 0:
+        return _typ_im_stern(k, p, n, b, c, d, x)
+    return _dreifache_nullstelle(k, p, n, b, d)
+
+
+def tate(kurve, p):
+    """Gibt (Typ, Exponent des Führers, Tamagawa-Zahl) bei der Primzahl p zurück. Kurve muss bei p minimal sein."""
+    k = list(kurve)
+    b2, b4, b6, b8, c4, c6, disk = invarianten(k)
+    n = _ord(disk, p)
+    if n == 0:
+        return "I0", 0, 1
+    r, t = _erster_wechsel(k, p, b2, b4, b6, c4, c6)
     k = _wechsel(k, r, 0, t)
     a1, a2, a3, a4, a6 = k
     b2, b4, b6, b8, c4, c6, disk = invarianten(k)
@@ -131,64 +212,7 @@ def tate(kurve, p):
         return "III", n - 1, 2
     if b6 % p ** 3 != 0:
         return "IV", n - 2, (3 if _hat_wurzel([1, a3 // p, -(a6 // (p * p))], p) else 1)
-    if p == 2:
-        s = a2 % 2; t = 2 * ((a6 // 4) % 2)
-    else:
-        s = -a1 * inv(2); t = -a3 * inv(2)           # bewusst nicht modulo p gekürzt: so wird a3 durch p^2 teilbar
-    k = _wechsel(k, 0, s, t)
-    a1, a2, a3, a4, a6 = k
-    b = a2 // p; c = a4 // (p * p); d = a6 // p ** 3
-    w = 27 * d * d - b * b * c * c + 4 * b ** 3 * d - 18 * b * c * d + 4 * c ** 3
-    x = 3 * c - b * b
-    if w % p != 0:
-        return "I0*", n - 4, 1 + _zahl_wurzeln([1, b, c, d], p)
-    if x % p != 0:                                    # doppelte Nullstelle: Typ Im*
-        if p == 2:
-            r = c
-        elif p == 3:
-            r = b * c
-        else:
-            r = (b * c - 9 * d) * inv(2 * x)
-        k = _wechsel(k, p * (r % p), 0, 0)
-        m, mx, my, cp = 1, p * p, p * p, 0
-        while cp == 0:
-            a1, a2, a3, a4, a6 = k
-            xa2 = a2 // p; xa3 = a3 // my; xa4 = a4 // (p * mx); xa6 = a6 // (mx * my)
-            if (xa3 * xa3 + 4 * xa6) % p != 0:
-                cp = 4 if _hat_wurzel([1, xa3, -xa6], p) else 2
-            else:
-                t = my * xa6 if p == 2 else my * ((-xa3 * inv(2)) % p)
-                k = _wechsel(k, 0, 0, t)
-                my *= p; m += 1
-                a1, a2, a3, a4, a6 = k
-                xa2 = a2 // p; xa3 = a3 // my; xa4 = a4 // (p * mx); xa6 = a6 // (mx * my)
-                if (xa4 * xa4 - 4 * xa2 * xa6) % p != 0:
-                    cp = 4 if _hat_wurzel([xa2, xa4, xa6], p) else 2
-                else:
-                    r = mx * ((xa6 * xa2) % 2) if p == 2 else mx * ((-xa4 * inv(2 * xa2)) % p)
-                    k = _wechsel(k, r, 0, 0)
-                    mx *= p; m += 1
-        return f"I{m}*", n - m - 4, cp
-    # dreifache Nullstelle
-    if p == 2:
-        rp = b
-    elif p == 3:
-        rp = -d
-    else:
-        rp = -b * inv(3)
-    k = _wechsel(k, p * (rp % p), 0, 0)
-    a1, a2, a3, a4, a6 = k
-    x3 = a3 // (p * p); x6 = a6 // p ** 4
-    if (x3 * x3 + 4 * x6) % p != 0:
-        return "IV*", n - 6, (3 if _hat_wurzel([1, x3, -x6], p) else 1)
-    t = x6 if p == 2 else x3 * inv(2)
-    k = _wechsel(k, 0, 0, -p * p * (t % p))
-    a1, a2, a3, a4, a6 = k
-    if a4 % p ** 4 != 0:
-        return "III*", n - 7, 2
-    if a6 % p ** 6 != 0:
-        return "II*", n - 8, 1
-    raise ValueError("Kurve ist bei p nicht minimal")
+    return _ab_stern(k, p, n)
 
 
 def fuehrer_und_tamagawa(kurve):

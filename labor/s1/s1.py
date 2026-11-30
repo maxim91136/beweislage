@@ -11,11 +11,92 @@ ZEITGRENZE = 9 * 60
 LOESER = ["cadical153", "glucose4"]
 
 
+def _lit(n, x, i, t, wert):
+    """Wert von Knoten i in Zeile t als Literal; True/False, wenn er feststeht (Eingang oder Zeile 0)."""
+    if i < n:
+        return ((t >> i) & 1) == wert
+    if t == 0:
+        return wert == 0
+    return x[i, t] if wert else -x[i, t]
+
+
+def _rechnen(n, R, x, o, s, i, j, l):
+    """Gatter i verknüpft j und l: Wert in jeder Zeile folgt aus den Eingangswerten und der Verknüpfung o."""
+    kl = []
+    for t in range(1, R):
+        for wa in (0, 1):
+            for wb in (0, 1):
+                la, lb = _lit(n, x, j, t, wa), _lit(n, x, l, t, wb)
+                if la is False or lb is False:
+                    continue
+                vor = [-s[i, j, l]] + [-v for v in (la, lb) if v is not True]
+                ab = 2 * wa + wb
+                if ab == 0:
+                    kl.append(vor + [-x[i, t]])
+                else:
+                    kl.append(vor + [-o[i, ab], x[i, t]])
+                    kl.append(vor + [o[i, ab], -x[i, t]])
+    return kl
+
+
+def _gatter(n, k, R, anzahl_ziele, x, o, s, a, i):
+    """Alles zu Gatter i: genau ein Eingangspaar, echte Verknüpfung, Rechenregeln, wird verwendet."""
+    wahl = [s[i, j, l] for j in range(i) for l in range(j + 1, i)]
+    kl = [wahl]
+    kl.extend([-p, -q] for p, q in itertools.combinations(wahl, 2))
+    kl.append([o[i, 1], o[i, 2], o[i, 3]])                              # nicht konstant 0
+    kl.append([o[i, 1], -o[i, 2], -o[i, 3]])                            # nicht nur der erste Eingang
+    kl.append([-o[i, 1], o[i, 2], -o[i, 3]])                            # nicht nur der zweite Eingang
+    for j in range(i):
+        for l in range(j + 1, i):
+            kl.extend(_rechnen(n, R, x, o, s, i, j, l))
+    # jedes Gatter wird später verwendet oder ist ein Ausgang
+    kl.append([s[m, j, l] for m in range(i + 1, n + k) for j in range(m) for l in range(j + 1, m) if i in (j, l)] + [a[m, i] for m in range(anzahl_ziele)])
+    return kl
+
+
+def _gleiches_paar(o, s, i, j, l):
+    """Gleiches Eingangspaar bei i und i+1: Verknüpfung von i (als Zahl aus drei Bits) muss kleiner sein."""
+    kl = []
+    beide = [-s[i, j, l], -s[i + 1, j, l]]
+    for b1 in range(8):
+        for b2 in range(8):
+            if b2 <= b1:
+                kl.append(beide + [(-o[i, q] if (b1 >> (3 - q)) & 1 else o[i, q]) for q in (1, 2, 3)] + [(-o[i + 1, q] if (b2 >> (3 - q)) & 1 else o[i + 1, q]) for q in (1, 2, 3)])
+    return kl
+
+
+def _reihenfolge(o, s, i):
+    """Verwendet Gatter i+1 das Gatter i nicht, dann muss sein Eingangspaar (größerer Knoten zuerst
+    verglichen) später kommen, bei gleichem Paar die Verknüpfung. Jede Kette lässt sich so umordnen."""
+    kl = []
+    for j in range(i):
+        for l in range(j + 1, i):
+            for j2 in range(i):
+                for l2 in range(j2 + 1, i):                 # i+1 verwendet i nicht: beide Eingänge < i
+                    if (l2, j2) < (l, j):
+                        kl.append([-s[i, j, l], -s[i + 1, j2, l2]])
+                    elif (l2, j2) == (l, j):
+                        kl.extend(_gleiches_paar(o, s, i, j, l))
+    return kl
+
+
+def _ziel(R, G, x, a, m, z):
+    """Ausgang m liegt an genau einem Gatter, und dieses Gatter hat die Wertetabelle z."""
+    kl = [[a[m, i] for i in G]]
+    kl.extend([-a[m, p], -a[m, q]] for p, q in itertools.combinations(G, 2))
+    for i in G:
+        for t in range(1, R):
+            kl.append([-a[m, i], x[i, t] if (z >> t) & 1 else -x[i, t]])
+    return kl
+
+
 def kodierung(n, k, ziele, symmetrisch=True):
     """Erfüllbar genau dann, wenn eine normale Kette mit k Gattern über n Eingängen alle Zielfunktionen als Gatter enthält.
     ziele: Wertetabellen als Zahlen mit 2^n Bit, alle normal (Wert 0 bei lauter Nullen)."""
     R = 1 << n
-    assert all(z & 1 == 0 for z in ziele)
+    if any(z & 1 for z in ziele):
+        raise ValueError("Zielfunktionen müssen normal sein")
     zaehler = itertools.count(1)
     G = range(n, n + k)
     x = {(i, t): next(zaehler) for i in G for t in range(1, R)}          # Zeile 0 ist bei normalen Ketten immer 0
@@ -23,64 +104,16 @@ def kodierung(n, k, ziele, symmetrisch=True):
     s = {(i, j, l): next(zaehler) for i in G for j in range(i) for l in range(j + 1, i)}
     a = {(m, i): next(zaehler) for m in range(len(ziele)) for i in G}     # Ausgang m liegt an Gatter i
     kl = []
-
-    def lit(i, t, wert):
-        if i < n:
-            return ((t >> i) & 1) == wert
-        if t == 0:
-            return wert == 0
-        return x[i, t] if wert else -x[i, t]
-
     for i in G:
-        wahl = [s[i, j, l] for j in range(i) for l in range(j + 1, i)]
-        kl.append(wahl)
-        kl.extend([-p, -q] for p, q in itertools.combinations(wahl, 2))
-        kl.append([o[i, 1], o[i, 2], o[i, 3]])                              # nicht konstant 0
-        kl.append([o[i, 1], -o[i, 2], -o[i, 3]])                            # nicht nur der erste Eingang
-        kl.append([-o[i, 1], o[i, 2], -o[i, 3]])                            # nicht nur der zweite Eingang
-        for j in range(i):
-            for l in range(j + 1, i):
-                for t in range(1, R):
-                    for wa in (0, 1):
-                        for wb in (0, 1):
-                            la, lb = lit(j, t, wa), lit(l, t, wb)
-                            if la is False or lb is False:
-                                continue
-                            vor = [-s[i, j, l]] + [-v for v in (la, lb) if v is not True]
-                            ab = 2 * wa + wb
-                            if ab == 0:
-                                kl.append(vor + [-x[i, t]])
-                            else:
-                                kl.append(vor + [-o[i, ab], x[i, t]])
-                                kl.append(vor + [o[i, ab], -x[i, t]])
-        # jedes Gatter wird später verwendet oder ist ein Ausgang
-        kl.append([s[m, j, l] for m in range(i + 1, n + k) for j in range(m) for l in range(j + 1, m) if i in (j, l)] + [a[m, i] for m in range(len(ziele))])
+        kl.extend(_gatter(n, k, R, len(ziele), x, o, s, a, i))
     if symmetrisch:
         # Die Zielfunktionen ändern sich nicht, wenn man Eingänge vertauscht. Das erste Gatter kann nur
         # zwei Eingänge verknüpfen; ohne Verlust sind es die Eingänge 0 und 1.
         kl.append([s[n, 0, 1]])
-    # Reihenfolge: Verwendet Gatter i+1 das Gatter i nicht, dann muss sein Eingangspaar (größerer Knoten zuerst
-    # verglichen) später kommen, bei gleichem Paar die Verknüpfung. Jede Kette lässt sich so umordnen.
     for i in list(G)[:-1]:
-        for j in range(i):
-            for l in range(j + 1, i):
-                for j2 in range(i):
-                    for l2 in range(j2 + 1, i):                 # i+1 verwendet i nicht: beide Eingänge < i
-                        if (l2, j2) < (l, j):
-                            kl.append([-s[i, j, l], -s[i + 1, j2, l2]])
-                        elif (l2, j2) == (l, j):
-                            beide = [-s[i, j, l], -s[i + 1, j, l]]
-                            # Verknüpfung von i (als Zahl aus drei Bits) muss kleiner sein als die von i+1
-                            for b1 in range(8):
-                                for b2 in range(8):
-                                    if b2 <= b1:
-                                        kl.append(beide + [(-o[i, q] if (b1 >> (3 - q)) & 1 else o[i, q]) for q in (1, 2, 3)] + [(-o[i + 1, q] if (b2 >> (3 - q)) & 1 else o[i + 1, q]) for q in (1, 2, 3)])
+        kl.extend(_reihenfolge(o, s, i))
     for m, z in enumerate(ziele):
-        kl.append([a[m, i] for i in G])
-        kl.extend([-a[m, p], -a[m, q]] for p, q in itertools.combinations(G, 2))
-        for i in G:
-            for t in range(1, R):
-                kl.append([-a[m, i], x[i, t] if (z >> t) & 1 else -x[i, t]])
+        kl.extend(_ziel(R, G, x, a, m, z))
     return kl, o, s, a
 
 
