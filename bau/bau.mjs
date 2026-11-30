@@ -101,6 +101,8 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad }) {
     const hier = fest(p.pre + pfad), dort = fest(o.pfad.pre + gegen);
     const de = t.lang === "de" ? hier : dort, en = t.lang === "en" ? hier : dort;
     kopf = `<link rel="canonical" href="${hier}">\n<link rel="alternate" hreflang="de" href="${de}">\n<link rel="alternate" hreflang="en" href="${en}">\n<link rel="alternate" hreflang="x-default" href="${de}">\n`;
+    // Vorschau beim Teilen (WhatsApp, LinkedIn, Telegram): Bild mit Adresse und den drei Figuren
+    kopf += `<meta property="og:type" content="website"><meta property="og:site_name" content="Beweislage.com"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschreibung || "")}"><meta property="og:url" content="${hier}">\n<meta property="og:image" content="${BASIS}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Beweislage.com: Was ist bewiesen, was nur behauptet? Inspektor Quod, Madame Folio und Epsilon."><meta name="twitter:card" content="summary_large_image">\n`;
     adressen.push({ hier, de, en });
   }
   return `<!doctype html>

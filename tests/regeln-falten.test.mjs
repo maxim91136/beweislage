@@ -56,3 +56,13 @@ test("Seitenzeichen: auf jeder Seite verlinkt, Dateien vorhanden", () => {
   for (const f of ["favicon.svg", "favicon.ico", "apple-touch-icon.png"]) assert.ok(readFileSync(new URL("../site/" + f, import.meta.url)).length > 100, f);
   for (const f of ["index.html", "akte/riemann.html", "en/office.html", "404.html"]) assert.ok(readFileSync(new URL("../site/" + f, import.meta.url), "utf8").match(/rel="icon" href="(\.\.\/)*\/?favicon\.svg"/), f);
 });
+
+test("Vorschau beim Teilen: Bild 1200x630 vorhanden, auf Start- und Aktenseite verlinkt", () => {
+  const b = readFileSync(new URL("../site/og.png", import.meta.url));
+  assert.equal(b.readUInt32BE(16), 1200); assert.equal(b.readUInt32BE(20), 630);
+  for (const f of ["index.html", "akte/riemann.html", "en/index.html"]) {
+    const h = readFileSync(new URL("../site/" + f, import.meta.url), "utf8");
+    assert.ok(h.includes('property="og:image" content="https://beweislage.com/og.png"'), f);
+    assert.ok(h.includes('name="twitter:card" content="summary_large_image"'), f);
+  }
+});
