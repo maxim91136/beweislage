@@ -296,7 +296,7 @@ Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn e
 
 **Verfahren.** `labor/s3/s3.py` mit der Formel aus `labor/s3/formel.py`: die Formel aus S1, dazu Regel E (Eingänge werden der Reihe nach zum ersten Mal verwendet) und Regel X (speist ein Eingang genau ein Gatter, ist es ein Entweder-oder). Die Begründungen stehen in `formel.py`; die Messungen an bekannten Fällen stehen in `labor/s3/VORARBEIT.md`.
 
-Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgelegt). Bekommt eine Teilfrage in 10 Minuten keine Antwort, wird sie nach dem nächsten Gatter weiter zerlegt. Zu jeder Zerlegung gehört eine Restfrage, die alle aufgezählten Fälle zugleich verbietet und „geht nicht“ ergeben muss; so ist belegt, dass nichts übersehen wurde. Der ganze Vorgang läuft zweimal, mit CaDiCaL 1.5.3 und mit Glucose 4, jeweils mit eigener Zerlegung. Gerechnet wird auf Steves Rechner.
+Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgelegt). Bekommt eine Teilfrage in 10 Minuten keine Antwort, wird sie nach dem nächsten Gatter weiter zerlegt. Zu jeder Zerlegung gehört eine Restfrage, die alle aufgezählten Fälle zugleich verbietet und „geht nicht“ ergeben muss; so ist belegt, dass nichts übersehen wurde. Der ganze Vorgang läuft zweimal, mit CaDiCaL 1.5.3 und mit Glucose 4, jeweils mit eigener Zerlegung. Gerechnet wird auf einem privaten Rechner.
 
 **Mögliche Ausgänge.**
 - *Geht nicht, bei beiden Lösern.* Dann braucht SUM_6 mindestens 13 Gatter. Nach unserem Stand wäre das eine neue untere Schranke.
@@ -317,10 +317,10 @@ Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgel
 | 2.0 | 30.11.2026 | Experiment S3 festgelegt | Erstes Experiment mit unbekannter Antwort; zwei neue Regeln in der Formel, strengere Bedingungen für einen Fund |
 | 1.9 | 30.11.2026 | Experiment S2 festgelegt | S1 ließ fünf Bits offen; Zerlegung in Teilfragen |
 | 1.8 | 30.11.2026 | Experiment S1 festgelegt | Erster Schritt in Richtung offener Fragen: die Zählfunktion |
-| 1.7 | 30.11.2026 | Abschnitt 1 neu: Akten und Labor als zwei Aufgaben, Ziel des Labors, eigene Ergebnisse durch dieselben vier Fragen; Kopfzeile für Leser | Steve stellt klar: Das Projekt soll nicht nur berichten, sondern selbst an den Problemen arbeiten |
+| 1.7 | 30.11.2026 | Abschnitt 1 neu: Akten und Labor als zwei Aufgaben, Ziel des Labors, eigene Ergebnisse durch dieselben vier Fragen; Kopfzeile für Leser | Klarstellung: Das Projekt soll nicht nur berichten, sondern selbst an den Problemen arbeiten |
 | 1.6 | 29.11.2026 | Experiment B4 festgelegt | B1 für Rang 0 ganz ohne PARI nachrechnen; Entwicklung offengelegt |
 | 1.5 | 29.11.2026 | Experiment P4 festgelegt | P3 nicht ausführbar; untere Schranken auf anderem Weg sichern |
 | 1.4 | 29.11.2026 | Experimente P3 und B2 festgelegt | Schwächen von P1 und B1 schließen: Beweisprotokolle, zweites Programm |
 | 1.3 | 29.11.2026 | Experiment B1 festgelegt | Erstes Experiment für Spur 3; Kurven selbst erzeugt, Werkzeugproben offengelegt |
 | 1.2 | 29.11.2026 | Experiment P1 festgelegt; Festlegung wird vor der Rechnung committet | Erstes Experiment für Spur 2; Vergleichswert belegt |
-| 1.1 | 29.11.2026 | „Unabhängig“ definiert; fremde Daten nur mit belegten Bedingungen; Regeln in Kraft | Fall Yang–Mills (Gremium von den Autoren berufen); LMFDB-Bedingungen nicht abrufbar; Steve überträgt die Entscheidungen |
+| 1.1 | 29.11.2026 | „Unabhängig“ definiert; fremde Daten nur mit belegten Bedingungen; Regeln in Kraft | Fall Yang–Mills (Gremium von den Autoren berufen); LMFDB-Bedingungen nicht abrufbar; Entscheidungen übertragen |

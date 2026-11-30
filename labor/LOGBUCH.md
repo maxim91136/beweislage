@@ -6,7 +6,7 @@ Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos
 
 ## 30.11.2026, 23:00 Uhr · S3 · Sechs Bits mit 12 Gattern (P gegen NP)
 
-- **Zeit:** festgelegt um 13:45 Uhr (Commit `cd04d7f`). Gerechnet auf Steves Rechner: CaDiCaL fertig um 17:09 Uhr, Glucose um 22:25 Uhr. Ergebnis eingetragen um 23:00 Uhr.
+- **Zeit:** festgelegt um 13:45 Uhr (Commit `cd04d7f`). Gerechnet auf einem privaten Rechner: CaDiCaL fertig um 17:09 Uhr, Glucose um 22:25 Uhr. Ergebnis eingetragen um 23:00 Uhr.
 - **Frage:** Kann ein Schaltkreis mit 12 Gattern sechs Bits zählen? Die Antwort steht nach unserer Suche nirgends.
 - **Festgelegt:** Regeln 2.0, vor der Rechnung committet. Neue Formel mit den selbst hergeleiteten Regeln E und X, Zerlegung nach Bedarf, zwei Löser.
 - **Ergebnis:** Beide Löser sagen „geht nicht“. CaDiCaL: 513 Teilfragen, 26 Zerlegungen, 27 Restfragen, 3 h 23 min. Glucose: 735 Teilfragen, 42 Zerlegungen, 43 Restfragen, 5 h 17 min. Ein getrenntes Programm hat den Baum der Teilfragen aus den Rohdaten nachgebaut: lückenlos.
@@ -60,7 +60,7 @@ Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos
 - **Frage:** Lassen sich die 879 Antworten „kein Schaltkreis mit k Gattern“ aus P1 durch Beweisprotokolle belegen, die ein unabhängiges Prüfprogramm annimmt?
 - **Festgelegt:** Regeln 1.4, vor der Rechnung committet.
 - **Ergebnis:** Kein Fund. Alle 879 Beweisprotokolle angenommen, zusammen rund 10 Millionen Zeilen, Laufzeit 107 Sekunden.
-- **Wo gerechnet:** Auf Steves Mac, Ausgabe um 22:16 Uhr. In der Arbeitsumgebung von DL 17 ließ sich das Prüfprogramm nicht ausführen.
+- **Wo gerechnet:** Auf einem privaten Mac, Ausgabe um 22:16 Uhr. In der KI-Arbeitsumgebung ließ sich das Prüfprogramm nicht ausführen.
 - **Schiefgegangen:** Drei Fehlstarts ohne Ergebnis, zwei davon wegen Fehlern im eigenen Programm. Einzelheiten im Protokoll.
 - **Schwächen:** Die Zahlen sind aus einem Bildschirmfoto abgeschrieben; die vollständige Ergebnisdatei liegt nicht im Repo.
 - **Unterlagen:** `labor/p3/`

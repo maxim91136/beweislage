@@ -2,7 +2,7 @@
 
 **Festlegung:** `REGELN.md`, Abschnitt 8, Regelversion 2.0, Commit `cd04d7f` vom 30.11.2026, 13:45 Uhr, vor der Rechnung. Die Vorarbeit und die Stichprobe davor sind dort und in `VORARBEIT.md` offengelegt.
 
-**Lauf:** 30.11.2026 auf Steves Rechner (MacBook, Apple M3), `python3 s3.py` mit den Voreinstellungen: 7 Teilfragen gleichzeitig, Grenze 600 Sekunden je Teilfrage. Ohne Unterbrechung.
+**Lauf:** 30.11.2026 auf einem privaten Rechner (MacBook, Apple M3), `python3 s3.py` mit den Voreinstellungen: 7 Teilfragen gleichzeitig, Grenze 600 Sekunden je Teilfrage. Ohne Unterbrechung.
 
 | Durchgang | Ende (MEZ) | Dauer | Rechenzeit aller Kerne |
 |---|---|---|---|

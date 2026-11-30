@@ -7,7 +7,7 @@ Stand 30.11.2026. Hier wird das Verfahren für sechs Bits vorbereitet und auf be
 - **Regel E:** Die Eingänge werden der Reihe nach zum ersten Mal verwendet.
 - **Regel X:** Speist ein Eingang genau ein Gatter, ist dieses ein Entweder-oder.
 
-Die Begründungen stehen im Kopf von `formel.py`. Sie sind von DL 17 hergeleitet und von niemandem gegengelesen.
+Die Begründungen stehen im Kopf von `formel.py`. Sie sind von der KI-Sitzung hergeleitet und von niemandem gegengelesen.
 
 ## Messungen (`probe_verfahren.py`, `probe_loeser.py`, `probe_sechs.py`)
 
