@@ -1,0 +1,29 @@
+{
+ "experiment": "S3",
+ "n": 6,
+ "k": 12,
+ "grenze": 600,
+ "durchgaenge": [
+  {
+   "loeser": "cadical153",
+   "teilfragen_nein": 513,
+   "weiter_zerlegt": 26,
+   "restfragen_nein": 27,
+   "fehler": null,
+   "sekunden_dieser_aufruf": 12196,
+   "rechenzeit_sekunden": 83756,
+   "urteil": "GEHT NICHT"
+  },
+  {
+   "loeser": "glucose4",
+   "teilfragen_nein": 735,
+   "weiter_zerlegt": 42,
+   "restfragen_nein": 43,
+   "fehler": null,
+   "sekunden_dieser_aufruf": 18994,
+   "rechenzeit_sekunden": 131496,
+   "urteil": "GEHT NICHT"
+  }
+ ],
+ "urteil": "GEHT NICHT (beide Löser)"
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "loeser": "cadical153",
+  "eintraege": 566,
+  "teilfragen_im_baum": 539,
+  "blaetter_nein": 513,
+  "blaetter_nach_tiefe": {
+   "1": 2,
+   "2": 44,
+   "3": 448,
+   "4": 19
+  },
+  "restfragen": 27,
+  "luecken": [],
+  "anzahl_luecken": 0,
+  "laengste_nein_sekunden": 692.4,
+  "summe_nein_sekunden": 66888,
+  "ueberzaehlig": 0
+ },
+ {
+  "loeser": "glucose4",
+  "eintraege": 820,
+  "teilfragen_im_baum": 777,
+  "blaetter_nein": 735,
+  "blaetter_nach_tiefe": {
+   "1": 2,
+   "2": 35,
+   "3": 577,
+   "4": 121
+  },
+  "restfragen": 43,
+  "luecken": [],
+  "anzahl_luecken": 0,
+  "laengste_nein_sekunden": 615.6,
+  "summe_nein_sekunden": 106140,
+  "ueberzaehlig": 0
+ }
+]

@@ -4,6 +4,16 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 30.11.2026, 23:00 Uhr · S3 · Sechs Bits mit 12 Gattern (P gegen NP)
+
+- **Zeit:** festgelegt um 13:45 Uhr (Commit `cd04d7f`). Gerechnet auf Steves Rechner: CaDiCaL fertig um 17:09 Uhr, Glucose um 22:25 Uhr. Ergebnis eingetragen um 23:00 Uhr.
+- **Frage:** Kann ein Schaltkreis mit 12 Gattern sechs Bits zählen? Die Antwort steht nach unserer Suche nirgends.
+- **Festgelegt:** Regeln 2.0, vor der Rechnung committet. Neue Formel mit den selbst hergeleiteten Regeln E und X, Zerlegung nach Bedarf, zwei Löser.
+- **Ergebnis:** Beide Löser sagen „geht nicht“. CaDiCaL: 513 Teilfragen, 26 Zerlegungen, 27 Restfragen, 3 h 23 min. Glucose: 735 Teilfragen, 42 Zerlegungen, 43 Restfragen, 5 h 17 min. Ein getrenntes Programm hat den Baum der Teilfragen aus den Rohdaten nachgebaut: lückenlos.
+- **Was das bedeutet:** Das erste Ergebnis des Labors, dessen Antwort wir nicht kannten. Hält es, braucht SUM_6 mindestens 13 Gatter. **Noch kein Fund:** Der Lauf ohne Regel X und die Beweisprotokolle fehlen. Beide Löser rechnen dieselbe Formel; ein Fehler in den Regeln E oder X würden sie nicht bemerken.
+- **Schwächen:** Regeln E und X von niemandem gegengelesen. Keine Beweisprotokolle. Zwei Teilfragen brauchten laut Messung länger als die Grenze (Prozessstart unter Last, nicht untersucht).
+- **Unterlagen:** `labor/s3/`
+
 ## 30.11.2026, 14:45 Uhr · Pflege · Zwei Programme zerlegt, Tests fürs Labor
 
 - **Anlass:** Das Code-Audit meldete zwei zu verschachtelte Funktionen und zu wenig Tests. Kein Experiment, keine neue Rechnung.

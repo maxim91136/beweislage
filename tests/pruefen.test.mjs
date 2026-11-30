@@ -247,3 +247,20 @@ test("Bau ist wiederholbar: ein zweiter Bau in einen leeren Ordner ergibt genau 
     for (const f of a) assert.ok(readFileSync(join(site, f)).equals(readFileSync(join(probe, f))), `${f} weicht ab`);
   } finally { rmSync(probe, { recursive: true }); }
 });
+
+test("Labor S3: beide Durchgänge GEHT NICHT, Stand-Dateien passen zur Zusammenfassung", () => {
+  const ordner = join(site, "..", "labor", "s3");
+  const z = JSON.parse(readFileSync(join(ordner, "zusammenfassung-n6-k12.json"), "utf8"));
+  assert.equal(z.urteil, "GEHT NICHT (beide Löser)");
+  for (const d of z.durchgaenge) {
+    assert.equal(d.urteil, "GEHT NICHT"); assert.equal(d.fehler, null);
+    const zeilen = readFileSync(join(ordner, `stand-n6-k12-${d.loeser}.jsonl`), "utf8").trim().split("\n").map((x) => JSON.parse(x));
+    const teil = zeilen.filter((e) => e.art === "teil"), rest = zeilen.filter((e) => e.art === "rest");
+    assert.equal(teil.filter((e) => e.antwort === "nein").length, d.teilfragen_nein);
+    assert.equal(teil.filter((e) => e.antwort === "offen").length, d.weiter_zerlegt);
+    assert.equal(rest.length, d.restfragen_nein); assert.ok(rest.every((e) => e.antwort === "nein"));
+    assert.ok(zeilen.every((e) => e.antwort !== "ja"));
+  }
+  const a = JSON.parse(readFileSync(join(ordner, "auswertung.json"), "utf8"));
+  assert.ok(a.every((x) => x.anzahl_luecken === 0 && x.ueberzaehlig === 0));
+});
