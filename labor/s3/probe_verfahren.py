@@ -1,6 +1,6 @@
 """Verfahrensprobe auf bekanntem Gelände: Wie viel bringen die Regeln E und X? Keine Auswertung als Ergebnis.
 Aufruf: python3 probe_verfahren.py"""
-import multiprocessing, sys, time
+import multiprocessing, time
 from pysat.solvers import Solver
 import formel, s1
 

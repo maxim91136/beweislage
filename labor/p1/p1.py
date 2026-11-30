@@ -119,7 +119,7 @@ if __name__ == "__main__":
         ergebnisse = pool.map(kosten, vertreter, chunksize=1)
     dauer = time.time() - start
     tabelle = {}
-    for (f, k, kreis, neins), g in zip(ergebnisse, groesse):
+    for (_f, k, _kreis, _neins), g in zip(ergebnisse, groesse, strict=False):
         z = tabelle.setdefault(k, [0, 0]); z[0] += 1; z[1] += g
     aus = {
         "experiment": "P1", "regelversion": "1.2", "klassen": len(vertreter),
@@ -127,7 +127,7 @@ if __name__ == "__main__":
         "neins_doppelt_bestaetigt": sum(e[3] for e in ergebnisse),
         "loeser": LOESER, "pysat": pysat.__version__, "python": platform.python_version(), "numpy": np.__version__,
         "laufzeit_sekunden": round(dauer, 1),
-        "akten": [{"vertreter": f"{f:04x}", "groesse": g, "gatter": k, "schaltkreis": kreis} for (f, k, kreis, _), g in zip(ergebnisse, groesse)],
+        "akten": [{"vertreter": f"{f:04x}", "groesse": g, "gatter": k, "schaltkreis": kreis} for (f, k, kreis, _), g in zip(ergebnisse, groesse, strict=False)],
     }
     with open("ergebnis.json", "w") as d:
         json.dump(aus, d, indent=1)

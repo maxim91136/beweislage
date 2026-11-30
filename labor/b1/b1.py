@@ -80,7 +80,7 @@ if __name__ == "__main__":
         for stellen in STELLEN:
             laeufe.append(pool.map(messen, [(v, N, stellen) for v, N in kurven], chunksize=200))
     zeilen, funde, ungeprueft, werte = [], [], {}, {}
-    for a, b in zip(*laeufe):
+    for a, b in zip(*laeufe, strict=False):
         v, N, r, S1, grund = a
         S2 = b[3]
         if grund or b[4]:

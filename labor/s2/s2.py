@@ -63,7 +63,7 @@ if __name__ == "__main__":
         # Schritt 4 zuerst (kurz): ein Schaltkreis mit 11 Gattern
         aus["elf"] = {"gefunden": False, "versucht": 0}
         for i in range(0, len(W), prozesse):
-            for (antw, dauer), w in zip(pool.map(frage, [(11, {"fest": w}, LOESER[0], 60) for w in W[i:i + prozesse]]), W[i:i + prozesse]):
+            for (antw, dauer), w in zip(pool.map(frage, [(11, {"fest": w}, LOESER[0], 60) for w in W[i:i + prozesse]]), W[i:i + prozesse], strict=False):
                 aus["elf"]["versucht"] += 1
                 if antw[0] == "ja" and not aus["elf"]["gefunden"]:
                     aus["elf"].update(gefunden=True, wahl=w, schaltkreis=antw[1], ausgaenge=antw[2], nachgerechnet=pruef.summe_stimmt(N, antw[1], antw[2]), sekunden=dauer)
@@ -79,7 +79,7 @@ if __name__ == "__main__":
         aus["zehn"] = [{"wahl": w, **{name: {"antwort": zeilen[i][q][0][0], "sekunden": zeilen[i][q][1]} for i, name in enumerate(LOESER)}} for q, w in enumerate(W)]
         aus["zehn_gefunden"] = [{"wahl": w, "schaltkreis": zeilen[i][q][0][1], "ausgaenge": zeilen[i][q][0][2], "nachgerechnet": pruef.summe_stimmt(N, zeilen[i][q][0][1], zeilen[i][q][0][2])} for i in range(len(LOESER)) for q, w in enumerate(W) if zeilen[i][q][0][0] == "ja"]
         # Schritt 2: Restfrage
-        aus["rest"] = {name: r[0][0] for name, r in zip(LOESER, pool.map(frage, [(10, {"verboten": W}, name, ZEITGRENZE) for name in LOESER]))}
+        aus["rest"] = {name: r[0][0] for name, r in zip(LOESER, pool.map(frage, [(10, {"verboten": W}, name, ZEITGRENZE) for name in LOESER]), strict=False)}
     aus["laufzeit_sekunden"] = round(time.time() - t0, 1)
     json.dump(aus, open(os.path.join(hier, "ergebnis.json"), "w"), indent=1)
     print(json.dumps({k: v for k, v in aus.items() if k not in ("zehn", "elf")}, indent=1)[:1500])

@@ -1,6 +1,6 @@
 """Gegenprobe der Reihenfolge-Regel aus s1.py: Mit ihr müssen für alle 222 Klassen mit vier Eingängen dieselben
 Kosten herauskommen wie in P1 (dort ohne diese Regel gerechnet). Aufruf: python3 gegenprobe.py"""
-import json, os, sys
+import json, os
 from pysat.solvers import Solver
 import s1
 

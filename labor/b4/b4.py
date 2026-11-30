@@ -29,7 +29,7 @@ if __name__ == "__main__":
     with Pool(prozesse) as pool:
         erg = pool.map(messen, vergleich, chunksize=50)
     funde, werte, gr_c, gr_s = [], {}, 0.0, 0.0
-    for e, v in zip(erg, vergleich):
+    for e, v in zip(erg, vergleich, strict=False):
         if "fehler" in e:
             funde.append({**e, "grund": "Programmfehler"}); continue
         ab_c = abs(e["c"] - v["c_pari"]) / v["c_pari"]; ab_s = abs(e["S"] - v["n_b1"])
