@@ -1,14 +1,18 @@
-# REGELN – Beweislage
+# REGELN – Beweislage.com
 
-**Regelversion 1.6 · 29.11.2026 · Status: gilt.** Steve hat die Entscheidungen am 29.11.2026 an DL 17 übertragen.
+**Regelversion 1.7 · 30.11.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
-## 1. Was die Seite tut
+## 1. Was Beweislage.com ist und will
 
-Beweislage zeigt für jede Akte (zum Start: die sieben Millennium-Probleme), **wie weit ein Lösungsanspruch wirklich ist**. Sie trennt vier Stufen, belegt jede Angabe mit Quelle und Datum und erklärt den Stand so, dass ihn ein Laie versteht.
+Beweislage.com ist ein Labor mit zwei Aufgaben.
 
-Die Seite entscheidet nichts selbst. Sie berichtet, was andere behauptet, geprüft, verstanden und anerkannt haben, und sagt dazu, woher sie es weiß.
+**Die Akten.** Für jede Akte (zum Start: die sieben Millennium-Probleme) zeigt die Seite, **wie weit ein Lösungsanspruch wirklich ist**. Sie trennt vier Stufen, belegt jede Angabe mit Quelle und Datum und erklärt den Stand so, dass ihn ein Laie versteht. In den Akten entscheidet die Seite nichts selbst: Sie berichtet, was andere behauptet, geprüft, verstanden und anerkannt haben, und sagt dazu, woher sie es weiß.
+
+**Das Labor.** Im Labor arbeiten wir selbst an den Problemen. Das Ziel ist hoch gesteckt: etwas finden, das vorher niemand wusste, im besten Fall einen Beitrag zur Lösung eines der Probleme. Niemand muss erwarten, dass das gelingt. Versucht wird es trotzdem, in kleinen, vorher festgelegten Schritten (Abschnitt 8).
+
+**Eigene Ergebnisse gehen durch dieselben vier Fragen.** Findet das Labor etwas, steht es in der Akte wie jede fremde Behauptung: zuerst als behauptet, mit uns als Autoren. „Formal geprüft“ gilt auch für uns erst, wenn jemand Unabhängiges nachgerechnet hat. Wir stempeln eigene Arbeit nie selbst ab.
 
 ## 2. Die vier Stufen
 
@@ -72,7 +76,7 @@ Widersprechen sich Quellen, zeigt die Akte beide und entscheidet nicht.
 
 ## 6. Was die Seite ausdrücklich nicht tut
 
-- Sie beurteilt nicht, ob ein Beweis stimmt.
+- In den Akten beurteilt sie nicht, ob ein fremder Beweis stimmt.
 - Sie gibt kein Rechenergebnis als Beweis aus. Ein Rechenergebnis ist ein Indiz.
 - Sie sagt nichts voraus und nennt keine Wahrscheinlichkeiten.
 - Sie vergibt keine Verdienste und entscheidet keinen Streit über Urheberschaft.
@@ -247,6 +251,7 @@ Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn e
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 1.7 | 30.11.2026 | Abschnitt 1 neu: Akten und Labor als zwei Aufgaben, Ziel des Labors, eigene Ergebnisse durch dieselben vier Fragen; Kopfzeile für Leser | Steve stellt klar: Das Projekt soll nicht nur berichten, sondern selbst an den Problemen arbeiten |
 | 1.6 | 29.11.2026 | Experiment B4 festgelegt | B1 für Rang 0 ganz ohne PARI nachrechnen; Entwicklung offengelegt |
 | 1.5 | 29.11.2026 | Experiment P4 festgelegt | P3 nicht ausführbar; untere Schranken auf anderem Weg sichern |
 | 1.4 | 29.11.2026 | Experimente P3 und B2 festgelegt | Schwächen von P1 und B1 schließen: Beweisprotokolle, zweites Programm |
