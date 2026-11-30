@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 1.8 · 30.11.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 1.9 · 30.11.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -264,11 +264,34 @@ Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn e
 
 **Grenze der Aussage.** S1 rechnet Bekanntes nach. Neu wäre erst eine Aussage über SUM_6; die braucht eine eigene Festlegung.
 
+### Experiment S2: fünf Bits, in Teilfragen zerlegt (Spur 2, festgelegt am 30.11.2026)
+
+**Frage.** S1 ließ fünf Bits offen. Braucht die Zählfunktion SUM_5 genau 11 Gatter, wie die Literatur sagt?
+
+**Daten.** Keine fremden. Kein Zufall.
+
+**Verfahren.** `labor/s2/s2.py`, mit der Formel aus S1.
+1. *10 Gatter reichen nicht.* Die Frage wird zerlegt: Das erste Gatter verknüpft die Eingänge 0 und 1 (wie in S1), für das zweite und dritte Gatter wird jede zulässige Wahl der beiden Eingangsknoten zu einer eigenen Teilfrage. Jede Teilfrage muss von zwei SAT-Lösern die Antwort „geht nicht“ bekommen. Zeitgrenze je Teilfrage und Löser: 5 Minuten.
+2. *Nichts übersehen.* Eine Restfrage verbietet alle aufgezählten Wahlen zugleich. Auch sie muss „geht nicht“ ergeben; das zeigt, dass die Teilfragen zusammen jeden Fall abdecken.
+3. *Weniger als 10.* Für 9 oder weniger Gatter wird nicht gerechnet, sondern geschlossen: Setzt man in einem Schaltkreis für fünf Bits einen Eingang auf null, wird mindestens ein Gatter überflüssig, und übrig bleibt ein Schaltkreis für vier Bits. Der braucht nach S1 mindestens 9 Gatter. Also braucht jeder Schaltkreis für fünf Bits mindestens 10.
+4. *11 Gatter reichen.* Dieselbe Zerlegung mit 11 Gattern, bis eine Teilfrage einen Schaltkreis liefert. Das getrennte Prüfprogramm rechnet ihn auf allen 32 Eingaben nach.
+
+**Vergleichswert.** SUM_5 = 11 (Knuth, nach Kulikov und Slezkin 2022).
+
+**Fund.** Ein nachgerechneter Schaltkreis mit 10 Gattern. Das widerspräche der Literatur und gälte zuerst als eigener Fehler.
+
+**Kein Fund.** Alle Teilfragen und die Restfrage ergeben „geht nicht“, und ein Schaltkreis mit 11 Gattern ist gefunden und nachgerechnet. Scheitert etwas an der Zeitgrenze, bleibt das Ergebnis offen und wird so berichtet.
+
+**Vor der Festlegung gerechnet (offengelegt).** Eine Machbarkeitsprobe: 12 zufällig gewählte der 210 Teilfragen für 10 Gatter, jede in 2 bis 12 Sekunden mit „geht nicht“ beantwortet.
+
+**Grenze der Aussage.** S2 rechnet einen bekannten Wert nach. Die unteren Schranken stützen sich auf zwei übereinstimmende Löser und auf den Schluss in Schritt 3, nicht auf geprüfte Beweisprotokolle.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 1.9 | 30.11.2026 | Experiment S2 festgelegt | S1 ließ fünf Bits offen; Zerlegung in Teilfragen |
 | 1.8 | 30.11.2026 | Experiment S1 festgelegt | Erster Schritt in Richtung offener Fragen: die Zählfunktion |
 | 1.7 | 30.11.2026 | Abschnitt 1 neu: Akten und Labor als zwei Aufgaben, Ziel des Labors, eigene Ergebnisse durch dieselben vier Fragen; Kopfzeile für Leser | Steve stellt klar: Das Projekt soll nicht nur berichten, sondern selbst an den Problemen arbeiten |
 | 1.6 | 29.11.2026 | Experiment B4 festgelegt | B1 für Rang 0 ganz ohne PARI nachrechnen; Entwicklung offengelegt |
