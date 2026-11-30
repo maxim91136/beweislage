@@ -275,3 +275,20 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
 .hoerband a{color:var(--blau);font-weight:700;white-space:nowrap}
 .hoerseite .ton h2{font-size:24px;margin-top:0;padding-top:0;border:0}
 .ton .zur{margin:12px 0 0;font-size:15px}
+
+/* Seite "Anhören": Folgen als kompakte Liste, eine Zeile je Folge */
+.folgen{margin:20px 0 22px;border-top:1px solid var(--blass)}
+.folge{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:2px 26px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--blass)}
+.hoerseite .folge h2{grid-column:1;margin:0;padding:0;border:0;font-size:21px;line-height:1.2}
+.folge .dauer{font:400 13px/1 "Courier Prime",monospace;font-style:normal;color:#6b5320;white-space:nowrap;margin-left:6px}
+.folge audio{grid-column:2;grid-row:1/span 2;width:100%;height:36px}
+.folge .mehr{grid-column:1;display:flex;flex-wrap:wrap;gap:2px 18px;font-size:14px;align-items:baseline}
+.folge .mehr .lesen{margin:0;font-size:14px}
+.folge .mehr .lesen[open]{flex-basis:100%;margin-top:4px}
+.folge .wann{color:#6b5320}
+.folge:target{background:rgba(255,255,255,.3)}
+@media(max-width:700px){
+  .folge{grid-template-columns:minmax(0,1fr);gap:6px;padding:12px 0}
+  .hoerseite .folge h2{font-size:19px}
+  .folge audio{grid-column:1;grid-row:auto}
+}
