@@ -29,3 +29,9 @@ Sechs Bits mit 12 Gattern, E und X: Die Frage zerfällt in 77 Teilfragen (zweite
 ## Was daraus folgt
 
 Regel E ist der größte Gewinn. Für sechs Bits mit 12 Gattern reicht die Zerlegung in 77 Teile nicht; die schweren Teile müssen weiter zerlegt werden oder länger laufen.
+
+## Testläufe des Programms `s3.py` (30.11.2026)
+
+- Vier Bits mit 8 Gattern: „geht nicht“ bei beiden Lösern, wie bekannt.
+- Fünf Bits mit 11 Gattern: Schaltkreis gefunden und nachgerechnet, wie bekannt.
+- Fünf Bits mit 10 Gattern, Zeitgrenze absichtlich auf 8 Sekunden gesetzt, damit das Programm weiter zerlegen muss; nach 100 Sekunden abgebrochen und neu gestartet. Ergebnis: Fortsetzen funktioniert; 465 Teilfragen „geht nicht“, 28 weiter zerlegt, 29 Restfragen „geht nicht“, Urteil „geht nicht“, wie bekannt.

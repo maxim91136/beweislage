@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 1.9 · 30.11.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.0 · 30.11.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -286,11 +286,35 @@ Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn e
 
 **Grenze der Aussage.** S2 rechnet einen bekannten Wert nach. Die unteren Schranken stützen sich auf zwei übereinstimmende Löser und auf den Schluss in Schritt 3, nicht auf geprüfte Beweisprotokolle.
 
+### Experiment S3: sechs Bits mit 12 Gattern (Spur 2, festgelegt am 30.11.2026)
+
+**Hintergrund.** Für die Zählfunktion SUM_6 ist nach unserer Literatursuche vom 30.11.2026 nur „höchstens 16 Gatter“ veröffentlicht, kein exakter Wert und keine untere Schranke über die allgemeine hinaus. Aus S2 (fünf Bits brauchen 11) folgt mit dem dort beschriebenen Schluss: mindestens 12. S3 ist das erste Experiment des Labors, bei dem die Antwort nicht aus der Literatur bekannt ist.
+
+**Frage.** Gibt es einen Schaltkreis mit genau 12 Gattern, der sechs Bits zählt?
+
+**Daten.** Keine fremden. Kein Zufall.
+
+**Verfahren.** `labor/s3/s3.py` mit der Formel aus `labor/s3/formel.py`: die Formel aus S1, dazu Regel E (Eingänge werden der Reihe nach zum ersten Mal verwendet) und Regel X (speist ein Eingang genau ein Gatter, ist es ein Entweder-oder). Die Begründungen stehen in `formel.py`; die Messungen an bekannten Fällen stehen in `labor/s3/VORARBEIT.md`.
+
+Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgelegt). Bekommt eine Teilfrage in 10 Minuten keine Antwort, wird sie nach dem nächsten Gatter weiter zerlegt. Zu jeder Zerlegung gehört eine Restfrage, die alle aufgezählten Fälle zugleich verbietet und „geht nicht“ ergeben muss; so ist belegt, dass nichts übersehen wurde. Der ganze Vorgang läuft zweimal, mit CaDiCaL 1.5.3 und mit Glucose 4, jeweils mit eigener Zerlegung. Gerechnet wird auf Steves Rechner.
+
+**Mögliche Ausgänge.**
+- *Geht nicht, bei beiden Lösern.* Dann braucht SUM_6 mindestens 13 Gatter. Nach unserem Stand wäre das eine neue untere Schranke.
+- *Schaltkreis gefunden.* Dann wird er vom getrennten Prüfprogramm auf allen 64 Eingaben nachgerechnet. Besteht er, wäre SUM_6 = 12, weit unter dem veröffentlichten „höchstens 16“.
+- *Offen.* Wenn der Lauf abgebrochen wird oder die Löser sich nicht einig sind.
+
+**Fund.** Beide ersten Ausgänge wären ein Fund. Jeder gilt zuerst als eigener Fehler: Die Regeln E und X sind selbst hergeleitet und von niemandem gegengelesen, und eine falsche Regel könnte Schaltkreise verbieten, die es gibt. Deshalb wird ein „geht nicht“ erst dann als Fund berichtet, wenn zusätzlich ein Lauf ohne die Regel X und einer mit den Beweisprotokollen wie in P3 vorliegt oder ausdrücklich als fehlend genannt ist. In der Akte stünde ein Fund als „behauptet“, mit uns als Autoren.
+
+**Grenze der Aussage.** Eine untere Schranke 13 liegt weit unter der oberen Schranke 16; der exakte Wert bliebe offen. Die Aussage gilt für Schaltkreise aus zweistelligen Gattern mit beliebigen Verknüpfungen. Über P gegen NP sagt sie nichts.
+
+**Vor der Festlegung gerechnet (offengelegt).** Die Messungen in `VORARBEIT.md`, darunter eine Stichprobe von 8 der Teilfragen für sechs Bits mit 12 Gattern: 3 mit „geht nicht“ beantwortet, 5 ohne Antwort in zwei Minuten. Außerdem Testläufe des Programms an vier und fünf Bits.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.0 | 30.11.2026 | Experiment S3 festgelegt | Erstes Experiment mit unbekannter Antwort; zwei neue Regeln in der Formel, strengere Bedingungen für einen Fund |
 | 1.9 | 30.11.2026 | Experiment S2 festgelegt | S1 ließ fünf Bits offen; Zerlegung in Teilfragen |
 | 1.8 | 30.11.2026 | Experiment S1 festgelegt | Erster Schritt in Richtung offener Fragen: die Zählfunktion |
 | 1.7 | 30.11.2026 | Abschnitt 1 neu: Akten und Labor als zwei Aufgaben, Ziel des Labors, eigene Ergebnisse durch dieselben vier Fragen; Kopfzeile für Leser | Steve stellt klar: Das Projekt soll nicht nur berichten, sondern selbst an den Problemen arbeiten |
