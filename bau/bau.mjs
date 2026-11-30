@@ -18,7 +18,7 @@ export const T = {
     legende: [["ja", "ja", "belegt, mit Quelle und Datum."], ["Teilfall", "teil", "gilt nur für einen Teil des Problems."], ["laut Autoren", "offen", "nur die Autoren sagen es; niemand Unabhängiges hat es bestätigt."], ["nein", "nein", "belegt nicht erfüllt."]],
     stempel: { offen: "Offen", behauptet: "Behauptet", anerkannt: "Anerkannt" },
     art: { primaer: "Erste Hand", fach: "Fachquelle", sekundaer: "Presse oder Nachschlagewerk" },
-    nav: ["Akten", "Regeln", "Labor"], andere: "English", sprung: "Zum Inhalt",
+    nav: ["Akten", "Regeln", "Labor", "Das Büro"], andere: "English", sprung: "Zum Inhalt",
     titel: "Beweislage.com – Die Millennium-Probleme: Was ist bewiesen, was nur behauptet?", frage: "Was ist bewiesen, was nur <i>behauptet?</i>",
     unter: "Der Stand der sieben Millennium-Probleme der Mathematik. An jedes dieselben vier Fragen, jede Antwort mit Quelle und Datum.",
     register: "Die sieben Millennium-Probleme", registerHinweis: (d) => `Geprüft am ${d}. Die vier Fragen sind einzeln zu lesen: Eine Maschine kann einen Beweis nachrechnen, den noch kein Mensch versteht.`,
@@ -43,7 +43,7 @@ export const T = {
     legende: [["yes", "ja", "documented, with source and date."], ["partial case", "teil", "holds only for part of the problem."], ["per the authors", "offen", "only the authors say so; nobody independent has confirmed it."], ["no", "nein", "documented as not met."]],
     stempel: { offen: "Open", behauptet: "Claimed", anerkannt: "Recognised" },
     art: { primaer: "First hand", fach: "Specialist source", sekundaer: "Press or reference work" },
-    nav: ["Files", "Rules", "Lab"], andere: "Deutsch", sprung: "Skip to content",
+    nav: ["Files", "Rules", "Lab", "The office"], andere: "Deutsch", sprung: "Skip to content",
     titel: "Beweislage.com – The Millennium Prize Problems: what is proved, and what is only claimed?", frage: "What is proved, and what is only <i>claimed?</i>",
     unter: "Where the seven Millennium Prize Problems in mathematics stand. The same four questions put to each, every answer with a source and a date.",
     register: "The seven Millennium Prize Problems", registerHinweis: (d) => `Checked on ${d}. Read the four questions separately: a machine can replay a proof that no human understands yet.`,
@@ -93,6 +93,7 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad }) {
   const root = up + (t.lang === "en" ? "../" : ""); // zur Wurzel der Seite
   const p = t.pfad;
   const nav = [[p.start, t.nav[0], "akten"], [p.regeln, t.nav[1], "regeln"], [p.labor, t.nav[2], "labor"]]
+    .toSpliced(1, 0, [p.buero, t.nav[3], "buero"])
     .map(([h, n, k]) => `<a href="${up}${h}"${k === aktiv ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   const o = t.lang === "de" ? T.en : T.de;
   let kopf = "";
@@ -188,7 +189,7 @@ function buero(t) {
   const inhalt = `<article class="geschichte"><h1 class="frage">${g.titel}</h1><p class="unter">${g.lead}</p>
 ${szenen}
 <section class="schluss"><h2>${g.schluss[0]}</h2><p>${g.schluss[1]}</p><p class="erfunden">${g.hinweis}</p><p class="weiter"><a href="${t.pfad.start}">${g.zu}</a></p></section></article>`;
-  return seite(t, { titel: `${g.titel} – Beweislage.com`, tiefe: 0, aktiv: "", gegen: (t.lang === "de" ? T.en : T.de).pfad.buero, inhalt, beschreibung: g.lead, pfad: t.pfad.buero });
+  return seite(t, { titel: `${g.titel} – Beweislage.com`, tiefe: 0, aktiv: "buero", gegen: (t.lang === "de" ? T.en : T.de).pfad.buero, inhalt, beschreibung: g.lead, pfad: t.pfad.buero });
 }
 
 function start(t) {
