@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lab – Beweislage</title>
+<title>Lab – Beweislage.com</title>
 <meta name="description" content="The lab runs small computing experiments on two of the files. For each one it is fixed beforehand what is measured and what counts as a finding. A finding is a piece of evidence, not a proof.">
 <link rel="canonical" href="https://beweislage.com/en/lab">
 <link rel="alternate" hreflang="de" href="https://beweislage.com/labor">
@@ -16,7 +16,7 @@
 <body>
 <a class="sprung" href="#inhalt">Skip to content</a>
 <div class="rahmen">
-<header class="kopf"><a class="marke" href="index.html">Beweislage</a><nav class="wege" aria-label="Main"><a href="index.html">Files</a><a href="rules.html">Rules</a><a href="lab.html" aria-current="page">Lab</a><a href="../labor.html" lang="de" hreflang="de">Deutsch</a></nav></header>
+<header class="kopf"><a class="marke" href="index.html">Beweislage<span class="tld">.com</span></a><nav class="wege" aria-label="Main"><a href="index.html">Files</a><a href="rules.html">Rules</a><a href="lab.html" aria-current="page">Lab</a><a href="../labor.html" lang="de" hreflang="de">Deutsch</a></nav></header>
 <main id="inhalt">
 <article class="blatt text"><h1>Lab</h1><p>The lab runs small computing experiments on two of the files. For each one it is fixed beforehand what is measured and what counts as a finding. A finding is a piece of evidence, not a proof.</p><section class="versuch"><h2>P versus NP: the smallest circuit</h2><p class="leitfrage">How many gates does it take, at minimum, for each of the 65,536 rules with four inputs?</p><p class="ergebnis"><span class="stempel offen">Result: no finding</span> <span class="wann">Fixed and computed on 29 Nov 2026.</span></p><p>Seven gates are the most ever needed, and the distribution matches Donald Knuth’s table in every row (2,720 rules need seven gates). A second published table differs; our computation supports Knuth. Every circuit was recomputed by a separate program. That fewer gates do not suffice is supported three ways: by two solvers, by an exhaustive search with a program of our own over about 5 billion circuits, and by 879 proof logs accepted by an independent checker. This is a computed result, not a proof, and it says nothing about P versus NP. The pre-registration is in the rules; programs and logs are in the repository under labor/p1, labor/p3 and labor/p4.</p></section><section class="versuch"><h2>Birch and Swinnerton-Dyer: a square number</h2><p class="leitfrage">For every elliptic curve the conjecture predicts a number that must be a perfect square.</p><p class="ergebnis"><span class="stempel offen">Result: no finding</span> <span class="wann">Fixed and computed on 29 Nov 2026 for 22,902 curves we generated ourselves.</span></p><p>All 19,394 curves tested give a perfect square: almost always 1, the value 4 in 133 cases and 9 in 23. A control curve from the literature gives 4, as expected. The remaining 3,508 curves have rank 2 or more and, as fixed beforehand, were not tested. The key ingredient, the L-value, was confirmed independently by a second program of our own for all 7,759 curves of rank 0. This is evidence, not a proof.</p></section></article>
 <article class="blatt text logbuch" lang="de"><p class="hinweis" lang="en">The lab log is kept in German.</p><h1>Laborlogbuch</h1>
@@ -37,7 +37,7 @@
 <h2>Ideen, noch nicht festgelegt</h2>
 <ul><li><b>P2:</b> P1 mit dreistelligen Gattern wiederholen. Dazu gibt es eine veröffentlichte Tabelle zum Vergleich.</li><li><b>B5:</b> Rang 1 aus B1 unabhängig nachrechnen (Ableitung des L-Werts und Regulator ohne PARI).</li><li><b>B3:</b> B1 auf Kurven mit Rang 2 ausdehnen. Dort ist der Regulator schwerer zu sichern.</li></ul></article>
 </main>
-<p class="fuss">Beweislage (German for “state of the evidence”) is independent and not a service of the Clay Mathematics Institute. The site does not decide whether a proof is right; it reports who has checked what. No cookies, no tracking, no account.<br><a href="legal-notice.html">Legal notice</a> <a href="privacy.html">Privacy</a></p>
+<p class="fuss">Beweislage.com (“Beweislage” is German for “state of the evidence”) is independent and not a service of the Clay Mathematics Institute. The site does not decide whether a proof is right; it reports who has checked what. No cookies, no tracking, no account.<br><a href="legal-notice.html">Legal notice</a> <a href="privacy.html">Privacy</a></p>
 </div>
 </body>
 </html>

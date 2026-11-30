@@ -19,11 +19,11 @@ export const T = {
     stempel: { offen: "Offen", behauptet: "Behauptet", anerkannt: "Anerkannt" },
     art: { primaer: "Erste Hand", fach: "Fachquelle", sekundaer: "Presse oder Nachschlagewerk" },
     nav: ["Akten", "Regeln", "Labor"], andere: "English", sprung: "Zum Inhalt",
-    titel: "Beweislage – Die Millennium-Probleme: Was ist bewiesen, was nur behauptet?", frage: "Was ist bewiesen, was nur <i>behauptet?</i>",
+    titel: "Beweislage.com – Die Millennium-Probleme: Was ist bewiesen, was nur behauptet?", frage: "Was ist bewiesen, was nur <i>behauptet?</i>",
     unter: "Der Stand der sieben Millennium-Probleme der Mathematik. An jedes dieselben vier Fragen, jede Antwort mit Quelle und Datum.",
     register: "Die sieben Millennium-Probleme", registerHinweis: (d) => `Geprüft am ${d}. Die vier Fragen sind einzeln zu lesen: Eine Maschine kann einen Beweis nachrechnen, den noch kein Mensch versteht.`,
     akte: "Akte", rollen: [["Der Ermittler", "stellt die vier Fragen und hält fest, was offen bleibt."], ["Die Archivarin", "belegt jede Angabe mit Quelle und Datum. Ohne Beleg kein Eintrag."], ["Der Lehrling", "erklärt jede Akte so, dass man sie in zwei Minuten versteht."]],
-    fuss: "Beweislage ist unabhängig und kein Angebot des Clay Mathematics Institute. Die Seite entscheidet nicht, ob ein Beweis stimmt; sie berichtet, wer was geprüft hat. Keine Cookies, kein Tracking, kein Konto.",
+    fuss: "Beweislage.com ist unabhängig und kein Angebot des Clay Mathematics Institute. Die Seite entscheidet nicht, ob ein Beweis stimmt; sie berichtet, wer was geprüft hat. Keine Cookies, kein Tracking, kein Konto.",
     zurueck: "Zurück zum Register", kopf: (i, d) => `Akte ${i} von 7, geprüft am ${d}`,
     hLehrling: "Epsilon erklärt", hAnspruch: "Was genau behauptet wird", hErmittler: "Inspektor Quod fragt", hArchiv: "Madame Folio belegt", hOffen: "Noch ungeklärt", hVerlauf: "Verlauf", hNeben: "Nebenakten",
     nebenHinweis: "Verwandte Meldungen. Sie betreffen nicht das Problem selbst und ändern den Stempel nicht.",
@@ -44,11 +44,11 @@ export const T = {
     stempel: { offen: "Open", behauptet: "Claimed", anerkannt: "Recognised" },
     art: { primaer: "First hand", fach: "Specialist source", sekundaer: "Press or reference work" },
     nav: ["Files", "Rules", "Lab"], andere: "Deutsch", sprung: "Skip to content",
-    titel: "Beweislage – The Millennium Prize Problems: what is proved, and what is only claimed?", frage: "What is proved, and what is only <i>claimed?</i>",
+    titel: "Beweislage.com – The Millennium Prize Problems: what is proved, and what is only claimed?", frage: "What is proved, and what is only <i>claimed?</i>",
     unter: "Where the seven Millennium Prize Problems in mathematics stand. The same four questions put to each, every answer with a source and a date.",
     register: "The seven Millennium Prize Problems", registerHinweis: (d) => `Checked on ${d}. Read the four questions separately: a machine can replay a proof that no human understands yet.`,
     akte: "File", rollen: [["The investigator", "asks the four questions and records what stays open."], ["The archivist", "backs every entry with a source and a date. No source, no entry."], ["The apprentice", "explains each file so that it takes two minutes to understand."]],
-    fuss: "Beweislage (German for “state of the evidence”) is independent and not a service of the Clay Mathematics Institute. The site does not decide whether a proof is right; it reports who has checked what. No cookies, no tracking, no account.",
+    fuss: "Beweislage.com (“Beweislage” is German for “state of the evidence”) is independent and not a service of the Clay Mathematics Institute. The site does not decide whether a proof is right; it reports who has checked what. No cookies, no tracking, no account.",
     zurueck: "Back to the register", kopf: (i, d) => `File ${i} of 7, checked on ${d}`,
     hLehrling: "Epsilon explains", hAnspruch: "What exactly is claimed", hErmittler: "Inspector Quod asks", hArchiv: "Madame Folio's sources", hOffen: "Still unresolved", hVerlauf: "Timeline", hNeben: "Side files",
     nebenHinweis: "Related news. It does not concern the problem itself and does not change the stamp.",
@@ -116,7 +116,7 @@ ${kopf}<link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel
 <body>
 <a class="sprung" href="#inhalt">${t.sprung}</a>
 <div class="rahmen">
-<header class="kopf"><a class="marke" href="${up}${p.start}">Beweislage</a><nav class="wege" aria-label="${t.lang === "de" ? "Hauptwege" : "Main"}">${nav}<a href="${root}${o.pfad.pre}${gegen}" lang="${o.lang}" hreflang="${o.lang}">${t.andere}</a></nav></header>
+<header class="kopf"><a class="marke" href="${up}${p.start}">Beweislage<span class="tld">.com</span></a><nav class="wege" aria-label="${t.lang === "de" ? "Hauptwege" : "Main"}">${nav}<a href="${root}${o.pfad.pre}${gegen}" lang="${o.lang}" hreflang="${o.lang}">${t.andere}</a></nav></header>
 <main id="inhalt">
 ${inhalt}
 </main>
@@ -188,7 +188,7 @@ function buero(t) {
   const inhalt = `<article class="geschichte"><h1 class="frage">${g.titel}</h1><p class="unter">${g.lead}</p>
 ${szenen}
 <section class="schluss"><h2>${g.schluss[0]}</h2><p>${g.schluss[1]}</p><p class="erfunden">${g.hinweis}</p><p class="weiter"><a href="${t.pfad.start}">${g.zu}</a></p></section></article>`;
-  return seite(t, { titel: `${g.titel} – Beweislage`, tiefe: 0, aktiv: "", gegen: (t.lang === "de" ? T.en : T.de).pfad.buero, inhalt, beschreibung: g.lead, pfad: t.pfad.buero });
+  return seite(t, { titel: `${g.titel} – Beweislage.com`, tiefe: 0, aktiv: "", gegen: (t.lang === "de" ? T.en : T.de).pfad.buero, inhalt, beschreibung: g.lead, pfad: t.pfad.buero });
 }
 
 function start(t) {
@@ -246,7 +246,7 @@ ${zeugen}
 <h2>${t.hVerlauf}</h2><ul class="verlauf">${a.verlauf.map(([d, de, en]) => `<li><time datetime="${d}">${datum(d, t.lang)}</time><span>${t.lang === "de" ? de : en}</span></li>`).join("")}</ul>
 ${zettel}
 </aside></div></article>`;
-  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang], pfad: t.pfad.akte(a.slug) });
+  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage.com`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang], pfad: t.pfad.akte(a.slug) });
 }
 
 // Kleiner Umsetzer für REGELN.md: Überschriften, Absätze, Listen, Tabellen, fett, Code.
@@ -303,7 +303,7 @@ function regeln(t) {
   const [h, punkte, hinweis] = REGELN_KURZ[t.lang];
   const kurz = `<section class="kern" aria-labelledby="kern"><h2 id="kern">${h}</h2><ol>${punkte.map((x) => `<li>${x}</li>`).join("")}</ol><p class="hinweis">${hinweis}</p></section>`;
   const inhalt = `<article class="blatt text regeln"><div${t.lang === "en" ? ' lang="de"' : ""}>${kopf}</div>${kurz}<div class="puppe"${t.lang === "en" ? ' lang="de"' : ""}>${kapitel}</div></article>`;
-  return seite(t, { titel: `${t.regelnTitel} – Beweislage`, tiefe: 0, aktiv: "regeln", gegen: (t.lang === "de" ? T.en : T.de).pfad.regeln, inhalt, beschreibung: t.regelnTitel, pfad: t.pfad.regeln });
+  return seite(t, { titel: `${t.regelnTitel} – Beweislage.com`, tiefe: 0, aktiv: "regeln", gegen: (t.lang === "de" ? T.en : T.de).pfad.regeln, inhalt, beschreibung: t.regelnTitel, pfad: t.pfad.regeln });
 }
 // Laborbericht lesbar machen: Frage vorn, „Festgelegt und gerechnet“ als kleine Zeile, das Ergebnis als Stempel. Der Wortlaut bleibt vollständig.
 export function versuch(x) {
@@ -316,7 +316,7 @@ export function versuch(x) {
 function labor(t) {
   const inhalt = `<article class="blatt text"><h1>${t.laborTitel}</h1><p>${t.labor[0]}</p>${t.labor[1].map(([h, x]) => `<section class="versuch"><h2>${h}</h2>${versuch(x)}</section>`).join("")}</article>
 <article class="blatt text logbuch" lang="de">${t.lang === "en" ? '<p class="hinweis" lang="en">The lab log is kept in German.</p>' : ""}${md(readFileSync(join(wurzel, "labor/LOGBUCH.md"), "utf8"))}</article>`;
-  return seite(t, { titel: `${t.laborTitel} – Beweislage`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0], pfad: t.pfad.labor });
+  return seite(t, { titel: `${t.laborTitel} – Beweislage.com`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0], pfad: t.pfad.labor });
 }
 
 const ANSCHRIFT = ["Steve Dreier", "Straße des Großen Freien 45a", "31319 Sehnde"];
@@ -368,7 +368,7 @@ const RECHT = {
 function recht(t, welche) {
   const [titel, teile] = RECHT[t.lang][welche];
   const inhalt = `<article class="blatt text"><h1>${titel}</h1>${teile.map(([h, x]) => `<h2>${h}</h2>${x}`).join("")}</article>`;
-  return seite(t, { titel: `${titel} – Beweislage`, tiefe: 0, aktiv: "", gegen: (t.lang === "de" ? T.en : T.de).pfad[welche], inhalt, beschreibung: titel, pfad: t.pfad[welche] });
+  return seite(t, { titel: `${titel} – Beweislage.com`, tiefe: 0, aktiv: "", gegen: (t.lang === "de" ? T.en : T.de).pfad[welche], inhalt, beschreibung: titel, pfad: t.pfad[welche] });
 }
 
 export function bauen() {
@@ -385,7 +385,7 @@ export function bauen() {
     schreib(pre + t.pfad.impressum, recht(t, "impressum"));
     schreib(pre + t.pfad.datenschutz, recht(t, "datenschutz"));
   }
-  schreib("404.html", seite(T.de, { titel: "Nicht gefunden – Beweislage", tiefe: 0, aktiv: "", gegen: "index.html", beschreibung: T.de.nf[0],
+  schreib("404.html", seite(T.de, { titel: "Nicht gefunden – Beweislage.com", tiefe: 0, aktiv: "", gegen: "index.html", beschreibung: T.de.nf[0],
     inhalt: `<article class="blatt text"><h1>${T.de.nf[0]}</h1><p>${T.de.nf[1]} <a href="/">${T.de.nf[2]}</a></p><p lang="en">${T.en.nf[0]}. <a href="/en/">${T.en.nf[2]}</a></p></article>` }).replaceAll('href="stil.css"', 'href="/stil.css"').replaceAll('href="favicon', 'href="/favicon').replaceAll('href="apple-touch', 'href="/apple-touch').replaceAll('src="alt.js"', 'src="/alt.js"').replaceAll('href="index.html"', 'href="/"').replaceAll('href="regeln.html"', 'href="/regeln.html"').replaceAll('href="labor.html"', 'href="/labor.html"').replaceAll('href="en/index.html"', 'href="/en/"').replaceAll('href="impressum.html"', 'href="/impressum.html"').replaceAll('href="datenschutz.html"', 'href="/datenschutz.html"'));
   cpSync(join(wurzel, "bau/statisch"), ziel, { recursive: true });
   // Kopf-Ausschnitte der drei Figuren: dieselbe Zeichnung, engerer Ausschnitt
