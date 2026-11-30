@@ -4,6 +4,16 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 30.11.2026, 11:27 Uhr · S1 · Die Zählleiter, erste Sprossen (P gegen NP)
+
+- **Zeit:** festgelegt um 10:16 Uhr (Commit `8baaf77`), Ergebnis eingetragen um 11:27 Uhr.
+- **Frage:** Wie viele Gatter braucht man, um 3, 4 und 5 Bits zu zählen, und wie schnell wächst der Rechenaufwand?
+- **Festgelegt:** Regeln 1.8, vor der Rechnung committet. Vergleichswerte aus der Literatur: 5, 9 und 11 Gatter.
+- **Ergebnis:** Kein Fund. Drei und vier Bits bestätigt. Fünf Bits offen: in je 9 Minuten weder ein Schaltkreis mit 11 Gattern noch der Nachweis, dass 10 nicht reichen.
+- **Was das bedeutet:** Das Verfahren reicht in dieser Form nicht bis zu sechs Bits, wo die Literatur keinen exakten Wert nennt.
+- **Schiefgegangen:** Eine Zeitgrenze griff nicht (ein Lauf ohne Ergebnis). Die Festlegung war an einer Stelle zu knapp: „ein Gatter weniger“ genügt nicht, alle kleineren Gatterzahlen wurden nachgeholt.
+- **Unterlagen:** `labor/s1/`
+
 ## 29.11.2026, 23:22 Uhr · B4 · B1 für Rang 0 ganz ohne PARI (Birch und Swinnerton-Dyer)
 
 - **Zeit:** festgelegt um 22:55 Uhr (Commit `3bdac0d`), Ergebnis eingetragen um 23:22 Uhr (Commit `beb50b6`).
@@ -67,6 +77,8 @@ Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos
 
 ## Ideen, noch nicht festgelegt
 
-- **P2:** P1 mit dreistelligen Gattern wiederholen. Dazu gibt es eine veröffentlichte Tabelle zum Vergleich.
+- **S2:** Fünf Bits durch Zerlegen in viele kleine Teilfragen lösen, statt als einen Block. Wenn das trägt: eine untere Schranke für sechs Bits.
+- **A1:** Bei Yang–Mills und Poincaré prüfen, ob der Satz im veröffentlichten Code dem Clay-Problem entspricht.
 - **B5:** Rang 1 aus B1 unabhängig nachrechnen (Ableitung des L-Werts und Regulator ohne PARI).
 - **B3:** B1 auf Kurven mit Rang 2 ausdehnen. Dort ist der Regulator schwerer zu sichern.
+- **P2:** P1 mit dreistelligen Gattern wiederholen. Dazu gibt es eine veröffentlichte Tabelle zum Vergleich.

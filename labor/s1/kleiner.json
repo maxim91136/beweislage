@@ -1,0 +1,74 @@
+[
+ {
+  "n": 3,
+  "k": 1,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 3,
+  "k": 2,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 3,
+  "k": 3,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 3,
+  "k": 4,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 4,
+  "k": 1,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 4,
+  "k": 2,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 4,
+  "k": 3,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 4,
+  "k": 4,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 4,
+  "k": 5,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 4,
+  "k": 6,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 4,
+  "k": 7,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ {
+  "n": 4,
+  "k": 8,
+  "cadical153": "nein",
+  "glucose4": "nein"
+ }
+]
