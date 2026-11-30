@@ -1,0 +1,4770 @@
+{
+ "experiment": "S2",
+ "regelversion": "1.9",
+ "teilfragen": 210,
+ "pysat": "1.9.dev25",
+ "python": "3.13.18",
+ "elf": {
+  "gefunden": true,
+  "versucht": 32,
+  "wahl": [
+   [
+    6,
+    0,
+    2
+   ],
+   [
+    7,
+    1,
+    6
+   ]
+  ],
+  "schaltkreis": [
+   [
+    0,
+    1,
+    [
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    0,
+    2,
+    [
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    1,
+    6,
+    [
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    5,
+    6,
+    [
+     0,
+     1,
+     1,
+     1
+    ]
+   ],
+   [
+    3,
+    7,
+    [
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    4,
+    7,
+    [
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    3,
+    10,
+    [
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    9,
+    10,
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ],
+   [
+    7,
+    12,
+    [
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    8,
+    12,
+    [
+     0,
+     1,
+     1,
+     0
+    ]
+   ],
+   [
+    13,
+    14,
+    [
+     0,
+     0,
+     1,
+     0
+    ]
+   ]
+  ],
+  "ausgaenge": [
+   11,
+   14,
+   15
+  ],
+  "nachgerechnet": true,
+  "sekunden": 3.1
+ },
+ "zehn": [
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     0,
+     1
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 5.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     0,
+     2
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 8.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     0,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     0,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     1,
+     2
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     1,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 9.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     2,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 16.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 19.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     2,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 5.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     1
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     0,
+     2
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     0,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 8.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     0,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     1,
+     2
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 11.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     1,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 18.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 10.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 5.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     2,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 13.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 22.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     2,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 17.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 16.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 24.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     2
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     0,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 9.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     0,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 9.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     1,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 12.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 13.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 18.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     2,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 14.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 22.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     2,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 16.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 26.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 8.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 18.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 10.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 13.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     3
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     0,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     2,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 10.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 10.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 18.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 8.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     4
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     0,
+     5
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     0,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 21.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     0,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 12.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 19.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     1,
+     2
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 8.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     1,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 9.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 9.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     2,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 12.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 21.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     2,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 18.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 16.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 21.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 12.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 18.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     2
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     0,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 13.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 17.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     1,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 5.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     2,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 13.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     2,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 20.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 20.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 17.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 15.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 7.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 10.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 13.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     3
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     2,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 10.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 8.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 17.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     4
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     1,
+     5
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 1.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 2.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     0,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 18.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 31.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 21.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     1,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 22.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 27.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 13.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 18.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     2,
+     3
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     2,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 19.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 25.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 8.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 12.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 20.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 10.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 14.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 26.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 36.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 20.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 28.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     3
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 12.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 25.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 10.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 17.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 10.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     2,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 14.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 17.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 13.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 22.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 29.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 39.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 19.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 27.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 12.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 5.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     4
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 16.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 27.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 5.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 5.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 17.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 28.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 29.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 8.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.3
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 14.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 26.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     2,
+     5
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     0,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 11.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     1,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 12.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 15.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     2,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 32.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 30.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 21.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 32.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     3,
+     4
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 10.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 18.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 8.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 13.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 5.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.2
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 12.2
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 5.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     4
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 19.6
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 26.9
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     5
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     5
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     5
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 28.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 41.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     5
+    ],
+    [
+     7,
+     3,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.4
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     5
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 4.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     5
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 9.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 16.4
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     5
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 14.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 23.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     3,
+     5
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 2.7
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.7
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     4,
+     5
+    ],
+    [
+     7,
+     0,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 5.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 7.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     4,
+     5
+    ],
+    [
+     7,
+     1,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 6.0
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.0
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     4,
+     5
+    ],
+    [
+     7,
+     2,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 26.8
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 39.6
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     4,
+     5
+    ],
+    [
+     7,
+     3,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 20.3
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 25.5
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     4,
+     5
+    ],
+    [
+     7,
+     4,
+     5
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 4.5
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 6.1
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     4,
+     5
+    ],
+    [
+     7,
+     4,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.9
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.8
+   }
+  },
+  {
+   "wahl": [
+    [
+     6,
+     4,
+     5
+    ],
+    [
+     7,
+     5,
+     6
+    ]
+   ],
+   "cadical153": {
+    "antwort": "nein",
+    "sekunden": 3.1
+   },
+   "glucose4": {
+    "antwort": "nein",
+    "sekunden": 3.3
+   }
+  }
+ ],
+ "zehn_gefunden": [],
+ "rest": {
+  "cadical153": "nein",
+  "glucose4": "nein"
+ },
+ "laufzeit_sekunden": 3036.3
+}

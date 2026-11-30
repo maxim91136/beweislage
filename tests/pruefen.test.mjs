@@ -215,3 +215,16 @@ test("Startseite erklärt jedes Problem in einem kurzen Absatz, in beiden Sprach
     }
   }
 });
+
+test("Labor S2: 210 Teilfragen bei beiden Lösern nein, Restfrage nein, Schaltkreis mit 11 Gattern zählt richtig", () => {
+  const e = JSON.parse(readFileSync(join(site, "..", "labor", "s2", "ergebnis.json"), "utf8"));
+  assert.equal(e.zehn.length, 210); assert.equal(e.zehn_gefunden.length, 0);
+  for (const z of e.zehn) { assert.equal(z.cadical153.antwort, "nein"); assert.equal(z.glucose4.antwort, "nein"); }
+  assert.deepEqual(e.rest, { cadical153: "nein", glucose4: "nein" });
+  assert.equal(e.elf.schaltkreis.length, 11);
+  for (let z = 0; z < 32; z++) {
+    const w = [0, 1, 2, 3, 4].map((i) => (z >> i) & 1);
+    for (const [j, l, t] of e.elf.schaltkreis) { assert.ok(j < l && l < w.length); w.push(t[2 * w[j] + w[l]]); }
+    assert.equal(e.elf.ausgaenge.reduce((s, a, b) => s + (w[a] << b), 0), w.slice(0, 5).reduce((a, b) => a + b, 0));
+  }
+});

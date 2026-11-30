@@ -4,6 +4,16 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 30.11.2026, 12:30 Uhr · S2 · Fünf Bits, in Teilfragen zerlegt (P gegen NP)
+
+- **Zeit:** festgelegt um 11:34 Uhr (Commit `9c76a49`), Ergebnis eingetragen um 12:30 Uhr.
+- **Frage:** S1 ließ fünf Bits offen. Braucht das Zählen von fünf Bits genau 11 Gatter?
+- **Festgelegt:** Regeln 1.9, vor der Rechnung committet. Die Frage „10 Gatter“ wird in 210 Teilfragen zerlegt.
+- **Ergebnis:** Kein Fund. Alle 210 Teilfragen ergeben bei beiden Lösern „geht nicht“, die Restfrage auch. Ein Schaltkreis mit 11 Gattern ist gefunden und nachgerechnet. Der Literaturwert 11 stimmt.
+- **Was das bedeutet:** Die Zerlegung trägt. Was als ein Block in 9 Minuten nicht zu lösen war, zerfiel in Teile von höchstens 41 Sekunden.
+- **Schwächen:** Keine geprüften Beweisprotokolle. Der Fall „9 oder weniger Gatter“ ist ein Schluss auf Papier.
+- **Unterlagen:** `labor/s2/`
+
 ## 30.11.2026, 11:27 Uhr · S1 · Die Zählleiter, erste Sprossen (P gegen NP)
 
 - **Zeit:** festgelegt um 10:16 Uhr (Commit `8baaf77`), Ergebnis eingetragen um 11:27 Uhr.
@@ -77,7 +87,7 @@ Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos
 
 ## Ideen, noch nicht festgelegt
 
-- **S2:** Fünf Bits durch Zerlegen in viele kleine Teilfragen lösen, statt als einen Block. Wenn das trägt: eine untere Schranke für sechs Bits.
+- **S3:** Sechs Bits. Veröffentlicht ist nur „höchstens 16“. Jede bewiesene untere Schranke ab 13 wäre nach unserem Stand neu; vorher die Literatur noch einmal prüfen.
 - **A1:** Bei Yang–Mills und Poincaré prüfen, ob der Satz im veröffentlichten Code dem Clay-Problem entspricht.
 - **B5:** Rang 1 aus B1 unabhängig nachrechnen (Ableitung des L-Werts und Regulator ohne PARI).
 - **B3:** B1 auf Kurven mit Rang 2 ausdehnen. Dort ist der Regulator schwerer zu sichern.
