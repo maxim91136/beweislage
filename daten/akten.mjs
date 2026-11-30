@@ -42,6 +42,7 @@ const kein = { de: "Ohne Anspruch auf das Problem gibt es hier nichts zu prüfen
 export const akten = [
   {
     slug: "riemann", titel: { de: "Riemannsche Vermutung", en: "Riemann hypothesis" },
+    kurz: { de: "Liegen alle wichtigen Nullstellen einer bestimmten Funktion auf einer einzigen Geraden? Davon hängt ab, wie regelmäßig die Primzahlen verteilt sind.", en: "Do all the important zeros of one particular function lie on a single straight line? How regularly the prime numbers are spread depends on it." },
     herkunft: { de: "Aufgestellt 1859 von Bernhard Riemann.", en: "Stated in 1859 by Bernhard Riemann." },
     lehrling: { de: "Die Vermutung sagt, wo bestimmte Nullstellen einer Funktion liegen: alle auf einer einzigen Geraden. Stimmt das, weiß man sehr genau, wie sich die Primzahlen verteilen.", en: "The hypothesis says where certain zeros of a function lie: all on a single straight line. If that is true, we know very precisely how the prime numbers are distributed." },
     anspruch: { de: "Beansprucht wird die klassische Vermutung, also genau das Clay-Problem, und zusätzlich die verallgemeinerte Fassung für Dirichlet-L-Funktionen. Die Bescheinigung vom 21.11.2026 betrifft die klassische Vermutung.", en: "The claim covers the classical hypothesis, which is exactly the Clay problem, and in addition the generalized version for Dirichlet L-functions. The certification of 21 Nov 2026 concerns the classical hypothesis." },
@@ -56,6 +57,7 @@ export const akten = [
   },
   {
     slug: "navier-stokes", titel: { de: "Navier–Stokes", en: "Navier–Stokes" },
+    kurz: { de: "Bleibt eine Strömung von Wasser oder Luft nach ihren Gleichungen immer berechenbar, oder kann sie in endlicher Zeit zusammenbrechen?", en: "Does a flow of water or air always stay computable under its equations, or can it break down in finite time?" },
     herkunft: { de: "Offizielle Problembeschreibung von Charles Fefferman.", en: "Official problem description by Charles Fefferman." },
     lehrling: { de: "Die Gleichungen beschreiben, wie Wasser und Luft strömen. Die Frage ist, ob eine glatte Strömung immer glatt bleibt oder ob sie in endlicher Zeit zusammenbrechen kann, sodass die Gleichungen nichts mehr aussagen.", en: "The equations describe how water and air flow. The question is whether a smooth flow always stays smooth, or whether it can break down in finite time so that the equations stop saying anything." },
     anspruch: { de: "Die Clay-Formulierung lässt vier Aussagen zu, A bis D. OpenAI beansprucht C und D: einen Zusammenbruch mit glatter äußerer Kraft. Buckmaster und Alpöge beanspruchen einen Zusammenbruch ohne äußere Kraft; diese Fassung halten viele für das eigentliche Problem.", en: "Clay's formulation admits four statements, A to D. OpenAI claims C and D: a breakdown with a smooth external force. Buckmaster and Alpöge claim a breakdown with no external force, the version many regard as the real problem." },
@@ -70,6 +72,7 @@ export const akten = [
   },
   {
     slug: "yang-mills", titel: { de: "Yang–Mills und Massenlücke", en: "Yang–Mills and the mass gap" },
+    kurz: { de: "Lässt sich die Theorie der Kräfte im Atomkern mathematisch sauber aufbauen, und haben ihre leichtesten Teilchen eine Masse?", en: "Can the theory of the forces inside the atomic nucleus be built on solid mathematics, and do its lightest particles have mass?" },
     herkunft: { de: "Offizielle Problembeschreibung von Arthur Jaffe und Edward Witten.", en: "Official problem description by Arthur Jaffe and Edward Witten." },
     lehrling: { de: "Die Yang-Mills-Theorie beschreibt die Kräfte im Atomkern, und Physiker rechnen seit Jahrzehnten erfolgreich damit. Gesucht ist der mathematische Nachweis, dass es die Theorie überhaupt gibt und dass ihre leichtesten Teilchen eine Masse größer als null haben. Das zweite heißt Massenlücke.", en: "Yang–Mills theory describes the forces inside the atomic nucleus, and physicists have used it successfully for decades. What is missing is the mathematical proof that the theory exists at all, and that its lightest particles have a mass greater than zero. The second part is called the mass gap." },
     anspruch: { de: "Das Clay-Problem verlangt beides: Existenz und Massenlücke. OpenAI beansprucht nur die Existenz. Die Massenlücke ist offen.", en: "The Clay problem asks for both: existence and the mass gap. OpenAI claims existence only. The mass gap is open." },
@@ -84,6 +87,7 @@ export const akten = [
   },
   {
     slug: "p-gegen-np", titel: { de: "P gegen NP", en: "P versus NP" },
+    kurz: { de: "Ist jede Aufgabe, deren Lösung man schnell prüfen kann, auch schnell zu lösen?", en: "Can every problem whose solution is quick to check also be solved quickly?" },
     herkunft: { de: "Offizielle Problembeschreibung von Stephen Cook.", en: "Official problem description by Stephen Cook." },
     lehrling: { de: "Manche Aufgaben sind schwer zu lösen, aber leicht nachzuprüfen, etwa ein Sudoku. Die Frage ist, ob jede Aufgabe, deren Lösung sich schnell prüfen lässt, auch schnell lösbar ist. Fast alle Fachleute glauben: nein. Bewiesen hat es niemand.", en: "Some puzzles are hard to solve but easy to check, like a Sudoku. The question is whether every problem whose solution can be checked quickly can also be solved quickly. Almost all experts believe the answer is no. Nobody has proved it." },
     anspruch: { de: "Es gibt keinen belegten Anspruch auf das Problem selbst. Die Meldungen vom Herbst 2026 betreffen verwandte Fragen und stehen unten als Nebenakten.", en: "There is no documented claim on the problem itself. The news from autumn 2026 concerns related questions, listed below as side files." },
@@ -101,6 +105,7 @@ export const akten = [
   },
   {
     slug: "birch-swinnerton-dyer", titel: { de: "Birch und Swinnerton-Dyer", en: "Birch and Swinnerton-Dyer" },
+    kurz: { de: "Wie viele Lösungen aus Brüchen hat eine bestimmte Art von Gleichung? Die Vermutung sagt: Man kann es an einer zugehörigen Funktion ablesen.", en: "How many solutions made of fractions does a certain kind of equation have? The conjecture says you can read it off an associated function." },
     herkunft: { de: "Benannt nach Bryan Birch und Peter Swinnerton-Dyer.", en: "Named after Bryan Birch and Peter Swinnerton-Dyer." },
     lehrling: { de: "Elliptische Kurven sind Gleichungen, bei denen man nach Lösungen aus Brüchen sucht. Die Vermutung sagt: Wie viele solche Lösungen es gibt, lässt sich an einer zugehörigen Funktion ablesen.", en: "Elliptic curves are equations for which one looks for solutions made of fractions. The conjecture says that how many such solutions exist can be read off from an associated function." },
     anspruch: { de: "Kein Anspruch auf die volle Vermutung. OpenAI beansprucht die vollständige Formel für eine große Teilklasse: alle elliptischen Kurven über den rationalen Zahlen, deren Selmer-Gruppe an irgendeiner Primzahl den Korang null oder eins hat. Kurven außerhalb dieser Klasse sind nicht erfasst.", en: "No claim on the full conjecture. OpenAI claims the complete formula for a large subclass: all elliptic curves over the rationals whose Selmer group has corank zero or one at some prime. Curves outside that class are not covered." },
@@ -115,6 +120,7 @@ export const akten = [
   },
   {
     slug: "hodge", titel: { de: "Hodge-Vermutung", en: "Hodge conjecture" },
+    kurz: { de: "Welche Merkmale der Gestalt einer geometrischen Form lassen sich immer aus Gleichungen bauen?", en: "Which features of the shape of a geometric object can always be built from equations?" },
     herkunft: { de: "Aufgestellt 1950 von William Hodge.", en: "Proposed in 1950 by William Hodge." },
     lehrling: { de: "Geometrische Formen kann man durch Gleichungen beschreiben oder durch ihre grobe Gestalt, etwa die Zahl ihrer Löcher. Die Vermutung sagt, welche Merkmale der Gestalt sich immer aus Gleichungen bauen lassen.", en: "Geometric shapes can be described by equations or by their rough form, such as the number of holes. The conjecture says which features of the form can always be built from equations." },
     anspruch: { de: "Kein Anspruch auf die volle Vermutung. OpenAI beansprucht einen Spezialfall: die rationale Hodge-Vermutung für eine bestimmte Klasse von Räumen (abelsche Varietäten mit komplexer Multiplikation), in jeder Dimension. Die volle Vermutung betrifft alle glatten projektiven Varietäten.", en: "No claim on the full conjecture. OpenAI claims a special case: the rational Hodge conjecture for one class of spaces (abelian varieties with complex multiplication), in every dimension. The full conjecture concerns all smooth projective varieties." },
@@ -129,6 +135,7 @@ export const akten = [
   },
   {
     slug: "poincare", titel: { de: "Poincaré-Vermutung", en: "Poincaré conjecture" },
+    kurz: { de: "Ist jeder geschlossene dreidimensionale Raum, in dem sich jede Schlinge zusammenziehen lässt, im Kern eine Kugeloberfläche? Bewiesen: ja.", en: "Is every closed three-dimensional space in which any loop can be pulled tight, at heart, a sphere? Proved: yes." },
     herkunft: { de: "Aufgestellt 1904 von Henri Poincaré.", en: "Stated in 1904 by Henri Poincaré." },
     lehrling: { de: "Leg eine Schlinge auf eine Kugel: Sie lässt sich immer zu einem Punkt zusammenziehen. Auf einem Donut geht das nicht immer. Die Vermutung sagt: Ein geschlossener dreidimensionaler Raum, in dem sich jede Schlinge zusammenziehen lässt, ist im Kern eine dreidimensionale Kugeloberfläche.", en: "Lay a loop on a ball: it can always be pulled tight to a point. On a doughnut that does not always work. The conjecture says that a closed three-dimensional space in which every loop can be pulled tight is, at heart, a three-dimensional sphere." },
     anspruch: { de: "Beansprucht und anerkannt ist das volle Problem. Diese Akte zeigt, dass die vier Fragen einzeln zu lesen sind: anerkannt seit 2010, die maschinelle Prüfung kam erst 2026 und ist noch nicht unabhängig bestätigt.", en: "The full problem is claimed and recognised. This file shows why the four questions are read separately: recognised since 2010, while the machine check only came in 2026 and has not yet been independently confirmed." },

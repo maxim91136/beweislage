@@ -196,7 +196,7 @@ function start(t) {
   const zeilen = akten.map((a) => {
     const st = stempel(a);
     const zellen = a.stufen.map((s, i) => `<td data-f="${t.fragenKurz[i]}"><span class="w ${wklasse[s.wert]}">${t.wert[s.wert]}</span>${s.datum ? `<span class="dat">${datum(s.datum, t.lang)}</span>` : ""}</td>`).join("");
-    return `<tr><th scope="row" class="akte"><a href="${t.pfad.akte(a.slug)}">${a.titel[t.lang]}</a><span class="stempel ${st} mobil-st">${t.stempel[st]}</span></th>${zellen}<td class="st"><span class="stempel ${st}" aria-hidden="true">${t.stempel[st]}</span></td></tr>`;
+    return `<tr><th scope="row" class="akte"><div class="name"><a href="${t.pfad.akte(a.slug)}">${a.titel[t.lang]}</a><span class="stempel ${st} mobil-st">${t.stempel[st]}</span></div><p class="kurz">${a.kurz[t.lang]}</p></th>${zellen}<td class="st"><span class="stempel ${st}" aria-hidden="true">${t.stempel[st]}</span></td></tr>`;
   }).join("\n");
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>

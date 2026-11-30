@@ -224,3 +224,12 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
 .versuch .ergebnis{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:14px 0}
 .versuch .ergebnis .stempel{transform:rotate(-1.5deg)}
 .versuch .wann{color:var(--blass);font-size:14.5px}
+
+/* Kurzbeschreibung je Problem im Register */
+.register .kurz{margin:7px 0 0;font-size:14px;line-height:1.45;color:#3d382d;max-width:40ch}
+.register th.akte{width:36%}
+@media(max-width:760px){
+  .register th.akte{display:block;width:auto}
+  .register th.akte .name{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .register .kurz{max-width:none;margin:6px 0 8px}
+}
