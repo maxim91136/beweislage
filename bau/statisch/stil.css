@@ -257,3 +257,15 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
   .panels li:nth-child(1)>.wo{grid-row:4}.panels li:nth-child(2)>.wo{grid-row:5}.panels li:nth-child(3)>.wo{grid-row:6}
 }
 @media(max-width:700px){.panels .kasten{display:none}}
+
+/* Tonaufnahme in der Akte */
+.ton{margin:22px 0 30px;padding:16px 18px 14px;border:1.5px dashed var(--blass);background:rgba(255,255,255,.28)}
+.ton h2{margin:0 0 10px;font-size:19px}
+.ton audio{display:block;width:100%;max-width:560px;margin-bottom:10px}
+.ton .klein{max-width:68ch}
+.lesen{margin-top:8px;font-size:15px}
+.lesen summary{cursor:pointer;color:var(--blau);text-decoration:underline;text-underline-offset:3px}
+.lesen div{max-width:64ch;margin-top:10px}
+.lesen p{margin:0 0 10px}
+.register .kurz.hoerz{margin-top:4px}
+.register .akte a.hoer{font:inherit;color:var(--blau);border:0;text-decoration:underline;text-underline-offset:3px}
