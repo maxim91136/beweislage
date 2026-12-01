@@ -368,7 +368,7 @@ function labor(t) {
 }
 
 const ANSCHRIFT = ["Steve Dreier (Dreier Labs)", "c/o MDC#2806", "Welserstraße 3", "87463 Dietmannsried"];
-const MAIL = "kontakt@dreierlabs.com";
+const MAIL = "kontakt@beweislage.com";
 const RECHT = {
   de: {
     impressum: ["Impressum", [

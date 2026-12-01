@@ -143,7 +143,7 @@ test("Kopfzeilen: HSTS ohne preload, Permissions-Policy vorhanden", () => {
 
 test("Impressum und Datenschutz: von jeder Seite verlinkt, mit Anschrift und Kontakt", () => {
   for (const f of html) { const s = readFileSync(f, "utf8"); assert.match(s, /href="[^"]*(impressum|legal-notice)(\.html)?"/, f); assert.match(s, /href="[^"]*(datenschutz|privacy)(\.html)?"/, f); }
-  for (const f of ["impressum.html", "en/legal-notice.html"]) { const s = readFileSync(join(site, f), "utf8"); assert.match(s, /Steve Dreier/); assert.match(s, /87463 Dietmannsried/); assert.match(s, /mailto:kontakt@dreierlabs\.com/); assert.match(s, /§ 5 DDG|Section 5 DDG/); }
+  for (const f of ["impressum.html", "en/legal-notice.html"]) { const s = readFileSync(join(site, f), "utf8"); assert.match(s, /Steve Dreier/); assert.match(s, /87463 Dietmannsried/); assert.match(s, /mailto:kontakt@beweislage\.com/); assert.match(s, /§ 5 DDG|Section 5 DDG/); }
   assert.match(readFileSync(join(site, "datenschutz.html"), "utf8"), /keine Cookies/);
 });
 
@@ -263,4 +263,12 @@ test("Labor S3: beide Durchgänge GEHT NICHT, Stand-Dateien passen zur Zusammenf
   }
   const a = JSON.parse(readFileSync(join(ordner, "auswertung.json"), "utf8"));
   assert.ok(a.every((x) => x.anzahl_luecken === 0 && x.ueberzaehlig === 0));
+});
+
+test("Kontakt: Impressum nennt kontakt@beweislage.com, security.txt ist da und nicht abgelaufen", () => {
+  for (const f of ["impressum.html", "en/legal-notice.html"]) assert.match(readFileSync(join(site, f), "utf8"), /kontakt@beweislage\.com/);
+  const s = readFileSync(join(site, ".well-known", "security.txt"), "utf8");
+  assert.match(s, /^Contact: mailto:kontakt@beweislage\.com$/m);
+  const ab = new Date(s.match(/^Expires: (.+)$/m)[1]);
+  assert.ok(ab > new Date() && ab - new Date() < 366 * 24 * 3600 * 1000 * 1.1, "Expires muss in der Zukunft und höchstens etwa ein Jahr entfernt liegen");
 });
