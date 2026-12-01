@@ -92,7 +92,7 @@ export function qdatum(d, lang) {
 }
 const wklasse = { ja: "ja", teil: "teil", autoren: "offen", arbeit: "offen", unbelegt: "offen", nein: "nein" };
 
-function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad }) {
+function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad, bild }) {
   const up = "../".repeat(tiefe);            // zur Wurzel der Sprache
   const root = up + (t.lang === "en" ? "../" : ""); // zur Wurzel der Seite
   const p = t.pfad;
@@ -106,7 +106,7 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad }) {
     const de = t.lang === "de" ? hier : dort, en = t.lang === "en" ? hier : dort;
     kopf = `<link rel="canonical" href="${hier}">\n<link rel="alternate" hreflang="de" href="${de}">\n<link rel="alternate" hreflang="en" href="${en}">\n<link rel="alternate" hreflang="x-default" href="${de}">\n`;
     // Vorschau beim Teilen (WhatsApp, LinkedIn, Telegram): Bild mit Adresse und den drei Figuren
-    kopf += `<meta property="og:type" content="website"><meta property="og:site_name" content="Beweislage.com"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschreibung || "")}"><meta property="og:url" content="${hier}">\n<meta property="og:image" content="${BASIS}/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Beweislage.com: Was ist bewiesen, was nur behauptet? Inspektor Quod, Madame Folio und Epsilon."><meta name="twitter:card" content="summary_large_image">\n`;
+    kopf += `<meta property="og:type" content="website"><meta property="og:site_name" content="Beweislage.com"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschreibung || "")}"><meta property="og:url" content="${hier}">\n<meta property="og:image" content="${bild ? bild.url : BASIS + "/og.png"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${bild ? esc(bild.alt) : "Beweislage.com: Was ist bewiesen, was nur behauptet? Inspektor Quod, Madame Folio und Epsilon."}"><meta name="twitter:card" content="summary_large_image">\n`;
     adressen.push({ hier, de, en });
   }
   return `<!doctype html>
@@ -295,7 +295,7 @@ ${zeugen}
 <h2>${t.hVerlauf}</h2><ul class="verlauf">${a.verlauf.map(([d, de, en]) => `<li><time datetime="${d}">${datum(d, t.lang)}</time><span>${t.lang === "de" ? de : en}</span></li>`).join("")}</ul>
 ${zettel}
 </aside></div></article>`;
-  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage.com`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang], pfad: t.pfad.akte(a.slug) });
+  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage.com`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang], pfad: t.pfad.akte(a.slug), bild: { url: `${BASIS}/og/${t.lang}/${a.slug}.jpg`, alt: `${a.titel[t.lang]}: ${T[t.lang].stempel[stempel(a)]}. ${t.lang === "de" ? "Akte bei Beweislage.com" : "Case file at Beweislage.com"}` } });
 }
 
 // Kleiner Umsetzer für REGELN.md: Überschriften, Absätze, Listen, Tabellen, fett, Code.
@@ -380,6 +380,7 @@ const RECHT = {
       ["Fehler melden", `<p>Stimmt eine Angabe nicht oder ist eine Quelle überholt? Schreib an <a href="mailto:${MAIL}">${MAIL}</a>. Korrekturen stehen mit Datum im Verlauf der Akte.</p>`],
       ["Haftung für Links", "<p>Für Inhalte verlinkter fremder Seiten sind deren Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverstößen werden entsprechende Links entfernt.</p>"],
       ["Urheberrecht", "<p>Texte, Gestaltung, Figuren und Code dieser Seite sind urheberrechtlich geschützt. Übernahme nur mit Erlaubnis. Die Schriften Bodoni Moda und Courier Prime stehen unter der SIL Open Font License 1.1.</p>"],
+      ["Bilder", "<p>Die Motive der Vorschaubilder, die beim Teilen einer Akte erscheinen, wurden mit Google Gemini erzeugt und vom Büro ausgewählt; Titel und Stempel setzt die Seite selbst.</p>"],
     ]],
     datenschutz: ["Datenschutzerklärung", [
       ["Verantwortlich", "<p>Verantwortlich für diese Website ist Steve Dreier. Anschrift und Kontakt stehen im Impressum.</p>"],
@@ -401,6 +402,7 @@ const RECHT = {
       ["Report an error", `<p>Is an entry wrong or a source out of date? Write to <a href="mailto:${MAIL}">${MAIL}</a>. Corrections are recorded with a date in the file's timeline.</p>`],
       ["Liability for links", "<p>The operators of linked third-party sites are responsible for their content. Links will be removed once any legal violation becomes known.</p>"],
       ["Copyright", "<p>Texts, design, characters and code on this site are protected by copyright. Reuse only with permission. The typefaces Bodoni Moda and Courier Prime are licensed under the SIL Open Font License 1.1.</p>"],
+      ["Images", "<p>The scenes in the preview images shown when a case file is shared were generated with Google Gemini and selected by the office; the site sets title and stamp itself.</p>"],
     ]],
     datenschutz: ["Privacy policy", [
       ["Controller", "<p>Steve Dreier is responsible for this website. Address and contact are in the legal notice.</p>"],

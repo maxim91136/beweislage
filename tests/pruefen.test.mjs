@@ -272,3 +272,19 @@ test("Kontakt: Impressum nennt kontakt@beweislage.com, security.txt ist da und n
   const ab = new Date(s.match(/^Expires: (.+)$/m)[1]);
   assert.ok(ab > new Date() && ab - new Date() < 366 * 24 * 3600 * 1000 * 1.1, "Expires muss in der Zukunft und höchstens etwa ein Jahr entfernt liegen");
 });
+
+test("Vorschaubilder: jede Akte hat ihr eigenes Bild in beiden Sprachen, und der Stempel im Bild entspricht dem Stand", async () => {
+  const { akten } = await import("../daten/akten.mjs");
+  const { stempel } = await import("../bau/bau.mjs");
+  const stand = JSON.parse(readFileSync(join(site, "og", "stand.json"), "utf8"));
+  for (const a of akten) {
+    assert.equal(stand[a.slug], stempel(a), `Vorschaubild von ${a.slug} zeigt einen alten Stempel: python3 bau/vorschau/vorschau.py`);
+    for (const [lang, seite] of [["de", `akte/${a.slug}.html`], ["en", `en/file/${a.slug}.html`]]) {
+      const bild = join(site, "og", lang, `${a.slug}.jpg`);
+      assert.ok(statSync(bild).size > 30000 && statSync(bild).size < 400000, `${bild}: Größe`);
+      const kopf = readFileSync(join(site, seite), "utf8");
+      assert.ok(kopf.includes(`<meta property="og:image" content="https://beweislage.com/og/${lang}/${a.slug}.jpg">`), `${seite}: og:image`);
+    }
+  }
+  assert.match(readFileSync(join(site, "impressum.html"), "utf8"), /mit Google Gemini erzeugt/);
+});

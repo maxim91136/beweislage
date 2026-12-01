@@ -1,0 +1,9 @@
+{
+ "riemann": "behauptet",
+ "navier-stokes": "behauptet",
+ "yang-mills": "offen",
+ "p-gegen-np": "offen",
+ "birch-swinnerton-dyer": "offen",
+ "hodge": "offen",
+ "poincare": "anerkannt"
+}
