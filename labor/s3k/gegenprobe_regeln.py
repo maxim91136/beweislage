@@ -38,12 +38,22 @@ if __name__ == "__main__":
     if zahl >= 3:
         faelle += [[paritaet, f, g] for f, g in itertools.combinations(andere, 2)]
     aus, abweichungen, t0 = [], 0, time.time()
+    stand = os.path.join(hier, f"gegenprobe-n{n}.jsonl")                 # fortsetzbar: fertige Fälle stehen hier
+    fertig = {}
+    if os.path.exists(stand):
+        for zeile in open(stand):
+            e = json.loads(zeile); fertig[json.dumps(e["ziele"])] = e["kleinste"]
     for ziele in faelle:
-        z = {art: kleinste(n, ziele, art, k_max) for art in ("s1", "e", "x", "ex")}
+        z = fertig.get(json.dumps(ziele))
+        if z is None:
+            z = {art: kleinste(n, ziele, art, k_max) for art in ("s1", "e", "x", "ex")}
+            with open(stand, "a") as d:
+                d.write(json.dumps({"ziele": ziele, "kleinste": z}) + "\n")
         if len(set(z.values())) != 1:
             abweichungen += 1
             print("ABWEICHUNG", ziele, z, flush=True)
         aus.append({"ziele": ziele, "kleinste": z})
+        print(len(aus), ziele, z, flush=True)
     ergebnis = {"n": n, "faelle": len(faelle), "abweichungen": abweichungen, "ohne_antwort_bis_k": sum(1 for a in aus if a["kleinste"]["s1"] is None),
                 "verteilung": {str(k): sum(1 for a in aus if a["kleinste"]["s1"] == k) for k in range(1, k_max + 1)}, "sekunden": round(time.time() - t0), "einzeln": aus}
     json.dump(ergebnis, open(os.path.join(hier, f"gegenprobe-n{n}.json"), "w"), indent=1)

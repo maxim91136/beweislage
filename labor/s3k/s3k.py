@@ -219,7 +219,7 @@ def probe(drat, pruefgrenze):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--n", type=int, default=6); p.add_argument("--k", type=int, default=12)
-    p.add_argument("--kerne", type=int, default=4, help="gleichzeitig laufende Teilfragen (drat-trim braucht viel Speicher)")
+    p.add_argument("--kerne", type=int, default=max(1, (os.cpu_count() or 2) - 1), help="gleichzeitig laufende Teilfragen")
     p.add_argument("--grenze", type=int, default=600, help="Sekunden zum Lösen je Teilfrage, bevor sie weiter zerlegt wird")
     p.add_argument("--pruefgrenze", type=int, default=20000, help="Sekunden für drat-trim je Beweis")
     p.add_argument("--drat", default=os.path.expanduser("~/drat-trim/drat-trim"))

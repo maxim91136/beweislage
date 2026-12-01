@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.0 · 30.11.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.1 · 01.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -309,11 +309,35 @@ Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgel
 
 **Vor der Festlegung gerechnet (offengelegt).** Die Messungen in `VORARBEIT.md`, darunter eine Stichprobe von 8 der Teilfragen für sechs Bits mit 12 Gattern: 3 mit „geht nicht“ beantwortet, 5 ohne Antwort in zwei Minuten. Außerdem Testläufe des Programms an vier und fünf Bits.
 
+### Experiment S3K: Kontrolle zu S3, ohne Regel X und mit geprüftem Beweis (Spur 2, festgelegt am 01.12.2026)
+
+**Hintergrund.** S3 ergab bei beiden Lösern „geht nicht“ (`labor/s3/PROTOKOLL.md`). Nach der Festlegung von S3 ist das erst ein Fund, wenn ein Lauf ohne Regel X und Beweisprotokolle wie in P3 vorliegen. S3K liefert beides in einem Lauf.
+
+**Frage.** Wie S3: Gibt es einen Schaltkreis mit genau 12 Gattern, der sechs Bits zählt?
+
+**Verfahren.** `labor/s3k/s3k.py`. Die Formel aus S3 ohne Regel X (mit der Reihenfolge-Regel aus S1, dem ersten Gatter auf den Eingängen 0 und 1 und Regel E). Zerlegung wie in S3, Grenze 600 Sekunden zum Lösen je Teilfrage, mit Restfragen. Nur CaDiCaL 1.5.3; zu jedem „geht nicht“ schreibt der Löser ein Beweisprotokoll (DRAT), und das getrennte Programm `drat-trim` prüft es gegen genau die Formel der Teilfrage, mit 20 000 Sekunden je Prüfung. Danach wird das Protokoll gelöscht. Gerechnet wird auf Steves Rechner, wo `drat-trim` schon für P3 lief.
+
+**Mögliche Ausgänge.**
+- *Geht nicht, jede Antwort bestätigt.* Jede Teilfrage und jede Restfrage hat „geht nicht“, und drat-trim meldet für jede „s VERIFIED“.
+- *Geht nicht, aber nicht alles bestätigt.* Dann wird genannt, welche Antworten ohne bestätigten Beweis sind.
+- *Schaltkreis gefunden.* Dann wird er mit dem Prüfprogramm aus S3 nachgerechnet. Besteht er, stünde S3 im Widerspruch dazu, und Regel X wäre falsch.
+- *Offen.* Bei Abbruch oder Programmfehler.
+
+**Fund.** Ergibt S3K „geht nicht, jede Antwort bestätigt“, gelten die Bedingungen aus S3 als erfüllt, und das Ergebnis von S3 wird als Fund berichtet: SUM_6 braucht mindestens 13 Gatter, mit uns als Autoren, Stufe „behauptet“. Dabei wird ausdrücklich genannt, worauf es noch beruht: Regel E (selbst hergeleitet, in S3K nicht abgeschaltet), die Richtigkeit der Formel aus S1 (dass sie genau die Schaltkreise beschreibt) und die Vollständigkeit der Zerlegung (durch Restfragen belegt, deren Beweise ebenfalls geprüft sind).
+
+**Grenze der Aussage.** Ein geprüfter Beweis zeigt, dass die Formel keine Lösung hat. Er zeigt nicht, dass die Formel die Frage richtig stellt. Dafür stehen nur die Begründungen in `formel.py` und die Gegenproben an kleinen Fällen.
+
+**Vor der Festlegung gerechnet (offengelegt).**
+- Probe auf Steves Rechner (`python3 s3k.py --probe`, `labor/s3k/probe.json`): drei Teilfragen aus S3, die dort 25, 83 und 317 Sekunden brauchten. Ohne Regel X und einzeln gerechnet: 10, 38 und 556 Sekunden zum Lösen; drat-trim bestätigte alle drei in 10, 202 und 596 Sekunden; Protokolle 43, 139 und 415 MB; höchstens 0,6 GB Speicher bei der Prüfung.
+- Gegenprobe der Regeln (`labor/s3k/gegenprobe_regeln.py`): für die Parität und ein oder zwei weitere symmetrische Funktionen die kleinste Gatterzahl mit und ohne Regel E und X. Drei Eingänge: 22 Fälle, keine Abweichung. Vier Eingänge: bei der Festlegung noch in Arbeit, bis dahin keine Abweichung; das Ergebnis wird im Protokoll nachgetragen.
+- Testlauf des Programms an vier Bits mit 8 Gattern, mit einem Platzhalter statt drat-trim.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.1 | 01.12.2026 | Experiment S3K festgelegt | Kontrolle zu S3 nach dessen eigener Fund-Bedingung: ohne Regel X, jede Antwort mit geprüftem Beweis |
 | 2.0 | 30.11.2026 | Experiment S3 festgelegt | Erstes Experiment mit unbekannter Antwort; zwei neue Regeln in der Formel, strengere Bedingungen für einen Fund |
 | 1.9 | 30.11.2026 | Experiment S2 festgelegt | S1 ließ fünf Bits offen; Zerlegung in Teilfragen |
 | 1.8 | 30.11.2026 | Experiment S1 festgelegt | Erster Schritt in Richtung offener Fragen: die Zählfunktion |
