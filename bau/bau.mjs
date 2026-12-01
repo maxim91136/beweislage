@@ -119,6 +119,7 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad }) {
 ${kopf}<link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="${root}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="${root}apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Beweislage"><meta name="theme-color" content="#0b1310">
 <link rel="stylesheet" href="${root}stil.css">
 <script src="${root}alt.js" defer></script>
+<script src="${root}dl360.js" data-domain="beweislage.com" data-ziel=".fuss" defer></script>
 </head>
 <body>
 <a class="sprung" href="#inhalt">${t.sprung}</a>
