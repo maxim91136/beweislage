@@ -300,3 +300,26 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
 .tatort figcaption{font:400 14px/1.45 var(--schreib);color:#3b2f1d;margin:10px 4px 0}
 .tatort figcaption span{color:#7a6644;font-size:12px;white-space:nowrap;margin-left:6px}
 @media(max-width:700px){.tatort{margin:20px -4px 24px;padding:6px 6px 8px;transform:rotate(-.4deg)}.tatort figcaption{font-size:13px}}
+
+/* Seite "Akten": Fotos an der Pinnwand */
+.aktenwand h1{font:italic 500 clamp(34px,4vw,48px)/1.1 "Bodoni Moda",serif;color:#efe3c8;margin:34px 0 8px}
+.aktenwand .unter{color:#c9b48a;max-width:62ch;margin:0 0 26px}
+.aktenwand h2{font:400 15px/1.2 var(--schreib);letter-spacing:.06em;color:#a8916a;margin:34px 0 14px;padding-bottom:8px;border-bottom:1px solid rgba(201,180,138,.25)}
+.karten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 30px}
+.karte{display:flex;flex-direction:column;height:100%;box-sizing:border-box;padding:10px 10px 16px;background:#f1e6cc;color:#2a2116;text-decoration:none;box-shadow:0 12px 26px rgba(0,0,0,.45);transform:rotate(-.7deg);transition:transform .2s ease,box-shadow .2s ease}
+.karten li:nth-child(3n+2) .karte{transform:rotate(.6deg)}
+.karten li:nth-child(3n) .karte{transform:rotate(-.3deg)}
+.karte:hover,.karte:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 18px 34px rgba(0,0,0,.55)}
+.karte:focus-visible{outline:3px solid #e0b860;outline-offset:4px}
+.karte .foto{position:relative;display:block}
+.karte img{display:block;width:100%;height:auto;filter:sepia(.15) contrast(1.04)}
+.karte .stempel{font-size:12px;padding:5px 8px 3px}
+.karte .nr{display:flex;justify-content:space-between;align-items:center;font:400 12px var(--schreib);color:#7a6644;margin:14px 4px 4px}
+.karte .titel{font:500 24px/1.15 "Bodoni Moda",serif;margin:0 4px 8px}
+.karte .kurz{font:400 14px/1.5 var(--schreib);margin:0 4px 10px}
+.karte .zeile{font:italic 400 15px/1.4 "Bodoni Moda",serif;color:#5b4a30;margin:0 4px 12px}
+.karte .mehr{margin:auto 4px 0;font:700 13px var(--schreib);color:#8a2a20;border-bottom:1px solid currentColor;align-self:flex-start}
+.aktenwand .klein{margin-top:36px;color:#a8916a}.aktenwand .klein a{color:#c9b48a}
+@media(max-width:1000px){.karten{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.karten{grid-template-columns:1fr;gap:26px}.karte,.karten li .karte{transform:rotate(-.4deg)}}
+@media(prefers-reduced-motion:reduce){.karte{transition:none}}

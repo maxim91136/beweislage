@@ -122,7 +122,7 @@ test("feste Adressen: canonical und beide Sprachfassungen auf jeder Seite, Sitem
   assert.equal(fest("index.html"), BASIS + "/");
   assert.equal(fest("en/file/riemann.html"), BASIS + "/en/file/riemann");
   const karte = readFileSync(join(site, "sitemap.xml"), "utf8");
-  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 7));
+  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 8));
   for (const f of html) {
     if (f.endsWith("404.html")) continue;
     const s = readFileSync(f, "utf8");
@@ -297,5 +297,17 @@ test("Tatortfoto: jede Akte zeigt ihr Foto mit Zeile und KI-Hinweis, die Bilder 
     assert.match(h, /Motiv mit KI erzeugt/);
     assert.match(readFileSync(join(site, "en", "file", f), "utf8"), /Scene generated with AI/);
     assert.ok(statSync(join(site, "bilder", "tatort", `${slug}.jpg`)).size < 200000, `${slug}.jpg zu groß`);
+  }
+});
+
+test("Seite Akten: Menüpunkt führt dorthin, alle Akten als Karte, geschlossene getrennt", async () => {
+  const { akten } = await import("../daten/akten.mjs");
+  const { stempel } = await import("../bau/bau.mjs");
+  for (const [f, start, pre] of [["akten.html", "index.html", "akte/"], ["en/files.html", "en/index.html", "file/"]]) {
+    const h = readFileSync(join(site, f), "utf8");
+    for (const a of akten) assert.ok(h.includes(`<a class="karte" href="${pre}${a.slug}.html">`), `${f}: ${a.slug}`);
+    const zu = h.split("<h2>")[2] || "";
+    for (const a of akten) assert.equal(zu.includes(`${pre}${a.slug}.html`), stempel(a) === "anerkannt", `${f}: ${a.slug} im falschen Abschnitt`);
+    assert.match(readFileSync(join(site, start), "utf8"), new RegExp(`<a[^>]+href="${f.replace("en/", "")}"[^>]*>(Akten|Files)</a>`));
   }
 });
