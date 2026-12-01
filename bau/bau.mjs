@@ -262,6 +262,43 @@ function hoeren(t) {
   return seite(t, { titel: `${h.titel} – Beweislage.com`, tiefe: 0, aktiv: "hoeren", gegen: (t.lang === "de" ? T.en : T.de).pfad.hoeren, inhalt, beschreibung: h.lead, pfad: t.pfad.hoeren });
 }
 
+// Tatortfoto je Akte: Ausschnitt aus dem Motiv der Vorschaubilder (mit Google Gemini erzeugt) und eine Zeile dazu.
+const TATORT = {
+ "riemann": {
+  "de": "Alle Nadeln auf einer Linie. Bisher lag keine daneben.",
+  "en": "Every pin on one line. So far none has missed."
+ },
+ "navier-stokes": {
+  "de": "Ein Strudel auf dem Tisch. Ob er je unendlich wild werden kann, weiß niemand.",
+  "en": "A swirl on the desk. Whether it can ever turn infinitely wild, nobody knows."
+ },
+ "yang-mills": {
+  "de": "Ein Feld, mitten darin eine dunkle Lücke. Warum es sie gibt, ist unbewiesen.",
+  "en": "A field with a dark gap in the middle. Why the gap exists is unproven."
+ },
+ "p-gegen-np": {
+  "de": "Den Knoten zu lösen ist schwer, den Schlüssel zu prüfen leicht.",
+  "en": "Untangling the knot is hard; checking the key is easy."
+ },
+ "birch-swinnerton-dyer": {
+  "de": "Eine Kurve aus Faden, Nadeln auf ihren Punkten. Wie viele es gibt, soll eine einzige Zahl verraten.",
+  "en": "A curve of thread, pins on its points. A single number is supposed to tell how many there are."
+ },
+ "hodge": {
+  "de": "Ein Drahtgestell und sein Schatten. Welche Schatten sich so bauen lassen, ist offen.",
+  "en": "A wire frame and its shadow. Which shadows can be built this way is open."
+ },
+ "poincare": {
+  "de": "Das Gummiband ist von der Kugel gerutscht. Der Fall ist geschlossen.",
+  "en": "The rubber band has slipped off the sphere. Case closed."
+ }
+};
+function tatort(a, t, wurzelpfad) {
+  const x = TATORT[a.slug];
+  if (!x) return "";
+  const ki = t.lang === "de" ? "Motiv mit KI erzeugt" : "Scene generated with AI";
+  return `<figure class="tatort"><img src="${wurzelpfad}bilder/tatort/${a.slug}.jpg" width="1100" height="579" alt="" decoding="async"><figcaption>${x[t.lang]} <span>${ki}</span></figcaption></figure>`;
+}
 function akte(a, i, t) {
   const o = t.lang === "de" ? T.en : T.de;
   const st = stempel(a);
@@ -280,6 +317,7 @@ function akte(a, i, t) {
   const inhalt = `<a class="zurueck" href="../${t.pfad.start}">${t.zurueck}</a>
 <article class="blatt akte-blatt" data-geprueft="${geprueft}"><header class="akte-kopf"><div><p>${t.kopf(i + 1, datum(geprueft, t.lang))}</p><h1>${a.titel[t.lang]}</h1><p>${a.herkunft[t.lang]}</p></div><span class="stempel gross ${st}">${t.stempel[st]}</span></header>
 <p class="veraltet" hidden>${t.alt}</p>
+${tatort(a, t, wurzelpfad)}
 ${ton(a, t, wurzelpfad)}
 <div class="spalten"><div>
 <h2 class="mit"><img src="${wurzelpfad}bilder/kopf-epsilon.svg" width="54" height="54" alt="">${t.hLehrling}</h2><p class="einfach">${a.lehrling[t.lang]}</p>

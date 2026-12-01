@@ -288,3 +288,14 @@ test("Vorschaubilder: jede Akte hat ihr eigenes Bild in beiden Sprachen, und der
   }
   assert.match(readFileSync(join(site, "impressum.html"), "utf8"), /mit Google Gemini erzeugt/);
 });
+
+test("Tatortfoto: jede Akte zeigt ihr Foto mit Zeile und KI-Hinweis, die Bilder sind klein genug", () => {
+  for (const f of readdirSync(join(site, "akte"))) {
+    const slug = f.replace(/\.html$/, "");
+    const h = readFileSync(join(site, "akte", f), "utf8");
+    assert.ok(h.includes(`<figure class="tatort"><img src="../bilder/tatort/${slug}.jpg"`), f);
+    assert.match(h, /Motiv mit KI erzeugt/);
+    assert.match(readFileSync(join(site, "en", "file", f), "utf8"), /Scene generated with AI/);
+    assert.ok(statSync(join(site, "bilder", "tatort", `${slug}.jpg`)).size < 200000, `${slug}.jpg zu groß`);
+  }
+});

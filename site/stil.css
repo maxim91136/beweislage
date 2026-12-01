@@ -292,3 +292,11 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
   .hoerseite .folge h2{font-size:19px}
   .folge audio{grid-column:1;grid-row:auto}
 }
+
+/* Tatortfoto in der Akte: ein Foto, an die Akte geheftet */
+.tatort{max-width:600px;margin:28px auto 30px;padding:10px 10px 12px;background:#f1e6cc;box-shadow:0 2px 0 rgba(0,0,0,.08),0 10px 22px rgba(40,25,5,.28);transform:rotate(-.6deg);position:relative}
+.tatort:before{content:"";position:absolute;top:-9px;left:50%;width:84px;height:20px;margin-left:-42px;background:rgba(222,206,160,.78);box-shadow:0 1px 2px rgba(0,0,0,.15);transform:rotate(1.5deg)}
+.tatort img{display:block;width:100%;height:auto;filter:sepia(.15) contrast(1.04)}
+.tatort figcaption{font:400 14px/1.45 var(--schreib);color:#3b2f1d;margin:10px 4px 0}
+.tatort figcaption span{color:#7a6644;font-size:12px;white-space:nowrap;margin-left:6px}
+@media(max-width:700px){.tatort{margin:20px -4px 24px;padding:6px 6px 8px;transform:rotate(-.4deg)}.tatort figcaption{font-size:13px}}
