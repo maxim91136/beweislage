@@ -323,3 +323,18 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
 @media(max-width:1000px){.karten{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.karten{grid-template-columns:1fr;gap:26px}.karte,.karten li .karte{transform:rotate(-.4deg)}}
 @media(prefers-reduced-motion:reduce){.karte{transition:none}}
+
+/* Akte: Reiter zu allen sieben Akten oben, Blättern unten */
+.reiter{margin:34px 0 0}
+.reiter .alle{font-size:14px;color:#c9b48a}
+.reiter ol{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.reiter li a,.reiter li span{display:block;padding:7px 12px 6px;font:400 13px/1.2 var(--schreib);color:#3b2f1d;background:#cdb98f;border-radius:4px 4px 0 0;text-decoration:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.reiter li a:hover,.reiter li a:focus-visible{background:#e6d5ae}
+.reiter li span{background:#f1e6cc;font-weight:700;box-shadow:none}
+.reiter b{color:#8a2a20;margin-right:3px}
+.blaettern{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0 10px}
+.blaettern a{display:block;padding:14px 16px;border:1px solid rgba(201,180,138,.35);border-radius:4px;color:#efe3c8;text-decoration:none;font:500 20px/1.25 "Bodoni Moda",serif}
+.blaettern a span{display:block;font:400 12px var(--schreib);color:#a8916a;margin-bottom:4px}
+.blaettern .zur span:before{content:"← "}.blaettern .vor{text-align:right}.blaettern .vor span:after{content:" →"}
+.blaettern a:hover,.blaettern a:focus-visible{border-color:#c9b48a;background:rgba(201,180,138,.08)}
+@media(max-width:640px){.reiter li a,.reiter li span{padding:6px 9px 5px;font-size:12px}.blaettern{grid-template-columns:1fr;gap:10px}.blaettern a{font-size:18px}}
