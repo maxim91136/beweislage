@@ -14,6 +14,7 @@ WURZEL = os.path.dirname(os.path.dirname(HIER))
 ZIEL = os.path.join(WURZEL, "bau", "statisch", "og")
 SCHRIFTEN = os.path.join(WURZEL, "bau", "statisch", "fonts")
 ZEILE = {"de": "Akte {n} von {m} · Millennium-Problem", "en": "Case file {n} of {m} · Millennium Prize Problem"}
+ZEILE_FUND = {"de": "Aus dem Labor · eigener Fund", "en": "From the lab · own finding"}
 FARBE = {"offen": "#b8302a", "behauptet": "#b8302a", "anerkannt": "#3f7a45"}
 
 VORLAGE = '''<!doctype html><html><head><meta charset="utf-8"><style>
@@ -30,7 +31,8 @@ body{margin:0}.k{width:1200px;height:630px;position:relative;background:url(moti
 
 
 async def main():
-    akten = json.loads(subprocess.run(["node", os.path.join(HIER, "liste.mjs")], check=True, capture_output=True, text=True).stdout)
+    liste = json.loads(subprocess.run(["node", os.path.join(HIER, "liste.mjs")], check=True, capture_output=True, text=True).stdout)
+    akten, fund = liste["akten"], liste["fund"]
     arbeit = tempfile.mkdtemp()
     shutil.copytree(SCHRIFTEN, os.path.join(arbeit, "fonts"))
     stand = {}
@@ -49,6 +51,17 @@ async def main():
                 os.makedirs(os.path.join(ZIEL, sprache), exist_ok=True)
                 await seite.screenshot(path=os.path.join(ZIEL, sprache, a["slug"] + ".jpg"), type="jpeg", quality=84)
             stand[a["slug"]] = a["stempel"]
+        # Vorschaubild für den Labor-Fund (Seite "Labor"): eigenes Motiv, Titel und Stempel aus den Daten der Akte
+        shutil.copy(os.path.join(HIER, "motive", "fund.jpg"), os.path.join(arbeit, "motiv.jpg"))
+        for sprache in ("de", "en"):
+            text = (VORLAGE.replace("FARBE", FARBE[fund["stempel"]]).replace("ZEILE", html.escape(ZEILE_FUND[sprache]))
+                    .replace("TITEL", html.escape(fund[sprache]["titel"])).replace("STEMPEL", html.escape(fund[sprache]["stempel"])))
+            with open(os.path.join(arbeit, "k.html"), "w") as d:
+                d.write(text)
+            await seite.goto("file://" + os.path.join(arbeit, "k.html"))
+            await seite.evaluate("document.fonts.ready")
+            await seite.screenshot(path=os.path.join(ZIEL, sprache, "fund.jpg"), type="jpeg", quality=84)
+        stand["fund"] = fund["stempel"]
         await browser.close()
     shutil.rmtree(arbeit)
     with open(os.path.join(ZIEL, "stand.json"), "w") as d:

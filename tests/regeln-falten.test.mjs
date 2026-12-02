@@ -60,9 +60,21 @@ test("Seitenzeichen: auf jeder Seite verlinkt, Dateien vorhanden", () => {
 test("Vorschau beim Teilen: Bild 1200x630 vorhanden, auf Startseiten verlinkt (Akten haben eigene Bilder, siehe pruefen.test.mjs)", () => {
   const b = readFileSync(new URL("../site/og.png", import.meta.url));
   assert.equal(b.readUInt32BE(16), 1200); assert.equal(b.readUInt32BE(20), 630);
-  for (const f of ["index.html", "labor.html", "en/index.html"]) {
+  for (const f of ["index.html", "en/index.html"]) {
     const h = readFileSync(new URL("../site/" + f, import.meta.url), "utf8");
     assert.ok(h.includes('property="og:image" content="https://beweislage.com/og.png"'), f);
     assert.ok(h.includes('name="twitter:card" content="summary_large_image"'), f);
   }
+});
+
+test("Vorschau beim Teilen: Labor-Seite hat das Fund-Bild (1200x630), Stempel stimmt mit der Akte", () => {
+  for (const [f, l] of [["labor.html", "de"], ["en/lab.html", "en"]]) {
+    const h = readFileSync(new URL("../site/" + f, import.meta.url), "utf8");
+    assert.ok(h.includes(`property="og:image" content="https://beweislage.com/og/${l}/fund.jpg"`), f);
+    const b = readFileSync(new URL(`../site/og/${l}/fund.jpg`, import.meta.url));
+    assert.ok(b.length > 20000 && b.length < 400000, f);
+    assert.ok(readFileSync(new URL("../site/bilder/labor.jpg", import.meta.url)).length < 300000);
+  }
+  const stand = JSON.parse(readFileSync(new URL("../bau/statisch/og/stand.json", import.meta.url), "utf8"));
+  assert.equal(stand.fund, "behauptet");
 });
