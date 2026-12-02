@@ -4,6 +4,15 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 02.12.2026, 08:40 Uhr · S3K · Kontrolle bestanden: SUM_6 braucht mindestens 13 Gatter (P gegen NP)
+
+- **Zeit:** festgelegt am 01.12. um 12:06 Uhr (Commit `8f17171`). Gerechnet auf Steves Rechner von etwa 18:55 bis 02:53 Uhr. Eingetragen um 08:40 Uhr.
+- **Frage:** Hält das Ergebnis von S3 ohne Regel X, und mit einem Beweis zu jeder Antwort, den ein getrenntes Programm prüft?
+- **Ergebnis:** Ja. 447 von 447 Antworten „geht nicht“, jede von drat-trim bestätigt; 72 GB Beweise, geprüft und wieder gelöscht. Ein getrenntes Programm hat den Baum der Teilfragen nachgebaut: lückenlos.
+- **Was das bedeutet:** Erster eigener Fund des Labors: **SUM_6 ≥ 13.** Stufe „behauptet“, Autoren wir. Nach unserer Literatursuche vom 02.12. neu. Der genaue Wert liegt zwischen 13 und 16.
+- **Schwächen:** Regel E und die Formel aus S1 sind nicht unabhängig geprüft, nur an bekannten Fällen. Gegenprobe mit vier Eingängen noch nicht fertig (39 von 106, keine Abweichung). Auf dem Rechner lief eine Programmfassung mit 4 statt 7 parallelen Teilfragen; sonst gleich. Niemand außer uns hat das Ergebnis gesehen.
+- **Unterlagen:** `labor/s3k/`, `labor/s3/`
+
 ## 30.11.2026, 23:00 Uhr · S3 · Sechs Bits mit 12 Gattern (P gegen NP)
 
 - **Zeit:** festgelegt um 13:45 Uhr (Commit `cd04d7f`). Gerechnet auf einem privaten Rechner: CaDiCaL fertig um 17:09 Uhr, Glucose um 22:25 Uhr. Ergebnis eingetragen um 23:00 Uhr.

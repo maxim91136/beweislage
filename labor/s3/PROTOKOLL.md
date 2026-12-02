@@ -29,7 +29,11 @@
 
 **Unabhängige Nachprüfung der Buchführung:** `auswertung.py` liest nur die Stand-Dateien und baut den Baum der Teilfragen neu auf. Bei beiden Lösern ist er lückenlos: Zur Wurzel und zu jeder zerlegten Teilfrage gehören alle Kinder und eine Restfrage, jedes Blatt hat „nein“, kein Eintrag ist überzählig. Ergebnis in `auswertung.json`.
 
-## Stand nach den Regeln: noch kein Fund
+## Stand nach den Regeln
+
+**Nachtrag 02.12.2026:** Beide Kontrollen liegen vor (Experiment S3K, `labor/s3k/PROTOKOLL.md`): ohne Regel X dasselbe Urteil, und jede der 447 Antworten hat einen von drat-trim bestätigten Beweis. Das Ergebnis gilt damit als Fund, Stufe „behauptet“.
+
+### Stand am 30.11.2026: noch kein Fund
 
 Nach der Festlegung wird ein „geht nicht“ erst als Fund berichtet, wenn zusätzlich vorliegen oder ausdrücklich als fehlend genannt sind:
 

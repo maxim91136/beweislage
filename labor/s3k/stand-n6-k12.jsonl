@@ -1,0 +1,468 @@
+{"art": "rest", "fest": [], "antwort": "nein", "sekunden": 0.7, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 0, 6]], "antwort": "nein", "sekunden": 44.5, "pruefung": "VERIFIED", "pruefsekunden": 49.0, "beweis_mb": 110.5}
+{"art": "teil", "fest": [[7, 1, 6]], "antwort": "nein", "sekunden": 54.9, "pruefung": "VERIFIED", "pruefsekunden": 60.1, "beweis_mb": 120.6}
+{"art": "teil", "fest": [[7, 0, 1]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 0, 2]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 1, 2]], "antwort": "offen", "sekunden": 600.0}
+{"art": "rest", "fest": [[7, 0, 1]], "antwort": "nein", "sekunden": 0.8, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "rest", "fest": [[7, 0, 2]], "antwort": "nein", "sekunden": 0.8, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 0, 1], [8, 0, 1]], "antwort": "nein", "sekunden": 65.5, "pruefung": "VERIFIED", "pruefsekunden": 65.7, "beweis_mb": 168.6}
+{"art": "teil", "fest": [[7, 2, 3]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 0, 1], [8, 0, 2]], "antwort": "nein", "sekunden": 207.1, "pruefung": "VERIFIED", "pruefsekunden": 226.7, "beweis_mb": 339.7}
+{"art": "teil", "fest": [[7, 0, 2], [8, 0, 6]], "antwort": "nein", "sekunden": 41.9, "pruefung": "VERIFIED", "pruefsekunden": 39.5, "beweis_mb": 82.6}
+{"art": "teil", "fest": [[7, 0, 2], [8, 0, 7]], "antwort": "nein", "sekunden": 17.6, "pruefung": "VERIFIED", "pruefsekunden": 17.3, "beweis_mb": 46.1}
+{"art": "teil", "fest": [[7, 2, 6]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 0, 2]], "antwort": "nein", "sekunden": 228.5, "pruefung": "VERIFIED", "pruefsekunden": 246.0, "beweis_mb": 343.6}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 6]], "antwort": "nein", "sekunden": 36.3, "pruefung": "VERIFIED", "pruefsekunden": 38.0, "beweis_mb": 83.2}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 7]], "antwort": "nein", "sekunden": 52.5, "pruefung": "VERIFIED", "pruefsekunden": 59.0, "beweis_mb": 116.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 2]], "antwort": "nein", "sekunden": 207.5, "pruefung": "VERIFIED", "pruefsekunden": 238.6, "beweis_mb": 365.2}
+{"art": "teil", "fest": [[7, 0, 2], [8, 0, 3]], "antwort": "nein", "sekunden": 422.8, "pruefung": "VERIFIED", "pruefsekunden": 460.3, "beweis_mb": 579.5}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 6]], "antwort": "nein", "sekunden": 60.3, "pruefung": "VERIFIED", "pruefsekunden": 70.0, "beweis_mb": 112.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 7]], "antwort": "nein", "sekunden": 20.2, "pruefung": "VERIFIED", "pruefsekunden": 17.9, "beweis_mb": 44.8}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 6, 7]], "antwort": "nein", "sekunden": 36.5, "pruefung": "VERIFIED", "pruefsekunden": 39.4, "beweis_mb": 73.5}
+{"art": "teil", "fest": [[7, 0, 1], [8, 0, 6]], "antwort": "nein", "sekunden": 7.3, "pruefung": "VERIFIED", "pruefsekunden": 5.6, "beweis_mb": 17.7}
+{"art": "teil", "fest": [[7, 0, 1], [8, 0, 7]], "antwort": "nein", "sekunden": 5.4, "pruefung": "VERIFIED", "pruefsekunden": 3.9, "beweis_mb": 16.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 7]], "antwort": "nein", "sekunden": 231.5, "pruefung": "VERIFIED", "pruefsekunden": 269.3, "beweis_mb": 306.5}
+{"art": "teil", "fest": [[7, 0, 1], [8, 1, 6]], "antwort": "nein", "sekunden": 9.0, "pruefung": "VERIFIED", "pruefsekunden": 5.9, "beweis_mb": 24.7}
+{"art": "teil", "fest": [[7, 0, 1], [8, 1, 7]], "antwort": "nein", "sekunden": 5.6, "pruefung": "VERIFIED", "pruefsekunden": 4.2, "beweis_mb": 15.9}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 6]], "antwort": "nein", "sekunden": 55.2, "pruefung": "VERIFIED", "pruefsekunden": 64.2, "beweis_mb": 105.1}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 7]], "antwort": "nein", "sekunden": 49.4, "pruefung": "VERIFIED", "pruefsekunden": 54.2, "beweis_mb": 80.9}
+{"art": "teil", "fest": [[7, 0, 1], [8, 6, 7]], "antwort": "nein", "sekunden": 6.3, "pruefung": "VERIFIED", "pruefsekunden": 5.2, "beweis_mb": 14.7}
+{"art": "rest", "fest": [[7, 1, 2]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 0, 1], [8, 1, 2]], "antwort": "nein", "sekunden": 273.5, "pruefung": "VERIFIED", "pruefsekunden": 298.9, "beweis_mb": 407.2}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 6]], "antwort": "nein", "sekunden": 404.6, "pruefung": "VERIFIED", "pruefsekunden": 549.9, "beweis_mb": 514.6}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 6]], "antwort": "nein", "sekunden": 50.0, "pruefung": "VERIFIED", "pruefsekunden": 47.1, "beweis_mb": 86.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 7]], "antwort": "nein", "sekunden": 54.8, "pruefung": "VERIFIED", "pruefsekunden": 54.3, "beweis_mb": 101.9}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 1, 6]], "antwort": "nein", "sekunden": 38.9, "pruefung": "VERIFIED", "pruefsekunden": 35.1, "beweis_mb": 73.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 1, 7]], "antwort": "nein", "sekunden": 21.1, "pruefung": "VERIFIED", "pruefsekunden": 22.1, "beweis_mb": 55.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 1, 2]], "antwort": "nein", "sekunden": 241.3, "pruefung": "VERIFIED", "pruefsekunden": 256.5, "beweis_mb": 354.9}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 6]], "antwort": "nein", "sekunden": 63.4, "pruefung": "VERIFIED", "pruefsekunden": 69.4, "beweis_mb": 109.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 7]], "antwort": "nein", "sekunden": 23.8, "pruefung": "VERIFIED", "pruefsekunden": 25.8, "beweis_mb": 55.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 1, 3]], "antwort": "nein", "sekunden": 417.1, "pruefung": "VERIFIED", "pruefsekunden": 480.4, "beweis_mb": 553.6}
+{"art": "teil", "fest": [[7, 1, 2], [8, 6, 7]], "antwort": "nein", "sekunden": 40.9, "pruefung": "VERIFIED", "pruefsekunden": 41.9, "beweis_mb": 76.3}
+{"art": "rest", "fest": [[7, 2, 3]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 7]], "antwort": "nein", "sekunden": 253.2, "pruefung": "VERIFIED", "pruefsekunden": 323.1, "beweis_mb": 299.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 6]], "antwort": "nein", "sekunden": 422.2, "pruefung": "VERIFIED", "pruefsekunden": 495.1, "beweis_mb": 506.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 6]], "antwort": "nein", "sekunden": 376.1, "pruefung": "VERIFIED", "pruefsekunden": 370.7, "beweis_mb": 441.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 7]], "antwort": "nein", "sekunden": 216.2, "pruefung": "VERIFIED", "pruefsekunden": 209.5, "beweis_mb": 309.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 7]], "antwort": "nein", "sekunden": 261.3, "pruefung": "VERIFIED", "pruefsekunden": 306.0, "beweis_mb": 310.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 6]], "antwort": "nein", "sekunden": 394.0, "pruefung": "VERIFIED", "pruefsekunden": 551.2, "beweis_mb": 486.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 7]], "antwort": "nein", "sekunden": 136.7, "pruefung": "VERIFIED", "pruefsekunden": 158.7, "beweis_mb": 212.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 7]], "antwort": "nein", "sekunden": 152.6, "pruefung": "VERIFIED", "pruefsekunden": 159.0, "beweis_mb": 223.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 6]], "antwort": "nein", "sekunden": 409.4, "pruefung": "VERIFIED", "pruefsekunden": 524.4, "beweis_mb": 499.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 6]], "antwort": "nein", "sekunden": 406.4, "pruefung": "VERIFIED", "pruefsekunden": 572.4, "beweis_mb": 498.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5]], "antwort": "offen", "sekunden": 600.0}
+{"art": "rest", "fest": [[7, 2, 6]], "antwort": "nein", "sekunden": 1.1, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 2, 6], [8, 0, 7]], "antwort": "nein", "sekunden": 78.0, "pruefung": "VERIFIED", "pruefsekunden": 74.0, "beweis_mb": 103.9}
+{"art": "teil", "fest": [[7, 2, 6], [8, 1, 7]], "antwort": "nein", "sekunden": 64.9, "pruefung": "VERIFIED", "pruefsekunden": 64.5, "beweis_mb": 97.8}
+{"art": "teil", "fest": [[7, 2, 6], [8, 2, 6]], "antwort": "nein", "sekunden": 61.2, "pruefung": "VERIFIED", "pruefsekunden": 62.7, "beweis_mb": 97.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 2, 6], [8, 2, 7]], "antwort": "nein", "sekunden": 63.6, "pruefung": "VERIFIED", "pruefsekunden": 69.7, "beweis_mb": 95.7}
+{"art": "teil", "fest": [[7, 2, 6], [8, 6, 7]], "antwort": "nein", "sekunden": 51.5, "pruefung": "VERIFIED", "pruefsekunden": 53.8, "beweis_mb": 87.6}
+{"art": "rest", "fest": [[7, 0, 2], [8, 1, 3]], "antwort": "nein", "sekunden": 1.0, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 0, 4]], "antwort": "nein", "sekunden": 146.3, "pruefung": "VERIFIED", "pruefsekunden": 158.5, "beweis_mb": 244.8}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 0, 6]], "antwort": "nein", "sekunden": 34.5, "pruefung": "VERIFIED", "pruefsekunden": 31.5, "beweis_mb": 66.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 0, 7]], "antwort": "nein", "sekunden": 21.3, "pruefung": "VERIFIED", "pruefsekunden": 20.5, "beweis_mb": 45.6}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 0, 8]], "antwort": "nein", "sekunden": 13.2, "pruefung": "VERIFIED", "pruefsekunden": 11.4, "beweis_mb": 26.7}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7]], "antwort": "offen", "sekunden": 600.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 1, 3]], "antwort": "nein", "sekunden": 91.0, "pruefung": "VERIFIED", "pruefsekunden": 93.9, "beweis_mb": 180.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 6, 7]], "antwort": "nein", "sekunden": 522.8, "pruefung": "VERIFIED", "pruefsekunden": 591.0, "beweis_mb": 530.3}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 1, 6]], "antwort": "nein", "sekunden": 30.2, "pruefung": "VERIFIED", "pruefsekunden": 31.2, "beweis_mb": 62.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 1, 7]], "antwort": "nein", "sekunden": 31.7, "pruefung": "VERIFIED", "pruefsekunden": 33.3, "beweis_mb": 66.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 1, 8]], "antwort": "nein", "sekunden": 13.7, "pruefung": "VERIFIED", "pruefsekunden": 12.3, "beweis_mb": 28.9}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 1, 4]], "antwort": "nein", "sekunden": 177.9, "pruefung": "VERIFIED", "pruefsekunden": 171.2, "beweis_mb": 249.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 2, 6]], "antwort": "nein", "sekunden": 49.1, "pruefung": "VERIFIED", "pruefsekunden": 51.5, "beweis_mb": 81.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 2, 3]], "antwort": "nein", "sekunden": 106.5, "pruefung": "VERIFIED", "pruefsekunden": 130.2, "beweis_mb": 221.6}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 2, 7]], "antwort": "nein", "sekunden": 21.5, "pruefung": "VERIFIED", "pruefsekunden": 19.9, "beweis_mb": 44.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 2, 8]], "antwort": "nein", "sekunden": 17.8, "pruefung": "VERIFIED", "pruefsekunden": 16.8, "beweis_mb": 38.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 2, 4]], "antwort": "nein", "sekunden": 141.4, "pruefung": "VERIFIED", "pruefsekunden": 164.4, "beweis_mb": 222.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 3, 6]], "antwort": "nein", "sekunden": 39.7, "pruefung": "VERIFIED", "pruefsekunden": 38.5, "beweis_mb": 77.3}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 6]], "antwort": "nein", "sekunden": 554.0, "pruefung": "VERIFIED", "pruefsekunden": 665.8, "beweis_mb": 592.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 3, 8]], "antwort": "nein", "sekunden": 12.4, "pruefung": "VERIFIED", "pruefsekunden": 11.3, "beweis_mb": 27.3}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 3, 7]], "antwort": "nein", "sekunden": 33.0, "pruefung": "VERIFIED", "pruefsekunden": 34.0, "beweis_mb": 57.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 3, 4]], "antwort": "nein", "sekunden": 159.3, "pruefung": "VERIFIED", "pruefsekunden": 183.5, "beweis_mb": 245.7}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 4, 6]], "antwort": "nein", "sekunden": 121.5, "pruefung": "VERIFIED", "pruefsekunden": 138.0, "beweis_mb": 187.6}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 6, 7]], "antwort": "nein", "sekunden": 31.5, "pruefung": "VERIFIED", "pruefsekunden": 32.9, "beweis_mb": 57.3}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 6, 8]], "antwort": "nein", "sekunden": 20.1, "pruefung": "VERIFIED", "pruefsekunden": 18.8, "beweis_mb": 40.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 4, 8]], "antwort": "nein", "sekunden": 92.4, "pruefung": "VERIFIED", "pruefsekunden": 107.3, "beweis_mb": 124.5}
+{"art": "rest", "fest": [[7, 0, 2], [8, 2, 3]], "antwort": "nein", "sekunden": 1.0, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 7, 8]], "antwort": "nein", "sekunden": 54.8, "pruefung": "VERIFIED", "pruefsekunden": 53.4, "beweis_mb": 80.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 0, 6]], "antwort": "nein", "sekunden": 34.2, "pruefung": "VERIFIED", "pruefsekunden": 34.1, "beweis_mb": 56.7}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 4, 7]], "antwort": "nein", "sekunden": 244.7, "pruefung": "VERIFIED", "pruefsekunden": 292.0, "beweis_mb": 272.7}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 0, 7]], "antwort": "nein", "sekunden": 20.5, "pruefung": "VERIFIED", "pruefsekunden": 19.2, "beweis_mb": 42.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 0, 8]], "antwort": "nein", "sekunden": 15.9, "pruefung": "VERIFIED", "pruefsekunden": 14.7, "beweis_mb": 36.8}
+{"art": "teil", "fest": [[7, 0, 2], [8, 1, 3], [9, 4, 5]], "antwort": "nein", "sekunden": 298.2, "pruefung": "VERIFIED", "pruefsekunden": 357.1, "beweis_mb": 313.9}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 1, 6]], "antwort": "nein", "sekunden": 36.3, "pruefung": "VERIFIED", "pruefsekunden": 37.8, "beweis_mb": 72.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 1, 8]], "antwort": "nein", "sekunden": 20.0, "pruefung": "VERIFIED", "pruefsekunden": 19.7, "beweis_mb": 41.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 1, 7]], "antwort": "nein", "sekunden": 34.4, "pruefung": "VERIFIED", "pruefsekunden": 36.9, "beweis_mb": 65.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 0, 4]], "antwort": "nein", "sekunden": 156.0, "pruefung": "VERIFIED", "pruefsekunden": 161.0, "beweis_mb": 241.2}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 2, 6]], "antwort": "nein", "sekunden": 48.2, "pruefung": "VERIFIED", "pruefsekunden": 47.0, "beweis_mb": 80.3}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 2, 7]], "antwort": "nein", "sekunden": 19.2, "pruefung": "VERIFIED", "pruefsekunden": 17.4, "beweis_mb": 37.3}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 2, 8]], "antwort": "nein", "sekunden": 16.5, "pruefung": "VERIFIED", "pruefsekunden": 15.4, "beweis_mb": 30.8}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 2, 3]], "antwort": "nein", "sekunden": 108.4, "pruefung": "VERIFIED", "pruefsekunden": 113.6, "beweis_mb": 191.5}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 1, 4]], "antwort": "nein", "sekunden": 154.7, "pruefung": "VERIFIED", "pruefsekunden": 201.7, "beweis_mb": 239.3}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 3, 7]], "antwort": "nein", "sekunden": 21.1, "pruefung": "VERIFIED", "pruefsekunden": 19.2, "beweis_mb": 49.6}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 3, 6]], "antwort": "nein", "sekunden": 35.7, "pruefung": "VERIFIED", "pruefsekunden": 35.2, "beweis_mb": 68.5}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 3, 8]], "antwort": "nein", "sekunden": 14.6, "pruefung": "VERIFIED", "pruefsekunden": 12.0, "beweis_mb": 31.8}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 2, 4]], "antwort": "nein", "sekunden": 168.1, "pruefung": "VERIFIED", "pruefsekunden": 154.9, "beweis_mb": 242.8}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 4, 7]], "antwort": "nein", "sekunden": 57.8, "pruefung": "VERIFIED", "pruefsekunden": 70.4, "beweis_mb": 116.3}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 3, 4]], "antwort": "nein", "sekunden": 157.6, "pruefung": "VERIFIED", "pruefsekunden": 177.8, "beweis_mb": 261.8}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 6, 7]], "antwort": "nein", "sekunden": 30.3, "pruefung": "VERIFIED", "pruefsekunden": 34.8, "beweis_mb": 60.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 4, 8]], "antwort": "nein", "sekunden": 89.1, "pruefung": "VERIFIED", "pruefsekunden": 100.3, "beweis_mb": 124.2}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 7, 8]], "antwort": "nein", "sekunden": 12.7, "pruefung": "VERIFIED", "pruefsekunden": 10.6, "beweis_mb": 26.1}
+{"art": "rest", "fest": [[7, 0, 2], [8, 3, 4]], "antwort": "nein", "sekunden": 1.2, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 6, 8]], "antwort": "nein", "sekunden": 53.4, "pruefung": "VERIFIED", "pruefsekunden": 62.0, "beweis_mb": 77.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 4, 6]], "antwort": "nein", "sekunden": 236.3, "pruefung": "VERIFIED", "pruefsekunden": 319.3, "beweis_mb": 316.2}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 6]], "antwort": "nein", "sekunden": 93.1, "pruefung": "VERIFIED", "pruefsekunden": 97.5, "beweis_mb": 140.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 5]], "antwort": "nein", "sekunden": 115.3, "pruefung": "VERIFIED", "pruefsekunden": 112.6, "beweis_mb": 150.0}
+{"art": "teil", "fest": [[7, 0, 2], [8, 2, 3], [9, 4, 5]], "antwort": "nein", "sekunden": 268.0, "pruefung": "VERIFIED", "pruefsekunden": 355.7, "beweis_mb": 324.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7]], "antwort": "nein", "sekunden": 59.0, "pruefung": "VERIFIED", "pruefsekunden": 53.6, "beweis_mb": 89.5}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 8]], "antwort": "nein", "sekunden": 47.1, "pruefung": "VERIFIED", "pruefsekunden": 44.1, "beweis_mb": 83.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 1, 6]], "antwort": "nein", "sekunden": 96.8, "pruefung": "VERIFIED", "pruefsekunden": 100.0, "beweis_mb": 148.5}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 1, 8]], "antwort": "nein", "sekunden": 92.1, "pruefung": "VERIFIED", "pruefsekunden": 99.6, "beweis_mb": 125.7}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 1, 5]], "antwort": "nein", "sekunden": 270.4, "pruefung": "VERIFIED", "pruefsekunden": 280.2, "beweis_mb": 298.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 1, 7]], "antwort": "nein", "sekunden": 242.0, "pruefung": "VERIFIED", "pruefsekunden": 265.7, "beweis_mb": 292.7}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 2, 7]], "antwort": "nein", "sekunden": 58.2, "pruefung": "VERIFIED", "pruefsekunden": 65.9, "beweis_mb": 92.8}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 2, 8]], "antwort": "nein", "sekunden": 85.9, "pruefung": "VERIFIED", "pruefsekunden": 106.2, "beweis_mb": 128.2}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 2, 5]], "antwort": "nein", "sekunden": 278.0, "pruefung": "VERIFIED", "pruefsekunden": 335.1, "beweis_mb": 313.7}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 2, 6]], "antwort": "nein", "sekunden": 273.7, "pruefung": "VERIFIED", "pruefsekunden": 370.2, "beweis_mb": 313.7}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 3, 4]], "antwort": "nein", "sekunden": 121.1, "pruefung": "VERIFIED", "pruefsekunden": 130.6, "beweis_mb": 165.9}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 3, 8]], "antwort": "nein", "sekunden": 37.0, "pruefung": "VERIFIED", "pruefsekunden": 35.7, "beweis_mb": 61.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 3, 7]], "antwort": "nein", "sekunden": 69.9, "pruefung": "VERIFIED", "pruefsekunden": 71.8, "beweis_mb": 111.7}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 3, 6]], "antwort": "nein", "sekunden": 166.5, "pruefung": "VERIFIED", "pruefsekunden": 161.8, "beweis_mb": 206.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 3, 5]], "antwort": "nein", "sekunden": 238.8, "pruefung": "VERIFIED", "pruefsekunden": 216.4, "beweis_mb": 268.3}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 4, 8]], "antwort": "nein", "sekunden": 41.0, "pruefung": "VERIFIED", "pruefsekunden": 45.6, "beweis_mb": 76.5}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 4, 7]], "antwort": "nein", "sekunden": 80.8, "pruefung": "VERIFIED", "pruefsekunden": 94.5, "beweis_mb": 129.5}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 4, 5]], "antwort": "nein", "sekunden": 211.5, "pruefung": "VERIFIED", "pruefsekunden": 254.3, "beweis_mb": 276.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 4, 6]], "antwort": "nein", "sekunden": 169.2, "pruefung": "VERIFIED", "pruefsekunden": 232.5, "beweis_mb": 247.2}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 6, 7]], "antwort": "nein", "sekunden": 120.9, "pruefung": "VERIFIED", "pruefsekunden": 144.6, "beweis_mb": 157.4}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 5, 8]], "antwort": "nein", "sekunden": 135.5, "pruefung": "VERIFIED", "pruefsekunden": 167.7, "beweis_mb": 170.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 5, 7]], "antwort": "nein", "sekunden": 233.8, "pruefung": "VERIFIED", "pruefsekunden": 263.1, "beweis_mb": 254.3}
+{"art": "rest", "fest": [[7, 0, 1], [8, 2, 3]], "antwort": "nein", "sekunden": 1.2, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 5, 6]], "antwort": "nein", "sekunden": 279.7, "pruefung": "VERIFIED", "pruefsekunden": 283.3, "beweis_mb": 306.2}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 7, 8]], "antwort": "nein", "sekunden": 68.7, "pruefung": "VERIFIED", "pruefsekunden": 73.5, "beweis_mb": 98.9}
+{"art": "teil", "fest": [[7, 0, 2], [8, 3, 4], [9, 6, 8]], "antwort": "nein", "sekunden": 87.3, "pruefung": "VERIFIED", "pruefsekunden": 89.3, "beweis_mb": 126.4}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 0, 6]], "antwort": "nein", "sekunden": 35.1, "pruefung": "VERIFIED", "pruefsekunden": 25.8, "beweis_mb": 64.1}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 0, 8]], "antwort": "nein", "sekunden": 13.9, "pruefung": "VERIFIED", "pruefsekunden": 12.6, "beweis_mb": 38.1}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 0, 7]], "antwort": "nein", "sekunden": 19.1, "pruefung": "VERIFIED", "pruefsekunden": 21.7, "beweis_mb": 49.8}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 1, 6]], "antwort": "nein", "sekunden": 27.9, "pruefung": "VERIFIED", "pruefsekunden": 24.2, "beweis_mb": 49.6}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 1, 7]], "antwort": "nein", "sekunden": 26.7, "pruefung": "VERIFIED", "pruefsekunden": 22.2, "beweis_mb": 49.7}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 1, 8]], "antwort": "nein", "sekunden": 13.5, "pruefung": "VERIFIED", "pruefsekunden": 10.9, "beweis_mb": 35.9}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 0, 4]], "antwort": "nein", "sekunden": 113.3, "pruefung": "VERIFIED", "pruefsekunden": 100.4, "beweis_mb": 186.6}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 2, 6]], "antwort": "nein", "sekunden": 27.6, "pruefung": "VERIFIED", "pruefsekunden": 29.4, "beweis_mb": 66.0}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 1, 4]], "antwort": "nein", "sekunden": 90.7, "pruefung": "VERIFIED", "pruefsekunden": 87.2, "beweis_mb": 168.3}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 2, 3]], "antwort": "nein", "sekunden": 56.9, "pruefung": "VERIFIED", "pruefsekunden": 54.6, "beweis_mb": 125.8}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 2, 8]], "antwort": "nein", "sekunden": 12.8, "pruefung": "VERIFIED", "pruefsekunden": 11.3, "beweis_mb": 36.8}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 2, 7]], "antwort": "nein", "sekunden": 33.2, "pruefung": "VERIFIED", "pruefsekunden": 36.8, "beweis_mb": 65.3}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 3, 6]], "antwort": "nein", "sekunden": 31.0, "pruefung": "VERIFIED", "pruefsekunden": 31.7, "beweis_mb": 68.1}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 2, 4]], "antwort": "nein", "sekunden": 96.2, "pruefung": "VERIFIED", "pruefsekunden": 98.5, "beweis_mb": 192.2}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 3, 8]], "antwort": "nein", "sekunden": 12.6, "pruefung": "VERIFIED", "pruefsekunden": 9.9, "beweis_mb": 32.0}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 3, 7]], "antwort": "nein", "sekunden": 34.0, "pruefung": "VERIFIED", "pruefsekunden": 33.5, "beweis_mb": 68.7}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 3, 4]], "antwort": "nein", "sekunden": 88.6, "pruefung": "VERIFIED", "pruefsekunden": 82.2, "beweis_mb": 169.5}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 4, 6]], "antwort": "nein", "sekunden": 119.4, "pruefung": "VERIFIED", "pruefsekunden": 140.7, "beweis_mb": 207.5}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 4, 8]], "antwort": "nein", "sekunden": 98.0, "pruefung": "VERIFIED", "pruefsekunden": 112.7, "beweis_mb": 183.8}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 4, 5]], "antwort": "nein", "sekunden": 138.1, "pruefung": "VERIFIED", "pruefsekunden": 149.8, "beweis_mb": 249.0}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 6, 7]], "antwort": "nein", "sekunden": 16.8, "pruefung": "VERIFIED", "pruefsekunden": 15.7, "beweis_mb": 39.0}
+{"art": "rest", "fest": [[7, 1, 2], [8, 0, 3]], "antwort": "nein", "sekunden": 1.0, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 4, 7]], "antwort": "nein", "sekunden": 154.8, "pruefung": "VERIFIED", "pruefsekunden": 182.6, "beweis_mb": 242.6}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 6, 8]], "antwort": "nein", "sekunden": 35.5, "pruefung": "VERIFIED", "pruefsekunden": 38.4, "beweis_mb": 73.1}
+{"art": "teil", "fest": [[7, 0, 1], [8, 2, 3], [9, 7, 8]], "antwort": "nein", "sekunden": 35.0, "pruefung": "VERIFIED", "pruefsekunden": 38.1, "beweis_mb": 76.8}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 0, 7]], "antwort": "nein", "sekunden": 28.9, "pruefung": "VERIFIED", "pruefsekunden": 30.1, "beweis_mb": 66.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 0, 6]], "antwort": "nein", "sekunden": 30.9, "pruefung": "VERIFIED", "pruefsekunden": 30.8, "beweis_mb": 65.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 0, 3]], "antwort": "nein", "sekunden": 63.4, "pruefung": "VERIFIED", "pruefsekunden": 62.0, "beweis_mb": 141.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 0, 8]], "antwort": "nein", "sekunden": 12.7, "pruefung": "VERIFIED", "pruefsekunden": 10.8, "beweis_mb": 31.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 1, 6]], "antwort": "nein", "sekunden": 28.7, "pruefung": "VERIFIED", "pruefsekunden": 28.9, "beweis_mb": 67.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 1, 7]], "antwort": "nein", "sekunden": 20.1, "pruefung": "VERIFIED", "pruefsekunden": 20.0, "beweis_mb": 50.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 1, 3]], "antwort": "nein", "sekunden": 60.9, "pruefung": "VERIFIED", "pruefsekunden": 64.1, "beweis_mb": 139.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 1, 8]], "antwort": "nein", "sekunden": 12.0, "pruefung": "VERIFIED", "pruefsekunden": 9.9, "beweis_mb": 27.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 0, 4]], "antwort": "nein", "sekunden": 107.9, "pruefung": "VERIFIED", "pruefsekunden": 115.8, "beweis_mb": 217.9}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 1, 4]], "antwort": "nein", "sekunden": 105.8, "pruefung": "VERIFIED", "pruefsekunden": 124.0, "beweis_mb": 216.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 2, 6]], "antwort": "nein", "sekunden": 39.6, "pruefung": "VERIFIED", "pruefsekunden": 39.7, "beweis_mb": 82.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 2, 8]], "antwort": "nein", "sekunden": 15.3, "pruefung": "VERIFIED", "pruefsekunden": 14.8, "beweis_mb": 43.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 2, 7]], "antwort": "nein", "sekunden": 22.3, "pruefung": "VERIFIED", "pruefsekunden": 20.3, "beweis_mb": 58.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 2, 3]], "antwort": "nein", "sekunden": 88.9, "pruefung": "VERIFIED", "pruefsekunden": 88.8, "beweis_mb": 204.6}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 3, 6]], "antwort": "nein", "sekunden": 32.0, "pruefung": "VERIFIED", "pruefsekunden": 32.6, "beweis_mb": 72.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 3, 8]], "antwort": "nein", "sekunden": 11.3, "pruefung": "VERIFIED", "pruefsekunden": 10.6, "beweis_mb": 27.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 3, 7]], "antwort": "nein", "sekunden": 28.4, "pruefung": "VERIFIED", "pruefsekunden": 31.7, "beweis_mb": 68.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 2, 4]], "antwort": "nein", "sekunden": 159.3, "pruefung": "VERIFIED", "pruefsekunden": 182.7, "beweis_mb": 275.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 4, 6]], "antwort": "nein", "sekunden": 82.3, "pruefung": "VERIFIED", "pruefsekunden": 92.9, "beweis_mb": 155.7}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 3, 4]], "antwort": "nein", "sekunden": 141.2, "pruefung": "VERIFIED", "pruefsekunden": 177.4, "beweis_mb": 254.8}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 6, 7]], "antwort": "nein", "sekunden": 21.5, "pruefung": "VERIFIED", "pruefsekunden": 22.3, "beweis_mb": 49.2}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 6, 8]], "antwort": "nein", "sekunden": 12.0, "pruefung": "VERIFIED", "pruefsekunden": 12.5, "beweis_mb": 31.9}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 7, 8]], "antwort": "nein", "sekunden": 41.8, "pruefung": "VERIFIED", "pruefsekunden": 42.3, "beweis_mb": 74.5}
+{"art": "rest", "fest": [[7, 1, 2], [8, 2, 3]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 4, 8]], "antwort": "nein", "sekunden": 93.3, "pruefung": "VERIFIED", "pruefsekunden": 105.7, "beweis_mb": 166.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 0, 6]], "antwort": "nein", "sekunden": 28.6, "pruefung": "VERIFIED", "pruefsekunden": 27.6, "beweis_mb": 60.8}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 0, 7]], "antwort": "nein", "sekunden": 36.1, "pruefung": "VERIFIED", "pruefsekunden": 33.5, "beweis_mb": 70.2}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 0, 8]], "antwort": "nein", "sekunden": 15.9, "pruefung": "VERIFIED", "pruefsekunden": 15.6, "beweis_mb": 34.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 4, 5]], "antwort": "nein", "sekunden": 273.5, "pruefung": "VERIFIED", "pruefsekunden": 309.7, "beweis_mb": 331.9}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 1, 6]], "antwort": "nein", "sekunden": 27.6, "pruefung": "VERIFIED", "pruefsekunden": 27.0, "beweis_mb": 76.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 0, 3], [9, 4, 7]], "antwort": "nein", "sekunden": 227.4, "pruefung": "VERIFIED", "pruefsekunden": 290.1, "beweis_mb": 288.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 1, 7]], "antwort": "nein", "sekunden": 11.4, "pruefung": "VERIFIED", "pruefsekunden": 10.5, "beweis_mb": 35.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 1, 8]], "antwort": "nein", "sekunden": 11.3, "pruefung": "VERIFIED", "pruefsekunden": 10.2, "beweis_mb": 29.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 0, 4]], "antwort": "nein", "sekunden": 192.2, "pruefung": "VERIFIED", "pruefsekunden": 157.9, "beweis_mb": 276.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 1, 4]], "antwort": "nein", "sekunden": 102.1, "pruefung": "VERIFIED", "pruefsekunden": 106.8, "beweis_mb": 209.0}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 2, 7]], "antwort": "nein", "sekunden": 15.6, "pruefung": "VERIFIED", "pruefsekunden": 13.7, "beweis_mb": 38.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 2, 3]], "antwort": "nein", "sekunden": 57.2, "pruefung": "VERIFIED", "pruefsekunden": 63.4, "beweis_mb": 141.6}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 2, 6]], "antwort": "nein", "sekunden": 36.4, "pruefung": "VERIFIED", "pruefsekunden": 35.7, "beweis_mb": 74.7}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 2, 8]], "antwort": "nein", "sekunden": 14.2, "pruefung": "VERIFIED", "pruefsekunden": 12.4, "beweis_mb": 33.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 3, 7]], "antwort": "nein", "sekunden": 16.2, "pruefung": "VERIFIED", "pruefsekunden": 14.6, "beweis_mb": 35.9}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 3, 8]], "antwort": "nein", "sekunden": 12.9, "pruefung": "VERIFIED", "pruefsekunden": 11.3, "beweis_mb": 30.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 3, 6]], "antwort": "nein", "sekunden": 39.8, "pruefung": "VERIFIED", "pruefsekunden": 36.0, "beweis_mb": 73.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 2, 4]], "antwort": "nein", "sekunden": 104.5, "pruefung": "VERIFIED", "pruefsekunden": 127.6, "beweis_mb": 203.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 4, 7]], "antwort": "nein", "sekunden": 53.6, "pruefung": "VERIFIED", "pruefsekunden": 63.2, "beweis_mb": 106.2}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 3, 4]], "antwort": "nein", "sekunden": 147.8, "pruefung": "VERIFIED", "pruefsekunden": 173.3, "beweis_mb": 234.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 6, 7]], "antwort": "nein", "sekunden": 33.8, "pruefung": "VERIFIED", "pruefsekunden": 35.0, "beweis_mb": 66.2}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 4, 8]], "antwort": "nein", "sekunden": 90.9, "pruefung": "VERIFIED", "pruefsekunden": 115.0, "beweis_mb": 151.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 7, 8]], "antwort": "nein", "sekunden": 9.0, "pruefung": "VERIFIED", "pruefsekunden": 7.5, "beweis_mb": 20.2}
+{"art": "rest", "fest": [[7, 1, 2], [8, 3, 4]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 6, 8]], "antwort": "nein", "sekunden": 48.9, "pruefung": "VERIFIED", "pruefsekunden": 51.4, "beweis_mb": 69.9}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 4, 6]], "antwort": "nein", "sekunden": 199.0, "pruefung": "VERIFIED", "pruefsekunden": 247.7, "beweis_mb": 281.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 0, 6]], "antwort": "nein", "sekunden": 80.4, "pruefung": "VERIFIED", "pruefsekunden": 86.0, "beweis_mb": 146.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 2, 3], [9, 4, 5]], "antwort": "nein", "sekunden": 289.0, "pruefung": "VERIFIED", "pruefsekunden": 313.9, "beweis_mb": 330.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 0, 8]], "antwort": "nein", "sekunden": 66.0, "pruefung": "VERIFIED", "pruefsekunden": 69.8, "beweis_mb": 119.8}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 1, 5]], "antwort": "nein", "sekunden": 110.4, "pruefung": "VERIFIED", "pruefsekunden": 154.6, "beweis_mb": 202.6}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 1, 6]], "antwort": "nein", "sekunden": 87.7, "pruefung": "VERIFIED", "pruefsekunden": 91.8, "beweis_mb": 137.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 0, 5]], "antwort": "nein", "sekunden": 242.5, "pruefung": "VERIFIED", "pruefsekunden": 281.7, "beweis_mb": 327.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 0, 7]], "antwort": "nein", "sekunden": 198.9, "pruefung": "VERIFIED", "pruefsekunden": 258.9, "beweis_mb": 271.2}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 1, 8]], "antwort": "nein", "sekunden": 41.9, "pruefung": "VERIFIED", "pruefsekunden": 40.7, "beweis_mb": 73.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 1, 7]], "antwort": "nein", "sekunden": 59.0, "pruefung": "VERIFIED", "pruefsekunden": 59.3, "beweis_mb": 89.4}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 2, 7]], "antwort": "nein", "sekunden": 51.5, "pruefung": "VERIFIED", "pruefsekunden": 40.0, "beweis_mb": 82.8}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 2, 8]], "antwort": "nein", "sekunden": 73.9, "pruefung": "VERIFIED", "pruefsekunden": 72.7, "beweis_mb": 115.2}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 4]], "antwort": "nein", "sekunden": 141.8, "pruefung": "VERIFIED", "pruefsekunden": 182.8, "beweis_mb": 218.9}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 2, 5]], "antwort": "nein", "sekunden": 254.1, "pruefung": "VERIFIED", "pruefsekunden": 293.6, "beweis_mb": 314.9}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 2, 6]], "antwort": "nein", "sekunden": 250.7, "pruefung": "VERIFIED", "pruefsekunden": 306.1, "beweis_mb": 298.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 8]], "antwort": "nein", "sekunden": 34.1, "pruefung": "VERIFIED", "pruefsekunden": 33.7, "beweis_mb": 67.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5]], "antwort": "nein", "sekunden": 210.1, "pruefung": "VERIFIED", "pruefsekunden": 211.2, "beweis_mb": 259.7}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 7]], "antwort": "nein", "sekunden": 67.8, "pruefung": "VERIFIED", "pruefsekunden": 74.7, "beweis_mb": 123.6}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 6]], "antwort": "nein", "sekunden": 129.5, "pruefung": "VERIFIED", "pruefsekunden": 143.3, "beweis_mb": 214.3}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 4, 7]], "antwort": "nein", "sekunden": 67.3, "pruefung": "VERIFIED", "pruefsekunden": 55.6, "beweis_mb": 113.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 4, 8]], "antwort": "nein", "sekunden": 29.6, "pruefung": "VERIFIED", "pruefsekunden": 27.9, "beweis_mb": 68.6}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 4, 6]], "antwort": "nein", "sekunden": 152.9, "pruefung": "VERIFIED", "pruefsekunden": 162.3, "beweis_mb": 238.8}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 4, 5]], "antwort": "nein", "sekunden": 183.9, "pruefung": "VERIFIED", "pruefsekunden": 190.9, "beweis_mb": 264.2}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 5, 8]], "antwort": "nein", "sekunden": 94.7, "pruefung": "VERIFIED", "pruefsekunden": 109.5, "beweis_mb": 168.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 6, 7]], "antwort": "nein", "sekunden": 88.5, "pruefung": "VERIFIED", "pruefsekunden": 90.6, "beweis_mb": 162.2}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 5, 6]], "antwort": "nein", "sekunden": 215.0, "pruefung": "VERIFIED", "pruefsekunden": 228.7, "beweis_mb": 290.2}
+{"art": "rest", "fest": [[7, 2, 3], [8, 0, 4]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 5, 7]], "antwort": "nein", "sekunden": 216.6, "pruefung": "VERIFIED", "pruefsekunden": 229.8, "beweis_mb": 299.5}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 6, 8]], "antwort": "nein", "sekunden": 63.6, "pruefung": "VERIFIED", "pruefsekunden": 76.1, "beweis_mb": 117.7}
+{"art": "teil", "fest": [[7, 1, 2], [8, 3, 4], [9, 7, 8]], "antwort": "nein", "sekunden": 55.5, "pruefung": "VERIFIED", "pruefsekunden": 60.1, "beweis_mb": 96.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 7]], "antwort": "nein", "sekunden": 54.9, "pruefung": "VERIFIED", "pruefsekunden": 53.4, "beweis_mb": 110.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 6]], "antwort": "nein", "sekunden": 74.0, "pruefung": "VERIFIED", "pruefsekunden": 82.5, "beweis_mb": 159.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 8]], "antwort": "nein", "sekunden": 26.2, "pruefung": "VERIFIED", "pruefsekunden": 27.4, "beweis_mb": 57.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5]], "antwort": "nein", "sekunden": 100.7, "pruefung": "VERIFIED", "pruefsekunden": 106.6, "beweis_mb": 189.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 4]], "antwort": "nein", "sekunden": 116.5, "pruefung": "VERIFIED", "pruefsekunden": 126.6, "beweis_mb": 231.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 1, 6]], "antwort": "nein", "sekunden": 84.0, "pruefung": "VERIFIED", "pruefsekunden": 89.1, "beweis_mb": 166.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 1, 8]], "antwort": "nein", "sekunden": 83.3, "pruefung": "VERIFIED", "pruefsekunden": 92.7, "beweis_mb": 128.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 1, 4]], "antwort": "nein", "sekunden": 183.8, "pruefung": "VERIFIED", "pruefsekunden": 219.7, "beweis_mb": 311.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 1, 7]], "antwort": "nein", "sekunden": 170.8, "pruefung": "VERIFIED", "pruefsekunden": 237.7, "beweis_mb": 257.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 1, 5]], "antwort": "nein", "sekunden": 227.8, "pruefung": "VERIFIED", "pruefsekunden": 260.9, "beweis_mb": 335.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 2, 7]], "antwort": "nein", "sekunden": 53.3, "pruefung": "VERIFIED", "pruefsekunden": 53.3, "beweis_mb": 101.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 2, 8]], "antwort": "nein", "sekunden": 41.7, "pruefung": "VERIFIED", "pruefsekunden": 50.0, "beweis_mb": 74.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 2, 4]], "antwort": "nein", "sekunden": 173.7, "pruefung": "VERIFIED", "pruefsekunden": 201.0, "beweis_mb": 287.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 2, 5]], "antwort": "nein", "sekunden": 187.6, "pruefung": "VERIFIED", "pruefsekunden": 227.8, "beweis_mb": 252.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 2, 6]], "antwort": "nein", "sekunden": 185.5, "pruefung": "VERIFIED", "pruefsekunden": 237.3, "beweis_mb": 244.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 3, 7]], "antwort": "nein", "sekunden": 50.6, "pruefung": "VERIFIED", "pruefsekunden": 46.5, "beweis_mb": 85.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 3, 8]], "antwort": "nein", "sekunden": 43.4, "pruefung": "VERIFIED", "pruefsekunden": 41.7, "beweis_mb": 70.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 3, 4]], "antwort": "nein", "sekunden": 190.1, "pruefung": "VERIFIED", "pruefsekunden": 194.9, "beweis_mb": 264.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 3, 6]], "antwort": "nein", "sekunden": 146.8, "pruefung": "VERIFIED", "pruefsekunden": 160.9, "beweis_mb": 217.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 3, 5]], "antwort": "nein", "sekunden": 214.8, "pruefung": "VERIFIED", "pruefsekunden": 215.1, "beweis_mb": 269.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 4, 8]], "antwort": "nein", "sekunden": 25.2, "pruefung": "VERIFIED", "pruefsekunden": 23.4, "beweis_mb": 56.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 4, 7]], "antwort": "nein", "sekunden": 91.2, "pruefung": "VERIFIED", "pruefsekunden": 97.7, "beweis_mb": 157.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 4, 5]], "antwort": "nein", "sekunden": 219.8, "pruefung": "VERIFIED", "pruefsekunden": 242.0, "beweis_mb": 298.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 4, 6]], "antwort": "nein", "sekunden": 251.9, "pruefung": "VERIFIED", "pruefsekunden": 285.0, "beweis_mb": 317.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 5, 8]], "antwort": "nein", "sekunden": 95.7, "pruefung": "VERIFIED", "pruefsekunden": 110.2, "beweis_mb": 162.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 5, 6]], "antwort": "nein", "sekunden": 253.0, "pruefung": "VERIFIED", "pruefsekunden": 266.7, "beweis_mb": 317.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 6, 8]], "antwort": "nein", "sekunden": 48.2, "pruefung": "VERIFIED", "pruefsekunden": 46.2, "beweis_mb": 94.3}
+{"art": "rest", "fest": [[7, 2, 3], [8, 1, 4]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 5, 7]], "antwort": "nein", "sekunden": 260.1, "pruefung": "VERIFIED", "pruefsekunden": 273.6, "beweis_mb": 318.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 7, 8]], "antwort": "nein", "sekunden": 79.0, "pruefung": "VERIFIED", "pruefsekunden": 94.5, "beweis_mb": 137.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 0, 4], [9, 6, 7]], "antwort": "nein", "sekunden": 199.8, "pruefung": "VERIFIED", "pruefsekunden": 213.6, "beweis_mb": 265.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 0, 6]], "antwort": "nein", "sekunden": 91.6, "pruefung": "VERIFIED", "pruefsekunden": 97.2, "beweis_mb": 152.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 0, 8]], "antwort": "nein", "sekunden": 78.6, "pruefung": "VERIFIED", "pruefsekunden": 87.9, "beweis_mb": 136.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 1, 4]], "antwort": "nein", "sekunden": 101.6, "pruefung": "VERIFIED", "pruefsekunden": 104.7, "beweis_mb": 223.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 0, 7]], "antwort": "nein", "sekunden": 198.3, "pruefung": "VERIFIED", "pruefsekunden": 215.1, "beweis_mb": 265.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 0, 5]], "antwort": "nein", "sekunden": 273.0, "pruefung": "VERIFIED", "pruefsekunden": 277.4, "beweis_mb": 346.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 1, 5]], "antwort": "nein", "sekunden": 96.5, "pruefung": "VERIFIED", "pruefsekunden": 100.4, "beweis_mb": 172.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 1, 8]], "antwort": "nein", "sekunden": 17.9, "pruefung": "VERIFIED", "pruefsekunden": 21.0, "beweis_mb": 45.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 1, 6]], "antwort": "nein", "sekunden": 82.9, "pruefung": "VERIFIED", "pruefsekunden": 83.5, "beweis_mb": 159.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 1, 7]], "antwort": "nein", "sekunden": 51.0, "pruefung": "VERIFIED", "pruefsekunden": 54.1, "beweis_mb": 99.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 2, 7]], "antwort": "nein", "sekunden": 52.3, "pruefung": "VERIFIED", "pruefsekunden": 53.3, "beweis_mb": 97.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 2, 8]], "antwort": "nein", "sekunden": 40.9, "pruefung": "VERIFIED", "pruefsekunden": 39.7, "beweis_mb": 76.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 2, 5]], "antwort": "nein", "sekunden": 171.5, "pruefung": "VERIFIED", "pruefsekunden": 189.6, "beweis_mb": 239.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 2, 4]], "antwort": "nein", "sekunden": 185.1, "pruefung": "VERIFIED", "pruefsekunden": 206.7, "beweis_mb": 288.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 2, 6]], "antwort": "nein", "sekunden": 182.0, "pruefung": "VERIFIED", "pruefsekunden": 220.2, "beweis_mb": 258.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 3, 7]], "antwort": "nein", "sekunden": 46.5, "pruefung": "VERIFIED", "pruefsekunden": 50.2, "beweis_mb": 91.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 3, 4]], "antwort": "nein", "sekunden": 169.2, "pruefung": "VERIFIED", "pruefsekunden": 200.6, "beweis_mb": 284.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 3, 8]], "antwort": "nein", "sekunden": 44.9, "pruefung": "VERIFIED", "pruefsekunden": 47.3, "beweis_mb": 78.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 3, 6]], "antwort": "nein", "sekunden": 184.1, "pruefung": "VERIFIED", "pruefsekunden": 222.3, "beweis_mb": 244.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 3, 5]], "antwort": "nein", "sekunden": 194.0, "pruefung": "VERIFIED", "pruefsekunden": 241.4, "beweis_mb": 265.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 4, 8]], "antwort": "nein", "sekunden": 30.3, "pruefung": "VERIFIED", "pruefsekunden": 31.8, "beweis_mb": 61.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 4, 7]], "antwort": "nein", "sekunden": 76.5, "pruefung": "VERIFIED", "pruefsekunden": 72.1, "beweis_mb": 126.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 4, 6]], "antwort": "nein", "sekunden": 219.9, "pruefung": "VERIFIED", "pruefsekunden": 208.3, "beweis_mb": 265.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 4, 5]], "antwort": "nein", "sekunden": 251.7, "pruefung": "VERIFIED", "pruefsekunden": 220.9, "beweis_mb": 301.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 5, 8]], "antwort": "nein", "sekunden": 101.3, "pruefung": "VERIFIED", "pruefsekunden": 103.3, "beweis_mb": 156.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 5, 6]], "antwort": "nein", "sekunden": 209.5, "pruefung": "VERIFIED", "pruefsekunden": 200.1, "beweis_mb": 307.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 6, 8]], "antwort": "nein", "sekunden": 55.2, "pruefung": "VERIFIED", "pruefsekunden": 56.0, "beweis_mb": 101.0}
+{"art": "rest", "fest": [[7, 2, 3], [8, 2, 3]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 6, 7]], "antwort": "nein", "sekunden": 144.4, "pruefung": "VERIFIED", "pruefsekunden": 160.6, "beweis_mb": 217.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 7, 8]], "antwort": "nein", "sekunden": 61.2, "pruefung": "VERIFIED", "pruefsekunden": 60.5, "beweis_mb": 115.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 0, 6]], "antwort": "nein", "sekunden": 26.6, "pruefung": "VERIFIED", "pruefsekunden": 24.0, "beweis_mb": 62.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 1, 4], [9, 5, 7]], "antwort": "nein", "sekunden": 242.1, "pruefung": "VERIFIED", "pruefsekunden": 237.5, "beweis_mb": 315.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 0, 7]], "antwort": "nein", "sekunden": 16.4, "pruefung": "VERIFIED", "pruefsekunden": 15.5, "beweis_mb": 42.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 0, 8]], "antwort": "nein", "sekunden": 12.0, "pruefung": "VERIFIED", "pruefsekunden": 10.5, "beweis_mb": 31.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 1, 7]], "antwort": "nein", "sekunden": 16.3, "pruefung": "VERIFIED", "pruefsekunden": 14.8, "beweis_mb": 42.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 1, 6]], "antwort": "nein", "sekunden": 24.0, "pruefung": "VERIFIED", "pruefsekunden": 22.8, "beweis_mb": 66.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 1, 8]], "antwort": "nein", "sekunden": 13.8, "pruefung": "VERIFIED", "pruefsekunden": 12.0, "beweis_mb": 34.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 2, 3]], "antwort": "nein", "sekunden": 55.3, "pruefung": "VERIFIED", "pruefsekunden": 54.6, "beweis_mb": 144.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 0, 4]], "antwort": "nein", "sekunden": 128.1, "pruefung": "VERIFIED", "pruefsekunden": 144.4, "beweis_mb": 226.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 1, 4]], "antwort": "nein", "sekunden": 98.1, "pruefung": "VERIFIED", "pruefsekunden": 112.7, "beweis_mb": 194.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 2, 4]], "antwort": "nein", "sekunden": 75.0, "pruefung": "VERIFIED", "pruefsekunden": 75.9, "beweis_mb": 170.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 2, 7]], "antwort": "nein", "sekunden": 12.2, "pruefung": "VERIFIED", "pruefsekunden": 9.8, "beweis_mb": 33.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 2, 8]], "antwort": "nein", "sekunden": 9.2, "pruefung": "VERIFIED", "pruefsekunden": 7.6, "beweis_mb": 26.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 2, 6]], "antwort": "nein", "sekunden": 36.6, "pruefung": "VERIFIED", "pruefsekunden": 31.0, "beweis_mb": 70.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 3, 8]], "antwort": "nein", "sekunden": 9.7, "pruefung": "VERIFIED", "pruefsekunden": 7.5, "beweis_mb": 25.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 3, 7]], "antwort": "nein", "sekunden": 11.3, "pruefung": "VERIFIED", "pruefsekunden": 8.0, "beweis_mb": 32.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 3, 6]], "antwort": "nein", "sekunden": 28.8, "pruefung": "VERIFIED", "pruefsekunden": 29.0, "beweis_mb": 62.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 3, 4]], "antwort": "nein", "sekunden": 74.3, "pruefung": "VERIFIED", "pruefsekunden": 75.9, "beweis_mb": 179.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 4, 7]], "antwort": "nein", "sekunden": 72.3, "pruefung": "VERIFIED", "pruefsekunden": 84.9, "beweis_mb": 138.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 4, 8]], "antwort": "nein", "sekunden": 65.9, "pruefung": "VERIFIED", "pruefsekunden": 66.3, "beweis_mb": 128.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 6, 7]], "antwort": "nein", "sekunden": 47.7, "pruefung": "VERIFIED", "pruefsekunden": 45.9, "beweis_mb": 86.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 7, 8]], "antwort": "nein", "sekunden": 11.4, "pruefung": "VERIFIED", "pruefsekunden": 8.7, "beweis_mb": 25.8}
+{"art": "rest", "fest": [[7, 2, 3], [8, 2, 4]], "antwort": "nein", "sekunden": 0.8, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 6, 8]], "antwort": "nein", "sekunden": 37.4, "pruefung": "VERIFIED", "pruefsekunden": 40.3, "beweis_mb": 69.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 4, 5]], "antwort": "nein", "sekunden": 155.9, "pruefung": "VERIFIED", "pruefsekunden": 194.9, "beweis_mb": 263.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 3], [9, 4, 6]], "antwort": "nein", "sekunden": 217.3, "pruefung": "VERIFIED", "pruefsekunden": 242.6, "beweis_mb": 292.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 0, 7]], "antwort": "nein", "sekunden": 55.4, "pruefung": "VERIFIED", "pruefsekunden": 56.8, "beweis_mb": 113.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 0, 6]], "antwort": "nein", "sekunden": 75.7, "pruefung": "VERIFIED", "pruefsekunden": 71.1, "beweis_mb": 163.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 0, 8]], "antwort": "nein", "sekunden": 35.9, "pruefung": "VERIFIED", "pruefsekunden": 38.5, "beweis_mb": 77.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 1, 6]], "antwort": "nein", "sekunden": 79.3, "pruefung": "VERIFIED", "pruefsekunden": 87.1, "beweis_mb": 158.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 0, 5]], "antwort": "nein", "sekunden": 169.5, "pruefung": "VERIFIED", "pruefsekunden": 186.4, "beweis_mb": 277.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 1, 7]], "antwort": "nein", "sekunden": 62.2, "pruefung": "VERIFIED", "pruefsekunden": 65.7, "beweis_mb": 127.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 1, 8]], "antwort": "nein", "sekunden": 30.4, "pruefung": "VERIFIED", "pruefsekunden": 32.3, "beweis_mb": 67.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 1, 5]], "antwort": "nein", "sekunden": 130.0, "pruefung": "VERIFIED", "pruefsekunden": 141.5, "beweis_mb": 230.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 2, 7]], "antwort": "nein", "sekunden": 45.9, "pruefung": "VERIFIED", "pruefsekunden": 45.0, "beweis_mb": 96.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 2, 4]], "antwort": "nein", "sekunden": 84.4, "pruefung": "VERIFIED", "pruefsekunden": 84.3, "beweis_mb": 179.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 2, 5]], "antwort": "nein", "sekunden": 92.2, "pruefung": "VERIFIED", "pruefsekunden": 97.6, "beweis_mb": 181.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 2, 6]], "antwort": "nein", "sekunden": 74.2, "pruefung": "VERIFIED", "pruefsekunden": 72.6, "beweis_mb": 154.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 2, 8]], "antwort": "nein", "sekunden": 19.6, "pruefung": "VERIFIED", "pruefsekunden": 18.7, "beweis_mb": 53.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 3, 7]], "antwort": "nein", "sekunden": 49.5, "pruefung": "VERIFIED", "pruefsekunden": 46.7, "beweis_mb": 106.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 3, 8]], "antwort": "nein", "sekunden": 64.9, "pruefung": "VERIFIED", "pruefsekunden": 73.9, "beweis_mb": 123.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 3, 4]], "antwort": "nein", "sekunden": 136.7, "pruefung": "VERIFIED", "pruefsekunden": 140.0, "beweis_mb": 243.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 3, 5]], "antwort": "nein", "sekunden": 205.2, "pruefung": "VERIFIED", "pruefsekunden": 195.0, "beweis_mb": 307.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 3, 6]], "antwort": "nein", "sekunden": 207.9, "pruefung": "VERIFIED", "pruefsekunden": 239.9, "beweis_mb": 298.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 4, 8]], "antwort": "nein", "sekunden": 18.2, "pruefung": "VERIFIED", "pruefsekunden": 18.2, "beweis_mb": 42.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 4, 7]], "antwort": "nein", "sekunden": 80.2, "pruefung": "VERIFIED", "pruefsekunden": 95.5, "beweis_mb": 149.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 4, 6]], "antwort": "nein", "sekunden": 197.7, "pruefung": "VERIFIED", "pruefsekunden": 240.7, "beweis_mb": 287.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 4, 5]], "antwort": "nein", "sekunden": 208.9, "pruefung": "VERIFIED", "pruefsekunden": 252.5, "beweis_mb": 290.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 5, 8]], "antwort": "nein", "sekunden": 78.4, "pruefung": "VERIFIED", "pruefsekunden": 86.8, "beweis_mb": 157.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 5, 7]], "antwort": "nein", "sekunden": 178.5, "pruefung": "VERIFIED", "pruefsekunden": 197.7, "beweis_mb": 259.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 6, 8]], "antwort": "nein", "sekunden": 65.2, "pruefung": "VERIFIED", "pruefsekunden": 66.4, "beweis_mb": 119.4}
+{"art": "rest", "fest": [[7, 2, 3], [8, 3, 4]], "antwort": "nein", "sekunden": 0.8, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 7, 8]], "antwort": "nein", "sekunden": 39.4, "pruefung": "VERIFIED", "pruefsekunden": 36.3, "beweis_mb": 80.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 5, 6]], "antwort": "nein", "sekunden": 280.1, "pruefung": "VERIFIED", "pruefsekunden": 305.9, "beweis_mb": 343.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 2, 4], [9, 6, 7]], "antwort": "nein", "sekunden": 185.9, "pruefung": "VERIFIED", "pruefsekunden": 187.7, "beweis_mb": 254.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 8]], "antwort": "nein", "sekunden": 33.6, "pruefung": "VERIFIED", "pruefsekunden": 33.9, "beweis_mb": 79.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6]], "antwort": "nein", "sekunden": 72.8, "pruefung": "VERIFIED", "pruefsekunden": 75.7, "beweis_mb": 162.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 7]], "antwort": "nein", "sekunden": 61.2, "pruefung": "VERIFIED", "pruefsekunden": 65.8, "beweis_mb": 134.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 5]], "antwort": "nein", "sekunden": 152.1, "pruefung": "VERIFIED", "pruefsekunden": 173.9, "beweis_mb": 275.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 1, 7]], "antwort": "nein", "sekunden": 55.5, "pruefung": "VERIFIED", "pruefsekunden": 66.5, "beweis_mb": 114.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 1, 6]], "antwort": "nein", "sekunden": 69.4, "pruefung": "VERIFIED", "pruefsekunden": 76.3, "beweis_mb": 149.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 1, 8]], "antwort": "nein", "sekunden": 36.4, "pruefung": "VERIFIED", "pruefsekunden": 39.7, "beweis_mb": 70.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 2, 7]], "antwort": "nein", "sekunden": 65.0, "pruefung": "VERIFIED", "pruefsekunden": 63.4, "beweis_mb": 108.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 1, 5]], "antwort": "nein", "sekunden": 168.8, "pruefung": "VERIFIED", "pruefsekunden": 213.0, "beweis_mb": 284.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 2, 8]], "antwort": "nein", "sekunden": 83.9, "pruefung": "VERIFIED", "pruefsekunden": 94.6, "beweis_mb": 144.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 3, 4]], "antwort": "nein", "sekunden": 87.6, "pruefung": "VERIFIED", "pruefsekunden": 89.5, "beweis_mb": 165.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 2, 5]], "antwort": "nein", "sekunden": 239.6, "pruefung": "VERIFIED", "pruefsekunden": 237.8, "beweis_mb": 318.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 2, 6]], "antwort": "nein", "sekunden": 246.6, "pruefung": "VERIFIED", "pruefsekunden": 262.2, "beweis_mb": 313.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 3, 8]], "antwort": "nein", "sekunden": 17.6, "pruefung": "VERIFIED", "pruefsekunden": 15.6, "beweis_mb": 38.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 3, 6]], "antwort": "nein", "sekunden": 85.0, "pruefung": "VERIFIED", "pruefsekunden": 94.0, "beweis_mb": 141.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 3, 5]], "antwort": "nein", "sekunden": 97.2, "pruefung": "VERIFIED", "pruefsekunden": 104.2, "beweis_mb": 166.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 3, 7]], "antwort": "nein", "sekunden": 61.7, "pruefung": "VERIFIED", "pruefsekunden": 59.9, "beweis_mb": 112.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 4, 8]], "antwort": "nein", "sekunden": 18.1, "pruefung": "VERIFIED", "pruefsekunden": 17.0, "beweis_mb": 40.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 4, 7]], "antwort": "nein", "sekunden": 124.2, "pruefung": "VERIFIED", "pruefsekunden": 143.0, "beweis_mb": 188.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 4, 5]], "antwort": "nein", "sekunden": 237.7, "pruefung": "VERIFIED", "pruefsekunden": 259.7, "beweis_mb": 334.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 4, 6]], "antwort": "nein", "sekunden": 238.8, "pruefung": "VERIFIED", "pruefsekunden": 282.5, "beweis_mb": 311.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 5, 6]], "antwort": "nein", "sekunden": 274.2, "pruefung": "VERIFIED", "pruefsekunden": 297.1, "beweis_mb": 335.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 5, 7]], "antwort": "nein", "sekunden": 190.9, "pruefung": "VERIFIED", "pruefsekunden": 200.5, "beweis_mb": 246.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 5, 8]], "antwort": "nein", "sekunden": 100.3, "pruefung": "VERIFIED", "pruefsekunden": 114.7, "beweis_mb": 148.6}
+{"art": "rest", "fest": [[7, 2, 3], [8, 4, 5]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 7, 8]], "antwort": "nein", "sekunden": 43.9, "pruefung": "VERIFIED", "pruefsekunden": 37.0, "beweis_mb": 80.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 6, 8]], "antwort": "nein", "sekunden": 70.8, "pruefung": "VERIFIED", "pruefsekunden": 73.2, "beweis_mb": 115.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 0, 6]], "antwort": "nein", "sekunden": 117.2, "pruefung": "VERIFIED", "pruefsekunden": 122.2, "beweis_mb": 196.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 3, 4], [9, 6, 7]], "antwort": "nein", "sekunden": 198.1, "pruefung": "VERIFIED", "pruefsekunden": 227.0, "beweis_mb": 251.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 0, 8]], "antwort": "nein", "sekunden": 151.6, "pruefung": "VERIFIED", "pruefsekunden": 151.1, "beweis_mb": 204.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 1, 6]], "antwort": "nein", "sekunden": 164.0, "pruefung": "VERIFIED", "pruefsekunden": 169.3, "beweis_mb": 247.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 0, 7]], "antwort": "nein", "sekunden": 257.7, "pruefung": "VERIFIED", "pruefsekunden": 263.3, "beweis_mb": 303.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 1, 8]], "antwort": "nein", "sekunden": 104.7, "pruefung": "VERIFIED", "pruefsekunden": 125.4, "beweis_mb": 166.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 1, 7]], "antwort": "nein", "sekunden": 241.6, "pruefung": "VERIFIED", "pruefsekunden": 295.6, "beweis_mb": 283.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 2, 7]], "antwort": "nein", "sekunden": 145.4, "pruefung": "VERIFIED", "pruefsekunden": 147.9, "beweis_mb": 203.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 2, 8]], "antwort": "nein", "sekunden": 126.8, "pruefung": "VERIFIED", "pruefsekunden": 145.4, "beweis_mb": 173.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 3, 8]], "antwort": "nein", "sekunden": 107.7, "pruefung": "VERIFIED", "pruefsekunden": 118.0, "beweis_mb": 136.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 2, 6]], "antwort": "nein", "sekunden": 308.9, "pruefung": "VERIFIED", "pruefsekunden": 327.3, "beweis_mb": 333.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 3, 7]], "antwort": "nein", "sekunden": 158.0, "pruefung": "VERIFIED", "pruefsekunden": 175.2, "beweis_mb": 225.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 3, 6]], "antwort": "nein", "sekunden": 310.0, "pruefung": "VERIFIED", "pruefsekunden": 294.9, "beweis_mb": 312.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 4, 5]], "antwort": "nein", "sekunden": 178.3, "pruefung": "VERIFIED", "pruefsekunden": 165.9, "beweis_mb": 227.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 4, 8]], "antwort": "nein", "sekunden": 45.9, "pruefung": "VERIFIED", "pruefsekunden": 42.6, "beweis_mb": 81.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 4, 7]], "antwort": "nein", "sekunden": 231.5, "pruefung": "VERIFIED", "pruefsekunden": 234.5, "beweis_mb": 281.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 4, 6]], "antwort": "nein", "sekunden": 266.9, "pruefung": "VERIFIED", "pruefsekunden": 257.0, "beweis_mb": 304.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 5, 8]], "antwort": "nein", "sekunden": 43.2, "pruefung": "VERIFIED", "pruefsekunden": 37.7, "beweis_mb": 82.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 5, 7]], "antwort": "nein", "sekunden": 190.8, "pruefung": "VERIFIED", "pruefsekunden": 182.9, "beweis_mb": 245.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 5, 6]], "antwort": "nein", "sekunden": 253.2, "pruefung": "VERIFIED", "pruefsekunden": 245.5, "beweis_mb": 300.9}
+{"art": "rest", "fest": [[7, 2, 3], [8, 4, 6]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 7, 8]], "antwort": "nein", "sekunden": 181.8, "pruefung": "VERIFIED", "pruefsekunden": 185.6, "beweis_mb": 254.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 6, 8]], "antwort": "nein", "sekunden": 236.1, "pruefung": "VERIFIED", "pruefsekunden": 245.5, "beweis_mb": 300.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 0, 7]], "antwort": "nein", "sekunden": 218.4, "pruefung": "VERIFIED", "pruefsekunden": 256.1, "beweis_mb": 284.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 0, 8]], "antwort": "nein", "sekunden": 104.9, "pruefung": "VERIFIED", "pruefsekunden": 112.0, "beweis_mb": 194.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 5], [9, 6, 7]], "antwort": "nein", "sekunden": 424.2, "pruefung": "VERIFIED", "pruefsekunden": 467.5, "beweis_mb": 553.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 1, 8]], "antwort": "nein", "sekunden": 101.3, "pruefung": "VERIFIED", "pruefsekunden": 118.8, "beweis_mb": 166.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 1, 7]], "antwort": "nein", "sekunden": 227.2, "pruefung": "VERIFIED", "pruefsekunden": 225.5, "beweis_mb": 303.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 2, 8]], "antwort": "nein", "sekunden": 93.8, "pruefung": "VERIFIED", "pruefsekunden": 109.3, "beweis_mb": 164.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 3, 8]], "antwort": "nein", "sekunden": 70.4, "pruefung": "VERIFIED", "pruefsekunden": 70.4, "beweis_mb": 127.5}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 2, 7]], "antwort": "nein", "sekunden": 208.8, "pruefung": "VERIFIED", "pruefsekunden": 200.7, "beweis_mb": 290.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 3, 7]], "antwort": "nein", "sekunden": 167.5, "pruefung": "VERIFIED", "pruefsekunden": 161.5, "beweis_mb": 235.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 4, 8]], "antwort": "nein", "sekunden": 68.5, "pruefung": "VERIFIED", "pruefsekunden": 75.8, "beweis_mb": 133.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 4, 6]], "antwort": "nein", "sekunden": 152.3, "pruefung": "VERIFIED", "pruefsekunden": 163.0, "beweis_mb": 264.6}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 4, 7]], "antwort": "nein", "sekunden": 175.1, "pruefung": "VERIFIED", "pruefsekunden": 198.4, "beweis_mb": 283.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 5, 6]], "antwort": "nein", "sekunden": 216.0, "pruefung": "VERIFIED", "pruefsekunden": 202.2, "beweis_mb": 332.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 6, 8]], "antwort": "nein", "sekunden": 55.7, "pruefung": "VERIFIED", "pruefsekunden": 52.7, "beweis_mb": 103.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 5, 8]], "antwort": "nein", "sekunden": 254.4, "pruefung": "VERIFIED", "pruefsekunden": 249.2, "beweis_mb": 355.7}
+{"art": "rest", "fest": [[7, 2, 3], [8, 4, 7]], "antwort": "nein", "sekunden": 0.9, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 6, 7]], "antwort": "nein", "sekunden": 220.2, "pruefung": "VERIFIED", "pruefsekunden": 257.8, "beweis_mb": 306.7}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 1, 8]], "antwort": "nein", "sekunden": 85.5, "pruefung": "VERIFIED", "pruefsekunden": 96.4, "beweis_mb": 155.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 0, 8]], "antwort": "nein", "sekunden": 119.2, "pruefung": "VERIFIED", "pruefsekunden": 135.6, "beweis_mb": 184.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 2, 8]], "antwort": "nein", "sekunden": 78.1, "pruefung": "VERIFIED", "pruefsekunden": 83.7, "beweis_mb": 135.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 7, 8]], "antwort": "nein", "sekunden": 265.5, "pruefung": "VERIFIED", "pruefsekunden": 285.2, "beweis_mb": 360.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 6], [9, 5, 7]], "antwort": "nein", "sekunden": 467.4, "pruefung": "VERIFIED", "pruefsekunden": 605.2, "beweis_mb": 619.2}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 3, 8]], "antwort": "nein", "sekunden": 103.0, "pruefung": "VERIFIED", "pruefsekunden": 112.0, "beweis_mb": 171.3}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 4, 7]], "antwort": "nein", "sekunden": 80.0, "pruefung": "VERIFIED", "pruefsekunden": 88.2, "beweis_mb": 142.9}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 4, 8]], "antwort": "nein", "sekunden": 77.9, "pruefung": "VERIFIED", "pruefsekunden": 87.5, "beweis_mb": 139.0}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 5, 7]], "antwort": "nein", "sekunden": 198.0, "pruefung": "VERIFIED", "pruefsekunden": 196.9, "beweis_mb": 301.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 7, 8]], "antwort": "nein", "sekunden": 43.7, "pruefung": "VERIFIED", "pruefsekunden": 37.3, "beweis_mb": 87.4}
+{"art": "rest", "fest": [[7, 2, 6], [8, 3, 7]], "antwort": "nein", "sekunden": 0.8, "pruefung": "VERIFIED", "pruefsekunden": 0.2, "beweis_mb": 0.1}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 6, 7]], "antwort": "nein", "sekunden": 176.4, "pruefung": "VERIFIED", "pruefsekunden": 203.2, "beweis_mb": 260.8}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 5, 8]], "antwort": "nein", "sekunden": 262.7, "pruefung": "VERIFIED", "pruefsekunden": 251.6, "beweis_mb": 365.9}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 0, 8]], "antwort": "nein", "sekunden": 43.7, "pruefung": "VERIFIED", "pruefsekunden": 43.2, "beweis_mb": 81.3}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 1, 8]], "antwort": "nein", "sekunden": 44.6, "pruefung": "VERIFIED", "pruefsekunden": 46.0, "beweis_mb": 85.9}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 2, 8]], "antwort": "nein", "sekunden": 40.3, "pruefung": "VERIFIED", "pruefsekunden": 38.5, "beweis_mb": 74.1}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 3, 7]], "antwort": "nein", "sekunden": 52.6, "pruefung": "VERIFIED", "pruefsekunden": 52.6, "beweis_mb": 96.1}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 3, 8]], "antwort": "nein", "sekunden": 40.3, "pruefung": "VERIFIED", "pruefsekunden": 41.5, "beweis_mb": 79.4}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 6, 7]], "antwort": "nein", "sekunden": 43.7, "pruefung": "VERIFIED", "pruefsekunden": 43.7, "beweis_mb": 90.4}
+{"art": "teil", "fest": [[7, 2, 3], [8, 4, 7], [9, 6, 8]], "antwort": "nein", "sekunden": 308.4, "pruefung": "VERIFIED", "pruefsekunden": 330.8, "beweis_mb": 415.4}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 6, 8]], "antwort": "nein", "sekunden": 29.5, "pruefung": "VERIFIED", "pruefsekunden": 28.8, "beweis_mb": 61.1}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 7, 8]], "antwort": "nein", "sekunden": 29.8, "pruefung": "VERIFIED", "pruefsekunden": 27.9, "beweis_mb": 60.9}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 4, 7]], "antwort": "nein", "sekunden": 228.1, "pruefung": "VERIFIED", "pruefsekunden": 162.8, "beweis_mb": 315.9}
+{"art": "teil", "fest": [[7, 2, 6], [8, 3, 7], [9, 4, 8]], "antwort": "nein", "sekunden": 337.6, "pruefung": "VERIFIED", "pruefsekunden": 308.4, "beweis_mb": 532.0}

@@ -311,3 +311,18 @@ test("Seite Akten: Menüpunkt führt dorthin, alle Akten als Karte, geschlossene
     assert.match(readFileSync(join(site, start), "utf8"), new RegExp(`<a[^>]+href="${f.replace("en/", "")}"[^>]*>(Akten|Files)</a>`));
   }
 });
+
+test("Labor S3K: jede Antwort geht nicht und ist von drat-trim bestätigt, Baum lückenlos", () => {
+  const ordner = join(site, "..", "labor", "s3k");
+  const z = JSON.parse(readFileSync(join(ordner, "zusammenfassung-n6-k12.json"), "utf8"));
+  assert.equal(z.urteil, "GEHT NICHT (jede Antwort mit geprüftem Beweis)");
+  assert.deepEqual(z.nicht_bestaetigt, []); assert.equal(z.fehler, null);
+  const zeilen = readFileSync(join(ordner, "stand-n6-k12.jsonl"), "utf8").trim().split("\n").map((x) => JSON.parse(x));
+  const nein = zeilen.filter((e) => e.antwort === "nein");
+  assert.equal(nein.length, z.teilfragen_nein + z.restfragen_nein);
+  assert.equal(z.beweise_bestaetigt, nein.length);
+  assert.ok(nein.every((e) => e.pruefung === "VERIFIED"));
+  assert.ok(zeilen.every((e) => e.antwort === "nein" || (e.antwort === "offen" && e.art === "teil")));
+  const a = JSON.parse(readFileSync(join(ordner, "auswertung.json"), "utf8"));
+  assert.equal(a.anzahl_luecken, 0); assert.equal(a.ueberzaehlig, 0); assert.equal(a.bestaetigt, nein.length);
+});
