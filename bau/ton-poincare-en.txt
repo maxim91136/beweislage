@@ -1,0 +1,16 @@
+The Poincaré conjecture was stated in 1904 by the French mathematician Henri Poincaré. To this day it is the only one of the seven Millennium Prize Problems that is recognized as solved.
+
+It is about the shape of spaces. Start with a surface: put a loop of rubber band on a sphere and it can always be pulled together to a point. On a doughnut that does not always work, because a loop that runs through the hole gets stuck. For surfaces the rule is: if every loop can be pulled together, the surface is essentially a sphere, even if it is dented.
+
+Poincaré asked whether the same holds one dimension higher, for closed three-dimensional spaces. Such spaces can no longer be looked at from outside, but one can lay loops inside them. The conjecture says: if every loop in a closed three-dimensional space can be pulled together, then the space is essentially the three-dimensional sphere.
+
+For higher dimensions the corresponding statement was proven earlier than for dimension three. The original case stayed open for almost a hundred years.
+
+The road to the solution began with Richard Hamilton. He proposed deforming a space by a fixed rule that evens out irregularities, much as heat spreads. This method is called Ricci flow. Grigori Perelman posted three papers online in 2002 and 2003 that completed this approach. Several groups checked them over years and published refereed write-ups, among them Cao and Zhu (2006), Morgan and Tian (2007), and Kleiner and Lott (2008). Perelman declined the Fields Medal in 2006. The Clay Institute recognized his solution on 18 March 2010; he did not accept the prize money either.
+
+How the four stages read in this file on beweislage.com (checked 29 Nov 2026):
+- Claimed: yes, since 2002.
+- Formally verified: according to the authors. In September 2026 four authors presented a Lean formalization of the Hamilton–Perelman proof. An independent re-check is not documented; in the Mathlib library the theorem is still listed as open.
+- Understood by experts: yes.
+- Recognized by Clay: yes, on 18 March 2010.
+This file shows that the four questions have to be read one by one: recognized since 2010, while the machine check only came in 2026 and has not been independently confirmed.

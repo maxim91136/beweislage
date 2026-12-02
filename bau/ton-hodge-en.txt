@@ -1,0 +1,9 @@
+The Hodge conjecture was stated in 1950 by the Scottish mathematician William Hodge. It is regarded as the most abstract of the seven Millennium Prize Problems.
+
+It is about geometric shapes that are described by polynomial equations. A circle is such a shape, so is the surface of a sphere, but they exist in arbitrarily high dimensions. Mathematicians call them algebraic varieties.
+
+Such a shape can be looked at in two ways. First through its equations; that is the exact, rigid view. Second through its rough shape, as if it were made of clay: how many holes does it have, and of what kind? A doughnut has one hole, a sphere has none. This second view is called topology.
+
+The rough shape can be broken down into building blocks. The question is: which of these building blocks come from smaller shapes that are themselves described by polynomial equations and lie inside the big shape? Hodge found a property that such building blocks must have. His conjecture says: this property is also sufficient. Every building block with this property can be assembled from shapes given by equations.
+
+So the conjecture builds a bridge between two worlds, the world of equations and the world of shape. It is proven in the simplest cases. A stricter version that allows only whole numbers has been disproved. The version with fractions is the Millennium Prize Problem.

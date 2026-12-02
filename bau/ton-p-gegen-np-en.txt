@@ -1,0 +1,11 @@
+P versus NP is the most important open question in theoretical computer science. It was formulated in 1971 by Stephen Cook, and independently by Leonid Levin.
+
+It is about two kinds of tasks. The class P contains tasks that a computer can solve quickly, for example sorting a list. The class NP contains tasks for which a proposed solution can be checked quickly. A Sudoku is the usual example: checking a completed grid takes seconds, solving it yourself can take a long time. The same goes for a timetable without clashes or the shortest round trip through many cities.
+
+The question is: can every task whose solution can be checked quickly also be solved quickly? In other words, is P equal to NP? Or are there tasks where finding is fundamentally harder than checking?
+
+Many of these hard tasks are linked. They are called NP-complete. If someone found a fast method for a single one of them, there would be one for all of them.
+
+Almost all experts believe that P and NP are different, that finding really is harder than checking. Nobody has proven it. It is hard because one would have to show that no fast method can exist, not even one that nobody has thought of yet.
+
+The official problem description was written by Stephen Cook.

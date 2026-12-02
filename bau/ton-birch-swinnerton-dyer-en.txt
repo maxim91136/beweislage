@@ -1,0 +1,9 @@
+The conjecture dates from the 1960s and is due to Bryan Birch and Peter Swinnerton-Dyer. They arrived at it while computing many examples on an early computer in Cambridge.
+
+It is about elliptic curves. These are equations of a particular form, such as: y squared equals x cubed plus a times x plus b. One looks for solutions in which x and y are fractions. Some of these equations have only finitely many such solutions, others have infinitely many. From two known solutions a third can be built by a fixed rule. The question is how many independent starting solutions are needed to produce all of them. This number is called the rank. Rank zero means: only finitely many solutions.
+
+Determining the rank directly is hard. The conjecture proposes a detour. One counts how many solutions the equation has when calculating only with remainders, as on a clock, separately for every prime number. From these counts one builds a function, the L-function of the curve. The conjecture says: the way this function behaves at one particular point reveals the rank. The more strongly it vanishes there, the more solutions there are.
+
+A picture for this: you want to know how many fish live in a lake, and you read it off a gauge on the shore instead of fishing the lake empty.
+
+For rank zero and rank one the statement has been proven in many cases since the 1980s. The general case is the Millennium Prize Problem.

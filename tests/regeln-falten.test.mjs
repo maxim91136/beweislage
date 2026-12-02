@@ -90,3 +90,15 @@ test("Anhören: englische Akten spielen die englische Folge, deutsche die deutsc
     assert.ok(b.length > 1000000 && b.length < 3500000, s);
   }
 });
+
+test("Anhören: englische Akten haben einen englischen Lesetext ohne Aufnahme-Anweisungen", () => {
+  for (const s of ["riemann", "navier-stokes", "yang-mills", "p-gegen-np", "birch-swinnerton-dyer", "hodge", "poincare"]) {
+    const en = readFileSync(new URL(`../site/en/file/${s}.html`, import.meta.url), "utf8");
+    const box = en.slice(en.indexOf('<section class="ton"'), en.indexOf("</section>", en.indexOf('<section class="ton"')));
+    assert.ok(box.includes('<div lang="en">'), s);
+    assert.ok(box.includes("background text for this episode"), s);
+    assert.ok(!/Instructions|binding|imagine|starts word for word/i.test(box), s);
+  }
+  const de = readFileSync(new URL("../site/akte/hodge.html", import.meta.url), "utf8");
+  assert.ok(de.includes('<div lang="de">') && !de.includes("background text"));
+});

@@ -1,0 +1,9 @@
+Yang–Mills theory was put forward in 1954 by Chen Ning Yang and Robert Mills. It is the mathematical framework behind the forces inside atoms, above all the strong force that holds the atomic nucleus together. It is a basic building block of the Standard Model of particle physics.
+
+Physicists have calculated with this theory for decades, and the results agree very precisely with experiments. Still, something is missing: nobody has shown with full mathematical rigour that the theory exists as a well-defined object at all. Physics uses recipes that work, but whose foundation is not proven. Compare it to a bridge that trains cross every day, but for which there is no complete structural calculation.
+
+The problem has two parts. First: build the theory rigorously in our four-dimensional space-time. Second: show that it has a mass gap. That means the lightest particle of the theory has a mass strictly greater than zero. There is a gap between empty space and the lightest particle.
+
+The mass gap would explain why the strong force only acts over tiny distances, although its carrier particles, the gluons, have no mass in the equations. Computer simulations support this; they are not a proof.
+
+The official problem description was written by Arthur Jaffe and Edward Witten. Both parts are required together: existence and mass gap.

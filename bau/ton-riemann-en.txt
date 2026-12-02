@@ -1,0 +1,9 @@
+The Riemann hypothesis is about prime numbers, the numbers that can only be divided by one and by themselves: 2, 3, 5, 7, 11 and so on. They are the building blocks of all whole numbers, yet they appear along the number line without an obvious pattern. Sometimes two lie close together, sometimes there are long gaps.
+
+In 1859 Bernhard Riemann studied a function that is now called the Riemann zeta function. He found that the distribution of the primes is tied to the points where this function takes the value zero, its zeros. Some of these zeros are easy to find and are called trivial. The interesting ones are the others, the non-trivial zeros.
+
+Riemann's hypothesis says: all non-trivial zeros lie on one single vertical straight line, the critical line.
+
+A common picture is sound. A chord is made of several pure tones. In a similar way, the irregular pattern of the primes can be built from waves, and each zero contributes one wave. If all zeros lie on the line, these waves stay in balance, and the primes are spread as evenly as they possibly can be. One could then say very precisely how many primes there are below any given number, and how large the error of the estimate can be at most.
+
+Computers have checked a very large number of zeros, and all of them lie on the line. That is evidence, not a proof, because there are infinitely many zeros.
