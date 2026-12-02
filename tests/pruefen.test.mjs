@@ -122,7 +122,7 @@ test("feste Adressen: canonical und beide Sprachfassungen auf jeder Seite, Sitem
   assert.equal(fest("index.html"), BASIS + "/");
   assert.equal(fest("en/file/riemann.html"), BASIS + "/en/file/riemann");
   const karte = readFileSync(join(site, "sitemap.xml"), "utf8");
-  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 8));
+  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 7));
   for (const f of html) {
     if (f.endsWith("404.html")) continue;
     const s = readFileSync(f, "utf8");
@@ -325,4 +325,12 @@ test("Labor S3K: jede Antwort geht nicht und ist von drat-trim bestätigt, Baum 
   assert.ok(zeilen.every((e) => e.antwort === "nein" || (e.antwort === "offen" && e.art === "teil")));
   const a = JSON.parse(readFileSync(join(ordner, "auswertung.json"), "utf8"));
   assert.equal(a.anzahl_luecken, 0); assert.equal(a.ueberzaehlig, 0); assert.equal(a.bestaetigt, nein.length);
+});
+
+test("Anhören ist in den Akten aufgegangen: keine eigene Seite mehr, alte Adressen leiten weiter, jede Akte hat ihre Folge", () => {
+  assert.ok(!existsSync(join(site, "anhoeren.html")) && !existsSync(join(site, "en", "listen.html")));
+  const r = readFileSync(join(site, "_redirects"), "utf8");
+  for (const z of ["/anhoeren /akten 301", "/en/listen /en/files 301"]) assert.ok(r.includes(z), z);
+  for (const f of html) assert.ok(!/href="[^"]*(anhoeren|listen)(\.html)?["#]/.test(readFileSync(f, "utf8")), `${f}: Verweis auf die alte Seite`);
+  for (const f of readdirSync(join(site, "akte"))) assert.match(readFileSync(join(site, "akte", f), "utf8"), /<section class="ton" id="ton"/, f);
 });

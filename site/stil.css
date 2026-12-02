@@ -270,12 +270,6 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
 .register .kurz.hoerz{margin-top:4px}
 .register .akte a.hoer{font:inherit;color:var(--blau);border:0;text-decoration:underline;text-underline-offset:3px}
 
-/* Seite "Anhören" und Hinweis auf der Startseite */
-.hoerband{margin:26px 0 0;padding:14px 18px;background:#f0e39a;color:var(--tinte);font-size:16px;box-shadow:0 8px 14px rgba(0,0,0,.25);max-width:62ch}
-.hoerband a{color:var(--blau);font-weight:700;white-space:nowrap}
-.hoerseite .ton h2{font-size:24px;margin-top:0;padding-top:0;border:0}
-.ton .zur{margin:12px 0 0;font-size:15px}
-
 /* Seite "Anhören": Folgen als kompakte Liste, eine Zeile je Folge */
 .folgen{margin:20px 0 22px;border-top:1px solid var(--blass)}
 .folge{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,340px);gap:2px 26px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--blass)}
@@ -338,3 +332,4 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
 .blaettern .zur span:before{content:"← "}.blaettern .vor{text-align:right}.blaettern .vor span:after{content:" →"}
 .blaettern a:hover,.blaettern a:focus-visible{border-color:#c9b48a;background:rgba(201,180,138,.08)}
 @media(max-width:640px){.reiter li a,.reiter li span{padding:6px 9px 5px;font-size:12px}.blaettern{grid-template-columns:1fr;gap:10px}.blaettern a{font-size:18px}}
+.karte .hoerbar{font:400 12px var(--schreib);color:#5b4a30;margin:0 4px 12px}.karte .hoerbar:before{content:"♪ ";color:#8a2a20}

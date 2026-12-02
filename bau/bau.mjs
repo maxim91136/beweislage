@@ -18,11 +18,11 @@ export const T = {
     legende: [["ja", "ja", "belegt, mit Quelle und Datum."], ["Teilfall", "teil", "gilt nur für einen Teil des Problems."], ["laut Autoren", "offen", "nur die Autoren sagen es; niemand Unabhängiges hat es bestätigt."], ["nein", "nein", "belegt nicht erfüllt."]],
     stempel: { offen: "Offen", behauptet: "Behauptet", anerkannt: "Anerkannt" },
     art: { primaer: "Erste Hand", fach: "Fachquelle", sekundaer: "Presse oder Nachschlagewerk" },
-    nav: ["Akten", "Regeln", "Labor", "Story", "Anhören"],
-    hoeren: { titel: "Anhören", lead: "Die Akten zum Hören. Jede Folge erklärt ein Problem in wenigen Minuten. Den aktuellen Stand zeigt die Akte.", zur: "Zur Akte", neu: "Neu: Akten zum Anhören", neuText: "Alle sieben Millennium-Probleme, jedes in wenigen Minuten erklärt.", neuLink: "Jetzt anhören", folge: (n, m) => `${n} in ${m} Minuten`, min: (m) => `${m} Min.`, lesenKurz: "Mitschrift (gekürzt)", grundKurz: "Text zur Folge", stimmen: (d) => `Alle Folgen: zwei Stimmen, erzeugt am ${d}.`, herkunft: "Die Stimmen sind von KI erzeugt (Gemini Notebook). Das Büro prüft jede Folge gegen die Akte, bevor sie hier erscheint." }, andere: "English", sprung: "Zum Inhalt",
+    nav: ["Akten", "Regeln", "Labor", "Story"],
+    hoeren: { titel: "Anhören", lead: "Die Akten zum Hören. Jede Folge erklärt ein Problem in wenigen Minuten. Den aktuellen Stand zeigt die Akte.", zur: "Zur Akte", neu: "Neu: Akten zum Anhören", neuText: "Jede Akte gibt es auch zum Hören: jedes Millennium-Problem in wenigen Minuten erklärt.", neuLink: "Zu den Akten", folge: (n, m) => `${n} in ${m} Minuten`, min: (m) => `${m} Min.`, lesenKurz: "Mitschrift (gekürzt)", grundKurz: "Text zur Folge", stimmen: (d) => `Alle Folgen: zwei Stimmen, erzeugt am ${d}.`, herkunft: "Die Stimmen sind von KI erzeugt (Gemini Notebook). Das Büro prüft jede Folge gegen die Akte, bevor sie hier erscheint." }, andere: "English", sprung: "Zum Inhalt",
     titel: "Beweislage.com – Die Millennium-Probleme: Was ist bewiesen, was nur behauptet?", frage: "Was ist bewiesen, was nur <i>behauptet?</i>",
     unter: "Der Stand der sieben Millennium-Probleme der Mathematik. An jedes dieselben vier Fragen, jede Antwort mit Quelle und Datum.",
-    aktenSeite: { titel: "Die Akten", lead: "Sieben Probleme, sieben Akten. Jede mit einem Foto vom Tatort, den vier Fragen und dem Stempel für den Stand.", offen: "Offene Akten", zu: "Geschlossen", zur: "Akte öffnen", ki: "Motive mit KI erzeugt (Google Gemini).", tabelle: "Alles auf einen Blick: das Register" },
+    aktenSeite: { titel: "Die Akten", lead: "Sieben Probleme, sieben Akten. Jede mit einem Foto vom Tatort, den vier Fragen, dem Stempel für den Stand und einer Folge zum Anhören.", offen: "Offene Akten", zu: "Geschlossen", zur: "Akte öffnen", ki: "Motive mit KI erzeugt (Google Gemini).", tabelle: "Alles auf einen Blick: das Register" },
     register: "Die sieben Millennium-Probleme", registerHinweis: (d) => `Geprüft am ${d}. Die vier Fragen sind einzeln zu lesen: Eine Maschine kann einen Beweis nachrechnen, den noch kein Mensch versteht.`,
     akte: "Akte", rollen: [["Der Ermittler", "stellt die vier Fragen und hält fest, was offen bleibt."], ["Die Archivarin", "belegt jede Angabe mit Quelle und Datum. Ohne Beleg kein Eintrag."], ["Der Lehrling", "erklärt jede Akte so, dass man sie in zwei Minuten versteht."]],
     fuss: "Beweislage.com ist ein unabhängiges Labor und kein Angebot des Clay Mathematics Institute. In den Akten steht, wer was behauptet und wer es geprüft hat. Im Labor arbeiten wir selbst an den Problemen; was wir finden, muss durch dieselben vier Fragen. Keine Cookies, kein Tracking, kein Konto.",
@@ -37,7 +37,7 @@ export const T = {
       [["P gegen NP: der kleinste Schaltkreis", "Wie viele Gatter braucht man mindestens für jede der 65 536 Rechenregeln mit vier Eingängen? Festgelegt und gerechnet am 29.11.2026. Ergebnis: kein Fund. Höchstens sieben Gatter sind nötig, und die Verteilung stimmt in jeder Zeile mit der Tabelle von Donald Knuth überein (2 720 Regeln brauchen sieben Gatter). Eine zweite veröffentlichte Tabelle weicht davon ab; unsere Rechnung stützt Knuth. Jeder Schaltkreis wurde von einem getrennten Programm nachgerechnet. Dass es mit weniger Gattern nicht geht, ist dreifach gestützt: durch zwei Löser, durch eine vollständige Suche mit einem eigenen Programm über rund 5 Milliarden Schaltkreise und durch 879 Beweisprotokolle, die ein unabhängiges Prüfprogramm angenommen hat. Das ist ein Rechenergebnis, kein Beweis, und es sagt nichts über P gegen NP. Festlegung in den Regeln, Programme und Protokolle im Repository unter labor/p1, labor/p3 und labor/p4."],
        ["Birch und Swinnerton-Dyer: eine Quadratzahl", "Die Vermutung sagt für jede elliptische Kurve eine Zahl voraus, die eine ganze Quadratzahl sein muss. Festgelegt und gerechnet am 29.11.2026 für 22 902 selbst erzeugte Kurven. Ergebnis: kein Fund. Alle 19 394 geprüften Kurven liefern eine Quadratzahl, fast immer die 1, 133-mal die 4 und 23-mal die 9. Eine Kontrollkurve aus der Literatur liefert wie erwartet 4. Die übrigen 3 508 Kurven haben Rang 2 oder mehr und wurden wie festgelegt nicht geprüft. Den wichtigsten Baustein, den L-Wert, hat ein zweites, eigenes Programm für alle 7 759 Kurven mit Rang 0 unabhängig bestätigt. Das ist ein Indiz, kein Beweis."]]],
     nf: ["Diese Seite gibt es nicht", "Die Adresse führt zu keiner Akte.", "Zum Register"],
-    pfad: { start: "index.html", akten: "akten.html", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", buero: "buero.html", hoeren: "anhoeren.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
+    pfad: { start: "index.html", akten: "akten.html", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", buero: "buero.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
     recht: ["Impressum", "Datenschutz"],
   },
   en: {
@@ -46,11 +46,11 @@ export const T = {
     legende: [["yes", "ja", "documented, with source and date."], ["partial case", "teil", "holds only for part of the problem."], ["per the authors", "offen", "only the authors say so; nobody independent has confirmed it."], ["no", "nein", "documented as not met."]],
     stempel: { offen: "Open", behauptet: "Claimed", anerkannt: "Recognised" },
     art: { primaer: "First hand", fach: "Specialist source", sekundaer: "Press or reference work" },
-    nav: ["Files", "Rules", "Lab", "Story", "Listen"],
-    hoeren: { titel: "Listen", lead: "The files as audio. Each episode explains one problem in a few minutes. The file shows the current status. The recordings are in German.", zur: "Go to the file", neu: "New: files to listen to", neuText: "All seven Millennium Prize Problems, each explained in a few minutes (in German).", neuLink: "Listen now", folge: (n, m) => `${n} in ${m} minutes`, min: (m) => `${m} min`, lesenKurz: "Transcript (shortened, German)", grundKurz: "Text behind the episode (German)", stimmen: (d) => `All episodes: two voices, in German, generated on ${d}.`, herkunft: "The voices are generated by AI (Gemini Notebook). The office checks every episode against the file before it appears here." }, andere: "Deutsch", sprung: "Skip to content",
+    nav: ["Files", "Rules", "Lab", "Story"],
+    hoeren: { titel: "Listen", lead: "The files as audio. Each episode explains one problem in a few minutes. The file shows the current status. The recordings are in German.", zur: "Go to the file", neu: "New: files to listen to", neuText: "Every case file also comes as audio: each Millennium Prize Problem explained in a few minutes (in German).", neuLink: "Go to the files", folge: (n, m) => `${n} in ${m} minutes`, min: (m) => `${m} min`, lesenKurz: "Transcript (shortened, German)", grundKurz: "Text behind the episode (German)", stimmen: (d) => `All episodes: two voices, in German, generated on ${d}.`, herkunft: "The voices are generated by AI (Gemini Notebook). The office checks every episode against the file before it appears here." }, andere: "Deutsch", sprung: "Skip to content",
     titel: "Beweislage.com – The Millennium Prize Problems: what is proved, and what is only claimed?", frage: "What is proved, and what is only <i>claimed?</i>",
     unter: "Where the seven Millennium Prize Problems in mathematics stand. The same four questions put to each, every answer with a source and a date.",
-    aktenSeite: { titel: "The case files", lead: "Seven problems, seven case files. Each with a photo from the scene, the four questions and the stamp for the current status.", offen: "Open files", zu: "Closed", zur: "Open the file", ki: "Scenes generated with AI (Google Gemini).", tabelle: "Everything at a glance: the register" },
+    aktenSeite: { titel: "The case files", lead: "Seven problems, seven case files. Each with a photo from the scene, the four questions, the stamp for the current status and an audio episode.", offen: "Open files", zu: "Closed", zur: "Open the file", ki: "Scenes generated with AI (Google Gemini).", tabelle: "Everything at a glance: the register" },
     register: "The seven Millennium Prize Problems", registerHinweis: (d) => `Checked on ${d}. Read the four questions separately: a machine can replay a proof that no human understands yet.`,
     akte: "File", rollen: [["The investigator", "asks the four questions and records what stays open."], ["The archivist", "backs every entry with a source and a date. No source, no entry."], ["The apprentice", "explains each file so that it takes two minutes to understand."]],
     fuss: "Beweislage.com is an independent lab and not a service of the Clay Mathematics Institute (“Beweislage” is German for “state of the evidence”). The files record who has claimed what and who has checked it. In the lab we work on the problems ourselves; whatever we find has to pass the same four questions. No cookies, no tracking, no account.",
@@ -65,7 +65,7 @@ export const T = {
       [["P versus NP: the smallest circuit", "How many gates does it take, at minimum, for each of the 65,536 rules with four inputs? Fixed and computed on 29 Nov 2026. Result: no finding. Seven gates are the most ever needed, and the distribution matches Donald Knuth’s table in every row (2,720 rules need seven gates). A second published table differs; our computation supports Knuth. Every circuit was recomputed by a separate program. That fewer gates do not suffice is supported three ways: by two solvers, by an exhaustive search with a program of our own over about 5 billion circuits, and by 879 proof logs accepted by an independent checker. This is a computed result, not a proof, and it says nothing about P versus NP. The pre-registration is in the rules; programs and logs are in the repository under labor/p1, labor/p3 and labor/p4."],
        ["Birch and Swinnerton-Dyer: a square number", "For every elliptic curve the conjecture predicts a number that must be a perfect square. Fixed and computed on 29 Nov 2026 for 22,902 curves we generated ourselves. Result: no finding. All 19,394 curves tested give a perfect square: almost always 1, the value 4 in 133 cases and 9 in 23. A control curve from the literature gives 4, as expected. The remaining 3,508 curves have rank 2 or more and, as fixed beforehand, were not tested. The key ingredient, the L-value, was confirmed independently by a second program of our own for all 7,759 curves of rank 0. This is evidence, not a proof."]]],
     nf: ["This page does not exist", "The address leads to no file.", "To the register"],
-    pfad: { start: "index.html", akten: "files.html", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", buero: "office.html", hoeren: "listen.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
+    pfad: { start: "index.html", akten: "files.html", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", buero: "office.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
     recht: ["Legal notice", "Privacy"],
   },
 };
@@ -99,7 +99,7 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad, bild
   const root = up + (t.lang === "en" ? "../" : ""); // zur Wurzel der Seite
   const p = t.pfad;
   const nav = [[p.akten, t.nav[0], "akten"], [p.regeln, t.nav[1], "regeln"], [p.labor, t.nav[2], "labor"]]
-    .toSpliced(1, 0, [p.buero, t.nav[3], "buero"], [p.hoeren, t.nav[4], "hoeren"])
+    .toSpliced(1, 0, [p.buero, t.nav[3], "buero"])
     .map(([h, n, k]) => `<a href="${up}${h}"${k === aktiv ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   const o = t.lang === "de" ? T.en : T.de;
   let kopf = "";
@@ -206,12 +206,12 @@ function start(t) {
   const zeilen = akten.map((a) => {
     const st = stempel(a);
     const zellen = a.stufen.map((s, i) => `<td data-f="${t.fragenKurz[i]}"><span class="w ${wklasse[s.wert]}">${t.wert[s.wert]}</span>${s.datum ? `<span class="dat">${datum(s.datum, t.lang)}</span>` : ""}</td>`).join("");
-    return `<tr><th scope="row" class="akte"><div class="name"><a href="${t.pfad.akte(a.slug)}">${a.titel[t.lang]}</a><span class="stempel ${st} mobil-st">${t.stempel[st]}</span></div><p class="kurz">${a.kurz[t.lang]}</p>${TON[a.slug] ? `<p class="kurz hoerz"><a class="hoer" href="${t.pfad.hoeren}#ton-${a.slug}">${t.tonKurz(TON[a.slug].minuten)}</a></p>` : ""}</th>${zellen}<td class="st"><span class="stempel ${st}" aria-hidden="true">${t.stempel[st]}</span></td></tr>`;
+    return `<tr><th scope="row" class="akte"><div class="name"><a href="${t.pfad.akte(a.slug)}">${a.titel[t.lang]}</a><span class="stempel ${st} mobil-st">${t.stempel[st]}</span></div><p class="kurz">${a.kurz[t.lang]}</p>${TON[a.slug] ? `<p class="kurz hoerz"><a class="hoer" href="${t.pfad.akte(a.slug)}#ton">${t.tonKurz(TON[a.slug].minuten)}</a></p>` : ""}</th>${zellen}<td class="st"><span class="stempel ${st}" aria-hidden="true">${t.stempel[st]}</span></td></tr>`;
   }).join("\n");
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>
 ${streifen(t)}
-<p class="hoerband"><b>${t.hoeren.neu}.</b> ${t.hoeren.neuText} <a href="${t.pfad.hoeren}">${t.hoeren.neuLink}</a></p>
+<p class="hoerband"><b>${t.hoeren.neu}.</b> ${t.hoeren.neuText} <a href="${t.pfad.akten}">${t.hoeren.neuLink}</a></p>
 <section class="blatt" aria-labelledby="reg" data-geprueft="${geprueft}"><h2 id="reg">${t.register}</h2>
 <p class="hinweis">${t.registerHinweis(d)}</p>
 <p class="veraltet" hidden>${t.alt}</p>
@@ -243,21 +243,12 @@ function ton(a, t, wurzelpfad, kopf) {
 <p class="klein">${kopf ? t.tonKnapp(datum(x.datum, t.lang)) : t.tonHinweis(datum(x.datum, t.lang), x.minuten)}</p>
 <details class="lesen"><summary>${x.art === "mitschrift" ? t.tonLesen : t.tonGrund}</summary><div lang="de">${abs}</div></details>${kopf ? `<p class="zur"><a href="${t.pfad.akte(a.slug)}">${t.hoeren.zur}: ${a.titel[t.lang]}</a></p>` : ""}</section>`;
 }
-// Eine Folge auf der Seite "Anhören": eine Zeile mit Titel, Dauer und Spieler, darunter die beiden Verweise.
-function folge(a, t, wurzelpfad, mitDatum) {
-  const x = TON[a.slug], h = t.hoeren;
-  const abs = readFileSync(join(wurzel, "bau", x.text), "utf8").trim().split(/\n\s*\n/).map((p) => `<p>${esc(p)}</p>`).join("");
-  const wann = mitDatum ? `<span class="wann">${t.tonKnapp(datum(x.datum, t.lang))}</span>` : "";
-  return `<section class="folge" id="ton-${a.slug}" aria-label="${esc(h.folge(a.titel[t.lang], x.minuten))}"><h2 id="ton-h-${a.slug}">${a.titel[t.lang]} <span class="dauer">${h.min(x.minuten)}</span></h2>
-<audio controls preload="none" src="${wurzelpfad}ton/${x.datei}" aria-labelledby="ton-h-${a.slug}"></audio>
-<div class="mehr"><a class="zur" href="${t.pfad.akte(a.slug)}" aria-label="${esc(h.zur + ": " + a.titel[t.lang])}">${h.zur}</a>${wann}<details class="lesen"><summary>${x.art === "mitschrift" ? h.lesenKurz : h.grundKurz}</summary><div lang="de">${abs}</div></details></div></section>`;
-}
 // Seite "Akten": alle Akten als Fotos an der Pinnwand, offene zuerst, geschlossene darunter.
 function aktenSeite(t) {
   const s = t.aktenSeite;
   const karte = (a) => {
     const st = stempel(a), x = TATORT[a.slug];
-    return `<li><a class="karte" href="${t.pfad.akte(a.slug)}"><span class="foto"><img src="${t.lang === "en" ? "../" : ""}bilder/tatort/${a.slug}.jpg" width="1100" height="579" alt=""${akten.indexOf(a) > 2 ? ' loading="lazy"' : ""} decoding="async"></span><span class="nr">${t.akte} ${akten.indexOf(a) + 1}<span class="stempel ${st}">${t.stempel[st]}</span></span><span class="titel">${a.titel[t.lang]}</span><span class="kurz">${a.kurz[t.lang]}</span>${x ? `<span class="zeile">${x[t.lang]}</span>` : ""}<span class="mehr">${s.zur}</span></a></li>`;
+    return `<li><a class="karte" href="${t.pfad.akte(a.slug)}"><span class="foto"><img src="${t.lang === "en" ? "../" : ""}bilder/tatort/${a.slug}.jpg" width="1100" height="579" alt=""${akten.indexOf(a) > 2 ? ' loading="lazy"' : ""} decoding="async"></span><span class="nr">${t.akte} ${akten.indexOf(a) + 1}<span class="stempel ${st}">${t.stempel[st]}</span></span><span class="titel">${a.titel[t.lang]}</span><span class="kurz">${a.kurz[t.lang]}</span>${x ? `<span class="zeile">${x[t.lang]}</span>` : ""}${TON[a.slug] ? `<span class="hoerbar">${t.lang === "de" ? `Auch zum Anhören, ${TON[a.slug].minuten} Min.` : `Also as audio, ${TON[a.slug].minuten} min (German)`}</span>` : ""}<span class="mehr">${s.zur}</span></a></li>`;
   };
   const offen = akten.filter((a) => stempel(a) !== "anerkannt"), zu = akten.filter((a) => stempel(a) === "anerkannt");
   const inhalt = `<div class="aktenwand"><h1>${s.titel}</h1><p class="unter">${s.lead}</p>
@@ -265,17 +256,6 @@ function aktenSeite(t) {
 ${zu.length ? `<h2>${s.zu}</h2><ul class="karten">${zu.map(karte).join("\n")}</ul>` : ""}
 <p class="klein"><a href="${t.pfad.start}#reg">${s.tabelle}</a> · ${s.ki}</p></div>`;
   return seite(t, { titel: `${s.titel} – Beweislage.com`, tiefe: 0, aktiv: "akten", gegen: (t.lang === "de" ? T.en : T.de).pfad.akten, inhalt, beschreibung: s.lead, pfad: t.pfad.akten });
-}
-function hoeren(t) {
-  const h = t.hoeren, pre = t.lang === "en" ? "../" : "";
-  const mit = akten.filter((a) => TON[a.slug]);
-  const tage = [...new Set(mit.map((a) => TON[a.slug].datum))];
-  const folgen = mit.map((a) => folge(a, t, pre, tage.length > 1)).join("\n");
-  const stimmen = tage.length === 1 ? ` ${h.stimmen(datum(tage[0], t.lang))}` : "";
-  const inhalt = `<article class="blatt text hoerseite"><h1>${h.titel}</h1><p class="lead">${h.lead}</p>
-<div class="folgen">${folgen}</div>
-<p class="klein">${h.herkunft}${stimmen}</p></article>`;
-  return seite(t, { titel: `${h.titel} – Beweislage.com`, tiefe: 0, aktiv: "hoeren", gegen: (t.lang === "de" ? T.en : T.de).pfad.hoeren, inhalt, beschreibung: h.lead, pfad: t.pfad.hoeren });
 }
 
 // Tatortfoto je Akte: Ausschnitt aus dem Motiv der Vorschaubilder (mit Google Gemini erzeugt) und eine Zeile dazu.
@@ -492,7 +472,6 @@ export function bauen(ziel = standardziel) {
     schreib(pre + t.pfad.regeln, regeln(t));
     schreib(pre + t.pfad.labor, labor(t));
     schreib(pre + t.pfad.buero, buero(t));
-    schreib(pre + t.pfad.hoeren, hoeren(t));
     schreib(pre + t.pfad.impressum, recht(t, "impressum"));
     schreib(pre + t.pfad.datenschutz, recht(t, "datenschutz"));
   }
