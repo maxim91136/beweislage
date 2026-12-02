@@ -293,7 +293,12 @@ test("Tatortfoto: jede Akte zeigt ihr Foto mit Zeile und KI-Hinweis, die Bilder 
   for (const f of readdirSync(join(site, "akte"))) {
     const slug = f.replace(/\.html$/, "");
     const h = readFileSync(join(site, "akte", f), "utf8");
-    assert.ok(h.includes(`<figure class="tatort"><img src="../bilder/tatort/${slug}.jpg"`), f);
+    const film = existsSync(join(site, "film", `${slug}.mp4`));
+    if (film) {
+      assert.ok(h.includes(`<figure class="tatort"><video class="lebend"`) && h.includes(`poster="../bilder/tatort/${slug}-standbild.jpg"`) && h.includes(`src="../film/${slug}.mp4"`), `${f}: Film`);
+      assert.ok(!/<video[^>]*\sautoplay/.test(h), `${f}: kein autoplay, das Skript entscheidet (Bewegung reduzieren)`);
+      assert.ok(statSync(join(site, "film", `${slug}.mp4`)).size < 600000, `${slug}.mp4 zu groß`);
+    } else assert.ok(h.includes(`<figure class="tatort"><img src="../bilder/tatort/${slug}.jpg"`), f);
     assert.match(h, /Motiv mit KI erzeugt/);
     assert.match(readFileSync(join(site, "en", "file", f), "utf8"), /Scene generated with AI/);
     assert.ok(statSync(join(site, "bilder", "tatort", `${slug}.jpg`)).size < 200000, `${slug}.jpg zu groß`);

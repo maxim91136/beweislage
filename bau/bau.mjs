@@ -281,7 +281,11 @@ function tatort(a, t, wurzelpfad) {
   const x = TATORT[a.slug];
   if (!x) return "";
   const ki = t.lang === "de" ? "Motiv mit KI erzeugt" : "Scene generated with AI";
-  return `<figure class="tatort"><img src="${wurzelpfad}bilder/tatort/${a.slug}.jpg" width="1100" height="579" alt="" decoding="async"><figcaption>${x[t.lang]} <span>${ki}</span></figcaption></figure>`;
+  // Mit Film: stummes Bewegtbild in Schleife; startet erst per Skript und nur ohne "Bewegung reduzieren" (alt.js).
+  const bild = existsSync(join(wurzel, "bau", "statisch", "film", `${a.slug}.mp4`))
+    ? `<video class="lebend" width="880" height="464" muted loop playsinline preload="none" poster="${wurzelpfad}bilder/tatort/${a.slug}-standbild.jpg" aria-hidden="true"><source src="${wurzelpfad}film/${a.slug}.mp4" type="video/mp4"></video>`
+    : `<img src="${wurzelpfad}bilder/tatort/${a.slug}.jpg" width="1100" height="579" alt="" decoding="async">`;
+  return `<figure class="tatort">${bild}<figcaption>${x[t.lang]} <span>${ki}</span></figcaption></figure>`;
 }
 function akte(a, i, t) {
   const o = t.lang === "de" ? T.en : T.de;
@@ -408,7 +412,7 @@ const RECHT = {
       ["Fehler melden", `<p>Stimmt eine Angabe nicht oder ist eine Quelle überholt? Schreib an <a href="mailto:${MAIL}">${MAIL}</a>. Korrekturen stehen mit Datum im Verlauf der Akte.</p>`],
       ["Haftung für Links", "<p>Für Inhalte verlinkter fremder Seiten sind deren Betreiber verantwortlich. Bei Bekanntwerden von Rechtsverstößen werden entsprechende Links entfernt.</p>"],
       ["Urheberrecht", "<p>Texte, Gestaltung, Figuren und Code dieser Seite sind urheberrechtlich geschützt. Übernahme nur mit Erlaubnis. Die Schriften Bodoni Moda und Courier Prime stehen unter der SIL Open Font License 1.1.</p>"],
-      ["Bilder", "<p>Die Motive der Vorschaubilder, die beim Teilen einer Akte erscheinen, wurden mit Google Gemini erzeugt und vom Büro ausgewählt; Titel und Stempel setzt die Seite selbst.</p>"],
+      ["Bilder", "<p>Die Motive der Vorschaubilder, die beim Teilen einer Akte erscheinen, wurden mit Google Gemini erzeugt und vom Büro ausgewählt; Titel und Stempel setzt die Seite selbst. Die bewegten Tatortbilder in den Akten wurden daraus mit Google Flow erzeugt. Sie laufen stumm und nicht, wenn auf dem Gerät „Bewegung reduzieren“ eingestellt ist.</p>"],
     ]],
     datenschutz: ["Datenschutzerklärung", [
       ["Verantwortlich", "<p>Verantwortlich für diese Website ist Steve Dreier. Anschrift und Kontakt stehen im Impressum.</p>"],
@@ -430,7 +434,7 @@ const RECHT = {
       ["Report an error", `<p>Is an entry wrong or a source out of date? Write to <a href="mailto:${MAIL}">${MAIL}</a>. Corrections are recorded with a date in the file's timeline.</p>`],
       ["Liability for links", "<p>The operators of linked third-party sites are responsible for their content. Links will be removed once any legal violation becomes known.</p>"],
       ["Copyright", "<p>Texts, design, characters and code on this site are protected by copyright. Reuse only with permission. The typefaces Bodoni Moda and Courier Prime are licensed under the SIL Open Font License 1.1.</p>"],
-      ["Images", "<p>The scenes in the preview images shown when a case file is shared were generated with Google Gemini and selected by the office; the site sets title and stamp itself.</p>"],
+      ["Images", "<p>The scenes in the preview images shown when a case file is shared were generated with Google Gemini and selected by the office; the site sets title and stamp itself. The moving scenes in the case files were made from them with Google Flow. They are silent and do not play when the device is set to reduce motion.</p>"],
     ]],
     datenschutz: ["Privacy policy", [
       ["Controller", "<p>Steve Dreier is responsible for this website. Address and contact are in the legal notice.</p>"],
