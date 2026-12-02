@@ -333,3 +333,11 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
 .blaettern a:hover,.blaettern a:focus-visible{border-color:#c9b48a;background:rgba(201,180,138,.08)}
 @media(max-width:640px){.reiter li a,.reiter li span{padding:6px 9px 5px;font-size:12px}.blaettern{grid-template-columns:1fr;gap:10px}.blaettern a{font-size:18px}}
 .karte .hoerbar{font:400 12px var(--schreib);color:#5b4a30;margin:0 4px 12px}.karte .hoerbar:before{content:"♪ ";color:#8a2a20}
+
+/* Akte: eigene Ergebnisse des Labors */
+.laborfund .fund{position:relative;margin:14px 0 8px;padding:18px 20px 12px;border:1px dashed rgba(59,47,29,.45);background:rgba(255,255,255,.22)}
+.laborfund .fund h3{font:500 22px/1.2 "Bodoni Moda",serif;margin:0 0 10px;padding-right:130px}
+.laborfund .fund .stempel{position:absolute;top:16px;right:16px;font-size:13px}
+.laborfund .fund p{margin:0 0 10px}
+.karte .fundzeile{font:700 12px/1.4 var(--schreib);color:#8a2a20;margin:0 4px 10px}
+@media(max-width:640px){.laborfund .fund{padding:14px 14px 8px}.laborfund .fund h3{padding-right:0;margin-top:34px}.laborfund .fund .stempel{top:12px;right:auto;left:14px}}
