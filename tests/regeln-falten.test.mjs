@@ -78,3 +78,15 @@ test("Vorschau beim Teilen: Labor-Seite hat das Fund-Bild (1200x630), Stempel st
   const stand = JSON.parse(readFileSync(new URL("../bau/statisch/og/stand.json", import.meta.url), "utf8"));
   assert.equal(stand.fund, "behauptet");
 });
+
+test("Anhören: englische Akten spielen die englische Folge, deutsche die deutsche; Dateien vorhanden und klein", () => {
+  for (const s of ["riemann", "navier-stokes", "yang-mills", "p-gegen-np", "birch-swinnerton-dyer", "hodge", "poincare"]) {
+    const en = readFileSync(new URL(`../site/en/file/${s}.html`, import.meta.url), "utf8");
+    const de = readFileSync(new URL(`../site/akte/${s}.html`, import.meta.url), "utf8");
+    assert.ok(en.includes(`src="../../ton/en/${s}.m4a"`), s);
+    assert.ok(!en.includes("two voices, in German"), s);
+    assert.ok(!de.includes("ton/en/"), s);
+    const b = readFileSync(new URL(`../site/ton/en/${s}.m4a`, import.meta.url));
+    assert.ok(b.length > 1000000 && b.length < 3500000, s);
+  }
+});
