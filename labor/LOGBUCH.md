@@ -4,6 +4,13 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 03.12.2026, 00:30 Uhr · S4 · gestartet: Reichen 13 Gatter für sechs Bits? (P gegen NP)
+
+- **Zeit:** festgelegt am 02.12. (Regeln 2.2). Auf Steves Rechner gestartet am 03.12. gegen 00:30 Uhr (Zeit laut Steves Nachricht).
+- **Befehl:** `python3 s3.py --k 13 --loeser cadical153` in `labor/s3`, unverändertes Programm aus S3.
+- **Erwartung laut Festlegung:** deutlich schwerer als S3, wahrscheinlich mehrere Tage. Der Lauf darf unterbrochen und fortgesetzt werden.
+- **Ergebnis:** steht noch aus.
+
 ## 02.12.2026, 08:40 Uhr · S3K · Kontrolle bestanden: SUM_6 braucht mindestens 13 Gatter (P gegen NP)
 
 - **Zeit:** festgelegt am 01.12. um 12:06 Uhr (Commit `8f17171`). Gerechnet auf Steves Rechner von etwa 18:55 bis 02:53 Uhr. Eingetragen um 08:40 Uhr.
