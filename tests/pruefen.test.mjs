@@ -122,7 +122,7 @@ test("feste Adressen: canonical und beide Sprachfassungen auf jeder Seite, Sitem
   assert.equal(fest("index.html"), BASIS + "/");
   assert.equal(fest("en/file/riemann.html"), BASIS + "/en/file/riemann");
   const karte = readFileSync(join(site, "sitemap.xml"), "utf8");
-  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 7));
+  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 6));
   for (const f of html) {
     if (f.endsWith("404.html")) continue;
     const s = readFileSync(f, "utf8");
@@ -300,16 +300,20 @@ test("Tatortfoto: jede Akte zeigt ihr Foto mit Zeile und KI-Hinweis, die Bilder 
   }
 });
 
-test("Seite Akten: Menüpunkt führt dorthin, alle Akten als Karte, geschlossene getrennt", async () => {
+test("Startseite zeigt die Fotowand: jede Akte als Karte, geschlossene getrennt, Menüpunkt Akten springt dorthin", async () => {
   const { akten } = await import("../daten/akten.mjs");
   const { stempel } = await import("../bau/bau.mjs");
-  for (const [f, start, pre] of [["akten.html", "index.html", "akte/"], ["en/files.html", "en/index.html", "file/"]]) {
+  for (const [f, pre] of [["index.html", "akte/"], ["en/index.html", "file/"]]) {
     const h = readFileSync(join(site, f), "utf8");
-    for (const a of akten) assert.ok(h.includes(`<a class="karte" href="${pre}${a.slug}.html">`), `${f}: ${a.slug}`);
-    const zu = h.split("<h2>")[2] || "";
+    const w = h.slice(h.indexOf('<section class="aktenwand" id="akten"'), h.indexOf("</section>", h.indexOf('class="aktenwand"')));
+    for (const a of akten) assert.ok(w.includes(`<a class="karte" href="${pre}${a.slug}.html">`), `${f}: ${a.slug}`);
+    const zu = w.split("<h3>")[2] || "";
     for (const a of akten) assert.equal(zu.includes(`${pre}${a.slug}.html`), stempel(a) === "anerkannt", `${f}: ${a.slug} im falschen Abschnitt`);
-    assert.match(readFileSync(join(site, start), "utf8"), new RegExp(`<a[^>]+href="${f.replace("en/", "")}"[^>]*>(Akten|Files)</a>`));
+    assert.match(h, /<a[^>]+href="index\.html#akten"[^>]*>(Akten|Files)<\/a>/);
+    assert.ok(h.indexOf('class="aktenwand"') < h.indexOf('class="register"'), "Fotowand vor der Tabelle");
   }
+  assert.ok(!existsSync(join(site, "akten.html")) && !existsSync(join(site, "en", "files.html")));
+  assert.match(readFileSync(join(site, "_redirects"), "utf8"), /^\/akten \/ 301$/m);
 });
 
 test("Labor S3K: jede Antwort geht nicht und ist von drat-trim bestätigt, Baum lückenlos", () => {
@@ -330,7 +334,7 @@ test("Labor S3K: jede Antwort geht nicht und ist von drat-trim bestätigt, Baum 
 test("Anhören ist in den Akten aufgegangen: keine eigene Seite mehr, alte Adressen leiten weiter, jede Akte hat ihre Folge", () => {
   assert.ok(!existsSync(join(site, "anhoeren.html")) && !existsSync(join(site, "en", "listen.html")));
   const r = readFileSync(join(site, "_redirects"), "utf8");
-  for (const z of ["/anhoeren /akten 301", "/en/listen /en/files 301"]) assert.ok(r.includes(z), z);
+  for (const z of ["/anhoeren / 301", "/en/listen /en/ 301"]) assert.ok(r.includes(z), z);
   for (const f of html) assert.ok(!/href="[^"]*(anhoeren|listen)(\.html)?["#]/.test(readFileSync(f, "utf8")), `${f}: Verweis auf die alte Seite`);
   for (const f of readdirSync(join(site, "akte"))) assert.match(readFileSync(join(site, "akte", f), "utf8"), /<section class="ton" id="ton"/, f);
 });

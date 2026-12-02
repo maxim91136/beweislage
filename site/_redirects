@@ -1,4 +1,8 @@
-/anhoeren /akten 301
-/anhoeren.html /akten 301
-/en/listen /en/files 301
-/en/listen.html /en/files 301
+/akten / 301
+/akten.html / 301
+/en/files /en/ 301
+/en/files.html /en/ 301
+/anhoeren / 301
+/anhoeren.html / 301
+/en/listen /en/ 301
+/en/listen.html /en/ 301
