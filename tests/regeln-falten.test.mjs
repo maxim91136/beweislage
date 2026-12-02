@@ -24,7 +24,7 @@ test("Startseite: Büro-Streifen mit drei Bildern, Alt-Texten und Zahl aus den D
     const h = readFileSync(new URL(f, import.meta.url), "utf8");
     assert.equal((h.match(/<img src="[^"]*bilder\/(inspektor|folio|epsilon)\.svg"[^>]* alt="[^"]{20,}"/g) || []).length, 3);
     assert.ok(h.includes(wort));
-    assert.ok(h.indexOf('class="streifen"') < h.indexOf('class="register"'));
+    assert.ok(h.indexOf('class="streifen"') < h.indexOf('class="aktenwand"'));
   }
   for (const n of ["inspektor", "folio", "epsilon"]) {
     const s = readFileSync(new URL(`../site/bilder/${n}.svg`, import.meta.url), "utf8");

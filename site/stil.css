@@ -353,3 +353,7 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
   .panels .wo{font-size:13.5px}
   .aktenwand{margin-top:34px}
 }
+
+/* Fotowand: Karten in Aktenpapier statt Weiß */
+.karte{background:var(--manila);background-image:linear-gradient(100deg,rgba(255,244,205,.5),transparent 55%),repeating-linear-gradient(0deg,rgba(60,45,10,.035) 0 1px,transparent 1px 3px)}
+.aktenwand .veraltet{color:#e0b860}

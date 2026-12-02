@@ -211,7 +211,7 @@ test("Startseite erklärt jedes Problem in einem kurzen Absatz, in beiden Sprach
     for (const a of akten) {
       const k = a.kurz[t.lang];
       assert.ok(k && k.length >= 40 && k.length <= 170, `${a.slug} ${t.lang}: Länge ${k && k.length}`);
-      assert.ok(s.includes(`<p class="kurz">${k}</p>`), `${a.slug} ${t.lang}`);
+      assert.ok(s.includes(`<span class="kurz">${k}</span>`), `${a.slug} ${t.lang}`);
     }
   }
 });
@@ -310,7 +310,7 @@ test("Startseite zeigt die Fotowand: jede Akte als Karte, geschlossene getrennt,
     const zu = w.split("<h3>")[2] || "";
     for (const a of akten) assert.equal(zu.includes(`${pre}${a.slug}.html`), stempel(a) === "anerkannt", `${f}: ${a.slug} im falschen Abschnitt`);
     assert.match(h, /<a[^>]+href="index\.html#akten"[^>]*>(Akten|Files)<\/a>/);
-    assert.ok(h.indexOf('class="aktenwand"') < h.indexOf('class="register"'), "Fotowand vor der Tabelle");
+    assert.ok(!h.includes('class="register"'), "keine Tabelle mehr auf der Startseite");
   }
   assert.ok(!existsSync(join(site, "akten.html")) && !existsSync(join(site, "en", "files.html")));
   assert.match(readFileSync(join(site, "_redirects"), "utf8"), /^\/akten \/ 301$/m);
