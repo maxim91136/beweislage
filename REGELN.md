@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.1 · 01.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.2 · 02.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -332,11 +332,29 @@ Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgel
 - Gegenprobe der Regeln (`labor/s3k/gegenprobe_regeln.py`): für die Parität und ein oder zwei weitere symmetrische Funktionen die kleinste Gatterzahl mit und ohne Regel E und X. Drei Eingänge: 22 Fälle, keine Abweichung. Vier Eingänge: bei der Festlegung noch in Arbeit, bis dahin keine Abweichung; das Ergebnis wird im Protokoll nachgetragen.
 - Testlauf des Programms an vier Bits mit 8 Gattern, mit einem Platzhalter statt drat-trim.
 
+### Experiment S4: Reichen 13 Gatter für sechs Bits? (Spur 2, festgelegt am 02.12.2026)
+
+**Hintergrund.** Nach S3 und S3K braucht SUM_6 mindestens 13 Gatter (behauptet). Veröffentlicht ist höchstens 16. S4 fragt nach der nächsten Zahl.
+
+**Frage.** Gibt es einen Schaltkreis mit genau 13 Gattern, der sechs Bits zählt?
+
+**Verfahren.** Dasselbe Programm wie S3, `labor/s3/s3.py`, unverändert: `python3 s3.py --k 13 --loeser cadical153`. Die Formel mit Regel E und Regel X, Zerlegung nach Bedarf, Grenze 600 Sekunden je Teilfrage, Restfragen. Zunächst nur CaDiCaL. Gerechnet wird auf Steves Rechner; der Lauf darf unterbrochen und fortgesetzt werden.
+
+**Mögliche Ausgänge.**
+- *Schaltkreis gefunden.* Das Programm rechnet ihn mit `labor/s3/pruef.py` an allen 64 Eingaben nach. Besteht er, braucht SUM_6 genau 13 Gatter (zusammen mit S3K). Ein gefundener Schaltkreis hängt nicht an den Regeln E und X, denn die können nur Lösungen ausschließen, keine falschen erzeugen. Er wird zusätzlich mit einem zweiten, getrennt geschriebenen Prüfprogramm nachgerechnet und veröffentlicht, damit jeder ihn nachprüfen kann.
+- *Geht nicht.* Dann gilt vorläufig: SUM_6 braucht mindestens 14 Gatter. Ein Fund wird das erst nach denselben Kontrollen wie in S3K (Lauf ohne Regel X, jede Antwort mit von drat-trim geprüftem Beweis), die dann als eigenes Experiment festgelegt werden.
+- *Offen.* Wenn der Lauf abgebrochen wird, bevor alle Teilfragen beantwortet sind. Dann wird festgehalten, wie weit er kam.
+
+**Vor der Festlegung gerechnet (offengelegt).**
+- Suche ohne Zerlegung, je 9 Minuten auf zwei Kernen hier: Mit 16, 15 und 14 Gattern fand CaDiCaL keinen Schaltkreis, obwohl es mit 16 einen gibt. Eine Suche ohne Zerlegung taugt also nicht.
+- Stichprobe: sechs zufällige Teilfragen der Tiefe 3 (Zufallswert 17), je 60 Sekunden. Mit 12 Gattern wurden 3 von 6 beantwortet, mit 13 Gattern 1 von 6. Die Rechnung ist deutlich schwerer als S3; die Dauer ist nicht abschätzbar, wahrscheinlich mehrere Tage.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.2 | 02.12.2026 | Experiment S4 festgelegt | Nächste Zahl nach dem Fund aus S3/S3K |
 | 2.1 | 01.12.2026 | Experiment S3K festgelegt | Kontrolle zu S3 nach dessen eigener Fund-Bedingung: ohne Regel X, jede Antwort mit geprüftem Beweis |
 | 2.0 | 30.11.2026 | Experiment S3 festgelegt | Erstes Experiment mit unbekannter Antwort; zwei neue Regeln in der Formel, strengere Bedingungen für einen Fund |
 | 1.9 | 30.11.2026 | Experiment S2 festgelegt | S1 ließ fünf Bits offen; Zerlegung in Teilfragen |
