@@ -102,3 +102,12 @@ test("Anhören: englische Akten haben einen englischen Lesetext ohne Aufnahme-An
   const de = readFileSync(new URL("../site/akte/hodge.html", import.meta.url), "utf8");
   assert.ok(de.includes('<div lang="de">') && !de.includes("background text"));
 });
+
+test("Labor: der Fund aus S3/S3K steht auf der Labor-Seite, mit Stempel behauptet; Einleitung nennt den Fund", () => {
+  for (const [f, wort, kopf] of [["labor.html", "Ergebnis: Fund", "sechs Bits zählen"], ["en/lab.html", "Result: finding", "counting six bits"]]) {
+    const h = readFileSync(new URL("../site/" + f, import.meta.url), "utf8");
+    assert.ok(h.includes(kopf), f);
+    assert.ok(h.includes(`class="stempel behauptet">${wort}`), f);
+    assert.ok(!/kein Fund\.<\/p>|no finding\.<\/p>/.test(h.slice(0, h.indexOf('class="versuch"'))), f + ": Einleitung veraltet");
+  }
+});
