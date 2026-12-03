@@ -11,8 +11,14 @@
           "aws:RequestTag/Projekt": "beweislage-labor",
           "ec2:InstanceType": [
             "c7a.large",
+            "c7a.xlarge",
+            "c7a.2xlarge",
+            "c7a.4xlarge",
             "c7a.8xlarge",
+            "c7a.12xlarge",
             "c7a.16xlarge",
+            "c7a.24xlarge",
+            "c7a.32xlarge",
             "c7a.48xlarge",
             "c7a.metal-48xl"
           ]

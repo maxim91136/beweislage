@@ -14,9 +14,9 @@ on:
         options: [test, s4, s5]
         default: test
       typ:
-        description: "Servertyp (Kerne): c7a.large 2, c7a.8xlarge 32, c7a.16xlarge 64, c7a.48xlarge 192, c7a.metal-48xl 192"
+        description: "Servertyp (Kerne): c7a.large 2, c7a.xlarge 4, c7a.2xlarge 8, c7a.4xlarge 16, c7a.8xlarge 32, c7a.12xlarge 48, c7a.16xlarge 64, c7a.24xlarge 96, c7a.32xlarge 128, c7a.48xlarge 192, c7a.metal-48xl 192"
         type: choice
-        options: [c7a.large, c7a.8xlarge, c7a.16xlarge, c7a.48xlarge, c7a.metal-48xl]
+        options: [c7a.large, c7a.xlarge, c7a.2xlarge, c7a.4xlarge, c7a.8xlarge, c7a.12xlarge, c7a.16xlarge, c7a.24xlarge, c7a.32xlarge, c7a.48xlarge, c7a.metal-48xl]
         default: c7a.large
       stunden:
         description: "Harte Obergrenze in Stunden (danach löscht sich der Server)"

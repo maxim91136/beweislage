@@ -14,7 +14,7 @@ REGION = "eu-north-1"
 ORT = "EU (Stockholm)"
 AWS = os.environ.get("AWS_BIN", "aws")
 HIER = os.path.dirname(os.path.abspath(__file__))
-TYPEN = ["c7a.large", "c7a.8xlarge", "c7a.16xlarge", "c7a.48xlarge", "c7a.metal-48xl"]   # wie in aws-start.yml
+TYPEN = ["c7a.large", "c7a.xlarge", "c7a.2xlarge", "c7a.4xlarge", "c7a.8xlarge", "c7a.12xlarge", "c7a.16xlarge", "c7a.24xlarge", "c7a.32xlarge", "c7a.48xlarge", "c7a.metal-48xl"]   # wie in aws-start.yml
 
 FORTSCHRITT = re.compile(r"\[(\S+)\] (\d+) Teilfragen 'geht nicht', (\d+) weiter zerlegt, (\d+) in Arbeit oder wartend, (\d+) min")
 # Format von s3k.py und s5.py (mit geprüftem Beweis): „  4 'geht nicht' (davon 0 nicht bestätigt), 1 weiter zerlegt, …“

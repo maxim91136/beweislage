@@ -17,7 +17,7 @@ const dauer = (min) => min >= 60 ? `${Math.floor(min / 60)} h ${min % 60} min` :
 const usd = (x) => x === undefined || x === null ? "?" : `${Number(x).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} $`;
 const satz = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 3 })} $/h`;
 const zahl = (x) => Number(x).toLocaleString("de-DE");
-const KERNE = { "c7a.large": 2, "c7a.8xlarge": 32, "c7a.16xlarge": 64, "c7a.48xlarge": 192, "c7a.metal-48xl": 192 };
+const KERNE = { "c7a.large": 2, "c7a.xlarge": 4, "c7a.2xlarge": 8, "c7a.4xlarge": 16, "c7a.8xlarge": 32, "c7a.12xlarge": 48, "c7a.16xlarge": 64, "c7a.24xlarge": 96, "c7a.32xlarge": 128, "c7a.48xlarge": 192, "c7a.metal-48xl": 192 };
 
 function melden(text, fehler) {
   const m = $("meldung");
@@ -86,7 +86,7 @@ function laufKarte(x, beendet) {
   return k;
 }
 
-const NAME = { "c7a.large": "2 Kerne", "c7a.8xlarge": "32 Kerne", "c7a.16xlarge": "64 Kerne", "c7a.48xlarge": "192 Kerne", "c7a.metal-48xl": "192 Kerne (metal)" };
+const NAME = { "c7a.large": "2 Kerne", "c7a.xlarge": "4 Kerne", "c7a.2xlarge": "8 Kerne", "c7a.4xlarge": "16 Kerne", "c7a.8xlarge": "32 Kerne", "c7a.12xlarge": "48 Kerne", "c7a.16xlarge": "64 Kerne", "c7a.24xlarge": "96 Kerne", "c7a.32xlarge": "128 Kerne", "c7a.48xlarge": "192 Kerne", "c7a.metal-48xl": "192 Kerne (metal)" };
 const kernsatz = (p, typ) => p / KERNE[typ];
 const kurz = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 4 })} $`;
 
