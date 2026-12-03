@@ -26,7 +26,7 @@ Rechnungen werden über drei Workflows in GitHub gestartet, beendet und beobacht
 **Anmeldung:** GitHub meldet sich per OIDC an und bekommt eine kurzlebige Rolle. Es gibt keine Zugangsschlüssel.
 
 - `beweislage-labor-start` (nur Umgebung `aws-labor`): Server starten, nur Typen aus der Liste, nur Ubuntu von Canonical, nur in Stockholm, nur mit Etikett `Projekt=beweislage-labor`, nur mit der Labor-Rolle (`rolle-start.json`).
-- `beweislage-labor-steuer` (nur Umgebung `aws-steuer`): Labor-Server beenden, lesen, Preise abfragen, Protokolle im Speicher lesen (`rolle-steuer.json`).
+- `beweislage-labor-steuer` (nur Umgebung `aws-steuer`): Labor-Server beenden, lesen, Preise und Restguthaben abfragen, Protokolle im Speicher lesen (`rolle-steuer.json`).
 
 **Einrichtung (einmalig, Steve):**
 1. `einrichtung-cloudshell.sh` in der AWS CloudShell ausführen. Es legt die Anmeldung, die beiden Rollen und eine Sicherheitsgruppe ohne Zugang an und gibt drei Werte aus.

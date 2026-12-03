@@ -120,9 +120,25 @@ def stand(bucket):
         if e in exp:
             lauf.update(lies_protokoll(protokoll(bucket, exp[e]["prefix"], i["InstanceId"])))
         laeufe.append(lauf)
-    return {"stand": t.isoformat().replace("+00:00", "Z"), "zustand": "laeuft" if laeufe else "aus",
-            "laeufe": laeufe, "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). "
+    aus = {"stand": t.isoformat().replace("+00:00", "Z"), "zustand": "laeuft" if laeufe else "aus",
+           "laeufe": laeufe, "guthaben": guthaben(), "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). "
                                          "Maßgeblich ist die Abrechnung bei AWS."}
+    return aus
+
+
+def guthaben():
+    """Restguthaben laut AWS (Free-Tier-Schnittstelle, kostenlos). Fehlt sie oder schlägt sie fehl: nichts anzeigen."""
+    try:
+        r = aws("freetier", "get-account-plan-state", region="us-east-1")
+        g = r.get("accountPlanRemainingCredits") or {}
+        if "amount" not in g:
+            return None
+        aus = {"usd": round(float(g["amount"]), 2), "quelle": "AWS, GetAccountPlanState"}
+        if r.get("accountPlanExpirationDate"):
+            aus["verfaellt"] = str(r["accountPlanExpirationDate"])
+        return aus
+    except Exception:
+        return None
 
 
 def gleich(a, b):
