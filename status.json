@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T16:49:29Z",
+ "stand": "2026-12-03T16:50:09Z",
  "zustand": "laeuft",
  "laeufe": [
   {
@@ -8,12 +8,12 @@
    "markt": "spot",
    "zustand": "running",
    "seit": "2026-12-03T16:49:09Z",
-   "laufzeit_min": 0,
+   "laufzeit_min": 1,
    "obergrenze_h": 12,
    "lauf": "47154623962",
    "instanz": "i-0e8a57eb082067d2d",
    "preis_usd_h": 1.9567,
-   "kosten_usd_bisher": 0.01,
+   "kosten_usd_bisher": 0.03,
    "preis_quelle": "aktueller Spotpreis, höchster über die Zonen"
   }
  ],
