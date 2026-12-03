@@ -1,6 +1,6 @@
 name: aws-ergebnis
 # Holt die Ergebnisdateien eines Experiments (Stand, Zusammenfassung, Protokolle) aus dem Labor-Speicher
-# und legt sie als Artefakt dieses Laufs ab, damit sie ins Repo übernommen und nachgerechnet werden können.
+# und legt sie auf den Zweig labor-ergebnis (Ordner = Experiment), damit sie ins Repo übernommen und nachgerechnet werden können.
 # Nur lesen (Rolle beweislage-labor-steuer). Beweisprotokolle selbst liegen dort nicht; sie werden auf dem Server geprüft und gelöscht.
 run-name: "aws-ergebnis ${{ inputs.experiment }}"
 on:
@@ -11,7 +11,7 @@ on:
         type: choice
         options: [s4, s5, test]
 permissions:
-  contents: read
+  contents: write
   id-token: write
 jobs:
   holen:
@@ -34,8 +34,25 @@ jobs:
           aws s3 cp "s3://$BUCKET/$EXPERIMENT/" ergebnis/ --recursive --exclude "*" --include "*.json" --include "*.jsonl" --include "*.log" --only-show-errors
           ls -la ergebnis
           (cd ergebnis && sha256sum * > SHA256SUMS)
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
-          name: ergebnis-${{ inputs.experiment }}
-          path: ergebnis/
-          retention-days: 7
+          ref: main
+          persist-credentials: false
+          path: repo
+      - name: Auf Zweig labor-ergebnis ablegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPERIMENT: ${{ inputs.experiment }}
+        run: |
+          set -euo pipefail
+          cd repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin labor-ergebnis:labor-ergebnis 2>/dev/null || true
+          if git rev-parse -q --verify labor-ergebnis > /dev/null; then git switch -q labor-ergebnis; else git switch -q --orphan labor-ergebnis; find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +; fi
+          rm -rf "$EXPERIMENT"; mkdir -p "$EXPERIMENT"; cp ../ergebnis/* "$EXPERIMENT"/
+          git add -A "$EXPERIMENT"
+          git commit -qm "Ergebnis $EXPERIMENT $(date -u +%FT%TZ) [skip ci]" || { echo "unverändert"; exit 0; }
+          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          git -c http.extraheader="AUTHORIZATION: basic $AUTH" push -q origin labor-ergebnis
