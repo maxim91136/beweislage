@@ -1,31 +1,7 @@
 {
- "stand": "2026-12-03T18:20:56Z",
- "zustand": "laeuft",
- "laeufe": [
-  {
-   "experiment": "s4",
-   "typ": "c7a.metal-48xl",
-   "markt": "spot",
-   "zustand": "shutting-down",
-   "seit": "2026-12-03T16:49:09Z",
-   "laufzeit_min": 92,
-   "obergrenze_h": 12,
-   "lauf": "47154623962",
-   "instanz": "i-0e8a57eb082067d2d",
-   "preis_usd_h": 1.9567,
-   "kosten_usd_bisher": 2.99,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 3423,
-   "fortschritt": {
-    "loeser": "cadical153",
-    "geht_nicht": 6564,
-    "weiter_zerlegt": 839,
-    "wartend": 12842,
-    "minuten": 89
-   },
-   "ereignis": "spot_abbruch"
-  }
- ],
+ "stand": "2026-12-03T18:31:01Z",
+ "zustand": "aus",
+ "laeufe": [],
  "guthaben": {
   "usd": 180.0,
   "ausgestellt_usd": 180.0,
@@ -67,6 +43,29 @@
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
  "letzte": [
+  {
+   "experiment": "s4",
+   "typ": "c7a.metal-48xl",
+   "markt": "spot",
+   "zustand": "beendet",
+   "seit": "2026-12-03T16:49:09Z",
+   "laufzeit_min": 92,
+   "obergrenze_h": 12,
+   "lauf": "47154623962",
+   "instanz": "i-0e8a57eb082067d2d",
+   "preis_usd_h": 1.9567,
+   "kosten_usd_bisher": 2.99,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
+   "erledigt_beim_start": 3423,
+   "fortschritt": {
+    "loeser": "cadical153",
+    "geht_nicht": 6564,
+    "weiter_zerlegt": 839,
+    "wartend": 12842,
+    "minuten": 89
+   },
+   "ereignis": "spot_abbruch"
+  },
   {
    "experiment": "s4",
    "typ": "c7a.8xlarge",
