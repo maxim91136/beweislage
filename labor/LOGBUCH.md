@@ -19,7 +19,7 @@ Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos
 - **Frage:** Hält das Ergebnis von S3 ohne Regel X, und mit einem Beweis zu jeder Antwort, den ein getrenntes Programm prüft?
 - **Ergebnis:** Ja. 447 von 447 Antworten „geht nicht“, jede von drat-trim bestätigt; 72 GB Beweise, geprüft und wieder gelöscht. Ein getrenntes Programm hat den Baum der Teilfragen nachgebaut: lückenlos.
 - **Was das bedeutet:** Erster eigener Fund des Labors: **SUM_6 ≥ 13.** Stufe „behauptet“, Autoren wir. Nach unserer Literatursuche vom 02.12. neu. Der genaue Wert liegt zwischen 13 und 16.
-- **Schwächen:** Regel E und die Formel aus S1 sind nicht unabhängig geprüft, nur an bekannten Fällen. Gegenprobe mit vier Eingängen noch nicht fertig (39 von 106, keine Abweichung). Auf dem Rechner lief eine Programmfassung mit 4 statt 7 parallelen Teilfragen; sonst gleich. Niemand außer uns hat das Ergebnis gesehen.
+- **Schwächen:** Regel E und die Formel aus S1 sind nicht unabhängig geprüft, nur an bekannten Fällen. Gegenprobe mit vier Eingängen am 03.12. abgeschlossen: 106 von 106, keine Abweichung (Nachtrag im Protokoll). Auf dem Rechner lief eine Programmfassung mit 4 statt 7 parallelen Teilfragen; sonst gleich. Niemand außer uns hat das Ergebnis gesehen.
 - **Unterlagen:** `labor/s3k/`, `labor/s3/`
 
 ## 30.11.2026, 23:00 Uhr · S3 · Sechs Bits mit 12 Gattern (P gegen NP)

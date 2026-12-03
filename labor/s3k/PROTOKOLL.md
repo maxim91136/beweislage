@@ -36,7 +36,7 @@ Stufe: **behauptet**, Autoren: wir (Beweislage-Labor). Nicht begutachtet, nicht 
 
 **Worauf es noch beruht:**
 
-1. **Regel E** (selbst hergeleitet, Begründung in `labor/s3/formel.py`). Sie ist in S3K nicht abgeschaltet. Eine Gegenprobe an kleinen Fällen ergab keine Abweichung: drei Eingänge 22 von 22 Fällen; vier Eingänge bei Abschluss dieses Protokolls 39 von 106 Fällen, Rest in Arbeit.
+1. **Regel E** (selbst hergeleitet, Begründung in `labor/s3/formel.py`). Sie ist in S3K nicht abgeschaltet. Eine Gegenprobe an kleinen Fällen ergab keine Abweichung: drei Eingänge 22 von 22 Fällen; vier Eingänge 106 von 106 Fällen (nachgetragen am 03.12.2026, siehe unten).
 2. **Die Formel aus S1**, also dass sie genau die Schaltkreise mit k Gattern beschreibt, dazu die Reihenfolge-Regel und das erste Gatter auf den Eingängen 0 und 1. Geprüft nur an bekannten Werten: P1 (222 Klassen, Knuths Tabelle), SUM_3 = 5, SUM_4 = 9, SUM_5 = 11.
 3. **Nur 12 Gatter sind ausgeschlossen.** Dass es mit weniger als 12 nicht geht, folgt aus dem Argument in `labor/s2/` (SUM_6 ≥ 12), nicht aus dieser Rechnung.
 4. Ein geprüfter Beweis zeigt nur, dass die Formel keine Lösung hat, nicht, dass sie die Frage richtig stellt.
@@ -44,3 +44,11 @@ Stufe: **behauptet**, Autoren: wir (Beweislage-Labor). Nicht begutachtet, nicht 
 **Literatur:** Neu nachgesehen am 02.12.2026. Gefunden wurde keine veröffentlichte untere Schranke für SUM_6 über das allgemeine Argument hinaus. Das Projekt `munimtechnologies/sum-circuit-search` hat einen Auftrag für SUM_6 mit 16, 15, 14 und 13 Gattern angekündigt und nennt den genauen Wert offen, die beste veröffentlichte obere Schranke ist 16; ein Ergebnis steht dort nicht. Unsere Suche kann Arbeiten übersehen haben.
 
 **Was es heißt:** Der genaue Wert von SUM_6 liegt zwischen 13 und 16. Nach der Bedingung in jenem Projekt gibt es einen „profitablen Block“ auf sechs Leitungen genau dann, wenn SUM_6 höchstens 13 Gatter braucht; ob 13 reichen, ist damit die nächste Frage. Über P gegen NP sagt das nichts.
+
+## Nachtrag 03.12.2026: Gegenprobe mit vier Eingängen abgeschlossen
+
+`gegenprobe_regeln.py 4 12 3`, unverändertes Programm. Alle 106 Fälle (die Parität allein, mit einer und mit zwei weiteren symmetrischen Funktionen): **keine Abweichung.** In jedem Fall ergeben die Formel aus S1 (ohne E und X), nur E, nur X und E mit X dieselbe kleinste Gatterzahl. Verteilung: 3 Gatter 1-mal, 6 Gatter 6-mal, 7 Gatter 9-mal, 8 Gatter 35-mal, 9 Gatter 53-mal, 10 Gatter 2-mal.
+
+Gerechnet: die ersten 41 Fälle auf Steves Rechner bis 02.12., die übrigen 65 am 03.12. auf dem Arbeitsrechner von DL 17 (zwei Kerne, die offenen Fälle mit einem kleinen Hilfsskript auf zwei Prozesse verteilt, das dieselbe Funktion `kleinste` aufruft). Die Rechnung benutzt keinen Zufall. `gegenprobe-n4.json` entstand am Ende durch einen Lauf, der nur die fertigen Fälle einlas; die Angabe `sekunden: 0` ist darum keine Rechenzeit.
+
+**Was es heißt:** Die Regeln E und X schließen an keinem der 128 geprüften kleinen Fälle (22 mit drei, 106 mit vier Eingängen) eine Lösung aus, die es gibt. Das stützt sie, beweist sie aber nicht für sechs Eingänge.
