@@ -7,5 +7,6 @@
   "workers_dev": true,
   "preview_urls": false,
   "assets": { "directory": "./oeffentlich", "binding": "ASSETS", "not_found_handling": "none" },
-  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" }
+  // ACCESS_TEAM, ACCESS_AUD (Variablen) und GITHUB_TOKEN (Secret) stehen nur in Cloudflare, nicht hier.
+  "keep_vars": true
 }
