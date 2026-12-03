@@ -1,28 +1,29 @@
 {
- "stand": "2026-12-03T18:11:01Z",
+ "stand": "2026-12-03T18:20:56Z",
  "zustand": "laeuft",
  "laeufe": [
   {
    "experiment": "s4",
    "typ": "c7a.metal-48xl",
    "markt": "spot",
-   "zustand": "running",
+   "zustand": "shutting-down",
    "seit": "2026-12-03T16:49:09Z",
-   "laufzeit_min": 82,
+   "laufzeit_min": 92,
    "obergrenze_h": 12,
    "lauf": "47154623962",
    "instanz": "i-0e8a57eb082067d2d",
    "preis_usd_h": 1.9567,
-   "kosten_usd_bisher": 2.67,
+   "kosten_usd_bisher": 2.99,
    "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
    "erledigt_beim_start": 3423,
    "fortschritt": {
     "loeser": "cadical153",
-    "geht_nicht": 6006,
-    "weiter_zerlegt": 786,
-    "wartend": 12082,
-    "minuten": 76
-   }
+    "geht_nicht": 6564,
+    "weiter_zerlegt": 839,
+    "wartend": 12842,
+    "minuten": 89
+   },
+   "ereignis": "spot_abbruch"
   }
  ],
  "guthaben": {
