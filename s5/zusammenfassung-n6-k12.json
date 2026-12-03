@@ -1,0 +1,21 @@
+{
+ "experiment": "S3K",
+ "n": 6,
+ "k": 12,
+ "loeser": "cadical153",
+ "regeln": "S1 + Regel E, ohne Regel X",
+ "grenze": 600,
+ "pruefgrenze": 20000,
+ "teilfragen_nein": 5617,
+ "weiter_zerlegt": 291,
+ "restfragen_nein": 292,
+ "beweise_bestaetigt": 5909,
+ "nicht_bestaetigt": [],
+ "fehler": null,
+ "sekunden_dieser_aufruf": 11588,
+ "loesesekunden": 843019,
+ "pruefsekunden": 858325,
+ "beweise_mb_gesamt": 753921,
+ "groesster_beweis_mb": 516.8,
+ "urteil": "GEHT NICHT (jede Antwort mit geprüftem Beweis)"
+}
