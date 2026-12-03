@@ -1,4 +1,4 @@
-# Labor-Pult
+# AWS EC2 Labor-Pult
 
 Kleine Steuerseite für die Rechenläufe auf AWS (Brief #81). Eigener Cloudflare-Worker `beweislage-pult`, nicht Teil von Beweislage.com, nicht verlinkt.
 

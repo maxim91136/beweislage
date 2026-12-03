@@ -26,6 +26,7 @@ body {
   backdrop-filter: blur(6px);
 }
 h1 { margin: 0; font-size: 1.05rem; color: var(--lampe); }
+.herkunft { margin: 0 0 .1rem; font-size: .7rem; color: var(--leise); }
 #stand { margin: 0; font-size: .75rem; color: var(--leise); }
 .kopfwerte { display: flex; flex-direction: column; align-items: flex-end; gap: .2rem; }
 .chip { font-size: .8rem; font-weight: 600; padding: .1rem .5rem; border-radius: 999px; border: 1px solid var(--linie); white-space: nowrap; }
