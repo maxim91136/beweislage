@@ -10,6 +10,7 @@ Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos
 - **Befehl:** `python3 s3.py --k 13 --loeser cadical153` in `labor/s3`, unverändertes Programm aus S3.
 - **Erwartung laut Festlegung:** deutlich schwerer als S3, wahrscheinlich mehrere Tage. Der Lauf darf unterbrochen und fortgesetzt werden.
 - **Ergebnis:** steht noch aus.
+- **Umzug (Abweichung im Ablauf, nicht in der Rechnung):** Auf Steves Rechner am 03.12. nach rund 7 Stunden angehalten: 214 Teilfragen „geht nicht“, 230 weiter zerlegt, 444 erledigt, Baum wuchs weiter. Der Stand liegt in einem eigenen S3-Speicher bei AWS und wird dort fortgesetzt. Seit 03.12., 10:50 Uhr Probelauf auf AWS (Stockholm, c7a.8xlarge, 32 Kerne, normaler Server, Obergrenze 4 Stunden, löscht sich danach selbst), Startskript `labor/cloud/aws-lauf.sh`, Commit `b634251`. Programm und Formel unverändert; `s3.py` benutzt keinen Zufall, gleiche Teilfragen geben gleiche Antworten, egal auf welchem Rechner. Günstigere Spot-Server sind im Konto derzeit gesperrt; bei AWS angefragt.
 
 ## 02.12.2026, 08:40 Uhr · S3K · Kontrolle bestanden: SUM_6 braucht mindestens 13 Gatter (P gegen NP)
 
