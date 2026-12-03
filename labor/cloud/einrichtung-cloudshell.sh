@@ -23,6 +23,10 @@ OIDC="arn:aws:iam::$KONTO:oidc-provider/token.actions.githubusercontent.com"
 aws iam get-open-id-connect-provider --open-id-connect-provider-arn "$OIDC" > /dev/null 2>&1 \
   || aws iam create-open-id-connect-provider --url https://token.actions.githubusercontent.com --client-id-list sts.amazonaws.com > /dev/null
 
+# Die Dienstrolle für Spot einmalig anlegen; die Start-Rolle darf das bewusst nicht selbst.
+aws iam get-role --role-name AWSServiceRoleForEC2Spot > /dev/null 2>&1 \
+  || aws iam create-service-linked-role --aws-service-name spot.amazonaws.com > /dev/null
+
 # Das Standard-Netz des Kontos finden; dort laufen die Rechenserver.
 VPC=$(aws ec2 describe-vpcs --filters Name=is-default,Values=true --query "Vpcs[0].VpcId" --output text)
 # Eine Sicherheitsgruppe ohne eingehende Regeln: Niemand kommt von außen auf den Server.
