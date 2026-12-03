@@ -116,3 +116,27 @@ class Kurven(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_guthaben_cost_explorer(monkeypatch):
+    """Restguthaben = ausgestellt minus Gutschriften laut Cost Explorer; höchstens alle 6 h fragen; Fehler = Lücke."""
+    import datetime as dt, importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("status", pathlib.Path(__file__).parent.parent / "labor/cloud/status.py")
+    st = importlib.util.module_from_spec(spec); spec.loader.exec_module(st)
+    aufrufe = []
+    def falsch_aws(*a, **k):
+        aufrufe.append(a)
+        return {"ResultsByTime": [{"Total": {"UnblendedCost": {"Amount": "-12.34"}}}]}
+    monkeypatch.setattr(st, "aws", falsch_aws)
+    monkeypatch.delenv("GUTHABEN_USD", raising=False)
+    assert st.guthaben() is None
+    monkeypatch.setenv("GUTHABEN_USD", "180")
+    nun = dt.datetime(2026, 12, 3, 13, 0, tzinfo=dt.timezone.utc)
+    g = st.guthaben(None, nun)
+    assert g["usd"] == 167.66 and g["verbraucht_usd"] == 12.34 and g["ab"] == "2026-12-03"
+    assert st.guthaben(g, nun + dt.timedelta(hours=5)) is g and len(aufrufe) == 1
+    st.guthaben(g, nun + dt.timedelta(hours=7)); assert len(aufrufe) == 2
+    def fehler(*a, **k): raise RuntimeError("DataUnavailable")
+    monkeypatch.setattr(st, "aws", fehler)
+    g = st.guthaben(None, nun)
+    assert g["usd"] is None and g["ausgestellt_usd"] == 180 and g["abgefragt"]

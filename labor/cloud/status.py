@@ -129,25 +129,41 @@ def stand(bucket):
             if usd is not None:
                 preise[typ][markt] = round(usd, 4)
     aus = {"stand": t.isoformat().replace("+00:00", "Z"), "zustand": "laeuft" if laeufe else "aus",
-           "laeufe": laeufe, "guthaben": guthaben(), "preise_usd_h": preise, "kontingent_kerne": kontingent(),
+           "laeufe": laeufe, "guthaben": None, "preise_usd_h": preise, "kontingent_kerne": kontingent(),
            "experimente": sorted(exp), "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). "
                                          "Maßgeblich ist die Abrechnung bei AWS."}
     return aus
 
 
-def guthaben():
-    """Restguthaben laut AWS (Free-Tier-Schnittstelle, kostenlos). Fehlt sie oder schlägt sie fehl: nichts anzeigen."""
+def guthaben(alt=None, nun=None):
+    """Restguthaben = ausgestellt (GUTHABEN_USD, laut Abrechnungsseite) minus verbrauchte Gutschriften laut
+    Cost Explorer ab GUTHABEN_AB. Cost Explorer kostet 0,01 $ je Abfrage und AWS rechnet nur etwa einmal am Tag
+    neu, darum höchstens alle 6 Stunden fragen. Fehlt etwas: Lücke statt Schätzung (usd = None)."""
     try:
-        r = aws("freetier", "get-account-plan-state", region="us-east-1")
-        g = r.get("accountPlanRemainingCredits") or {}
-        if "amount" not in g:
-            return None
-        aus = {"usd": round(float(g["amount"]), 2), "quelle": "AWS, GetAccountPlanState"}
-        if r.get("accountPlanExpirationDate"):
-            aus["verfaellt"] = str(r["accountPlanExpirationDate"])
-        return aus
-    except Exception:
+        ausgestellt = float(os.environ.get("GUTHABEN_USD", ""))
+    except ValueError:
         return None
+    ab = os.environ.get("GUTHABEN_AB") or "2026-12-03"
+    nun = nun or jetzt()
+    if alt and alt.get("ausgestellt_usd") == ausgestellt and alt.get("abgefragt"):
+        try:
+            if nun - dt.datetime.fromisoformat(alt["abgefragt"].replace("Z", "+00:00")) < dt.timedelta(hours=6):
+                return alt
+        except ValueError:
+            pass
+    aus = {"usd": None, "ausgestellt_usd": ausgestellt, "verbraucht_usd": None, "ab": ab,
+           "quelle": "Abrechnung (ausgestellt) und Cost Explorer (verbraucht), bis 24 h verzögert",
+           "abgefragt": nun.isoformat().replace("+00:00", "Z")}   # auch bei Fehler: nicht öfter fragen
+    try:
+        bis = (nun + dt.timedelta(days=1)).strftime("%Y-%m-%d")
+        r = aws("ce", "get-cost-and-usage", "--time-period", f"Start={ab},End={bis}", "--granularity", "MONTHLY",
+                "--metrics", "UnblendedCost", "--filter", json.dumps({"Dimensions": {"Key": "RECORD_TYPE", "Values": ["Credit"]}}),
+                region="us-east-1")
+        verbraucht = -sum(float(x["Total"]["UnblendedCost"]["Amount"]) for x in r["ResultsByTime"])
+        aus.update(verbraucht_usd=round(verbraucht, 2), usd=round(ausgestellt - verbraucht, 2))
+    except Exception:
+        pass
+    return aus
 
 
 def kontingent():
@@ -181,6 +197,7 @@ if __name__ == "__main__":
             alt = json.load(open(a.alt, encoding="utf-8"))
         except ValueError:
             alt = None
+    neu["guthaben"] = guthaben((alt or {}).get("guthaben"))
     # Was zuletzt lief, bleibt sichtbar: verschwundene Läufe wandern nach „letzte“ (mit der letzten Schätzung).
     if alt:
         jetzt_laeufe = {x.get("lauf") for x in neu["laeufe"]}

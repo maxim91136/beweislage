@@ -126,7 +126,9 @@ function zeichnen() {
   $("stand").textContent = s ? `Stand ${zeit(s.stand)}` : "Noch kein Status";
   $("zustand").textContent = laeuft ? `läuft (${s.laeufe.length})` : "kein Server";
   $("zustand").className = laeuft ? "chip an" : "chip";
-  $("guthaben").textContent = s?.guthaben ? `Guthaben ${usd(s.guthaben.usd)}` : "Guthaben ?";
+  const g = s?.guthaben;
+  $("guthaben").textContent = g?.usd != null ? `Guthaben ${usd(g.usd)}` : g?.ausgestellt_usd != null ? `Guthaben ≤ ${usd(g.ausgestellt_usd)}` : "Guthaben ?";
+  $("guthaben").title = g ? `${usd(g.ausgestellt_usd)} ausgestellt, ${g.verbraucht_usd != null ? usd(g.verbraucht_usd) : "?"} verbraucht. ${g.quelle || ""}` : "";
 
   const l = $("laeufe");
   l.replaceChildren();
