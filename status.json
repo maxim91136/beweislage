@@ -1,7 +1,22 @@
 {
- "stand": "2026-12-03T14:25:39Z",
- "zustand": "aus",
- "laeufe": [],
+ "stand": "2026-12-03T14:44:09Z",
+ "zustand": "laeuft",
+ "laeufe": [
+  {
+   "experiment": "s4",
+   "typ": "c7a.8xlarge",
+   "markt": "spot",
+   "zustand": "running",
+   "seit": "2026-12-03T14:43:53Z",
+   "laufzeit_min": 0,
+   "obergrenze_h": 24,
+   "lauf": "47125946484",
+   "instanz": "i-0c25a9f09588dfd23",
+   "preis_usd_h": 0.4344,
+   "kosten_usd_bisher": 0.0,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen"
+  }
+ ],
  "guthaben": {
   "usd": 180.0,
   "ausgestellt_usd": 180.0,
