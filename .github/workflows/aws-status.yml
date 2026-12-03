@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git rev-parse -q --verify labor-status > /dev/null; then git switch -q labor-status; else git switch -q --orphan labor-status; git rm -rq --cached . ; fi
+          if git rev-parse -q --verify labor-status > /dev/null; then git switch -q labor-status; else git switch -q --orphan labor-status; fi
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp /tmp/status.json status.json
           git add status.json
