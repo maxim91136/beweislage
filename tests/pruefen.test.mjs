@@ -350,3 +350,16 @@ test("Anhören ist in den Akten aufgegangen: keine eigene Seite mehr, alte Adres
   for (const f of html) assert.ok(!/href="[^"]*(anhoeren|listen)(\.html)?["#]/.test(readFileSync(f, "utf8")), `${f}: Verweis auf die alte Seite`);
   for (const f of readdirSync(join(site, "akte"))) assert.match(readFileSync(join(site, "akte", f), "utf8"), /<section class="ton" id="ton"/, f);
 });
+
+test("Laien-Einstieg auf der Startseite und Hinweis ohne JavaScript, beide Sprachen", () => {
+  for (const [f, lang] of [["index.html", "de"], ["en/index.html", "en"]]) {
+    const h = readFileSync(join(site, f), "utf8");
+    assert.ok(h.includes(`<p class="laie">${T[lang].laie}</p>`), `${f}: Laien-Einstieg fehlt`);
+    assert.match(T[lang].laie, /Clay/, `${f}: Clay genannt`);
+  }
+  for (const f of html.filter((x) => !x.endsWith("404.html"))) {
+    const h = readFileSync(f, "utf8");
+    assert.match(h, /<noscript><p class="ohnejs">/, `${f}: <noscript>-Hinweis fehlt`);
+    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(h), `${f}: Inline-Skript`);
+  }
+});
