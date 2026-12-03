@@ -103,7 +103,7 @@ summary span { font-weight: 400; }
 
 /* ---------- Messinstrument (alle Größen) ---------- */
 .messung { --anteil: 0; position: relative; height: 6px; border-radius: 3px; background: var(--grund); margin: .2rem 0 .5rem; overflow: hidden; }
-.messung::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--anteil) * 100%); background: var(--lampe); border-radius: 3px; }
+.messung::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--anteil) * 100%); background: linear-gradient(90deg, #a9792a, #e3b65c, #f7e3a8); border-radius: 3px; box-shadow: 0 0 10px rgba(227, 182, 92, .6); }
 .messung-innen { display: none; }
 
 /* ---------- Leitstand am Desktop ---------- */
@@ -156,3 +156,72 @@ summary span { font-weight: 400; }
   button.haupt { box-shadow: 0 0 22px rgba(227, 182, 92, .25); }
   select { border-radius: 4px; }
 }
+
+/* ---------- Glanz: Gold, Glas, goldener Schnitt (φ ≈ 1,618) ---------- */
+:root {
+  --phi: 1.618;
+  --gold-hell: #f7e3a8;
+  --gold: #e3b65c;
+  --gold-tief: #a9792a;
+  --goldverlauf: linear-gradient(135deg, var(--gold-hell) 0%, var(--gold) 45%, var(--gold-tief) 100%);
+  --schein: 0 0 0 1px rgba(247, 227, 168, .08) inset, 0 1px 0 rgba(247, 227, 168, .18) inset, 0 18px 50px -20px rgba(0, 0, 0, .8);
+}
+h1, .karte.lauf .zahl:first-child b, .messung-innen b, .kosten {
+  background: var(--goldverlauf); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+button.haupt {
+  background: linear-gradient(180deg, var(--gold-hell), var(--gold) 55%, var(--gold-tief));
+  border: 0; color: #22180a; letter-spacing: .01em;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset, 0 8px 24px -6px rgba(227, 182, 92, .55);
+  transition: transform .15s ease, box-shadow .2s ease;
+}
+button.haupt:hover { box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 10px 34px -4px rgba(227, 182, 92, .75); }
+button.haupt:active { transform: translateY(1px); }
+.karte { box-shadow: var(--schein); }
+.chip.an { background: rgba(143, 199, 154, .1); }
+
+@media (min-width: 900px) {
+  body {
+    background:
+      radial-gradient(ellipse 62% 38% at 50% -8%, rgba(247, 227, 168, .20), rgba(227, 182, 92, .06) 45%, transparent 72%),
+      radial-gradient(ellipse 40% 30% at 85% 110%, rgba(227, 182, 92, .07), transparent 70%),
+      linear-gradient(rgba(227, 182, 92, .03) 1px, transparent 1px) 0 0 / 100% 26px,
+      linear-gradient(90deg, rgba(227, 182, 92, .03) 1px, transparent 1px) 0 0 / 26px 100%,
+      #12100c;
+  }
+  /* goldener Schnitt: Monitor zu Konsole = 1,618 : 1, Abstände in Stufen von φ */
+  .raster { grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr); gap: 2.618rem; max-width: 1360px; padding: 0 2.618rem 4.236rem; }
+  .kopf { padding: 1rem 2.618rem; backdrop-filter: blur(18px) saturate(140%); background: rgba(18, 16, 12, .72); }
+  .kopf h1 { font-size: 1.618rem; font-weight: 700; letter-spacing: -.01em; }
+  .logo { width: 52px; height: 52px; filter: drop-shadow(0 0 14px rgba(247, 227, 168, .45)); }
+  h2 { margin: 1.618rem 0 .618rem; letter-spacing: .04em; }
+
+  .karte {
+    border-radius: 16px; border: 1px solid rgba(247, 227, 168, .16);
+    background: linear-gradient(160deg, rgba(247, 227, 168, .07), rgba(227, 182, 92, .015) 38%, rgba(0, 0, 0, .15)), rgba(31, 28, 23, .72);
+    backdrop-filter: blur(14px);
+    padding: 1.618rem;
+  }
+  .karte::before, .karte::after { width: 18px; height: 18px; border-color: var(--gold); opacity: .55; }
+  .karte::before { top: 10px; left: 10px; border-top-left-radius: 6px; }
+  .karte::after { bottom: 10px; right: 10px; border-bottom-right-radius: 6px; }
+  .karte.lauf {
+    grid-template-columns: 1fr 200px; column-gap: 2.618rem; padding: 1.618rem 2.618rem 1.618rem 2.618rem;
+    box-shadow: var(--schein), 0 0 80px -30px rgba(227, 182, 92, .45);
+  }
+  .karte.lauf .zahl { border-radius: 12px; border: 1px solid rgba(247, 227, 168, .1); background: linear-gradient(180deg, rgba(0, 0, 0, .45), rgba(0, 0, 0, .25)); padding: 1rem .4rem .8rem; }
+  .karte.lauf .zahl b { font-size: clamp(1.8rem, 2.4vw, 2.618rem); font-weight: 700; letter-spacing: -.02em; text-shadow: none; }
+  .karte.lauf .zahl:first-child b { filter: drop-shadow(0 0 14px rgba(227, 182, 92, .45)); }
+  .karte.lauf .kosten { font-size: 1.618rem; font-weight: 700; }
+
+  .messung { width: 200px; height: 200px;
+    background: conic-gradient(from 0deg, var(--gold-tief), var(--gold) calc(var(--anteil) * 180deg), var(--gold-hell) calc(var(--anteil) * 360deg), rgba(227, 182, 92, .1) 0);
+    box-shadow: 0 0 40px rgba(227, 182, 92, .28), 0 0 0 1px rgba(247, 227, 168, .12) inset; }
+  .messung::before { inset: 10px; background: radial-gradient(circle at 50% 35%, #2a251d, #15130f 70%); box-shadow: 0 2px 12px rgba(0, 0, 0, .6) inset; }
+  .messung-innen b { font-size: 2.618rem; font-weight: 700; letter-spacing: -.02em; }
+  select { border-radius: 10px; background: rgba(0, 0, 0, .35); border-color: rgba(247, 227, 168, .14); }
+  button { border-radius: 12px; }
+  button.haupt { min-height: 52px; font-size: 1.05rem; }
+  details { border-top-color: rgba(247, 227, 168, .1); }
+}
+@media (prefers-reduced-motion: reduce) { button.haupt { transition: none; } }
