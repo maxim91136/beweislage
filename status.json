@@ -1,31 +1,7 @@
 {
- "stand": "2026-12-03T23:30:58Z",
- "zustand": "laeuft",
- "laeufe": [
-  {
-   "experiment": "s5",
-   "typ": "c7a.32xlarge",
-   "markt": "spot",
-   "zustand": "running",
-   "seit": "2026-12-03T20:18:55Z",
-   "laufzeit_min": 192,
-   "obergrenze_h": 4,
-   "lauf": "47193317571",
-   "instanz": "i-0a9af74fdcff3dfe4",
-   "preis_usd_h": 1.4682,
-   "kosten_usd_bisher": 4.7,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 506,
-   "fortschritt": {
-    "loeser": "cadical153 + drat-trim",
-    "geht_nicht": 5849,
-    "nicht_bestaetigt": 0,
-    "weiter_zerlegt": 291,
-    "wartend": 60,
-    "minuten": 188
-   }
-  }
- ],
+ "stand": "2026-12-03T23:40:28Z",
+ "zustand": "aus",
+ "laeufe": [],
  "guthaben": {
   "usd": 180.0,
   "ausgestellt_usd": 180.0,
@@ -91,6 +67,30 @@
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
  "letzte": [
+  {
+   "experiment": "s5",
+   "typ": "c7a.32xlarge",
+   "markt": "spot",
+   "zustand": "beendet",
+   "seit": "2026-12-03T20:18:55Z",
+   "laufzeit_min": 192,
+   "obergrenze_h": 4,
+   "lauf": "47193317571",
+   "instanz": "i-0a9af74fdcff3dfe4",
+   "preis_usd_h": 1.4682,
+   "kosten_usd_bisher": 4.7,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
+   "erledigt_beim_start": 506,
+   "fortschritt": {
+    "loeser": "cadical153 + drat-trim",
+    "geht_nicht": 5909,
+    "nicht_bestaetigt": 0,
+    "weiter_zerlegt": 291,
+    "wartend": 0,
+    "minuten": 193
+   },
+   "ende": "Ende 2026-12-03T23:33:08Z, Rückgabewert 0"
+  },
   {
    "experiment": "s5",
    "typ": "c7a.metal-48xl",
@@ -180,28 +180,6 @@
     "weiter_zerlegt": 539,
     "wartend": 9353,
     "minuten": 116
-   }
-  },
-  {
-   "experiment": "s4",
-   "typ": "c7a.8xlarge",
-   "markt": "spot",
-   "zustand": "beendet",
-   "seit": "2026-12-03T13:02:35Z",
-   "laufzeit_min": 76,
-   "obergrenze_h": 24,
-   "lauf": "47110915754",
-   "instanz": "i-0d4141116f62adba6",
-   "preis_usd_h": 0.4344,
-   "kosten_usd_bisher": 0.55,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 1070,
-   "fortschritt": {
-    "loeser": "cadical153",
-    "geht_nicht": 1472,
-    "weiter_zerlegt": 529,
-    "wartend": 10008,
-    "minuten": 70
    }
   }
  ]
