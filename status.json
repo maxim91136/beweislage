@@ -1,37 +1,14 @@
 {
- "stand": "2026-12-03T19:14:29Z",
- "zustand": "laeuft",
- "laeufe": [
-  {
-   "experiment": "s4",
-   "typ": "c7a.metal-48xl",
-   "markt": "spot",
-   "zustand": "shutting-down",
-   "seit": "2026-12-03T18:42:40Z",
-   "laufzeit_min": 32,
-   "obergrenze_h": 4,
-   "lauf": "47176667895",
-   "instanz": "i-063ecd4486332b0f0",
-   "preis_usd_h": 1.9567,
-   "kosten_usd_bisher": 1.04,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 7850,
-   "fortschritt": {
-    "loeser": "cadical153",
-    "geht_nicht": 6611,
-    "weiter_zerlegt": 816,
-    "wartend": 12328,
-    "minuten": 25
-   }
-  }
- ],
+ "stand": "2026-12-03T19:15:19Z",
+ "zustand": "aus",
+ "laeufe": [],
  "guthaben": {
   "usd": 180.0,
   "ausgestellt_usd": 180.0,
-  "verbraucht_usd": -0.0,
+  "verbraucht_usd": 0.0,
   "ab": "2026-12-03",
   "quelle": "Abrechnung (ausgestellt) und Cost Explorer (verbraucht), bis 24 h verzögert",
-  "abgefragt": "2026-12-03T13:15:10Z"
+  "abgefragt": "2026-12-03T19:15:49Z"
  },
  "preise_usd_h": {
   "c7a.large": {
@@ -90,6 +67,28 @@
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
  "letzte": [
+  {
+   "experiment": "s4",
+   "typ": "c7a.metal-48xl",
+   "markt": "spot",
+   "zustand": "beendet",
+   "seit": "2026-12-03T18:42:40Z",
+   "laufzeit_min": 32,
+   "obergrenze_h": 4,
+   "lauf": "47176667895",
+   "instanz": "i-063ecd4486332b0f0",
+   "preis_usd_h": 1.9567,
+   "kosten_usd_bisher": 1.04,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
+   "erledigt_beim_start": 7850,
+   "fortschritt": {
+    "loeser": "cadical153",
+    "geht_nicht": 6611,
+    "weiter_zerlegt": 816,
+    "wartend": 12328,
+    "minuten": 25
+   }
+  },
   {
    "experiment": "s4",
    "typ": "c7a.metal-48xl",
