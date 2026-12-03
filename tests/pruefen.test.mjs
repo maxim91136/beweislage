@@ -134,6 +134,13 @@ test("feste Adressen: canonical und beide Sprachfassungen auf jeder Seite, Sitem
   assert.match(readFileSync(join(site, "robots.txt"), "utf8"), /Sitemap: https:\/\/beweislage\.com\/sitemap\.xml/);
 });
 
+test("robots.txt heißt KI-Crawler ausdrücklich willkommen", () => {
+  const r = readFileSync(join(site, "robots.txt"), "utf8");
+  for (const a of ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"])
+    assert.match(r, new RegExp(`User-agent: ${a}\\n`));
+  assert.doesNotMatch(r, /Disallow:\s*\S/);
+});
+
 test("Kopfzeilen: HSTS ohne preload, Permissions-Policy vorhanden", () => {
   const h = readFileSync(join(site, "_headers"), "utf8");
   assert.match(h, /Strict-Transport-Security: max-age=31536000\n/);

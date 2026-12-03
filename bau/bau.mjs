@@ -481,6 +481,7 @@ export function bauen(ziel = standardziel) {
   for (const [n, vb] of [["inspektor", "175 100 340 340"], ["folio", "165 165 340 340"], ["epsilon", "180 130 340 340"]])
     writeFileSync(join(ziel, "bilder", `kopf-${n}.svg`), readFileSync(join(ziel, "bilder", `${n}.svg`), "utf8").replace(/viewBox="[^"]+"/, `viewBox="${vb}"`));
   schreib("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${adressen.map((a) => `<url><loc>${a.hier}</loc><lastmod>${geprueft}</lastmod><xhtml:link rel="alternate" hreflang="de" href="${a.de}"/><xhtml:link rel="alternate" hreflang="en" href="${a.en}"/></url>`).join("\n")}\n</urlset>\n`);
-  schreib("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${BASIS}/sitemap.xml\n`);
+  const KI_CRAWLER = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"];
+  schreib("robots.txt", `User-agent: *\nAllow: /\n\n# KI-Crawler und Suchassistenten ausdrücklich willkommen\n${KI_CRAWLER.map((a) => `User-agent: ${a}`).join("\n")}\nAllow: /\n\nSitemap: ${BASIS}/sitemap.xml\n`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) { bauen(); console.log("site/ gebaut:", akten.length, "Akten, 2 Sprachen"); }
