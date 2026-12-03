@@ -1,0 +1,11 @@
+{
+  // Steuerpult des Labors. Eigener Worker, nicht Teil von Beweislage.com, nicht verlinkt.
+  // Zugang nur über Cloudflare Access (ACCESS_TEAM, ACCESS_AUD). Secret: GITHUB_TOKEN.
+  "name": "beweislage-pult",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "./oeffentlich", "binding": "ASSETS", "not_found_handling": "none" },
+  "vars": { "ACCESS_TEAM": "", "ACCESS_AUD": "" }
+}

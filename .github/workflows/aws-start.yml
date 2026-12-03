@@ -1,4 +1,5 @@
 name: aws-start
+run-name: "aws-start ${{ inputs.experiment }} · ${{ inputs.typ }} · ${{ inputs.stunden }} h · ${{ inputs.markt }}"
 # Startet eine Rechnung des Labors auf AWS (Stockholm). Ablauf und Regeln: labor/cloud/README.md, Brief #81.
 # 1. „schaetzung“ zeigt Servertyp, Obergrenze und höchstens anfallende Kosten (Stundenpreis von AWS).
 # 2. „start“ läuft in der GitHub-Umgebung aws-labor und wartet dort auf Steves Freigabe.

@@ -14,6 +14,7 @@ REGION = "eu-north-1"
 ORT = "EU (Stockholm)"
 AWS = os.environ.get("AWS_BIN", "aws")
 HIER = os.path.dirname(os.path.abspath(__file__))
+TYPEN = ["c7a.large", "c7a.8xlarge", "c7a.16xlarge", "c7a.48xlarge", "c7a.metal-48xl"]   # wie in aws-start.yml
 
 FORTSCHRITT = re.compile(r"\[(\S+)\] (\d+) Teilfragen 'geht nicht', (\d+) weiter zerlegt, (\d+) in Arbeit oder wartend, (\d+) min")
 
@@ -39,9 +40,9 @@ def preis(typ, markt):
     try:
         if markt == "spot":
             h = aws("ec2", "describe-spot-price-history", "--instance-types", typ,
-                    "--product-descriptions", "Linux/UNIX", "--max-items", "20")
+                    "--product-descriptions", "Linux/UNIX", "--start-time", jetzt().isoformat())
             p = [float(x["SpotPrice"]) for x in h.get("SpotPriceHistory", [])]
-            return (max(p), "AWS-Spotpreisverlauf, höchster der letzten Einträge") if p else (None, None)
+            return (max(p), "aktueller Spotpreis, höchster über die Zonen") if p else (None, None)
         filt = [f"Type=TERM_MATCH,Field={k},Value={v}" for k, v in (
             ("instanceType", typ), ("location", ORT), ("operatingSystem", "Linux"), ("tenancy", "Shared"),
             ("preInstalledSw", "NA"), ("capacitystatus", "Used"))]
@@ -120,8 +121,16 @@ def stand(bucket):
         if e in exp:
             lauf.update(lies_protokoll(protokoll(bucket, exp[e]["prefix"], i["InstanceId"])))
         laeufe.append(lauf)
+    preise = {}
+    for typ in TYPEN:   # für die Kostenanzeige des Steuerpults vor dem Start
+        preise[typ] = {}
+        for markt in ("normal", "spot"):
+            usd, _ = preis(typ, markt)
+            if usd is not None:
+                preise[typ][markt] = round(usd, 4)
     aus = {"stand": t.isoformat().replace("+00:00", "Z"), "zustand": "laeuft" if laeufe else "aus",
-           "laeufe": laeufe, "guthaben": guthaben(), "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). "
+           "laeufe": laeufe, "guthaben": guthaben(), "preise_usd_h": preise,
+           "experimente": sorted(exp), "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). "
                                          "Maßgeblich ist die Abrechnung bei AWS."}
     return aus
 

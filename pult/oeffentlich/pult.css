@@ -1,0 +1,56 @@
+:root {
+  --grund: #15130f;
+  --karte: #1f1c17;
+  --linie: #3a342b;
+  --text: #ece4d4;
+  --leise: #a99f8c;
+  --lampe: #e3b65c;
+  --gut: #8fc79a;
+  --gefahr: #e07a62;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--grund);
+  color: var(--text);
+  font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header, main { max-width: 40rem; margin: 0 auto; padding: 0 1rem; }
+header { padding-top: 1.25rem; border-bottom: 1px solid var(--linie); }
+h1 { margin: 0; font-size: 1.5rem; letter-spacing: .02em; color: var(--lampe); }
+h2 { font-size: 1rem; margin: 1.75rem 0 .5rem; color: var(--leise); font-weight: 600; }
+#stand { margin: .25rem 0 1rem; color: var(--leise); }
+.karte {
+  background: var(--karte);
+  border: 1px solid var(--linie);
+  border-radius: 6px;
+  padding: .75rem 1rem;
+  margin-bottom: .75rem;
+}
+.karte p { margin: .25rem 0; }
+.karte.wartet { border-color: var(--lampe); }
+.titel { font-weight: 600; }
+.leise { color: var(--leise); font-size: .9rem; }
+.kosten { color: var(--lampe); }
+.hinweis { color: var(--lampe); font-size: .9rem; }
+label { display: block; margin: .5rem 0; color: var(--leise); font-size: .9rem; }
+select {
+  display: block; width: 100%; margin-top: .25rem; padding: .6rem;
+  background: var(--karte); color: var(--text); border: 1px solid var(--linie); border-radius: 6px; font-size: 1rem;
+}
+button {
+  font: inherit; font-weight: 600; cursor: pointer;
+  padding: .7rem 1rem; margin: .5rem .5rem 0 0; min-height: 44px;
+  border-radius: 6px; border: 1px solid var(--linie); background: var(--karte); color: var(--text);
+}
+button.haupt { background: var(--lampe); border-color: var(--lampe); color: #1a1408; }
+button.gefahr { border-color: var(--gefahr); color: var(--gefahr); }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--lampe); outline-offset: 2px; }
+#meldung { position: sticky; top: .5rem; padding: .6rem .9rem; border-radius: 6px; margin: 1rem 0 0; z-index: 1; }
+#meldung.ok { background: #233528; color: var(--gut); }
+#meldung.fehler { background: #3a2119; color: var(--gefahr); }
+.liste { list-style: none; padding: 0; margin: 0; }
+.liste li { padding: .4rem 0; border-bottom: 1px solid var(--linie); font-size: .95rem; }
+a { color: var(--text); }
+main { padding-bottom: 3rem; }

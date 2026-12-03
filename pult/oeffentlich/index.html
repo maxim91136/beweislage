@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Labor-Pult · Beweislage</title>
+<link rel="stylesheet" href="pult.css">
+<script src="pult.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Labor-Pult</h1>
+  <p id="stand">Lade …</p>
+</header>
+<main>
+  <p id="meldung" role="status" hidden></p>
+
+  <section id="freigabe" aria-labelledby="h-freigabe" hidden>
+    <h2 id="h-freigabe">Wartet auf deine Freigabe</h2>
+    <div id="wartend"></div>
+  </section>
+
+  <section id="jetzt" aria-labelledby="h-jetzt">
+    <h2 id="h-jetzt">Jetzt</h2>
+    <div id="laeufe"><p class="leise">Lade …</p></div>
+  </section>
+
+  <section aria-labelledby="h-start">
+    <h2 id="h-start">Starten</h2>
+    <form id="startform">
+      <label>Was <select name="experiment" id="f-experiment"></select></label>
+      <label>Server <select name="typ" id="f-typ">
+        <option value="c7a.large">c7a.large · 2 Kerne</option>
+        <option value="c7a.8xlarge" selected>c7a.8xlarge · 32 Kerne</option>
+        <option value="c7a.16xlarge">c7a.16xlarge · 64 Kerne</option>
+        <option value="c7a.48xlarge">c7a.48xlarge · 192 Kerne</option>
+        <option value="c7a.metal-48xl">c7a.metal-48xl · 192 Kerne</option>
+      </select></label>
+      <label>Höchstens <select name="stunden" id="f-stunden">
+        <option value="1">1 Stunde</option><option value="2">2 Stunden</option><option value="4">4 Stunden</option>
+        <option value="8">8 Stunden</option><option value="12">12 Stunden</option><option value="24" selected>24 Stunden</option>
+      </select></label>
+      <label>Markt <select name="markt" id="f-markt">
+        <option value="spot" selected>Spot (günstig, kann unterbrochen werden)</option>
+        <option value="normal">Normal (teurer, ohne Unterbrechung)</option>
+      </select></label>
+      <p id="kosten" class="kosten">–</p>
+      <button type="submit" class="haupt">Start anfragen</button>
+      <p class="leise">Danach erscheint der Start oben unter „Wartet auf deine Freigabe“. Erst dein „Freigeben“ startet den Server.</p>
+    </form>
+  </section>
+
+  <section aria-labelledby="h-geld">
+    <h2 id="h-geld">Geld</h2>
+    <p id="guthaben">–</p>
+    <p class="leise">Budget-Bremse: Bei 150 $ im Monat sperrt AWS neue Starts. Kosten im Pult sind Schätzungen, maßgeblich ist die Abrechnung bei AWS.</p>
+  </section>
+
+  <section aria-labelledby="h-zuletzt">
+    <h2 id="h-zuletzt">Zuletzt</h2>
+    <ul id="zuletzt" class="liste"></ul>
+  </section>
+
+  <section aria-labelledby="h-werkzeug">
+    <h2 id="h-werkzeug">Werkzeuge</h2>
+    <button type="button" id="aktualisieren">Status neu lesen</button>
+    <button type="button" id="stoppalle" class="gefahr">Alle Labor-Server stoppen</button>
+  </section>
+</main>
+</body>
+</html>
