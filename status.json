@@ -1,10 +1,34 @@
 {
- "stand": "2026-12-03T11:30:16Z",
+ "stand": "2026-12-03T12:23:51Z",
  "zustand": "aus",
  "laeufe": [],
- "guthaben": {
-  "usd": 180.0,
-  "quelle": "AWS, GetAccountPlanState"
+ "guthaben": null,
+ "preise_usd_h": {
+  "c7a.large": {
+   "normal": 0.1099,
+   "spot": 0.036
+  },
+  "c7a.8xlarge": {
+   "normal": 1.7581,
+   "spot": 0.4394
+  },
+  "c7a.16xlarge": {
+   "normal": 3.5162,
+   "spot": 0.9709
+  },
+  "c7a.48xlarge": {
+   "normal": 10.5485,
+   "spot": 3.3153
+  },
+  "c7a.metal-48xl": {
+   "normal": 10.5485,
+   "spot": 1.9414
+  }
  },
- "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS."
+ "experimente": [
+  "s4",
+  "test"
+ ],
+ "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
+ "letzte": []
 }
