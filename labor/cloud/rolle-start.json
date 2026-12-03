@@ -9,7 +9,13 @@
       "Condition": {
         "StringEquals": {
           "aws:RequestTag/Projekt": "beweislage-labor",
-          "ec2:InstanceType": ["c7a.large", "c7a.8xlarge", "c7a.16xlarge", "c7a.48xlarge", "c7a.metal-48xl"]
+          "ec2:InstanceType": [
+            "c7a.large",
+            "c7a.8xlarge",
+            "c7a.16xlarge",
+            "c7a.48xlarge",
+            "c7a.metal-48xl"
+          ]
         }
       }
     },
@@ -18,14 +24,25 @@
       "Effect": "Allow",
       "Action": "ec2:RunInstances",
       "Resource": "arn:aws:ec2:eu-north-1:KONTO:volume/*",
-      "Condition": { "StringEquals": { "aws:RequestTag/Projekt": "beweislage-labor" } }
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Projekt": "beweislage-labor"
+        }
+      }
     },
     {
       "Sid": "NurUbuntuVonCanonical",
       "Effect": "Allow",
       "Action": "ec2:RunInstances",
       "Resource": "arn:aws:ec2:eu-north-1::image/*",
-      "Condition": { "StringEquals": { "ec2:Owner": "099720109477" } }
+      "Condition": {
+        "StringEquals": {
+          "ec2:Owner": [
+            "099720109477",
+            "amazon"
+          ]
+        }
+      }
     },
     {
       "Sid": "NetzUndSpotZumStarten",
@@ -47,14 +64,22 @@
         "arn:aws:ec2:eu-north-1:KONTO:volume/*",
         "arn:aws:ec2:eu-north-1:KONTO:spot-instances-request/*"
       ],
-      "Condition": { "StringEquals": { "ec2:CreateAction": "RunInstances" } }
+      "Condition": {
+        "StringEquals": {
+          "ec2:CreateAction": "RunInstances"
+        }
+      }
     },
     {
       "Sid": "NurDieLaborRolleWeitergeben",
       "Effect": "Allow",
       "Action": "iam:PassRole",
       "Resource": "arn:aws:iam::KONTO:role/beweislage-labor",
-      "Condition": { "StringEquals": { "iam:PassedToService": "ec2.amazonaws.com" } }
+      "Condition": {
+        "StringEquals": {
+          "iam:PassedToService": "ec2.amazonaws.com"
+        }
+      }
     },
     {
       "Sid": "AktuellesUbuntuNachschlagen",
@@ -65,7 +90,11 @@
     {
       "Sid": "NurLesenUndPreise",
       "Effect": "Allow",
-      "Action": ["ec2:DescribeInstances", "ec2:DescribeSpotPriceHistory", "pricing:GetProducts"],
+      "Action": [
+        "ec2:DescribeInstances",
+        "ec2:DescribeSpotPriceHistory",
+        "pricing:GetProducts"
+      ],
       "Resource": "*"
     }
   ]
