@@ -8,5 +8,7 @@
   "preview_urls": false,
   "assets": { "directory": "./oeffentlich", "binding": "ASSETS", "not_found_handling": "none" },
   // ACCESS_TEAM, ACCESS_AUD (Variablen) und GITHUB_TOKEN (Secret) stehen nur in Cloudflare, nicht hier.
-  "keep_vars": true
+  "keep_vars": true,
+  // Status alle 10 Minuten anstoßen, solange ein Server läuft (siehe zeitplan in worker.js)
+  "triggers": { "crons": ["*/10 * * * *"] }
 }

@@ -82,3 +82,25 @@ test("Freigabe bestätigt nur die Umgebung aws-labor", async () => {
   const r2 = await api(await anfrage("/api/freigeben", { methode: "POST", tok: await token(), body: { run: "5; rm" } }), ENV, attrappe([]));
   assert.equal(r2.status, 400);
 });
+
+test("Zeitplan: stößt nur an, wenn ein Server läuft oder der Stand alt ist", async () => {
+  const { zeitplan } = await import("../pult/worker.js");
+  const lauf = (status) => {
+    const aufrufe = [];
+    const holen = async (url, opt = {}) => {
+      aufrufe.push([url, opt.method || "GET"]);
+      if (url.includes("status.json")) return new Response(JSON.stringify(status), { status: 200 });
+      return new Response(null, { status: 204 });
+    };
+    return { holen, aufrufe };
+  };
+  const jetzt = Date.parse("2026-12-03T18:00:00Z");
+  let t = lauf({ stand: "2026-12-03T17:55:00Z", zustand: "laeuft" });
+  assert.equal(await zeitplan({ GITHUB_TOKEN: "x" }, t.holen, jetzt), "angestoßen");
+  assert.ok(t.aufrufe.some(([u, m]) => m === "POST" && u.endsWith("/actions/workflows/aws-status.yml/dispatches")));
+  t = lauf({ stand: "2026-12-03T17:00:00Z", zustand: "aus" });
+  assert.equal(await zeitplan({ GITHUB_TOKEN: "x" }, t.holen, jetzt), "nichts zu tun");
+  assert.ok(!t.aufrufe.some(([, m]) => m === "POST"));
+  t = lauf({ stand: "2026-12-03T12:00:00Z", zustand: "aus" });
+  assert.equal(await zeitplan({ GITHUB_TOKEN: "x" }, t.holen, jetzt), "angestoßen");
+});

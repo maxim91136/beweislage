@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   workflow_call:
   schedule:
-    - cron: "*/20 * * * *"
+    - cron: "7,37 * * * *"   # Reserve; GitHub lässt diesen Zeitplan oft ausfallen. Taktgeber ist der Pult-Worker (alle 10 min).
 permissions:
   contents: write
   id-token: write

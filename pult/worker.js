@@ -144,7 +144,26 @@ export async function api(request, env, holen = fetch) {
   }
 }
 
+// ---------- Zeitplan ----------
+// GitHub führt den Cron von aws-status nicht zuverlässig aus (bei uns gar nicht). Darum stößt der Worker
+// selbst an: alle 10 Minuten, solange ein Server läuft; sonst nur, wenn der Stand älter als 3 Stunden ist.
+export async function zeitplan(env, holen = fetch, jetzt = Date.now()) {
+  if (!env.GITHUB_TOKEN) return "kein Token";
+  const gh = github(env, holen);
+  const r = await gh("/contents/status.json?ref=labor-status", { accept: "application/vnd.github.raw+json" }).catch(() => null);
+  const s = r ? await r.json().catch(() => null) : null;
+  const alter = s?.stand ? jetzt - Date.parse(s.stand) : Infinity;
+  if (s?.zustand === "laeuft" || alter > 3 * 3600e3) {
+    await anstossen(gh, "aws-status.yml");
+    return "angestoßen";
+  }
+  return "nichts zu tun";
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(zeitplan(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/")) return api(request, env);
