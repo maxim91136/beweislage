@@ -15,7 +15,27 @@ Konto, Bezahlung und jeder Start: nur Steve, nach Freigabe mit Kostenschätzung.
 
 Region: **Europa (Stockholm) eu-north-1** (Brief #78).
 
-## Einmalig einrichten
+## Steuern per Workflow (seit 03.12.2026, Brief #81)
+
+Rechnungen werden über drei Workflows in GitHub gestartet, beendet und beobachtet, ohne Klicken in der AWS-Oberfläche und ohne Schlüssel:
+
+- **aws-start:** Experiment (`experimente.json`), Servertyp, Obergrenze in Stunden, normal oder Spot wählen. Der erste Schritt zeigt den Preis von AWS und die höchstens anfallenden Kosten. Der Start selbst läuft in der GitHub-Umgebung `aws-labor` und wartet dort auf Steves Freigabe. Pro Experiment läuft höchstens ein Server.
+- **aws-stopp:** beendet alle Labor-Server (oder die eines Experiments). Der Server sichert beim Herunterfahren noch seinen Stand.
+- **aws-status:** alle 20 Minuten und nach jedem Start oder Stopp. Schreibt `status.json` auf den Zweig `labor-status`: was läuft, seit wann, Fortschritt aus dem Protokoll, geschätzte Kosten (Stundenpreis von AWS mal Laufzeit).
+
+**Anmeldung:** GitHub meldet sich per OIDC an und bekommt eine kurzlebige Rolle. Es gibt keine Zugangsschlüssel.
+
+- `beweislage-labor-start` (nur Umgebung `aws-labor`): Server starten, nur Typen aus der Liste, nur Ubuntu von Canonical, nur in Stockholm, nur mit Etikett `Projekt=beweislage-labor`, nur mit der Labor-Rolle (`rolle-start.json`).
+- `beweislage-labor-steuer` (nur Umgebung `aws-steuer`): Labor-Server beenden, lesen, Preise abfragen, Protokolle im Speicher lesen (`rolle-steuer.json`).
+
+**Einrichtung (einmalig, Steve):**
+1. `einrichtung-cloudshell.sh` in der AWS CloudShell ausführen. Es legt die Anmeldung, die beiden Rollen und eine Sicherheitsgruppe ohne Zugang an und gibt drei Werte aus.
+2. Die drei Werte als GitHub-Secrets `AWS_KONTO`, `LABOR_BUCKET`, `LABOR_SG` eintragen. Es sind keine Zugangsdaten, sie stehen aber nicht öffentlich im Repo.
+3. GitHub-Umgebungen `aws-labor` (Prüfer: Steve, nur `main`) und `aws-steuer` (nur `main`).
+
+Ein neues Experiment kommt erst in `REGELN.md`, dann in `experimente.json`. `test` ist eine Mini-Rechnung von wenigen Sekunden, nur zur Probe der Kette.
+
+## Einmalig einrichten (Handbetrieb, ohne Workflows)
 
 1. **Kontingent:** Service Quotas → Amazon EC2 → „All Standard (A, C, D, H, I, M, R, T, Z) Spot Instance Requests“ (L-34B43A08): mindestens 192.
 2. **S3-Speicher:** S3 → Bucket erstellen, Region Stockholm, Name z. B. `beweislage-labor-<Zahl>`, öffentlicher Zugriff gesperrt (Standard), **Versionierung an** (alte Stände bleiben abrufbar).

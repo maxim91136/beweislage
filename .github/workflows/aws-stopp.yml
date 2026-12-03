@@ -1,0 +1,41 @@
+name: aws-stopp
+# Beendet alle laufenden Labor-Server (Etikett Projekt=beweislage-labor). Der Server sichert beim Herunterfahren
+# noch seinen Stand nach S3 und wird dabei gelöscht. Danach wird der Status neu gelesen.
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: "Nur dieses Experiment beenden (leer = alle Labor-Server)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+  id-token: write
+concurrency: aws-steuern
+jobs:
+  stopp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: aws-steuer
+    steps:
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_KONTO }}:role/beweislage-labor-steuer
+          aws-region: eu-north-1
+          mask-aws-account-id: true
+      - name: Labor-Server beenden
+        env:
+          EXPERIMENT: ${{ inputs.experiment }}
+        run: |
+          set -euo pipefail
+          filter=("Name=tag:Projekt,Values=beweislage-labor" "Name=instance-state-name,Values=pending,running,stopping,stopped")
+          if [ -n "$EXPERIMENT" ]; then filter+=("Name=tag:Experiment,Values=$EXPERIMENT"); fi
+          ids=$(aws ec2 describe-instances --filters "${filter[@]}" --query "Reservations[].Instances[].InstanceId" --output text)
+          if [ -z "$ids" ]; then echo "Kein Labor-Server läuft." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          # shellcheck disable=SC2086
+          aws ec2 terminate-instances --instance-ids $ids --query "TerminatingInstances[].CurrentState.Name" --output text
+          echo "Beendet: $(wc -w <<< "$ids") Server." | tee -a "$GITHUB_STEP_SUMMARY"
+  status:
+    needs: stopp
+    uses: ./.github/workflows/aws-status.yml
+    secrets: inherit

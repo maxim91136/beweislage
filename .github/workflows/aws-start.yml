@@ -1,0 +1,121 @@
+name: aws-start
+# Startet eine Rechnung des Labors auf AWS (Stockholm). Ablauf und Regeln: labor/cloud/README.md, Brief #81.
+# 1. „schaetzung“ zeigt Servertyp, Obergrenze und höchstens anfallende Kosten (Stundenpreis von AWS).
+# 2. „start“ läuft in der GitHub-Umgebung aws-labor und wartet dort auf Steves Freigabe.
+#    Dann startet ein Server mit labor/cloud/aws-lauf.sh: harte Obergrenze, Sicherung nach S3, löscht sich selbst.
+# Anmeldung per OIDC, kein Schlüssel. Rolle beweislage-labor-start: nur erlaubte Typen, nur mit Etikett, nur hier.
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: "Was gerechnet wird (labor/cloud/experimente.json)"
+        type: choice
+        options: [test, s4]
+        default: test
+      typ:
+        description: "Servertyp (Kerne): c7a.large 2, c7a.8xlarge 32, c7a.16xlarge 64, c7a.48xlarge 192, c7a.metal-48xl 192"
+        type: choice
+        options: [c7a.large, c7a.8xlarge, c7a.16xlarge, c7a.48xlarge, c7a.metal-48xl]
+        default: c7a.large
+      stunden:
+        description: "Harte Obergrenze in Stunden (danach löscht sich der Server)"
+        type: choice
+        options: ["1", "2", "4", "8", "12", "24"]
+        default: "1"
+      markt:
+        description: "normal oder spot (Spot ist im Konto derzeit gesperrt)"
+        type: choice
+        options: [normal, spot]
+        default: normal
+permissions:
+  contents: write
+  id-token: write
+concurrency: aws-steuern
+jobs:
+  schaetzung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: aws-steuer
+    steps:
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_KONTO }}:role/beweislage-labor-steuer
+          aws-region: eu-north-1
+          mask-aws-account-id: true
+      - name: Kosten schätzen und prüfen, ob schon ein Server läuft
+        env:
+          EXPERIMENT: ${{ inputs.experiment }}
+          TYP: ${{ inputs.typ }}
+          STUNDEN: ${{ inputs.stunden }}
+          MARKT: ${{ inputs.markt }}
+        run: |
+          set -euo pipefail
+          laeuft=$(aws ec2 describe-instances --filters "Name=tag:Projekt,Values=beweislage-labor" "Name=tag:Experiment,Values=$EXPERIMENT" \
+            "Name=instance-state-name,Values=pending,running,stopping,stopped" --query "length(Reservations[].Instances[])" --output text)
+          if [ "$laeuft" != "0" ]; then echo "Für $EXPERIMENT läuft schon ein Server. Erst aws-stopp oder warten." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          if [ "$MARKT" = spot ]; then
+            preis=$(aws ec2 describe-spot-price-history --instance-types "$TYP" --product-descriptions Linux/UNIX --max-items 20 \
+              --query "max(SpotPriceHistory[].SpotPrice)" --output text); quelle="Spotpreis, höchster der letzten Einträge"
+          else
+            preis=$(aws pricing get-products --region us-east-1 --service-code AmazonEC2 --filters \
+              "Type=TERM_MATCH,Field=instanceType,Value=$TYP" "Type=TERM_MATCH,Field=location,Value=EU (Stockholm)" \
+              "Type=TERM_MATCH,Field=operatingSystem,Value=Linux" "Type=TERM_MATCH,Field=tenancy,Value=Shared" \
+              "Type=TERM_MATCH,Field=preInstalledSw,Value=NA" "Type=TERM_MATCH,Field=capacitystatus,Value=Used" --output json \
+              | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(float(p["pricePerUnit"]["USD"]) for e in d["PriceList"] for t in json.loads(e)["terms"]["OnDemand"].values() for p in t["priceDimensions"].values() if float(p["pricePerUnit"]["USD"])>0))')
+            quelle="AWS-Preisliste, On-Demand Linux"
+          fi
+          hoechst=$(python3 -c "print(f'{float(\"$preis\") * int(\"$STUNDEN\"):.2f}')")
+          {
+            echo "### Startanfrage $(date -u +%FT%TZ)"
+            echo "- Experiment: **$EXPERIMENT**"
+            echo "- Server: **$TYP**, $MARKT, Region Stockholm"
+            echo "- Obergrenze: **$STUNDEN h**, danach löscht sich der Server"
+            echo "- Preis: $preis \$ pro Stunde ($quelle)"
+            echo "- **Höchstens etwa $hoechst \$** (plus Cent-Beträge für Speicher), bezahlt aus dem Guthaben, solange es reicht"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  start:
+    needs: schaetzung
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: aws-labor
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_KONTO }}:role/beweislage-labor-start
+          aws-region: eu-north-1
+          mask-aws-account-id: true
+      - name: Server starten
+        env:
+          EXPERIMENT: ${{ inputs.experiment }}
+          TYP: ${{ inputs.typ }}
+          STUNDEN: ${{ inputs.stunden }}
+          MARKT: ${{ inputs.markt }}
+          BUCKET: ${{ secrets.LABOR_BUCKET }}
+          SG: ${{ secrets.LABOR_SG }}
+          LAUF: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # Startskript aus der Vorlage: nur die Zeilen im Abschnitt „anpassen“ werden ersetzt.
+          python3 labor/cloud/userdata.py --experiment "$EXPERIMENT" --stunden "$STUNDEN" --bucket "$BUCKET" > /tmp/userdata.sh
+          bash -n /tmp/userdata.sh
+          ami=$(aws ssm get-parameter --name /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id --query Parameter.Value --output text)
+          spotopt=()
+          if [ "$MARKT" = spot ]; then spotopt=(--instance-market-options '{"MarketType":"spot","SpotOptions":{"SpotInstanceType":"one-time","InstanceInterruptionBehavior":"terminate"}}'); fi
+          tags="{Key=Projekt,Value=beweislage-labor},{Key=Experiment,Value=$EXPERIMENT},{Key=MaxStunden,Value=$STUNDEN},{Key=Lauf,Value=$LAUF},{Key=Name,Value=beweislage-$EXPERIMENT}"
+          id=$(aws ec2 run-instances --image-id "$ami" --instance-type "$TYP" --count 1 \
+            --iam-instance-profile Name=beweislage-labor --security-group-ids "$SG" \
+            --instance-initiated-shutdown-behavior terminate \
+            --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"VolumeSize":20,"VolumeType":"gp3","DeleteOnTermination":true}}]' \
+            --metadata-options HttpTokens=required,HttpEndpoint=enabled \
+            --tag-specifications "ResourceType=instance,Tags=[$tags]" "ResourceType=volume,Tags=[$tags]" \
+            "${spotopt[@]}" --user-data file:///tmp/userdata.sh --query "Instances[0].InstanceId" --output text)
+          echo "Gestartet: $EXPERIMENT auf $TYP ($MARKT), Obergrenze $STUNDEN h. Instanz $id" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  status:
+    needs: start
+    uses: ./.github/workflows/aws-status.yml
+    secrets: inherit

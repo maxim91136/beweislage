@@ -1,0 +1,17 @@
+{
+  "_hinweis": "Was die Workflows auf AWS starten dürfen. Neue Einträge nur, wenn das Experiment in REGELN.md festgelegt ist. prefix = Ordner im S3-Speicher; stand = Datei, ab der ein neuer Lauf weiterrechnet.",
+  "test": {
+    "zweck": "Probe der Kette (Start, Sicherung, Status, Selbstlöschung) mit einer Mini-Rechnung. Kein Experiment, kein Ergebnis.",
+    "prefix": "test",
+    "ordner": "labor/s3",
+    "befehl": "python3 s3.py --n 4 --k 7 --loeser cadical153",
+    "stand": "stand-n4-k7-cadical153.jsonl"
+  },
+  "s4": {
+    "zweck": "Experiment S4 (REGELN.md): Reichen 13 Gatter für sechs Bits?",
+    "prefix": "s4",
+    "ordner": "labor/s3",
+    "befehl": "python3 s3.py --k 13 --loeser cadical153",
+    "stand": "stand-n6-k13-cadical153.jsonl"
+  }
+}

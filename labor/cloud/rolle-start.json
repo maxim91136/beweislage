@@ -1,0 +1,72 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ServerStartenNurErlaubteTypenMitEtikett",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:eu-north-1:KONTO:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Projekt": "beweislage-labor",
+          "ec2:InstanceType": ["c7a.large", "c7a.8xlarge", "c7a.16xlarge", "c7a.48xlarge", "c7a.metal-48xl"]
+        }
+      }
+    },
+    {
+      "Sid": "FestplatteNurMitEtikett",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:eu-north-1:KONTO:volume/*",
+      "Condition": { "StringEquals": { "aws:RequestTag/Projekt": "beweislage-labor" } }
+    },
+    {
+      "Sid": "NurUbuntuVonCanonical",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:eu-north-1::image/*",
+      "Condition": { "StringEquals": { "ec2:Owner": "099720109477" } }
+    },
+    {
+      "Sid": "NetzUndSpotZumStarten",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": [
+        "arn:aws:ec2:eu-north-1:KONTO:subnet/*",
+        "arn:aws:ec2:eu-north-1:KONTO:network-interface/*",
+        "arn:aws:ec2:eu-north-1:KONTO:security-group/SICHERHEITSGRUPPE",
+        "arn:aws:ec2:eu-north-1:KONTO:spot-instances-request/*"
+      ]
+    },
+    {
+      "Sid": "EtikettNurBeimStarten",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": [
+        "arn:aws:ec2:eu-north-1:KONTO:instance/*",
+        "arn:aws:ec2:eu-north-1:KONTO:volume/*",
+        "arn:aws:ec2:eu-north-1:KONTO:spot-instances-request/*"
+      ],
+      "Condition": { "StringEquals": { "ec2:CreateAction": "RunInstances" } }
+    },
+    {
+      "Sid": "NurDieLaborRolleWeitergeben",
+      "Effect": "Allow",
+      "Action": "iam:PassRole",
+      "Resource": "arn:aws:iam::KONTO:role/beweislage-labor",
+      "Condition": { "StringEquals": { "iam:PassedToService": "ec2.amazonaws.com" } }
+    },
+    {
+      "Sid": "AktuellesUbuntuNachschlagen",
+      "Effect": "Allow",
+      "Action": "ssm:GetParameter",
+      "Resource": "arn:aws:ssm:eu-north-1::parameter/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
+    },
+    {
+      "Sid": "NurLesenUndPreise",
+      "Effect": "Allow",
+      "Action": ["ec2:DescribeInstances", "ec2:DescribeSpotPriceHistory", "pricing:GetProducts"],
+      "Resource": "*"
+    }
+  ]
+}

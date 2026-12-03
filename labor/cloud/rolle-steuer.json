@@ -1,0 +1,30 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "NurLaborServerBeenden",
+      "Effect": "Allow",
+      "Action": "ec2:TerminateInstances",
+      "Resource": "arn:aws:ec2:eu-north-1:KONTO:instance/*",
+      "Condition": { "StringEquals": { "aws:ResourceTag/Projekt": "beweislage-labor" } }
+    },
+    {
+      "Sid": "NurLesenUndPreise",
+      "Effect": "Allow",
+      "Action": ["ec2:DescribeInstances", "ec2:DescribeSpotPriceHistory", "pricing:GetProducts"],
+      "Resource": "*"
+    },
+    {
+      "Sid": "ProtokolleLesen",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::BUCKET/*"
+    },
+    {
+      "Sid": "SpeicherAuflisten",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::BUCKET"
+    }
+  ]
+}

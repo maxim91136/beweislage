@@ -97,6 +97,9 @@ abbruch_angekuendigt() {
 
 PYTHONUNBUFFERED=1 $BEFEHL --kerne "$(nproc)" >> "$LOG" 2>&1 &
 PID=$!
+# Wird der Server von außen beendet (Workflow „aws-stopp“), schickt das System beim Herunterfahren
+# ein TERM: dann die Rechnung anhalten und den letzten Stand noch sichern.
+trap 'echo "Beenden von außen $(date -u +%FT%TZ): sichere." >> "$LOG"; kill -INT "$PID" 2>/dev/null; sleep 15; sichern; exit 0' TERM
 sichern
 
 TAKT=0

@@ -1,0 +1,65 @@
+name: aws-status
+# Liest den Stand der Rechenläufe auf AWS (laufende Server, Fortschritt aus dem Protokoll, geschätzte Kosten)
+# und legt ihn als status.json auf den Zweig labor-status. Das Steuerpult liest nur diese Datei.
+# Rolle beweislage-labor-steuer: darf lesen und Labor-Server beenden, sonst nichts. Anmeldung per OIDC, kein Schlüssel.
+on:
+  workflow_dispatch:
+  workflow_call:
+  schedule:
+    - cron: "*/20 * * * *"
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    concurrency: aws-status
+    timeout-minutes: 10
+    environment: aws-steuer
+    steps:
+      - name: Eingerichtet?
+        id: pruef
+        env:
+          KONTO: ${{ secrets.AWS_KONTO }}
+        run: if [ -n "$KONTO" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "Noch nicht eingerichtet (Secret AWS_KONTO fehlt), nichts zu tun."; fi
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        if: steps.pruef.outputs.ok == 'true'
+        with:
+          ref: main
+      - if: steps.pruef.outputs.ok == 'true'
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_KONTO }}:role/beweislage-labor-steuer
+          aws-region: eu-north-1
+          mask-aws-account-id: true
+      - name: Stand lesen
+        if: steps.pruef.outputs.ok == 'true'
+        env:
+          BUCKET: ${{ secrets.LABOR_BUCKET }}
+        run: |
+          set -euo pipefail
+          git fetch -q origin labor-status:labor-status 2>/dev/null || true
+          git show labor-status:status.json > /tmp/alt.json 2>/dev/null || echo '{}' > /tmp/alt.json
+          rc=0; python3 labor/cloud/status.py --bucket "$BUCKET" --alt /tmp/alt.json > /tmp/status.json || rc=$?
+          if [ "$rc" = 3 ]; then echo "unverändert"; echo "NEU=0" >> "$GITHUB_ENV"; elif [ "$rc" = 0 ]; then echo "NEU=1" >> "$GITHUB_ENV"; else exit "$rc"; fi
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("/tmp/status.json"))
+          print(f"**Stand {d['stand']}: {'läuft' if d['zustand'] == 'laeuft' else 'kein Server'}**\n")
+          for x in d["laeufe"] + d.get("letzte", [])[:1]:
+              f = x.get("fortschritt", {})
+              print(f"- {x['experiment']} · {x['typ']} · {x['markt']} · {x['zustand']} seit {x['seit']} · {x['laufzeit_min']} min"
+                    f" · etwa {x.get('kosten_usd_bisher', '?')} $ · geht nicht {f.get('geht_nicht', '?')}, wartend {f.get('wartend', '?')}")
+          PY
+      - name: Auf Zweig labor-status ablegen
+        if: steps.pruef.outputs.ok == 'true' && env.NEU == '1'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git rev-parse -q --verify labor-status > /dev/null; then git switch -q labor-status; else git switch -q --orphan labor-status; git rm -rq --cached . ; fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/status.json status.json
+          git add status.json
+          git commit -qm "Laborstatus $(date -u +%FT%TZ) [skip ci]"
+          git push -q origin labor-status
