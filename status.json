@@ -1,0 +1,10 @@
+{
+ "stand": "2026-12-03T11:30:16Z",
+ "zustand": "aus",
+ "laeufe": [],
+ "guthaben": {
+  "usd": 180.0,
+  "quelle": "AWS, GetAccountPlanState"
+ },
+ "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS."
+}
