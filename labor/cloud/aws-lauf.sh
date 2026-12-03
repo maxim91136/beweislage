@@ -33,9 +33,11 @@ set -u
 export DEBIAN_FRONTEND=noninteractive
 
 apt-get update -q
-apt-get install -y -q python3-pip git curl
+apt-get install -y -q python3-pip git curl build-essential
 snap install aws-cli --classic
 pip3 install --break-system-packages -q python-sat
+# drat-trim (Beweisprüfer für S3K/S5), fester Stand wie in P3; Pfad /opt/drat-trim/drat-trim
+git clone -q https://github.com/marijnheule/drat-trim.git /opt/drat-trim && git -C /opt/drat-trim checkout -q 2e3b2dc && make -s -C /opt/drat-trim
 AWS=/snap/bin/aws
 
 TOKEN=$(curl -s -X PUT http://169.254.169.254/latest/api/token -H "X-aws-ec2-metadata-token-ttl-seconds: 21600")
@@ -117,7 +119,7 @@ done
 
 wait "$PID"; RC=$?
 echo "Ende $(date -u +%FT%TZ), Rückgabewert $RC" >> "$LOG"
-ZF="zusammenfassung-$(echo "$STAND" | sed -E 's/^stand-(n[0-9]+-k[0-9]+)-.*/\1/').json"
+ZF="zusammenfassung-$(echo "$STAND" | sed -E 's/^stand-(n[0-9]+-k[0-9]+)[-.].*/\1/').json"
 [ -f "$ZF" ] && $AWS s3 cp "$ZF" "$ZIEL/$ZF" --only-show-errors
 sichern
 shutdown -h now

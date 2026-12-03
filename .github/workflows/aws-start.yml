@@ -11,7 +11,7 @@ on:
       experiment:
         description: "Was gerechnet wird (labor/cloud/experimente.json)"
         type: choice
-        options: [test, s4]
+        options: [test, s4, s5]
         default: test
       typ:
         description: "Servertyp (Kerne): c7a.large 2, c7a.8xlarge 32, c7a.16xlarge 64, c7a.48xlarge 192, c7a.metal-48xl 192"
@@ -38,6 +38,10 @@ jobs:
     timeout-minutes: 10
     environment: aws-steuer
     steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+          persist-credentials: false
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: arn:aws:iam::${{ secrets.AWS_KONTO }}:role/beweislage-labor-steuer
@@ -67,14 +71,17 @@ jobs:
               | python3 -c 'import json,sys; d=json.load(sys.stdin); print(next(float(p["pricePerUnit"]["USD"]) for e in d["PriceList"] for t in json.loads(e)["terms"]["OnDemand"].values() for p in t["priceDimensions"].values() if float(p["pricePerUnit"]["USD"])>0))')
             quelle="AWS-Preisliste, On-Demand Linux"
           fi
-          hoechst=$(python3 -c "print(f'{float(\"$preis\") * int(\"$STUNDEN\"):.2f}')")
+          platte=$(python3 -c 'import json,sys; print(int(json.load(open("labor/cloud/experimente.json"))[sys.argv[1]].get("platte_gb", 20)))' "$EXPERIMENT")
+          # Festplatte gp3: rund 0,09 $ je GB und Monat (730 h), hier großzügig gerundet
+          hoechst=$(python3 -c "print(f'{float(\"$preis\") * int(\"$STUNDEN\") + $platte * 0.09 / 730 * int(\"$STUNDEN\"):.2f}')")
           {
             echo "### Startanfrage $(date -u +%FT%TZ)"
             echo "- Experiment: **$EXPERIMENT**"
             echo "- Server: **$TYP**, $MARKT, Region Stockholm"
             echo "- Obergrenze: **$STUNDEN h**, danach löscht sich der Server"
             echo "- Preis: $preis \$ pro Stunde ($quelle)"
-            echo "- **Höchstens etwa $hoechst \$** (plus Cent-Beträge für Speicher), bezahlt aus dem Guthaben, solange es reicht"
+            echo "- Festplatte: $platte GB"
+            echo "- **Höchstens etwa $hoechst \$** (Server und Festplatte), bezahlt aus dem Guthaben, solange es reicht"
           } >> "$GITHUB_STEP_SUMMARY"
 
   start:
@@ -105,6 +112,8 @@ jobs:
           # Startskript aus der Vorlage: nur die Zeilen im Abschnitt „anpassen“ werden ersetzt.
           python3 labor/cloud/userdata.py --experiment "$EXPERIMENT" --stunden "$STUNDEN" --bucket "$BUCKET" > /tmp/userdata.sh
           bash -n /tmp/userdata.sh
+          platte=$(python3 -c 'import json,sys; print(int(json.load(open("labor/cloud/experimente.json"))[sys.argv[1]].get("platte_gb", 20)))' "$EXPERIMENT")
+          [ "$platte" -ge 20 ] && [ "$platte" -le 1000 ]
           ami=$(aws ssm get-parameter --name /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id --query Parameter.Value --output text)
           spotopt=()
           if [ "$MARKT" = spot ]; then spotopt=(--instance-market-options '{"MarketType":"spot","SpotOptions":{"SpotInstanceType":"one-time","InstanceInterruptionBehavior":"terminate"}}'); fi
@@ -112,7 +121,7 @@ jobs:
           id=$(aws ec2 run-instances --image-id "$ami" --instance-type "$TYP" --count 1 \
             --iam-instance-profile Name=beweislage-labor --security-group-ids "$SG" \
             --instance-initiated-shutdown-behavior terminate \
-            --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"VolumeSize":20,"VolumeType":"gp3","DeleteOnTermination":true}}]' \
+            --block-device-mappings '[{"DeviceName":"/dev/sda1","Ebs":{"VolumeSize":'"$platte"',"VolumeType":"gp3","DeleteOnTermination":true}}]' \
             --metadata-options HttpTokens=required,HttpEndpoint=enabled \
             --tag-specifications "ResourceType=instance,Tags=[$tags]" "ResourceType=volume,Tags=[$tags]" \
             "${spotopt[@]}" --user-data file:///tmp/userdata.sh --query "Instances[0].InstanceId" --output text)

@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Was die Workflows auf AWS starten dürfen. Neue Einträge nur, wenn das Experiment in REGELN.md festgelegt ist. prefix = Ordner im S3-Speicher; stand = Datei, ab der ein neuer Lauf weiterrechnet.",
+  "_hinweis": "Was die Workflows auf AWS starten dürfen. Neue Einträge nur, wenn das Experiment in REGELN.md festgelegt ist. prefix = Ordner im S3-Speicher; stand = Datei, ab der ein neuer Lauf weiterrechnet. platte_gb = Größe der Festplatte (Standard 20), für Beweisprotokolle größer.",
   "test": {
     "zweck": "Probe der Kette (Start, Sicherung, Status, Selbstlöschung) mit einer Mini-Rechnung. Kein Experiment, kein Ergebnis.",
     "prefix": "test",
@@ -13,5 +13,13 @@
     "ordner": "labor/s3",
     "befehl": "python3 s3.py --k 13 --loeser cadical153",
     "stand": "stand-n6-k13-cadical153.jsonl"
+  },
+  "s5": {
+    "zweck": "Experiment S5 (REGELN.md): der Fund aus S3/S3K ohne Regel E und X, jede Antwort mit geprüftem Beweis.",
+    "prefix": "s5",
+    "ordner": "labor/s5",
+    "befehl": "python3 s5.py --drat /opt/drat-trim/drat-trim",
+    "stand": "stand-n6-k12.jsonl",
+    "platte_gb": 400
   }
 }

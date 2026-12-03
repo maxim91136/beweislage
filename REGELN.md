@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.2 · 02.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.3 · 03.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -349,11 +349,38 @@ Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgel
 - Suche ohne Zerlegung, je 9 Minuten auf zwei Kernen hier: Mit 16, 15 und 14 Gattern fand CaDiCaL keinen Schaltkreis, obwohl es mit 16 einen gibt. Eine Suche ohne Zerlegung taugt also nicht.
 - Stichprobe: sechs zufällige Teilfragen der Tiefe 3 (Zufallswert 17), je 60 Sekunden. Mit 12 Gattern wurden 3 von 6 beantwortet, mit 13 Gattern 1 von 6. Die Rechnung ist deutlich schwerer als S3; die Dauer ist nicht abschätzbar, wahrscheinlich mehrere Tage.
 
+### Experiment S5: Der Fund ohne eigene Regeln (Spur 2, festgelegt am 03.12.2026)
+
+**Hintergrund.** Der Fund aus S3 und S3K (SUM_6 braucht mindestens 13 Gatter, Stufe „behauptet“) beruht noch auf Regel E, die wir selbst hergeleitet haben und die in S3K nicht abgeschaltet war. Die Gegenprobe an kleinen Fällen fand keine Abweichung (128 Fälle mit drei und vier Eingängen, `labor/s3k/PROTOKOLL.md`), aber sie beweist die Regel nicht für sechs Eingänge. S5 rechnet die Frage ohne Regel E und ohne Regel X.
+
+**Frage.** Wie S3: Gibt es einen Schaltkreis mit genau 12 Gattern, der sechs Bits zählt?
+
+**Daten.** Keine fremden. Kein Zufall.
+
+**Verfahren.** `labor/s5/s5.py`. Das ist das Programm aus S3K mit genau zwei Änderungen: Die Formel wird ohne Regel E und ohne Regel X gebaut; sie ist damit Klausel für Klausel die Formel aus S1 (mit der Reihenfolge-Regel und dem ersten Gatter auf den Eingängen 0 und 1). Die Zerlegung in Teilfragen lässt Regel E ebenfalls weg. Sonst wie S3K: Grenze 600 Sekunden zum Lösen je Teilfrage, danach weitere Zerlegung, zu jeder Zerlegung eine Restfrage; nur CaDiCaL 1.5.3; zu jedem „geht nicht“ ein Beweisprotokoll, das `drat-trim` (Stand `2e3b2dc` aus dem öffentlichen Repository des Autors) mit 20 000 Sekunden je Prüfung gegen genau die Formel der Teilfrage prüft. Gerechnet wird auf Servern bei AWS in Stockholm über den Ablauf in `labor/cloud/`. Jeden Start gibt Steve frei, mit Preisobergrenze. Der Lauf darf unterbrochen und fortgesetzt werden; ein unterbrochener Spot-Server ändert keine Antwort, weil das Programm keinen Zufall benutzt. Am Ende baut eine Auswertung wie in S3K den Baum der Teilfragen aus der Stand-Datei neu auf, mit der Zerlegung ohne Regel E.
+
+**Mögliche Ausgänge.**
+- *Geht nicht, jede Antwort bestätigt.* Dann hängt SUM_6 ≥ 13 an keiner selbst hergeleiteten Regel mehr, nur noch an der Formel aus S1.
+- *Geht nicht, aber nicht alles bestätigt.* Dann wird genannt, welche Antworten ohne bestätigten Beweis sind.
+- *Schaltkreis gefunden.* Er wird mit `labor/s3/pruef.py` und einem zweiten, getrennt geschriebenen Prüfprogramm an allen 64 Eingaben nachgerechnet. Besteht er, ist Regel E falsch und der Fund aus S3 und S3K widerlegt. Das wird dann in Akte, Labor und Logbuch so berichtet.
+- *Offen.* Bei Abbruch, Programmfehler oder wenn die Kosten nicht mehr freigegeben werden. Dann wird festgehalten, wie weit der Lauf kam.
+
+**Fund.** S5 liefert keinen neuen Fund. Es prüft den bestehenden. Im ersten Fall wird der Fund mit der kürzeren Liste dessen berichtet, worauf er beruht; die Stufe bleibt „behauptet“, solange niemand außer uns ihn geprüft hat.
+
+**Grenze der Aussage.** Wie bei S3K: Ein geprüfter Beweis zeigt, dass die Formel keine Lösung hat, nicht, dass sie die Frage richtig stellt. Die Formel aus S1 ist an bekannten Werten geprüft (P1 gegen Knuths Tabelle, SUM_3 = 5, SUM_4 = 9, SUM_5 = 11), aber von niemandem außer uns gegengelesen.
+
+**Vor der Festlegung gerechnet (offengelegt).**
+- Zwei Teilfragen aus der Probe von S3K, ohne Beweis gelöst, je mit und ohne Regel E, auf dem Arbeitsrechner von DL 17: 17,9 gegen 31,7 Sekunden und 70,1 gegen 109,6 Sekunden, beide „geht nicht“.
+- Größe der Zerlegung: Die Wurzel hat ohne Regel E 21 statt 7 Kinder, zwei Ebenen tief 378 statt 77 Teilfragen. Die Dauer ist darum nicht abschätzbar; sie wird beim ersten Start gemessen und vor jedem weiteren Start mit Preis genannt.
+- Testläufe von `s5.py`: vier Bits mit 8 Gattern „geht nicht“, alle 11 Beweise bestätigt; vier Bits mit 9 Gattern: Schaltkreis gefunden. Fünf Bits mit 10 Gattern mit und ohne Regel E je 5 Minuten angerechnet und ohne Ergebnis abgebrochen.
+- Abgleich: Die Formel von `s5.py` stimmt für sechs Bits und 12 Gatter Klausel für Klausel mit der aus S1 überein.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.3 | 03.12.2026 | Experiment S5 festgelegt | Der Fund aus S3/S3K soll nicht mehr an der selbst hergeleiteten Regel E hängen |
 | 2.2 | 02.12.2026 | Experiment S4 festgelegt | Nächste Zahl nach dem Fund aus S3/S3K |
 | 2.1 | 01.12.2026 | Experiment S3K festgelegt | Kontrolle zu S3 nach dessen eigener Fund-Bedingung: ohne Regel X, jede Antwort mit geprüftem Beweis |
 | 2.0 | 30.11.2026 | Experiment S3 festgelegt | Erstes Experiment mit unbekannter Antwort; zwei neue Regeln in der Formel, strengere Bedingungen für einen Fund |

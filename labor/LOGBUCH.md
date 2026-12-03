@@ -4,6 +4,15 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 03.12.2026, 15:30 Uhr · S5 · festgelegt: Der Fund ohne eigene Regeln (P gegen NP)
+
+- **Zeit:** festgelegt am 03.12. (Regeln 2.3), vor der Rechnung committet.
+- **Frage:** Hält SUM_6 ≥ 13 auch ohne die selbst hergeleitete Regel E (und ohne Regel X), mit einem geprüften Beweis zu jeder Antwort?
+- **Warum jetzt:** Der Fund aus S3K hängt noch an Regel E. Die Gegenprobe an 128 kleinen Fällen ist abgeschlossen und fand keine Abweichung, beweist die Regel aber nicht für sechs Eingänge.
+- **Verfahren:** `labor/s5/s5.py`, das Programm aus S3K mit der reinen Formel aus S1. Gerechnet wird auf AWS; jeden Start gibt Steve mit Preis frei.
+- **Ergebnis:** steht noch aus. Gestartet ist noch nichts.
+- **Unterlagen:** `labor/s5/`, Festlegung in `REGELN.md`
+
 ## 03.12.2026, 00:30 Uhr · S4 · gestartet: Reichen 13 Gatter für sechs Bits? (P gegen NP)
 
 - **Zeit:** festgelegt am 02.12. (Regeln 2.2). Auf Steves Rechner gestartet am 03.12. gegen 00:30 Uhr (Zeit laut Steves Nachricht).

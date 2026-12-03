@@ -140,3 +140,27 @@ def test_guthaben_cost_explorer(monkeypatch):
     monkeypatch.setattr(st, "aws", fehler)
     g = st.guthaben(None, nun)
     assert g["usd"] is None and g["ausgestellt_usd"] == 180 and g["abgefragt"]
+
+
+def test_s5_formel_und_zerlegung():
+    """S5: Formel = Formel aus S1; Zerlegung ohne Regel E enthält jede Wahl der Zerlegung mit Regel E."""
+    import importlib.util, pathlib, sys
+    w = pathlib.Path(__file__).parent.parent / "labor"
+    for d in ("s3k", "s3", "s1", "s5"):
+        sys.path.insert(0, str(w / d))
+    import s5, s3, s1, formel
+    for n, k in ((4, 8), (5, 9)):
+        a = formel.kodierung(n, k, s1.summenbits(n), regel_e=False, regel_x=False)[0]
+        b = s1.kodierung(n, k, s1.summenbits(n), symmetrisch=True)[0]
+        assert sorted(map(sorted, a)) == sorted(map(sorted, b))
+    for fest in ([], [[7, 1, 2]], [[7, 2, 3], [8, 4, 7]]):
+        assert set(s3.kinder(6, fest)) <= set(s5.kinder(6, fest))
+    assert len(s5.kinder(6, [])) == 21
+
+
+def test_status_fortschritt_mit_beweis():
+    import importlib.util, pathlib
+    spec = importlib.util.spec_from_file_location("status", pathlib.Path(__file__).parent.parent / "labor/cloud/status.py")
+    st = importlib.util.module_from_spec(spec); spec.loader.exec_module(st)
+    f = st.lies_protokoll("  4 'geht nicht' (davon 0 nicht bestätigt), 1 weiter zerlegt, 18 in Arbeit oder wartend, 4 min")["fortschritt"]
+    assert f["geht_nicht"] == 4 and f["nicht_bestaetigt"] == 0 and f["wartend"] == 18

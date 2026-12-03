@@ -72,3 +72,7 @@ Stand, Protokoll und Zusammenfassung liegen im Speicher unter `s4/`. Herunterlad
 ## Kosten (Stand 03.12.2026, schwankt stündlich)
 
 `c7a.metal-48xl` in Stockholm als Spot zuletzt etwa 1,86 $ pro Stunde, `c7a.48xlarge` etwa 2,37 $. Aktuell: EC2 → Spot-Anfragen → Preisverlauf.
+
+## Experimente mit Beweisprüfung (S5)
+
+Das Startskript baut auf jedem Server `drat-trim` (Stand `2e3b2dc`, wie in P3) nach `/opt/drat-trim/drat-trim`. Für Experimente mit vielen Beweisprotokollen setzt `platte_gb` in `experimente.json` eine größere Festplatte; die Kostenschätzung vor dem Start rechnet sie mit ein.

@@ -17,6 +17,8 @@ HIER = os.path.dirname(os.path.abspath(__file__))
 TYPEN = ["c7a.large", "c7a.8xlarge", "c7a.16xlarge", "c7a.48xlarge", "c7a.metal-48xl"]   # wie in aws-start.yml
 
 FORTSCHRITT = re.compile(r"\[(\S+)\] (\d+) Teilfragen 'geht nicht', (\d+) weiter zerlegt, (\d+) in Arbeit oder wartend, (\d+) min")
+# Format von s3k.py und s5.py (mit geprüftem Beweis): „  4 'geht nicht' (davon 0 nicht bestätigt), 1 weiter zerlegt, …“
+FORTSCHRITT_BEWEIS = re.compile(r"^\s+(\d+) 'geht nicht' \(davon (\d+) nicht bestätigt\), (\d+) weiter zerlegt, (\d+) in Arbeit oder wartend, (\d+) min")
 
 
 def aws(*args, region=REGION, text=False):
@@ -74,6 +76,10 @@ def lies_protokoll(text):
         if m:
             aus["fortschritt"] = {"loeser": m[1], "geht_nicht": int(m[2]), "weiter_zerlegt": int(m[3]),
                                   "wartend": int(m[4]), "minuten": int(m[5])}
+        m = FORTSCHRITT_BEWEIS.search(z)
+        if m:
+            aus["fortschritt"] = {"loeser": "cadical153 + drat-trim", "geht_nicht": int(m[1]), "nicht_bestaetigt": int(m[2]),
+                                  "weiter_zerlegt": int(m[3]), "wartend": int(m[4]), "minuten": int(m[5])}
         if z.startswith("Stand beim Start:"):
             n = re.search(r"(\d+)", z)
             aus["erledigt_beim_start"] = int(n[1]) if n else None
