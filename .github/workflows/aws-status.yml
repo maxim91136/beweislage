@@ -39,9 +39,7 @@ jobs:
           BUCKET: ${{ secrets.LABOR_BUCKET }}
         run: |
           set -euo pipefail
-          AUTH="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
-          echo "::add-mask::$AUTH"
-          git -c http.extraheader="AUTHORIZATION: basic $AUTH" fetch -q origin labor-status:labor-status 2>/dev/null || true
+          git fetch -q origin labor-status:labor-status 2>/dev/null || true   # öffentliches Repo, ohne Token
           git show labor-status:status.json > /tmp/alt.json 2>/dev/null || echo '{}' > /tmp/alt.json
           rc=0; python3 labor/cloud/status.py --bucket "$BUCKET" --alt /tmp/alt.json > /tmp/status.json || rc=$?
           if [ "$rc" = 3 ]; then echo "unverändert"; echo "NEU=0" >> "$GITHUB_ENV"; elif [ "$rc" = 0 ]; then echo "NEU=1" >> "$GITHUB_ENV"; else exit "$rc"; fi
