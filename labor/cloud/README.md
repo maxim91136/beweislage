@@ -1,57 +1,50 @@
 # Rechnen auf AWS (Spot)
 
-Für Läufe, die auf einem einzelnen Rechner Tage oder Wochen bräuchten. Das Programm bleibt dasselbe; es bekommt nur mehr Kerne. Ein Lauf auf AWS wird im Protokoll des Experiments vermerkt (Rechner, Instanztyp, Zeitraum), auch wenn die Festlegung einen anderen Rechner nennt.
+Für Läufe, die auf einem einzelnen Rechner Tage oder Wochen bräuchten. Das Programm bleibt dasselbe, es bekommt nur mehr Kerne. Jeder Lauf auf AWS wird im Protokoll des Experiments vermerkt (Instanz, Kerne, Commit, Zeitraum); `aws-lauf.sh` schreibt das selbst ins Protokoll.
 
-Konto, Bestellung und Bezahlung macht Steve. In diesem Ordner liegen keine Schlüssel.
+Konto, Bezahlung und jeder Start: nur Steve, nach Freigabe mit Kostenschätzung. In diesem Ordner liegen keine Schlüssel.
 
-## Einmalig
+## Wie ein Lauf abläuft (`aws-lauf.sh`)
 
-1. **Konto:** auf aws.amazon.com anlegen, für den Hauptzugang die Zwei-Faktor-Anmeldung einschalten.
-2. **Kostenwarnung:** Billing → Budgets → monatliches Budget (z. B. 100 $) mit Mail-Warnung.
-3. **Kontingent:** Region **Europe (Frankfurt) eu-central-1** wählen. Service Quotas → Amazon EC2 → „All Standard (A, C, D, H, I, M, R, T, Z) Spot Instance Requests“ (Code L-34B43A08) → Erhöhung auf **192** beantragen. Neue Konten haben dort nur 5 vCPUs. Die Freigabe kann Stunden bis Tage dauern.
+- **Harte Obergrenze:** Gleich beim Start wird das Herunterfahren nach `MAX_STUNDEN` geplant. Mit „Shutdown behavior: Terminate“ wird der Server dabei gelöscht.
+- **Zwischenstände:** Stand und Protokoll gehen alle 5 Minuten in einen privaten S3-Speicher, sofort bei angekündigtem Spot-Abbruch und 5 Minuten vor der Obergrenze.
+- **Fortsetzen:** Ein neuer Server mit derselben Vorlage holt den Stand aus S3 und rechnet dort weiter.
+- **Schutz:** Ist der Speicher nicht erreichbar, bricht der Server ab, ohne etwas zu überschreiben. Ein kürzerer Stand als beim Start wird nie hochgeladen.
+- **Ende:** letzte Sicherung, Zusammenfassung nach S3, Server löscht sich.
+- **Zugang:** keine Schlüssel, kein SSH. Der Server hat nur eine Rolle mit Lese- und Schreibrecht für diesen einen Speicher (`rolle-s3.json`). Fortschritt: Datei `lauf-<instanz>.log` im Speicher.
+
+Region: **Europa (Stockholm) eu-north-1** (Brief #78).
+
+## Einmalig einrichten
+
+1. **Kontingent:** Service Quotas → Amazon EC2 → „All Standard (A, C, D, H, I, M, R, T, Z) Spot Instance Requests“ (L-34B43A08): mindestens 192.
+2. **S3-Speicher:** S3 → Bucket erstellen, Region Stockholm, Name z. B. `beweislage-labor-<Zahl>`, öffentlicher Zugriff gesperrt (Standard), **Versionierung an** (alte Stände bleiben abrufbar).
+3. **Rolle:** IAM → Rollen → Rolle erstellen → „AWS-Service“, Anwendungsfall **EC2** → keine fertige Berechtigung wählen → Name `beweislage-labor` → danach „Berechtigungen hinzufügen → Inline-Richtlinie erstellen → JSON“ und den Inhalt von `rolle-s3.json` einfügen, `NAME-DES-S3-SPEICHERS` ersetzen.
 
 ## Einen Lauf starten
 
-EC2 → Instances → Launch instance:
+Optional zuerst den Stand vom Mac in den Speicher laden: Ordner `s4/` anlegen, `labor/s3/stand-n6-k13-cadical153.jsonl` hochladen.
+
+EC2 → Instance starten:
 
 - **Name:** z. B. `beweislage-s4`
-- **Image:** Ubuntu Server 24.04 LTS, 64-bit (x86)
-- **Typ:** `c7a.metal-48xl` (192 Kerne). Ist er als Spot gerade nicht zu haben: `c7a.48xlarge` (ebenfalls 192), notfalls `c7a.24xlarge` (96).
-- **Key pair:** neu anlegen, die `.pem`-Datei gut aufheben (nur damit kommt man auf den Server).
-- **Netzwerk:** SSH nur von „My IP“ erlauben.
-- **Speicher:** 30 GB gp3.
-- **Advanced details:**
-  - Purchasing option: **Spot instances**, Request type **Persistent**, Interruption behavior **Stop**
-  - User data: den Inhalt von `aws-start.sh` hineinkopieren. Vorher dort `ORDNER` und `BEFEHL` prüfen.
+- **Image:** Ubuntu Server 24.04 LTS (x86)
+- **Typ:** `c7a.metal-48xl` (192 Kerne); ist er als Spot nicht zu haben: `c7a.48xlarge`
+- **Schlüsselpaar:** „Ohne Schlüsselpaar fortfahren“
+- **Netzwerk:** Sicherheitsgruppe ohne eingehende Regeln (kein SSH nötig)
+- **Speicher:** 20 GB gp3
+- **Erweiterte Details:**
+  - Kaufoption: **Spot-Instances** (einmalig, Unterbrechung: beenden)
+  - IAM-Instance-Profil: `beweislage-labor`
+  - Verhalten beim Herunterfahren: **Beenden** (Terminate)
+  - Benutzerdaten: Inhalt von `aws-lauf.sh`, vorher `BUCKET`, `MAX_STUNDEN` (und bei einem anderen Experiment `PREFIX`, `BEFEHL`, `STAND`) anpassen
 
-Nach dem Start richtet sich der Server selbst ein (etwa 3 Minuten) und rechnet. Holt AWS ihn zurück, wird er angehalten und später wieder gestartet; der Lauf setzt an der Stand-Datei fort. Ist der Lauf fertig, fährt der Server von selbst herunter. Angehalten kostet er nur noch den Speicher (wenige Cent am Tag).
+Holt AWS den Spot-Server zurück: denselben Start noch einmal (am besten als Startvorlage speichern). Er rechnet ab dem letzten Stand weiter.
 
-## Zuschauen
+## Nachher
 
-```
-ssh -i ~/pfad/zum/schluessel.pem ubuntu@<öffentliche-IP> 'tail -n 5 /opt/beweislage/lauf.log'
-```
-
-## Einen angefangenen Lauf vom Mac übernehmen (optional)
-
-Das Programm setzt an seiner Stand-Datei fort. So zieht ein Lauf vom Mac auf den Server um:
-
-```
-# auf dem Mac: Lauf mit Ctrl+C beenden, dann
-scp -i ~/pfad/zum/schluessel.pem ~/Projects/beweislage/labor/s3/stand-n6-k13-cadical153.jsonl ubuntu@<IP>:/tmp/
-# auf dem Server
-ssh -i ~/pfad/zum/schluessel.pem ubuntu@<IP> 'sudo systemctl stop beweislage-lauf && cp /tmp/stand-n6-k13-cadical153.jsonl /opt/beweislage/labor/s3/ && sudo systemctl start beweislage-lauf'
-```
-
-## Ergebnis holen und aufräumen
-
-```
-scp -i ~/pfad/zum/schluessel.pem ubuntu@<IP>:/opt/beweislage/labor/s3/stand-n6-k13-cadical153.jsonl .
-scp -i ~/pfad/zum/schluessel.pem ubuntu@<IP>:/opt/beweislage/lauf.log .
-```
-
-Den Server danach **löschen** (Instance state → Terminate) **und** die Spot-Anfrage schließen (EC2 → Spot Requests → Cancel). Eine offene „persistente“ Anfrage startet sonst einen neuen Server.
+Stand, Protokoll und Zusammenfassung liegen im Speicher unter `s4/`. Herunterladen und ins Repo legen (DL 17). Kontrolle: EC2 → Instances ist leer, EC2 → Spot-Anfragen ohne offene Anfrage.
 
 ## Kosten (Stand 03.12.2026, schwankt stündlich)
 
-`c7a.metal-48xl` in Frankfurt als Spot zuletzt etwa 1,78 $ pro Stunde (regulär 11,24 $), also rund 43 $ pro Tag. Aktuelle Preise: EC2 → Spot Requests → Pricing history.
+`c7a.metal-48xl` in Stockholm als Spot zuletzt etwa 1,86 $ pro Stunde, `c7a.48xlarge` etwa 2,37 $. Aktuell: EC2 → Spot-Anfragen → Preisverlauf.
