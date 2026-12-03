@@ -54,8 +54,10 @@ jobs:
             "Name=instance-state-name,Values=pending,running,stopping,stopped" --query "length(Reservations[].Instances[])" --output text)
           if [ "$laeuft" != "0" ]; then echo "Für $EXPERIMENT läuft schon ein Server. Erst aws-stopp oder warten." | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
           if [ "$MARKT" = spot ]; then
-            preis=$(aws ec2 describe-spot-price-history --instance-types "$TYP" --product-descriptions Linux/UNIX --max-items 20 \
-              --query "max(SpotPriceHistory[].SpotPrice)" --output text); quelle="Spotpreis, höchster der letzten Einträge"
+            preis=$(aws ec2 describe-spot-price-history --instance-types "$TYP" --product-descriptions Linux/UNIX \
+              --start-time "$(date -u +%FT%TZ)" --output json \
+              | python3 -c 'import json,sys; print(max(float(x["SpotPrice"]) for x in json.load(sys.stdin)["SpotPriceHistory"]))')
+            quelle="aktueller Spotpreis, höchster über die Zonen"
           else
             preis=$(aws pricing get-products --region us-east-1 --service-code AmazonEC2 --filters \
               "Type=TERM_MATCH,Field=instanceType,Value=$TYP" "Type=TERM_MATCH,Field=location,Value=EU (Stockholm)" \
