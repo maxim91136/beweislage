@@ -19,7 +19,8 @@
         "ec2:DescribeInstances",
         "ec2:DescribeSpotPriceHistory",
         "pricing:GetProducts",
-        "freetier:GetAccountPlanState"
+        "freetier:GetAccountPlanState",
+        "servicequotas:GetServiceQuota"
       ],
       "Resource": "*"
     },

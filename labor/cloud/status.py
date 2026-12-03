@@ -129,7 +129,7 @@ def stand(bucket):
             if usd is not None:
                 preise[typ][markt] = round(usd, 4)
     aus = {"stand": t.isoformat().replace("+00:00", "Z"), "zustand": "laeuft" if laeufe else "aus",
-           "laeufe": laeufe, "guthaben": guthaben(), "preise_usd_h": preise,
+           "laeufe": laeufe, "guthaben": guthaben(), "preise_usd_h": preise, "kontingent_kerne": kontingent(),
            "experimente": sorted(exp), "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). "
                                          "Maßgeblich ist die Abrechnung bei AWS."}
     return aus
@@ -148,6 +148,18 @@ def guthaben():
         return aus
     except Exception:
         return None
+
+
+def kontingent():
+    """Wie viele Kerne AWS gleichzeitig erlaubt (Spot und normal). Bei einem Fehler: nichts angeben."""
+    aus = {}
+    for markt, code in (("spot", "L-34B43A08"), ("normal", "L-1216C47A")):
+        try:
+            r = aws("service-quotas", "get-service-quota", "--service-code", "ec2", "--quota-code", code)
+            aus[markt] = int(float(r["Quota"]["Value"]))
+        except Exception:
+            pass
+    return aus or None
 
 
 def gleich(a, b):

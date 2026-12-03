@@ -86,10 +86,38 @@ function laufKarte(x, beendet) {
   return k;
 }
 
+const NAME = { "c7a.large": "2 Kerne", "c7a.8xlarge": "32 Kerne", "c7a.16xlarge": "64 Kerne", "c7a.48xlarge": "192 Kerne", "c7a.metal-48xl": "192 Kerne (metal)" };
+const kernsatz = (p, typ) => p / KERNE[typ];
+const kurz = (x) => `${Number(x).toLocaleString("de-DE", { maximumFractionDigits: 4 })} $`;
+
 function hoechstens() {
-  const p = daten?.status?.preise_usd_h?.[$("f-typ").value]?.[$("f-markt").value];
+  const typ = $("f-typ").value, markt = $("f-markt").value;
+  const p = daten?.status?.preise_usd_h?.[typ]?.[markt];
   const h = Number($("f-stunden").value);
-  $("kosten").textContent = p === undefined ? "Preis noch unbekannt" : `höchstens etwa ${usd(p * h)} · ${satz(p)}`;
+  $("kosten").textContent = p === undefined ? "Preis noch unbekannt"
+    : `höchstens etwa ${usd(p * h)} · ${satz(p)} · ${kurz(kernsatz(p, typ))} pro Kern-h`;
+  const grenze = daten?.status?.kontingent_kerne?.[markt];
+  const g = $("grenze");
+  g.hidden = !(grenze !== undefined && KERNE[typ] > grenze);
+  if (!g.hidden) g.textContent = `AWS erlaubt für ${markt === "spot" ? "Spot" : "normal"} derzeit nur ${grenze} Kerne. Dieser Start würde scheitern, bis das Kontingent erhöht ist.`;
+}
+
+function vergleich() {
+  const preise = daten?.status?.preise_usd_h || {};
+  const zeilen = Object.keys(KERNE).filter((t) => preise[t]?.spot !== undefined)
+    .map((t) => ({ t, p: preise[t].spot, k: kernsatz(preise[t].spot, t) })).sort((a, b) => a.k - b.k);
+  const tb = $("preistabelle");
+  tb.replaceChildren();
+  zeilen.forEach((z, i) => {
+    const tr = el("tr", undefined, i === 0 ? "bester" : "");
+    tr.append(el("td", NAME[z.t]), el("td", kurz(z.p)), el("td", kurz(z.k)));
+    tb.append(tr);
+  });
+  $("bester").textContent = zeilen.length ? `${NAME[zeilen[0].t]}, Spot` : "";
+  const n = Object.keys(KERNE).map((t) => preise[t]?.normal !== undefined ? kernsatz(preise[t].normal, t) : null).filter((x) => x !== null);
+  $("normalsatz").textContent = n.length ? kurz(Math.min(...n)) : "?";
+  const k = daten?.status?.kontingent_kerne;
+  $("kontingent").textContent = k ? `Kontingent bei AWS: Spot ${k.spot ?? "?"} Kerne, normal ${k.normal ?? "?"} Kerne gleichzeitig. Mehr nur nach Antrag bei AWS.` : "";
 }
 
 function zeichnen() {
@@ -135,6 +163,7 @@ function zeichnen() {
     z.append(li);
   });
   hoechstens();
+  vergleich();
 }
 
 async function laden() {

@@ -58,10 +58,22 @@
           </select></label>
         </div>
         <p id="kosten" class="kosten">–</p>
+        <p id="grenze" class="hinweis" hidden></p>
         <button type="submit" class="haupt breit">Start anfragen</button>
         <p class="leise klein">Startet erst nach deinem „Freigeben“. Danach löscht sich der Server spätestens zur Obergrenze selbst.</p>
       </form>
     </section>
+
+    <details id="vergleich">
+      <summary>Was ist am günstigsten? <span id="bester" class="leise"></span></summary>
+      <table class="tabelle">
+        <thead><tr><th>Server</th><th>Spot $/h</th><th>$ pro Kern-h</th></tr></thead>
+        <tbody id="preistabelle"></tbody>
+      </table>
+      <p class="leise klein">Gerechnet wird pro Kern und Stunde. Rechnet S4 mit mehr Kernen entsprechend schneller, kostet der Server mit dem niedrigsten Kernpreis am wenigsten pro erledigter Arbeit. Normal (ohne Spot) kostet jeder Typ etwa <span id="normalsatz">?</span> pro Kern-h.</p>
+      <p class="leise klein"><b>metal:</b> dieselbe Hardware wie c7a.48xlarge (192 Kerne), aber der ganze physische Server ohne Virtualisierung. Für die Rechnung kein Unterschied; als Spot oft günstiger, weil weniger gefragt. Startet ein paar Minuten langsamer. Wie jeder Spot-Server kann AWS ihn zurückholen: Stand ist gesichert, neu starten setzt fort.</p>
+      <p id="kontingent" class="leise klein"></p>
+    </details>
 
     <details>
       <summary>Zuletzt</summary>

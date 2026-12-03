@@ -91,3 +91,9 @@ a { color: var(--text); }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
 button.oben { margin-top: .5rem; }
+.tabelle { width: 100%; border-collapse: collapse; margin: .4rem 0; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.tabelle th, .tabelle td { text-align: left; padding: .35rem .3rem; border-bottom: 1px solid var(--linie); }
+.tabelle th { color: var(--leise); font-weight: 600; font-size: .75rem; }
+.tabelle td + td, .tabelle th + th { text-align: right; }
+.tabelle tr.bester td { color: var(--lampe); font-weight: 600; }
+summary span { font-weight: 400; }
