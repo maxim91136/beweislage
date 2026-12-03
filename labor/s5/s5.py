@@ -57,6 +57,7 @@ if __name__ == "__main__":
           "%d Teilfragen gleichzeitig." % (a.n, a.k, a.kerne))
     print("Abbrechen mit Ctrl+C ist jederzeit möglich; derselbe Aufruf setzt später fort.\n", flush=True)
     erg = s3k.lauf(a.n, a.k, a.kerne, a.grenze, a.drat, a.pruefgrenze, os.path.join(HIER, "stand-n%d-k%d.jsonl" % (a.n, a.k)))
+    erg.update(experiment="S5", regeln="S1 (ohne Regel E und ohne Regel X)")   # lauf() aus s3k.py beschriftet fest mit S3K
     json.dump(erg, open(os.path.join(HIER, "zusammenfassung-n%d-k%d.json" % (a.n, a.k)), "w"), indent=1, ensure_ascii=False)
     print("=" * 60)
     print(json.dumps({x: v for x, v in erg.items() if x != "schaltkreis"}, indent=1, ensure_ascii=False))

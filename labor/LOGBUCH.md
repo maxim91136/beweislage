@@ -4,6 +4,14 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 04.12.2026, 0:33 Uhr · S5 · Ergebnis: Der Fund hält auch ohne eigene Regeln (P gegen NP)
+
+- **Frage:** Hält SUM_6 ≥ 13 auch ohne die selbst hergeleiteten Regeln E und X?
+- **Ergebnis:** Ja. 12 Gatter gehen nicht. Alle 5 909 Antworten haben einen von drat-trim bestätigten Beweis, die getrennte Auswertung fand den Baum lückenlos. Der Fund beruht jetzt nur noch auf der Formel aus S1. Stufe bleibt „behauptet“.
+- **Gerechnet:** zwei Spot-Läufe auf AWS (192 Kerne metal, nach 42 Minuten von AWS zurückgeholt; dann 128 Kerne, 3 h 12 min bis zum Ende), zusammen etwa 6,10 $.
+- **Hinweis:** In der Zusammenfassung des Programms steht fälschlich „S3K, mit Regel E“; das ist ein Beschriftungsfehler, siehe Protokoll.
+- **Unterlagen:** `labor/s5/PROTOKOLL.md`, `stand-n6-k12.jsonl`, `auswertung.json`
+
 ## 03.12.2026, 15:30 Uhr · S5 · festgelegt: Der Fund ohne eigene Regeln (P gegen NP)
 
 - **Zeit:** festgelegt am 03.12. (Regeln 2.3), vor der Rechnung committet.

@@ -1,0 +1,20 @@
+{
+ "eintraege": 6200,
+ "teilfragen_im_baum": 5908,
+ "blaetter": 5617,
+ "blaetter_nach_tiefe": {
+  "2": 133,
+  "3": 5048,
+  "4": 436
+ },
+ "restfragen": 292,
+ "anzahl_luecken": 0,
+ "luecken": [],
+ "ueberzaehlig": 0,
+ "bestaetigt": 5909,
+ "laengste_loesung_s": 600.8,
+ "laengste_pruefung_s": 903.3,
+ "beweise_gb": 753.9,
+ "kinder_der_wurzel": 21,
+ "davon_von_regel_e_ausgeschlossen": 14
+}
