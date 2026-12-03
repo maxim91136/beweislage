@@ -60,7 +60,7 @@ const EREIGNIS = {
 function laufKarte(x, beendet) {
   const k = el("article", undefined, beendet ? "karte aus" : "karte");
   const kopf = el("div", undefined, "zeile");
-  kopf.append(el("span", `${x.experiment} · ${KERNE[x.typ] ?? "?"} Kerne · ${x.markt === "spot" ? "Spot" : "normal"}`, "titel"),
+  kopf.append(el("span", `${x.experiment} · ${NAME[x.typ] ?? x.typ} · ${x.markt === "spot" ? "Spot" : "normal"}`, "titel"),
     el("span", beendet ? "beendet" : `seit ${uhr(x.seit)}`, "leise klein"));
   k.append(kopf);
   const f = x.fortschritt;
@@ -143,7 +143,7 @@ function zeichnen() {
   wartend.forEach((r) => {
     const k = el("article", undefined, "karte wartet");
     const m = /aws-start (\S+) · (\S+) · (\d+) h · (\S+)/.exec(r.titel || "");
-    k.append(el("p", m ? `${m[1]} · ${KERNE[m[2]] ?? m[2]} Kerne · ${m[4] === "spot" ? "Spot" : "normal"} · bis ${m[3]} h` : r.titel, "titel"));
+    k.append(el("p", m ? `${m[1]} · ${NAME[m[2]] ?? m[2]} · ${m[4] === "spot" ? "Spot" : "normal"} · bis ${m[3]} h` : r.titel, "titel"));
     const p = m && s?.preise_usd_h?.[m[2]]?.[m[4]];
     k.append(el("p", p !== undefined && m ? `höchstens etwa ${usd(p * Number(m[3]))} · ${satz(p)}` : "Kosten: siehe Schätzung im Lauf", "kosten"));
     const knoepfe = el("div", undefined, "knoepfe");
