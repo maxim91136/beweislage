@@ -25,6 +25,8 @@ body {
   border-bottom: 1px solid var(--linie);
   backdrop-filter: blur(6px);
 }
+.marke { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.logo { flex: none; display: block; }
 h1 { margin: 0; font-size: 1.05rem; color: var(--lampe); }
 .herkunft { margin: 0 0 .1rem; font-size: .7rem; color: var(--leise); }
 #stand { margin: 0; font-size: .75rem; color: var(--leise); }
