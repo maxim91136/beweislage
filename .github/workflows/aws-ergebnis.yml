@@ -1,0 +1,41 @@
+name: aws-ergebnis
+# Holt die Ergebnisdateien eines Experiments (Stand, Zusammenfassung, Protokolle) aus dem Labor-Speicher
+# und legt sie als Artefakt dieses Laufs ab, damit sie ins Repo übernommen und nachgerechnet werden können.
+# Nur lesen (Rolle beweislage-labor-steuer). Beweisprotokolle selbst liegen dort nicht; sie werden auf dem Server geprüft und gelöscht.
+run-name: "aws-ergebnis ${{ inputs.experiment }}"
+on:
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: "Experiment (Präfix im Speicher)"
+        type: choice
+        options: [s4, s5, test]
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: aws-steuer
+    steps:
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ secrets.AWS_KONTO }}:role/beweislage-labor-steuer
+          aws-region: eu-north-1
+          mask-aws-account-id: true
+      - name: Dateien holen
+        env:
+          BUCKET: ${{ secrets.LABOR_BUCKET }}
+          EXPERIMENT: ${{ inputs.experiment }}
+        run: |
+          set -euo pipefail
+          mkdir -p ergebnis
+          aws s3 cp "s3://$BUCKET/$EXPERIMENT/" ergebnis/ --recursive --exclude "*" --include "*.json" --include "*.jsonl" --include "*.log" --only-show-errors
+          ls -la ergebnis
+          (cd ergebnis && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ergebnis-${{ inputs.experiment }}
+          path: ergebnis/
+          retention-days: 7
