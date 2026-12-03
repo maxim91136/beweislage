@@ -14,7 +14,7 @@ BUCKET=$(aws s3api list-buckets --query "Buckets[?starts_with(Name,'beweislage-l
 # Ohne Speicher geht es nicht weiter.
 [ "$BUCKET" != "None" ] || { echo "Kein Speicher beweislage-labor-… gefunden."; exit 1; }
 # Die Rechte-Vorlagen aus dem öffentlichen Repo holen (dieselben Dateien wie in labor/cloud/).
-QUELLE=https://raw.githubusercontent.com/maxim91136/beweislage/main/labor/cloud
+QUELLE=${QUELLE:-https://raw.githubusercontent.com/maxim91136/beweislage/main/labor/cloud}
 mkdir -p ~/beweislage-einrichtung && cd ~/beweislage-einrichtung
 for f in rolle-start.json rolle-steuer.json vertrauen-github.json; do curl -fsS "$QUELLE/$f" -o "$f"; done
 

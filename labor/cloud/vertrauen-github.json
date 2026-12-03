@@ -8,7 +8,7 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:maxim91136/beweislage:environment:UMGEBUNG"
+          "token.actions.githubusercontent.com:sub": "repo:maxim91136@241662573/beweislage@1476979062:environment:UMGEBUNG"
         }
       }
     }

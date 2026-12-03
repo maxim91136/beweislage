@@ -23,7 +23,7 @@ Rechnungen werden über drei Workflows in GitHub gestartet, beendet und beobacht
 - **aws-stopp:** beendet alle Labor-Server (oder die eines Experiments). Der Server sichert beim Herunterfahren noch seinen Stand.
 - **aws-status:** alle 20 Minuten und nach jedem Start oder Stopp. Schreibt `status.json` auf den Zweig `labor-status`: was läuft, seit wann, Fortschritt aus dem Protokoll, geschätzte Kosten (Stundenpreis von AWS mal Laufzeit).
 
-**Anmeldung:** GitHub meldet sich per OIDC an und bekommt eine kurzlebige Rolle. Es gibt keine Zugangsschlüssel.
+**Anmeldung:** GitHub meldet sich per OIDC an und bekommt eine kurzlebige Rolle. Es gibt keine Zugangsschlüssel. GitHub nennt sich dabei `repo:maxim91136@241662573/beweislage@1476979062:environment:<Umgebung>` (mit den festen IDs von Konto und Repo); genau das steht in `vertrauen-github.json`.
 
 - `beweislage-labor-start` (nur Umgebung `aws-labor`): Server starten, nur Typen aus der Liste, nur Ubuntu von Canonical, nur in Stockholm, nur mit Etikett `Projekt=beweislage-labor`, nur mit der Labor-Rolle (`rolle-start.json`).
 - `beweislage-labor-steuer` (nur Umgebung `aws-steuer`): Labor-Server beenden, lesen, Preise und Restguthaben abfragen, Protokolle im Speicher lesen (`rolle-steuer.json`).
