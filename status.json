@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-03T12:23:51Z",
+ "stand": "2026-12-03T12:30:21Z",
  "zustand": "aus",
  "laeufe": [],
  "guthaben": null,
@@ -24,6 +24,10 @@
    "normal": 10.5485,
    "spot": 1.9414
   }
+ },
+ "kontingent_kerne": {
+  "spot": 32,
+  "normal": 32
  },
  "experimente": [
   "s4",
