@@ -160,7 +160,7 @@ def guthaben(alt=None, nun=None):
                 "--metrics", "UnblendedCost", "--filter", json.dumps({"Dimensions": {"Key": "RECORD_TYPE", "Values": ["Credit"]}}),
                 region="us-east-1")
         verbraucht = -sum(float(x["Total"]["UnblendedCost"]["Amount"]) for x in r["ResultsByTime"])
-        aus.update(verbraucht_usd=round(verbraucht, 2), usd=round(ausgestellt - verbraucht, 2))
+        aus.update(verbraucht_usd=round(verbraucht, 2) + 0.0, usd=round(ausgestellt - verbraucht, 2))   # + 0.0: keine „-0.0“
     except Exception:
         pass
     return aus
