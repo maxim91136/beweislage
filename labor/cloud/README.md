@@ -33,6 +33,10 @@ Rechnungen werden über drei Workflows in GitHub gestartet, beendet und beobacht
 2. Die drei Werte als GitHub-Secrets `AWS_KONTO`, `LABOR_BUCKET`, `LABOR_SG` eintragen. Es sind keine Zugangsdaten, sie stehen aber nicht öffentlich im Repo.
 3. GitHub-Umgebungen `aws-labor` (Prüfer: Steve, nur `main`) und `aws-steuer` (nur `main`).
 
+**Nach den „Erweiterten Funktionen“ (03.12.2026):** Das AWS-Ausgabenlimit gibt es dann nicht mehr. Ersatz:
+- `budget-bremse.sh` (CloudShell im Projektkonto, `MAIL=… bash budget-bremse.sh`): Monatsbudget über die Brutto-Kosten (Guthaben nicht abgezogen), Mails bei 50/75/90 %, und bei 100 % hängt AWS automatisch eine Sperre an die Start-Rolle. Danach startet kein Server mehr; laufende enden an ihrer eigenen Obergrenze. AWS aktualisiert Kosten nur einige Male am Tag, die Bremse kann also Stunden zu spät greifen. Die Obergrenze pro Server bleibt deshalb die eigentliche Sicherung.
+- `spot-freigeben.sh` (CloudShell im Verwaltungskonto): entfernt aus den Sperrregeln der Organisation nur die beiden Spot-Sperren, mit Sicherung. Ohne Argument zeigt es nur an.
+
 Ein neues Experiment kommt erst in `REGELN.md`, dann in `experimente.json`. `test` ist eine Mini-Rechnung von wenigen Sekunden, nur zur Probe der Kette.
 
 ## Einmalig einrichten (Handbetrieb, ohne Workflows)
