@@ -100,3 +100,59 @@ button.oben { margin-top: .5rem; }
 .tabelle td + td, .tabelle th + th { text-align: right; }
 .tabelle tr.bester td { color: var(--lampe); font-weight: 600; }
 summary span { font-weight: 400; }
+
+/* ---------- Messinstrument (alle Größen) ---------- */
+.messung { --anteil: 0; position: relative; height: 6px; border-radius: 3px; background: var(--grund); margin: .2rem 0 .5rem; overflow: hidden; }
+.messung::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--anteil) * 100%); background: var(--lampe); border-radius: 3px; }
+.messung-innen { display: none; }
+
+/* ---------- Leitstand am Desktop ---------- */
+@media (min-width: 900px) {
+  body {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% -5%, rgba(227, 182, 92, .16), transparent 70%),
+      linear-gradient(rgba(227, 182, 92, .035) 1px, transparent 1px) 0 0 / 100% 32px,
+      linear-gradient(90deg, rgba(227, 182, 92, .035) 1px, transparent 1px) 0 0 / 32px 100%,
+      var(--grund);
+    min-height: 100vh;
+  }
+  .kopf { background: rgba(21, 19, 15, .82); border-bottom-color: rgba(227, 182, 92, .35); }
+  .kopf h1 { font-size: 1.3rem; letter-spacing: .01em; }
+  .logo { width: 44px; height: 44px; filter: drop-shadow(0 0 10px rgba(227, 182, 92, .35)); }
+
+  .raster { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); max-width: 1320px; gap: 2.2rem; }
+  h2 { font-size: .85rem; color: var(--lampe); opacity: .85; }
+
+  /* Tafeln mit Eckwinkeln wie an einem Messpult */
+  .karte { position: relative; border-color: rgba(227, 182, 92, .22); border-radius: 4px; background: linear-gradient(180deg, rgba(227, 182, 92, .05), transparent 40%), var(--karte); padding: 1rem 1.2rem; }
+  .karte::before, .karte::after { content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid var(--lampe); pointer-events: none; }
+  .karte::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .karte::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+  .karte.aus::before, .karte.aus::after { border-color: var(--linie); }
+
+  /* Die laufende Rechnung als großer Monitor */
+  .karte.lauf { display: grid; grid-template-columns: 1fr 180px; grid-template-areas: "kopf kopf" "zahlen ring" "unten ring" "hinweis hinweis" "knopf knopf"; column-gap: 1.6rem; padding: 1.3rem 1.5rem; }
+  .karte.lauf > .zeile:first-child { grid-area: kopf; }
+  .karte.lauf > .zahlen { grid-area: zahlen; margin: 1rem 0 .6rem; }
+  .karte.lauf > .messung { grid-area: ring; }
+  .karte.lauf > .zeile:not(:first-child) { grid-area: unten; }
+  .karte.lauf > .hinweis { grid-area: hinweis; }
+  .karte.lauf > button { grid-area: knopf; }
+  .karte.lauf .titel { font-size: 1.1rem; }
+  .karte.lauf .zahl { background: rgba(0, 0, 0, .35); border: 1px solid rgba(227, 182, 92, .14); border-radius: 4px; padding: .8rem .3rem .6rem; }
+  .karte.lauf .zahl b { font-size: 2.4rem; line-height: 1.1; color: var(--text); text-shadow: 0 0 18px rgba(227, 182, 92, .28); }
+  .karte.lauf .zahl:first-child b { color: var(--lampe); }
+  .karte.lauf .kosten { font-size: 1.25rem; }
+
+  .messung { align-self: center; width: 170px; height: 170px; border-radius: 50%; margin: .6rem 0 0;
+    background: conic-gradient(var(--lampe) calc(var(--anteil) * 360deg), rgba(227, 182, 92, .12) 0); overflow: visible;
+    box-shadow: 0 0 30px rgba(227, 182, 92, .15); }
+  .messung::before { inset: 12px; width: auto; border-radius: 50%; background: var(--karte); }
+  .messung-innen { display: flex; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .messung-innen b { font-size: 1.9rem; color: var(--lampe); font-variant-numeric: tabular-nums; }
+  .messung-innen span { font-size: .75rem; color: var(--leise); }
+
+  .chip.an { box-shadow: 0 0 12px rgba(143, 199, 154, .35); }
+  button.haupt { box-shadow: 0 0 22px rgba(227, 182, 92, .25); }
+  select { border-radius: 4px; }
+}

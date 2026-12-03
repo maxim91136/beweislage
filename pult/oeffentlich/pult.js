@@ -58,7 +58,7 @@ const EREIGNIS = {
 };
 
 function laufKarte(x, beendet) {
-  const k = el("article", undefined, beendet ? "karte aus" : "karte");
+  const k = el("article", undefined, beendet ? "karte aus" : "karte lauf");
   const kopf = el("div", undefined, "zeile");
   kopf.append(el("span", `${x.experiment} · ${NAME[x.typ] ?? x.typ} · ${x.markt === "spot" ? "Spot" : "normal"}`, "titel"),
     el("span", beendet ? "beendet" : `seit ${uhr(x.seit)}`, "leise klein"));
@@ -72,6 +72,16 @@ function laufKarte(x, beendet) {
     k.append(z);
   } else if (!beendet) {
     k.append(el("p", "Richtet sich ein, Fortschritt folgt in wenigen Minuten.", "leise klein"));
+  }
+  if (!beendet && x.obergrenze_h) {
+    // Messinstrument: Laufzeit gegen Obergrenze (Ring am Desktop, Leiste am Handy)
+    const anteil = Math.min(1, (x.laufzeit_min || 0) / (x.obergrenze_h * 60));
+    const m = el("div", undefined, "messung");
+    m.style.setProperty("--anteil", anteil.toFixed(4));
+    const innen = el("div", undefined, "messung-innen");
+    innen.append(el("b", `${Math.round(anteil * 100)} %`), el("span", "der Obergrenze"));
+    m.append(innen);
+    k.append(m);
   }
   const unten = el("div", undefined, "zeile");
   unten.append(el("span", `${usd(x.kosten_usd_bisher)} bisher`, "kosten"),
