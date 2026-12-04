@@ -1,23 +1,7 @@
 {
- "stand": "2026-12-04T15:30:57Z",
- "zustand": "laeuft",
- "laeufe": [
-  {
-   "experiment": "s8",
-   "typ": "c7a.metal-48xl",
-   "markt": "spot",
-   "zustand": "running",
-   "seit": "2026-12-04T14:44:58Z",
-   "laufzeit_min": 46,
-   "obergrenze_h": 4,
-   "lauf": "47355786098",
-   "instanz": "i-02dbb712dd4f48b86",
-   "preis_usd_h": 2.0021,
-   "kosten_usd_bisher": 1.53,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 0
-  }
- ],
+ "stand": "2026-12-04T15:40:58Z",
+ "zustand": "aus",
+ "laeufe": [],
  "guthaben": {
   "usd": 163.67,
   "ausgestellt_usd": 180.0,
@@ -86,6 +70,22 @@
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
  "letzte": [
+  {
+   "experiment": "s8",
+   "typ": "c7a.metal-48xl",
+   "markt": "spot",
+   "zustand": "beendet",
+   "seit": "2026-12-04T14:44:58Z",
+   "laufzeit_min": 46,
+   "obergrenze_h": 4,
+   "lauf": "47355786098",
+   "instanz": "i-02dbb712dd4f48b86",
+   "preis_usd_h": 2.0021,
+   "kosten_usd_bisher": 1.53,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
+   "erledigt_beim_start": 0,
+   "ende": "Ende 2026-12-04T15:35:16Z, Rückgabewert 1"
+  },
   {
    "experiment": "s7",
    "typ": "c7a.32xlarge",
@@ -171,30 +171,6 @@
     "minuten": 193
    },
    "ende": "Ende 2026-12-03T23:33:08Z, Rückgabewert 0"
-  },
-  {
-   "experiment": "s5",
-   "typ": "c7a.metal-48xl",
-   "markt": "spot",
-   "zustand": "beendet",
-   "seit": "2026-12-03T19:24:40Z",
-   "laufzeit_min": 42,
-   "obergrenze_h": 4,
-   "lauf": "47183156798",
-   "instanz": "i-0370482b7b24d491e",
-   "preis_usd_h": 1.9567,
-   "kosten_usd_bisher": 1.36,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 0,
-   "fortschritt": {
-    "loeser": "cadical153 + drat-trim",
-    "geht_nicht": 259,
-    "nicht_bestaetigt": 0,
-    "weiter_zerlegt": 246,
-    "wartend": 4880,
-    "minuten": 35
-   },
-   "ereignis": "spot_abbruch"
   }
  ]
 }
