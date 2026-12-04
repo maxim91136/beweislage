@@ -41,7 +41,7 @@ export const T = {
        ["P gegen NP: der kleinste Schaltkreis", "Wie viele Gatter braucht man mindestens für jede der 65 536 Rechenregeln mit vier Eingängen? Festgelegt und gerechnet am 29.11.2026. Ergebnis: kein Fund. Höchstens sieben Gatter sind nötig, und die Verteilung stimmt in jeder Zeile mit der Tabelle von Donald Knuth überein (2 720 Regeln brauchen sieben Gatter). Eine zweite veröffentlichte Tabelle weicht davon ab; unsere Rechnung stützt Knuth. Jeder Schaltkreis wurde von einem getrennten Programm nachgerechnet. Dass es mit weniger Gattern nicht geht, ist dreifach gestützt: durch zwei Löser, durch eine vollständige Suche mit einem eigenen Programm über rund 5 Milliarden Schaltkreise und durch 879 Beweisprotokolle, die ein unabhängiges Prüfprogramm angenommen hat. Das ist ein Rechenergebnis, kein Beweis, und es sagt nichts über P gegen NP. Festlegung in den Regeln, Programme und Protokolle im Repository unter labor/p1, labor/p3 und labor/p4."],
        ["Birch und Swinnerton-Dyer: eine Quadratzahl", "Die Vermutung sagt für jede elliptische Kurve eine Zahl voraus, die eine ganze Quadratzahl sein muss. Festgelegt und gerechnet am 29.11.2026 für 22 902 selbst erzeugte Kurven. Ergebnis: kein Fund. Alle 19 394 geprüften Kurven liefern eine Quadratzahl, fast immer die 1, 133-mal die 4 und 23-mal die 9. Eine Kontrollkurve aus der Literatur liefert wie erwartet 4. Die übrigen 3 508 Kurven haben Rang 2 oder mehr und wurden wie festgelegt nicht geprüft. Den wichtigsten Baustein, den L-Wert, hat ein zweites, eigenes Programm für alle 7 759 Kurven mit Rang 0 unabhängig bestätigt. Das ist ein Indiz, kein Beweis."]]],
     nf: ["Diese Seite gibt es nicht", "Die Adresse führt zu keiner Akte.", "Zum Register"],
-    pfad: { start: "index.html", akten: "index.html#akten", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", buero: "buero.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
+    pfad: { start: "index.html", akten: "index.html#akten", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", buero: "buero.html", kassenbuch: "kassenbuch.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
     recht: ["Impressum", "Datenschutz"],
   },
   en: {
@@ -73,7 +73,7 @@ export const T = {
        ["P versus NP: the smallest circuit", "How many gates does it take, at minimum, for each of the 65,536 rules with four inputs? Fixed and computed on 29 Nov 2026. Result: no finding. Seven gates are the most ever needed, and the distribution matches Donald Knuth’s table in every row (2,720 rules need seven gates). A second published table differs; our computation supports Knuth. Every circuit was recomputed by a separate program. That fewer gates do not suffice is supported three ways: by two solvers, by an exhaustive search with a program of our own over about 5 billion circuits, and by 879 proof logs accepted by an independent checker. This is a computed result, not a proof, and it says nothing about P versus NP. The pre-registration is in the rules; programs and logs are in the repository under labor/p1, labor/p3 and labor/p4."],
        ["Birch and Swinnerton-Dyer: a square number", "For every elliptic curve the conjecture predicts a number that must be a perfect square. Fixed and computed on 29 Nov 2026 for 22,902 curves we generated ourselves. Result: no finding. All 19,394 curves tested give a perfect square: almost always 1, the value 4 in 133 cases and 9 in 23. A control curve from the literature gives 4, as expected. The remaining 3,508 curves have rank 2 or more and, as fixed beforehand, were not tested. The key ingredient, the L-value, was confirmed independently by a second program of our own for all 7,759 curves of rank 0. This is evidence, not a proof."]]],
     nf: ["This page does not exist", "The address leads to no file.", "To the register"],
-    pfad: { start: "index.html", akten: "index.html#akten", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", buero: "office.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
+    pfad: { start: "index.html", akten: "index.html#akten", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", buero: "office.html", kassenbuch: "cash-book.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
     recht: ["Legal notice", "Privacy"],
   },
 };
@@ -106,8 +106,7 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad, bild
   const up = "../".repeat(tiefe);            // zur Wurzel der Sprache
   const root = up + (t.lang === "en" ? "../" : ""); // zur Wurzel der Seite
   const p = t.pfad;
-  const nav = [[p.akten, t.nav[0], "akten"], [p.regeln, t.nav[1], "regeln"], [p.labor, t.nav[2], "labor"]]
-    .toSpliced(1, 0, [p.buero, t.nav[3], "buero"])
+  const nav = [[p.akten, t.nav[0], "akten"], [p.labor, t.nav[2], "labor"], [p.buero, t.nav[3], "buero"], [p.regeln, t.nav[1], "regeln"]]
     .map(([h, n, k]) => `<a href="${up}${h}"${k === aktiv ? ' aria-current="page"' : ""}>${n}</a>`).join("");
   const o = t.lang === "de" ? T.en : T.de;
   let kopf = "";
@@ -213,6 +212,7 @@ ${szenen}
 function start(t) {
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>
+${laborstand(t, true)}
 <p class="laie">${t.laie}</p>
 ${streifen(t)}
 ${wand(t)}
@@ -341,8 +341,38 @@ ${blaettern}`;
 }
 
 // Kleiner Umsetzer für REGELN.md: Überschriften, Absätze, Listen, Tabellen, fett, Code.
+const REPO = "https://github.com/maxim91136/beweislage";
+
+// Stand des Labors an einer Stelle: Startseite und Laborseite zeigen dieselbe Leiste. Quelle: labor/LOGBUCH.md und die Protokolle.
+const LABORSTAND = {
+  stand: "2026-12-04",
+  de: { ueber: "Aus dem Labor", h: "Sechs Schalter zählen: Wie viele Bausteine braucht man mindestens?", antwort: "14, 15 oder 16",
+    satz: "Wir rechnen selbst an einer offenen Frage aus dem Umfeld von P gegen NP. Veröffentlicht war nur: 16 Bausteine (Logikgatter) reichen. Unser Labor hat gezeigt, dass 12 nicht reichen, und vorläufig auch 13 nicht. Ob 14 reichen, rechnet es gerade aus.",
+    leiste: [["12", "nein", "reicht nicht", "geprüft, mit Maschinenbeweisen"], ["13", "vorl", "reicht nicht", "vorläufig, Kontrolle fehlt"], ["14", "laeuft", "wird gerechnet", "Experiment S7"], ["15", "frei", "offen", ""], ["16", "ja", "reicht", "veröffentlicht"]],
+    fuss: "Ein Rechenergebnis ist ein Indiz, kein Beweis. Stufe: behauptet.", zuLabor: "Ins Labor", zuKasse: "Kassenbuch: was es kostet", standAm: "Stand",
+    kasseTitel: "Kassenbuch", kasseLead: "Einnahmen, Ausgaben und Rest des Labors, Lauf für Lauf.", kasseZurueck: "Zurück ins Labor", mehr: "Mehr im Labor", mehrLinks: [["Kassenbuch", "Was das Labor einnimmt und ausgibt"], ["Regeln", "Was vor jeder Rechnung festgelegt wird"]] },
+  en: { ueber: "From the lab", h: "Counting six switches: how many gates does it take at least?", antwort: "14, 15 or 16",
+    satz: "We compute on an open question near P versus NP ourselves. All that had been published was: 16 logic gates are enough. Our lab has shown that 12 are not enough, and provisionally that 13 are not either. Whether 14 are enough is being computed right now.",
+    leiste: [["12", "nein", "not enough", "checked, with machine proofs"], ["13", "vorl", "not enough", "provisional, control missing"], ["14", "laeuft", "being computed", "experiment S7"], ["15", "frei", "open", ""], ["16", "ja", "enough", "published"]],
+    fuss: "A computed result is evidence, not a proof. Stage: claimed.", zuLabor: "Go to the lab", zuKasse: "Cash book: what it costs", standAm: "As of",
+    kasseTitel: "Cash book", kasseLead: "What the lab receives, spends and has left, run by run.", kasseZurueck: "Back to the lab", mehr: "More in the lab", mehrLinks: [["Cash book", "What the lab receives and spends"], ["Rules", "What is fixed before every computation"]] },
+};
+function laborstand(t, knoepfe) {
+  const s = LABORSTAND[t.lang];
+  const leiste = s.leiste.map(([zahl, art, wort, klein]) => `<li class="${art}"><b>${zahl}</b><span class="wort">${wort}</span>${klein ? `<span class="klein">${klein}</span>` : ""}</li>`).join("");
+  const kn = knoepfe ? `<p class="tueren"><a class="tuer" href="${t.pfad.labor}">${s.zuLabor}</a><a href="${t.pfad.kassenbuch}">${s.zuKasse}</a></p>` : "";
+  return `<section class="laborstand" aria-labelledby="ls-h"><p class="ueber">${s.ueber} <span>${s.standAm} ${datum(LABORSTAND.stand, t.lang)}</span></p><h2 id="ls-h">${s.h}</h2><p class="antwort">${s.antwort}</p><ol class="leiste">${leiste}</ol><p class="satz">${s.satz}</p><p class="klausel">${s.fuss}</p>${kn}</section>`;
+}
+function kassenbuch(t) {
+  const s = LABORSTAND[t.lang];
+  const text = readFileSync(join(wurzel, "labor/KOSTENBUCH.md"), "utf8");
+  const inhalt = `<article class="blatt text kasse" lang="de">${t.lang === "en" ? '<p class="hinweis" lang="en">The cash book is kept in German. Amounts are in US dollars.</p>' : ""}${md(text)}<p class="zurueck"><a href="${t.pfad.labor}"${t.lang === "en" ? ' lang="en"' : ""}>${s.kasseZurueck}</a></p></article>`;
+  return seite(t, { titel: `${s.kasseTitel} – Beweislage.com`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.kassenbuch, inhalt, beschreibung: s.kasseLead, pfad: t.pfad.kassenbuch });
+}
+
 export function md(text) {
-  const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>")
+    .replace(/\[(.+?)\]\((.+?)\)/g, (_, text, ziel) => `<a href="${/^https?:/.test(ziel) ? ziel : REPO + "/blob/main/" + (ziel.startsWith("../") ? ziel.slice(3) : "labor/" + ziel)}" rel="noopener noreferrer">${text}</a>`);
   const out = []; const z = text.split("\n"); let i = 0;
   while (i < z.length) {
     const l = z[i];
@@ -407,7 +437,8 @@ export function versuch(x) {
 function labor(t) {
   const ki = t.lang === "de" ? "Motiv mit KI erzeugt" : "Scene generated with AI";
   const bildLabor = `<figure class="tatort"><img src="${t.lang === "en" ? "../" : ""}bilder/labor.jpg" width="1100" height="614" alt="" decoding="async"><figcaption>${t.laborBild} <span>${ki}</span></figcaption></figure>`;
-  const inhalt = `<article class="blatt text"><h1>${t.laborTitel}</h1>${bildLabor}<p>${t.labor[0]}</p>${t.labor[1].map(([h, x]) => `<section class="versuch"><h2>${h}</h2>${versuch(x)}</section>`).join("")}</article>
+  const inhalt = `${laborstand(t, false)}
+<article class="blatt text"><h1>${t.laborTitel}</h1>${bildLabor}<p>${t.labor[0]}</p><ul class="mehr">${[[t.pfad.kassenbuch, 0], [t.pfad.regeln, 1]].map(([h, i]) => `<li><a href="${h}">${LABORSTAND[t.lang].mehrLinks[i][0]}</a> ${LABORSTAND[t.lang].mehrLinks[i][1]}</li>`).join("")}</ul>${t.labor[1].map(([h, x]) => `<section class="versuch"><h2>${h}</h2>${versuch(x)}</section>`).join("")}</article>
 <article class="blatt text logbuch" lang="de">${t.lang === "en" ? '<p class="hinweis" lang="en">The lab log is kept in German.</p>' : ""}${md(readFileSync(join(wurzel, "labor/LOGBUCH.md"), "utf8"))}</article>`;
   return seite(t, { titel: `${t.laborTitel} – Beweislage.com`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0], pfad: t.pfad.labor, bild: { url: `${BASIS}/og/${t.lang}/fund.jpg`, alt: t.laborFundAlt } });
 }
@@ -477,6 +508,7 @@ export function bauen(ziel = standardziel) {
     schreib(pre + t.pfad.regeln, regeln(t));
     schreib(pre + t.pfad.labor, labor(t));
     schreib(pre + t.pfad.buero, buero(t));
+    schreib(pre + t.pfad.kassenbuch, kassenbuch(t));
     schreib(pre + t.pfad.impressum, recht(t, "impressum"));
     schreib(pre + t.pfad.datenschutz, recht(t, "datenschutz"));
   }

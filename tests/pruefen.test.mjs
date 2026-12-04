@@ -122,7 +122,7 @@ test("feste Adressen: canonical und beide Sprachfassungen auf jeder Seite, Sitem
   assert.equal(fest("index.html"), BASIS + "/");
   assert.equal(fest("en/file/riemann.html"), BASIS + "/en/file/riemann");
   const karte = readFileSync(join(site, "sitemap.xml"), "utf8");
-  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 6));
+  assert.equal((karte.match(/<loc>/g) || []).length, 2 * (akten.length + 7));
   for (const f of html) {
     if (f.endsWith("404.html")) continue;
     const s = readFileSync(f, "utf8");

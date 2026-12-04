@@ -361,3 +361,41 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
 
 .laie{max-width:62ch;margin:14px 0 18px;line-height:1.55}
 .ohnejs{max-width:62ch;margin:0 0 14px;padding:10px 14px;border-left:5px solid var(--stempel);background:#f0e39a;color:#1a1a1a;font-size:.95rem}
+
+/* Labor im Mittelpunkt: der Stand als Indizienleiste auf dem dunklen Tisch */
+.laborstand{margin:44px 0 0;padding:26px 28px 24px;border:1px solid rgba(243,216,152,.38);border-radius:4px;background:linear-gradient(160deg,rgba(243,216,152,.09),rgba(243,216,152,.02) 60%);box-shadow:0 0 60px rgba(243,216,152,.06) inset}
+.laborstand .ueber{margin:0;font-weight:700;color:var(--lampe);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.laborstand .ueber span{font-weight:400;color:#b9b092;font-size:14.5px}
+.laborstand h2{font:500 clamp(24px,3.4vw,36px)/1.12 var(--display);margin:10px 0 0;color:#f4ead0;max-width:24ch}
+.laborstand .antwort{font:italic 500 clamp(44px,8vw,84px)/1 var(--display);color:var(--lampe);margin:14px 0 20px;letter-spacing:-.01em}
+.leiste{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.leiste li{background:var(--manila);color:var(--tinte);padding:12px 12px 10px;border-radius:2px;display:flex;flex-direction:column;gap:2px;min-height:112px;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.leiste b{font:500 34px/1 var(--display)}
+.leiste .wort{font-weight:700;font-size:15px;line-height:1.25}
+.leiste .klein{font-size:13px;line-height:1.3;color:var(--blass)}
+.leiste .nein b,.leiste .vorl b{text-decoration:line-through;text-decoration-color:var(--stempel);text-decoration-thickness:3px}
+.leiste .nein .wort{color:var(--stempel)}
+.leiste .vorl{background:repeating-linear-gradient(135deg,var(--manila),var(--manila) 9px,#cfbb88 9px,#cfbb88 11px)}
+.leiste .vorl .wort{color:var(--stempel)}
+.leiste .laeuft{outline:3px solid var(--lampe);outline-offset:2px}
+.leiste .laeuft .wort{color:var(--blau)}
+.leiste .frei{background:transparent;color:#b9b092;border:1.5px dashed rgba(233,223,196,.45);box-shadow:none}
+.leiste .frei .klein{color:#b9b092}
+.leiste .ja .wort{color:var(--gruen)}
+.laborstand .satz{max-width:66ch;margin:20px 0 0}
+.laborstand .klausel{margin:8px 0 0;color:#b9b092;font-size:14.5px}
+.tueren{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin:20px 0 0}
+.tueren a{color:var(--lampe);font-weight:700;text-underline-offset:4px}
+.tueren .tuer{background:var(--lampe);color:var(--tinte);text-decoration:none;padding:11px 18px 9px;border-radius:3px}
+.tueren .tuer:hover{background:#ffe9b0}
+.blatt.text .mehr{list-style:none;padding:0;margin:18px 0 6px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.blatt.text .mehr a{font-weight:700}
+.kasse .zurueck{margin-top:26px}.kasse .zurueck a{font-weight:700}
+.kasse .tabelle table{font-size:13.5px}
+@media(max-width:640px){
+  .laborstand{padding:18px 14px 18px;margin-top:30px}
+  .leiste{grid-template-columns:1fr;gap:7px}
+  .leiste li{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:9px 12px 7px}
+  .leiste b{font-size:28px;min-width:38px}
+  .leiste .klein{flex-basis:100%;padding-left:50px;margin-top:-4px}
+}
