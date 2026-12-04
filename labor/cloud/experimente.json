@@ -28,5 +28,12 @@
     "ordner": "labor/s6",
     "befehl": "python3 s6.py --varianten 128 --sekunden 10800 --stufe hard",
     "stand": "ergebnis.json"
+  },
+  "s7": {
+    "zweck": "Experiment S7 (REGELN.md): Reichen 14 Gatter für sechs Bits?",
+    "prefix": "s7",
+    "ordner": "labor/s3",
+    "befehl": "python3 s3.py --k 14 --loeser cadical153",
+    "stand": "stand-n6-k14-cadical153.jsonl"
   }
 }

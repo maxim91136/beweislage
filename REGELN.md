@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.5 · 04.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.6 · 04.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -400,11 +400,29 @@ Gerechnet wird auf einem Server mit 128 Kernen bei AWS (Spot, Obergrenze 4 Stund
 
 **Vor der Festlegung gerechnet.** Nichts. Gelesen wurde nur der Code des Werkzeugs und die Datei des Schaltkreises. Getestet wurde vor dem Start nur unser eigener Umwandler und die Bildung der Varianten mit einem selbst geschriebenen Volladdierer (`tests/test_labor.py`).
 
+### Experiment S7: Reichen 14 Gatter für sechs Bits? (Spur 2, festgelegt am 04.12.2026)
+
+**Hintergrund.** Nach S5 braucht SUM_6 mindestens 13 Gatter (behauptet), nach S4 vorläufig mindestens 14. Veröffentlicht ist höchstens 16; S6 fand von oben keinen kleineren Schaltkreis. Die Zahl ist also 14, 15 oder 16. S7 fragt nach der 14.
+
+**Frage.** Gibt es einen Schaltkreis mit genau 14 Gattern, der sechs Bits zählt?
+
+**Verfahren.** Wie S4, dasselbe Programm unverändert: `labor/s3/s3.py --k 14 --loeser cadical153`. Formel mit Regel E und Regel X, Grenze 600 Sekunden je Teilfrage, Zerlegung nach Bedarf, Restfragen, nur CaDiCaL. Gerechnet wird auf AWS (Spot) über `labor/cloud/`; der Lauf darf unterbrochen und fortgesetzt werden.
+
+**Messlauf zuerst.** Der erste Start ist auf 1 Stunde begrenzt. Er ist schon Teil von S7 (sein Stand wird weiterverwendet), dient aber vor allem der Messung: Aus dem Verlauf von „geht nicht“, „zerlegt“ und „wartend“ wird geschätzt, wie groß S7 ist und was es kostet. Weitere Starts nur mit Steves Freigabe nach dieser Schätzung.
+
+**Mögliche Ausgänge.**
+- *Schaltkreis gefunden.* Prüfung wie in S4: mit `labor/s3/pruef.py` an allen 64 Eingaben, dazu ein zweites, getrennt geschriebenes Prüfprogramm, und Veröffentlichung. Besteht er, ist SUM_6 ≤ 14. Mit dem vorläufigen Ergebnis von S4 hieße das: genau 14, sobald die Kontrolle zu S4 vorliegt. Ein gefundener Schaltkreis hängt nicht an den Regeln E und X.
+- *Geht nicht.* Dann vorläufig: mindestens 15. Ein Fund erst nach Kontrollen wie in S5.
+- *Offen.* Abbruch, oder die Kosten werden nicht weiter freigegeben. Dann wird festgehalten, wie weit der Lauf kam.
+
+**Vor der Festlegung gerechnet.** Nichts für k = 14.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.6 | 04.12.2026 | Experiment S7 festgelegt | Nach S4 und S6 liegt die Zahl vorläufig bei 14, 15 oder 16 |
 | 2.5 | 04.12.2026 | S6 vor dem Start geändert: 128 Varianten gleichzeitig statt einer Suche, 3 Stunden je Suche statt 20 | Das Werkzeug nutzt nur einen Kern; viele verschiedene Suchen nutzen einen großen Server und sind schneller fertig. Gerechnet war noch nichts. |
 | 2.4 | 04.12.2026 | Experiment S6 festgelegt | Nach S4 liegt die Zahl vorläufig zwischen 14 und 16; S6 sucht von oben |
 | 2.3 | 03.12.2026 | Experiment S5 festgelegt | Der Fund aus S3/S3K soll nicht mehr an der selbst hergeleiteten Regel E hängen |
