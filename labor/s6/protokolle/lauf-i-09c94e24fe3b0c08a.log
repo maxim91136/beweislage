@@ -1,0 +1,197 @@
+Kein Stand in S3: Lauf beginnt neu.
+Start 2026-12-04T08:43:22Z | Instanz i-09c94e24fe3b0c08a (c7a.32xlarge, 128 Kerne) | Commit 4c8f33b0c1561f45a74e0d078c7c65425ae6344a | Obergrenze 4 h
+Stand beim Start: 0 erledigte Teilfragen
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+S6: Ausgangsschaltkreis 16 Gatter, Prüfung an 64 Eingaben: bestanden
+S6: 128 Varianten geprüft, starte 128 Suchen gleichzeitig, Stufe hard, je höchstens 10800 s
+Circuit saved to: /tmp/tmp765qot3o/v54-besser.ckt
+S6: 1 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v17-besser.ckt
+S6: 2 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v19-besser.ckt
+S6: 3 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v59-besser.ckt
+S6: 4 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v63-besser.ckt
+S6: 5 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v30-besser.ckt
+S6: 6 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v41-besser.ckt
+S6: 7 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v27-besser.ckt
+S6: 8 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v115-besser.ckt
+S6: 9 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v98-besser.ckt
+S6: 10 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v57-besser.ckt
+S6: 11 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v37-besser.ckt
+S6: 12 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v84-besser.ckt
+S6: 13 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v61-besser.ckt
+S6: 14 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v70-besser.ckt
+S6: 15 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v123-besser.ckt
+S6: 16 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v16-besser.ckt
+S6: 17 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v108-besser.ckt
+S6: 18 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v49-besser.ckt
+S6: 19 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v83-besser.ckt
+S6: 20 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v73-besser.ckt
+S6: 21 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v78-besser.ckt
+S6: 22 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v93-besser.ckt
+S6: 23 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v86-besser.ckt
+S6: 24 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v43-besser.ckt
+S6: 25 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v120-besser.ckt
+S6: 26 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v32-besser.ckt
+S6: 27 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v46-besser.ckt
+S6: 28 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v5-besser.ckt
+S6: 29 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v95-besser.ckt
+S6: 30 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v52-besser.ckt
+S6: 31 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v0-besser.ckt
+S6: 32 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v76-besser.ckt
+S6: 33 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v15-besser.ckt
+S6: 34 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v122-besser.ckt
+S6: 35 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v53-besser.ckt
+S6: 36 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v62-besser.ckt
+S6: 37 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v34-besser.ckt
+S6: 38 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v82-besser.ckt
+S6: 39 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v51-besser.ckt
+S6: 40 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v65-besser.ckt
+S6: 41 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v117-besser.ckt
+S6: 42 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v77-besser.ckt
+S6: 43 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v113-besser.ckt
+S6: 44 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v126-besser.ckt
+S6: 45 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v68-besser.ckt
+S6: 46 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v36-besser.ckt
+S6: 47 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v44-besser.ckt
+S6: 48 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v119-besser.ckt
+S6: 49 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v3-besser.ckt
+S6: 50 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v2-besser.ckt
+S6: 51 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v121-besser.ckt
+S6: 52 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v20-besser.ckt
+S6: 53 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v111-besser.ckt
+S6: 54 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v4-besser.ckt
+S6: 55 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 35 min
+Circuit saved to: /tmp/tmp765qot3o/v87-besser.ckt
+S6: 56 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v110-besser.ckt
+S6: 57 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v99-besser.ckt
+S6: 58 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v60-besser.ckt
+S6: 59 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v71-besser.ckt
+S6: 60 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v100-besser.ckt
+S6: 61 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v112-besser.ckt
+S6: 62 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v72-besser.ckt
+S6: 63 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v64-besser.ckt
+S6: 64 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v67-besser.ckt
+S6: 65 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v109-besser.ckt
+S6: 66 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v107-besser.ckt
+S6: 67 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v11-besser.ckt
+S6: 68 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v91-besser.ckt
+S6: 69 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v58-besser.ckt
+S6: 70 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v29-besser.ckt
+S6: 71 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v35-besser.ckt
+S6: 72 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v50-besser.ckt
+S6: 73 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v105-besser.ckt
+S6: 74 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v74-besser.ckt
+S6: 75 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v106-besser.ckt
+S6: 76 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v9-besser.ckt
+S6: 77 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v96-besser.ckt
+S6: 78 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v18-besser.ckt
+S6: 79 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v47-besser.ckt
+S6: 80 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v8-besser.ckt
+S6: 81 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v13-besser.ckt
+S6: 82 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v125-besser.ckt
+S6: 83 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v66-besser.ckt
+S6: 84 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v55-besser.ckt
+S6: 85 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v39-besser.ckt
+S6: 86 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v116-besser.ckt
+S6: 87 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v90-besser.ckt
+S6: 88 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v33-besser.ckt
+S6: 89 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v14-besser.ckt
+S6: 90 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v25-besser.ckt
+S6: 91 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v101-besser.ckt
+S6: 92 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v7-besser.ckt
+S6: 93 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v97-besser.ckt
+S6: 94 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Circuit saved to: /tmp/tmp765qot3o/v92-besser.ckt
+S6: 95 von 128 Suchen fertig, bester geprüfter Schaltkreis 16 Gatter, 36 min
+Obergrenze gleich erreicht 2026-12-04T12:37:52Z: Lauf wird beendet, Stand bleibt für eine Fortsetzung.

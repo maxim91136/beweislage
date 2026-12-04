@@ -4,6 +4,12 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 04.12.2026, 13:38 Uhr · S6 · Ergebnis: von oben keine Verbesserung (P gegen NP)
+
+- **Ergebnis:** Kein kleinerer Schaltkreis. 95 von 128 Suchen wurden fertig, alle bei 16 Gattern; 33 liefen über ihre Zeitgrenze und wurden an der Obergrenze des Servers abgebrochen. Kein Fund.
+- **Kosten:** etwa 5,70 $ (128 Kerne, Spot, 3 h 48 min).
+- **Unterlagen:** `labor/s6/PROTOKOLL.md`
+
 ## 04.12.2026, 13:15 Uhr · S7 · festgelegt: Reichen 14 Gatter? (P gegen NP)
 
 - **Frage:** Gibt es einen Schaltkreis mit 14 Gattern, der sechs Bits zählt?
