@@ -1,0 +1,50 @@
+Start 2026-12-04T17:10:34Z | Instanz i-02e22e264d6e5c38a (c7a.metal-48xl, 192 Kerne) | Commit f1edd7dd06834bc57330dc95ed066a3d933f3d86 | Obergrenze 24 h
+Stand beim Start: 624 erledigte Teilfragen
+S3: 6 Bits zählen mit 14 Gattern? 192 Teilfragen gleichzeitig, Grenze 600 s je Teilfrage.
+Abbrechen mit Ctrl+C ist jederzeit möglich; derselbe Aufruf setzt später fort.
+
+Durchgang mit Löser cadical153
+  [cadical153] 0 Teilfragen 'geht nicht', 4 weiter zerlegt, 54 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 8 weiter zerlegt, 99 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 13 weiter zerlegt, 172 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 18 weiter zerlegt, 232 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 22 weiter zerlegt, 304 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 27 weiter zerlegt, 397 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 32 weiter zerlegt, 471 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 36 weiter zerlegt, 509 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 40 weiter zerlegt, 544 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 45 weiter zerlegt, 641 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 50 weiter zerlegt, 711 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 54 weiter zerlegt, 769 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 59 weiter zerlegt, 819 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 63 weiter zerlegt, 885 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 68 weiter zerlegt, 995 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 73 weiter zerlegt, 1074 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 77 weiter zerlegt, 1131 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 82 weiter zerlegt, 1189 in Arbeit oder wartend, 0 min
+  [cadical153] 0 Teilfragen 'geht nicht', 86 weiter zerlegt, 1255 in Arbeit oder wartend, 0 min
+  [cadical153] 4 Teilfragen 'geht nicht', 87 weiter zerlegt, 1278 in Arbeit oder wartend, 0 min
+  [cadical153] 6 Teilfragen 'geht nicht', 89 weiter zerlegt, 1337 in Arbeit oder wartend, 0 min
+  [cadical153] 8 Teilfragen 'geht nicht', 91 weiter zerlegt, 1374 in Arbeit oder wartend, 0 min
+  [cadical153] 12 Teilfragen 'geht nicht', 92 weiter zerlegt, 1390 in Arbeit oder wartend, 0 min
+  [cadical153] 15 Teilfragen 'geht nicht', 94 weiter zerlegt, 1390 in Arbeit oder wartend, 0 min
+  [cadical153] 19 Teilfragen 'geht nicht', 94 weiter zerlegt, 1389 in Arbeit oder wartend, 0 min
+  [cadical153] 22 Teilfragen 'geht nicht', 95 weiter zerlegt, 1386 in Arbeit oder wartend, 0 min
+  [cadical153] 22 Teilfragen 'geht nicht', 95 weiter zerlegt, 1411 in Arbeit oder wartend, 0 min
+  [cadical153] 29 Teilfragen 'geht nicht', 96 weiter zerlegt, 1416 in Arbeit oder wartend, 0 min
+  [cadical153] 30 Teilfragen 'geht nicht', 102 weiter zerlegt, 1541 in Arbeit oder wartend, 0 min
+  [cadical153] 33 Teilfragen 'geht nicht', 107 weiter zerlegt, 1648 in Arbeit oder wartend, 0 min
+  [cadical153] 38 Teilfragen 'geht nicht', 117 weiter zerlegt, 1687 in Arbeit oder wartend, 0 min
+  [cadical153] 40 Teilfragen 'geht nicht', 128 weiter zerlegt, 1724 in Arbeit oder wartend, 0 min
+  [cadical153] 40 Teilfragen 'geht nicht', 132 weiter zerlegt, 1778 in Arbeit oder wartend, 0 min
+  [cadical153] 42 Teilfragen 'geht nicht', 148 weiter zerlegt, 2395 in Arbeit oder wartend, 0 min
+  [cadical153] 42 Teilfragen 'geht nicht', 152 weiter zerlegt, 2540 in Arbeit oder wartend, 0 min
+  [cadical153] 42 Teilfragen 'geht nicht', 152 weiter zerlegt, 2539 in Arbeit oder wartend, 0 min
+  [cadical153] 42 Teilfragen 'geht nicht', 152 weiter zerlegt, 2543 in Arbeit oder wartend, 0 min
+  [cadical153] 42 Teilfragen 'geht nicht', 161 weiter zerlegt, 2610 in Arbeit oder wartend, 0 min
+  [cadical153] 45 Teilfragen 'geht nicht', 162 weiter zerlegt, 2831 in Arbeit oder wartend, 1 min
+  [cadical153] 46 Teilfragen 'geht nicht', 165 weiter zerlegt, 2877 in Arbeit oder wartend, 1 min
+  [cadical153] 46 Teilfragen 'geht nicht', 170 weiter zerlegt, 2959 in Arbeit oder wartend, 1 min
+  [cadical153] 48 Teilfragen 'geht nicht', 173 weiter zerlegt, 3001 in Arbeit oder wartend, 1 min
+  [cadical153] 50 Teilfragen 'geht nicht', 175 weiter zerlegt, 3026 in Arbeit oder wartend, 1 min
+  [cadical153] 55 Teilfragen 'geht nicht', 175 weiter zerlegt, 3021 in Arbeit oder wartend, 1 min
