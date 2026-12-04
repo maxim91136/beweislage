@@ -4,6 +4,14 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 04.12.2026, 4:50 Uhr · S4 · Ergebnis: 13 Gatter reichen vorläufig nicht (P gegen NP)
+
+- **Frage:** Gibt es einen Schaltkreis mit 13 Gattern, der sechs Bits zählt?
+- **Ergebnis:** Geht nicht. 26 321 Teilfragen und 1 161 Restfragen, alle „nein“; die getrennte Auswertung fand den Baum lückenlos. **Vorläufig** braucht SUM_6 damit mindestens 14 Gatter.
+- **Warum vorläufig:** gerechnet mit den selbst hergeleiteten Regeln E und X, mit einem Löser und ohne Beweisprotokolle. Ein Fund wird es erst nach der Kontrolle wie bei S3K und S5, die noch festgelegt wird.
+- **Gerechnet:** etwa 1 020 Kern-Stunden; begonnen auf Steves Rechner, beendet auf AWS (zuletzt 128 Kerne, Spot). Serverkosten etwa 14 $.
+- **Unterlagen:** `labor/s4/PROTOKOLL.md`
+
 ## 04.12.2026, 0:33 Uhr · S5 · Ergebnis: Der Fund hält auch ohne eigene Regeln (P gegen NP)
 
 - **Frage:** Hält SUM_6 ≥ 13 auch ohne die selbst hergeleiteten Regeln E und X?

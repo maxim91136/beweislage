@@ -1,0 +1,18 @@
+{
+ "loeser": "cadical153",
+ "eintraege": 28642,
+ "teilfragen_im_baum": 27481,
+ "blaetter_nein": 26321,
+ "blaetter_nach_tiefe": {
+  "2": 18,
+  "3": 504,
+  "4": 9866,
+  "5": 15933
+ },
+ "restfragen": 1161,
+ "luecken": [],
+ "anzahl_luecken": 0,
+ "laengste_nein_sekunden": 600.1,
+ "summe_nein_sekunden": 2976829,
+ "ueberzaehlig": 0
+}

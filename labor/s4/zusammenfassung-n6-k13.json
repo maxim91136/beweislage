@@ -1,0 +1,19 @@
+{
+ "experiment": "S3",
+ "n": 6,
+ "k": 13,
+ "grenze": 600,
+ "durchgaenge": [
+  {
+   "loeser": "cadical153",
+   "teilfragen_nein": 26321,
+   "weiter_zerlegt": 1160,
+   "restfragen_nein": 1161,
+   "fehler": null,
+   "sekunden_dieser_aufruf": 13247,
+   "rechenzeit_sekunden": 3673964,
+   "urteil": "GEHT NICHT"
+  }
+ ],
+ "urteil": "GEHT NICHT (nur ein Löser gerechnet)"
+}
