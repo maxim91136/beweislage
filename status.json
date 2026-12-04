@@ -1,14 +1,29 @@
 {
- "stand": "2026-12-04T07:01:03Z",
- "zustand": "aus",
- "laeufe": [],
+ "stand": "2026-12-04T08:42:42Z",
+ "zustand": "laeuft",
+ "laeufe": [
+  {
+   "experiment": "s6",
+   "typ": "c7a.32xlarge",
+   "markt": "spot",
+   "zustand": "running",
+   "seit": "2026-12-04T08:42:29Z",
+   "laufzeit_min": 0,
+   "obergrenze_h": 4,
+   "lauf": "47299037544",
+   "instanz": "i-09c94e24fe3b0c08a",
+   "preis_usd_h": 1.5039,
+   "kosten_usd_bisher": 0.01,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen"
+  }
+ ],
  "guthaben": {
-  "usd": 180.0,
+  "usd": 163.67,
   "ausgestellt_usd": 180.0,
-  "verbraucht_usd": 0.0,
+  "verbraucht_usd": 16.33,
   "ab": "2026-12-03",
   "quelle": "Abrechnung (ausgestellt) und Cost Explorer (verbraucht), bis 24 h verzögert",
-  "abgefragt": "2026-12-04T01:21:24Z"
+  "abgefragt": "2026-12-04T08:43:12Z"
  },
  "preise_usd_h": {
   "c7a.large": {
@@ -17,7 +32,7 @@
   },
   "c7a.xlarge": {
    "normal": 0.2198,
-   "spot": 0.0623
+   "spot": 0.0622
   },
   "c7a.2xlarge": {
    "normal": 0.4395,
@@ -63,6 +78,7 @@
  "experimente": [
   "s4",
   "s5",
+  "s6",
   "test"
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
