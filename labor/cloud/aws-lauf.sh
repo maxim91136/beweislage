@@ -49,6 +49,8 @@ ZIEL="s3://$BUCKET/$PREFIX"
 git clone -q https://github.com/maxim91136/beweislage.git /opt/beweislage
 cd "/opt/beweislage/$ORDNER" || { shutdown -h now; exit 1; }
 COMMIT=$(git rev-parse HEAD)
+# Mehr Dateigriffe erlauben: viele gleichzeitige Teilfragen brauchen viele Rohre (S8 brach mit OSError 24 ab).
+ulimit -n 65536 || true
 LOG="/opt/beweislage/lauf-$ID.log"
 
 # Werkzeug prüfen: ohne funktionierendes aws nichts tun.

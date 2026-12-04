@@ -47,6 +47,9 @@ def frage(n, k, name, fest, verboten, grenze):
     except queue.Empty:
         antwort = ("offen",)
     p.terminate(); p.join()
+    # Rohre und Prozess ausdrücklich schließen: Bei vielen gleichzeitigen Fragen über Stunden (S8)
+    # gingen sonst die Dateigriffe aus (OSError 24 nach 490 Pfaden).
+    kanal.close(); kanal.join_thread(); p.close()
     return antwort, round(time.time() - t0, 1)
 
 

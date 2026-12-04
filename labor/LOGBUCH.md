@@ -4,6 +4,13 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 04.12.2026, 17:15 Uhr · S8 · Zwischenstand: 490 von 500 Pfaden (P gegen NP)
+
+- **Gerechnet:** etwa 50 Minuten auf 192 Kernen (Spot, rund 1,70 $). Dann brach das Programm ab: Es gingen die Dateigriffe aus (`OSError 24`), weil `labor/s3/s3.py` je Teilfrage ein Rohr offen ließ. Behoben (Rohre ausdrücklich schließen, mehr Dateigriffe auf dem Server); am Ergebnis der früheren Läufe ändert das nichts.
+- **Vorläufig (490 Pfade):** S7 braucht im Mittel etwa 33 000 Kern-Stunden, Bootstrap-Spanne 21 000 bis 50 000, also etwa 215 bis 510 $ zum Spot-Preis vom 04.12.2026. Der größte Pfad trägt 20 % zum Mittel bei (Grenze laut Regel: 50 %). Kein Schaltkreis unterwegs.
+- **Vorbehalt:** Es fehlen genau die Pfade 215 bis 227 (zehn Stück), die beim Abbruch noch liefen. Das sind eher lange Pfade; ohne sie ist die Schätzung eher zu niedrig. Die Verteilung ist sehr schief (Median 718 Kern-Stunden, größter Pfad 3,2 Millionen). Laut Regel werden die 500 Pfade fertig gerechnet; der Lauf setzt beim gespeicherten Stand fort.
+- **Unterlagen:** `labor/s8/pfade-n6-k14.jsonl`, `labor/s8/protokolle/lauf-1.log`
+
 ## 04.12.2026, 16:00 Uhr · S8 · festgelegt: Wie groß ist S7? (P gegen NP)
 
 - **Frage:** Wie viel Rechenzeit braucht S7, mit welcher Unsicherheit?
