@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.6 · 04.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.7 · 04.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -417,11 +417,29 @@ Gerechnet wird auf einem Server mit 128 Kernen bei AWS (Spot, Obergrenze 4 Stund
 
 **Vor der Festlegung gerechnet.** Nichts für k = 14.
 
+### Experiment S8: Wie groß ist S7? (Spur 2, festgelegt am 04.12.2026)
+
+**Hintergrund.** Der Messlauf von S7 ergab eine sehr breite Schätzung (50 000 bis 1 000 000 Kern-Stunden), weil niemand weiß, wie tief der Baum der Teilfragen wird. Für den Antrag auf Rechenguthaben und für die Entscheidung über S7 braucht es eine engere Spanne, ohne den ganzen Baum zu rechnen.
+
+**Frage.** Wie viel Rechenzeit braucht S7 insgesamt, mit welcher Unsicherheit?
+
+**Verfahren.** `labor/s8/s8.py`, Schätzer nach Knuth (1975, „Estimating the efficiency of backtrack programs“). 500 Zufallspfade von der Wurzel bis zu einem Blatt, genau nach der Zerlegung von `labor/s3/s3.py` mit k = 14 (Formel mit Regel E und X, Grenze 600 Sekunden, nur CaDiCaL): An jedem Knoten wird die Teilfrage gestellt; ist sie offen, wird auch ihre Restfrage gerechnet, und der Pfad geht zu einem gleich wahrscheinlich gewählten Kind (Zufallswert 2026 + Pfadnummer). Antworten, die der Messlauf von S7 schon kennt (`labor/s7/stand-n6-k14-cadical153.jsonl`), werden übernommen. Aus jedem Pfad ergibt sich eine Schätzung für Knoten, Blätter und Rechenzeit; angegeben werden Mittelwert, Standardfehler, eine Bootstrap-Spanne (95 %) und der Anteil des größten Pfades. Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 04.12.2026). Gerechnet auf AWS über `labor/cloud/`; Steve gibt den Start frei. Der Lauf darf unterbrochen und fortgesetzt werden (fertige Pfade werden gespeichert).
+
+**Mögliche Ausgänge.**
+- *Schätzung.* Eine Spanne für S7 in Kern-Stunden und Dollar. Kein mathematisches Ergebnis; sie dient der Planung und wird so berichtet, mit ihrer Unsicherheit.
+- *Schaltkreis unterwegs.* Findet ein Pfad einen Schaltkreis mit 14 Gattern, wird er wie in S4 und S7 festgelegt geprüft. Das wäre ein Ergebnis von S7.
+- *Unbrauchbar.* Dominiert ein einzelner Pfad den Mittelwert (über 50 %), wird das gesagt und die Spanne nicht als belastbar angegeben.
+
+**Grenze der Aussage.** Der Schätzer ist im Mittel richtig, streut aber stark; sehr seltene, sehr teure Zweige kann jede Stichprobe übersehen. Die Zeiten hängen vom Server ab.
+
+**Vor der Festlegung gerechnet.** Nur ein Funktionstest des Programms mit vier Bits und 8 Gattern (4 Pfade, Grenze 0,05 Sekunden) auf dem Arbeitsrechner von DL 17; nichts für k = 14.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.7 | 04.12.2026 | Experiment S8 festgelegt | Die Schätzung für S7 ist zu breit für Antrag und Entscheidung |
 | 2.6 | 04.12.2026 | Experiment S7 festgelegt | Nach S4 und S6 liegt die Zahl vorläufig bei 14, 15 oder 16 |
 | 2.5 | 04.12.2026 | S6 vor dem Start geändert: 128 Varianten gleichzeitig statt einer Suche, 3 Stunden je Suche statt 20 | Das Werkzeug nutzt nur einen Kern; viele verschiedene Suchen nutzen einen großen Server und sind schneller fertig. Gerechnet war noch nichts. |
 | 2.4 | 04.12.2026 | Experiment S6 festgelegt | Nach S4 liegt die Zahl vorläufig zwischen 14 und 16; S6 sucht von oben |

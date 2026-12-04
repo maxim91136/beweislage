@@ -35,5 +35,12 @@
     "ordner": "labor/s3",
     "befehl": "python3 s3.py --k 14 --loeser cadical153",
     "stand": "stand-n6-k14-cadical153.jsonl"
+  },
+  "s8": {
+    "zweck": "Experiment S8 (REGELN.md): Größe von S7 per Zufallspfaden schätzen.",
+    "prefix": "s8",
+    "ordner": "labor/s8",
+    "befehl": "python3 s8.py --pfade 500",
+    "stand": "pfade-n6-k14.jsonl"
   }
 }

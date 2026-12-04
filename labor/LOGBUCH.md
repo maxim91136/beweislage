@@ -4,6 +4,12 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 04.12.2026, 16:00 Uhr · S8 · festgelegt: Wie groß ist S7? (P gegen NP)
+
+- **Frage:** Wie viel Rechenzeit braucht S7, mit welcher Unsicherheit?
+- **Verfahren:** 500 Zufallspfade durch den Baum der Teilfragen, Schätzer nach Knuth; Antworten aus dem Messlauf von S7 werden übernommen. Festlegung in `REGELN.md` (Regeln 2.7).
+- **Ergebnis:** steht noch aus.
+
 ## 04.12.2026, 15:15 Uhr · S7 · Messlauf: deutlich größer als S4 (P gegen NP)
 
 - **Gemessen:** 1 Stunde auf 128 Kernen (etwa 1,30 $). 100 Teilfragen „geht nicht“, 442 weiter zerlegt, über 8 000 warten, die Warteschlange wächst.

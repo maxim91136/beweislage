@@ -205,3 +205,21 @@ def test_s6_varianten_gleichwertig():
     assert len(set(vs)) > 5
     assert all(s6.pruefen(v, n=3)["stimmt"] for v in vs)
     assert s6.variante(ckt, 7) == s6.variante(ckt, 7)
+
+
+def test_s8_schaetzer():
+    """S8: Knuth-Schätzer auf einem Pfad mit bekannten Kinderzahlen und Kosten."""
+    import importlib.util, pathlib, sys
+    w = pathlib.Path(__file__).parent.parent / "labor"
+    for d in ("s3", "s1"):
+        sys.path.insert(0, str(w / d))
+    spec = importlib.util.spec_from_file_location("s8", w / "s8" / "s8.py")
+    s8 = importlib.util.module_from_spec(spec); spec.loader.exec_module(s8)
+    weg = [{"antwort": "offen", "sekunden": 10, "rest_sekunden": 2, "kinder": 3},
+           {"antwort": "offen", "sekunden": 5, "rest_sekunden": 1, "kinder": 4},
+           {"antwort": "nein", "sekunden": 1, "rest_sekunden": 0, "kinder": 0}]
+    e = s8.schaetzer(weg)
+    assert e["knoten"] == 1 + 3 + 12 and e["blaetter"] == 12 and e["tiefe"] == 2
+    assert e["arbeit_s"] == 12 + 3 * 6 + 12 * 1
+    z = s8.zusammenfassen([{"x": 1}, {"x": 3}], "x", wiederholungen=200)
+    assert z["mittel"] == 2 and z["bootstrap_95"][0] >= 1 and z["bootstrap_95"][1] <= 3
