@@ -1,0 +1,58 @@
+{
+ "experiment": "S8",
+ "n": 6,
+ "k": 14,
+ "pfade": 500,
+ "grenze_s": 600,
+ "zufall": 2026,
+ "knoten": {
+  "mittel": 1065139.144,
+  "standardfehler": 420482.608767404,
+  "bootstrap_95": [
+   473933.032,
+   2046279.22
+  ],
+  "groesster_pfad_anteil": 0.37378705330915896
+ },
+ "blaetter": {
+  "mittel": 1022902.874,
+  "standardfehler": 408924.92620731314,
+  "bootstrap_95": [
+   450251.186,
+   1977847.816
+  ],
+  "groesster_pfad_anteil": 0.3794773578864732
+ },
+ "arbeit_s": {
+  "mittel": 118294030.63319999,
+  "standardfehler": 27164112.265124038,
+  "bootstrap_95": [
+   74537200.1536,
+   181426760.0342
+  ],
+  "groesster_pfad_anteil": 0.1973008748274878
+ },
+ "tiefen": {
+  "3": 123,
+  "4": 200,
+  "5": 160,
+  "6": 17
+ },
+ "restfragen_offen": 0,
+ "schaltkreis_unterwegs": false,
+ "preis_kernstunde": 0.0102,
+ "kern_stunden": {
+  "mittel": 32859.45295366667,
+  "bootstrap_95": [
+   20704.777820444448,
+   50396.322231722224
+  ]
+ },
+ "kosten_usd": {
+  "mittel": 335.16642012740004,
+  "bootstrap_95": [
+   211.18873376853338,
+   514.0424867635667
+  ]
+ }
+}

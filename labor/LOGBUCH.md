@@ -4,6 +4,13 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 04.12.2026, 18:00 Uhr · S8 · Ergebnis: S7 kostet etwa 210 bis 510 $ (P gegen NP)
+
+- **Gerechnet:** die zehn fehlenden Pfade auf 16 Kernen (26 Minuten, unter 1 $), mit der Korrektur gegen den Abbruch. Alle 500 Pfade fertig.
+- **Ergebnis:** S7 braucht im Mittel etwa 33 000 Kern-Stunden, Bootstrap-Spanne 21 000 bis 50 000, also etwa 210 bis 510 $ zum Spot-Preis vom 04.12.2026, rund eine Woche auf einem Server mit 192 Kernen. Größter Pfad 20 % (Grenze 50 %): nach der Regel belastbar. Kein Schaltkreis unterwegs.
+- **Vorbehalt:** Sehr schiefe Verteilung; seltene, sehr teure Zweige kann die Stichprobe übersehen, die wahre Größe kann also darüber liegen. Eine Planungszahl, kein mathematisches Ergebnis.
+- **Unterlagen:** `labor/s8/PROTOKOLL.md`
+
 ## 04.12.2026, 17:15 Uhr · S8 · Zwischenstand: 490 von 500 Pfaden (P gegen NP)
 
 - **Gerechnet:** etwa 50 Minuten auf 192 Kernen (Spot, rund 1,70 $). Dann brach das Programm ab: Es gingen die Dateigriffe aus (`OSError 24`), weil `labor/s3/s3.py` je Teilfrage ein Rohr offen ließ. Behoben (Rohre ausdrücklich schließen, mehr Dateigriffe auf dem Server); am Ergebnis der früheren Läufe ändert das nichts.
@@ -15,7 +22,7 @@ Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos
 
 - **Frage:** Wie viel Rechenzeit braucht S7, mit welcher Unsicherheit?
 - **Verfahren:** 500 Zufallspfade durch den Baum der Teilfragen, Schätzer nach Knuth; Antworten aus dem Messlauf von S7 werden übernommen. Festlegung in `REGELN.md` (Regeln 2.7).
-- **Ergebnis:** steht noch aus.
+- **Ergebnis:** siehe Eintrag von 18:00 Uhr.
 
 ## 04.12.2026, 15:15 Uhr · S7 · Messlauf: deutlich größer als S4 (P gegen NP)
 

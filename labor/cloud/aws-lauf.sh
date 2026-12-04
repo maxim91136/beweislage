@@ -123,5 +123,7 @@ wait "$PID"; RC=$?
 echo "Ende $(date -u +%FT%TZ), Rückgabewert $RC" >> "$LOG"
 ZF="zusammenfassung-$(echo "$STAND" | sed -E 's/^stand-(n[0-9]+-k[0-9]+)[-.].*/\1/').json"
 [ -f "$ZF" ] && $AWS s3 cp "$ZF" "$ZIEL/$ZF" --only-show-errors
+# Ergebnisdateien wie in S6 und S8 (ergebnis*.json) ebenfalls sichern.
+for E in ergebnis*.json; do [ -f "$E" ] && $AWS s3 cp "$E" "$ZIEL/$E" --only-show-errors; done
 sichern
 shutdown -h now
