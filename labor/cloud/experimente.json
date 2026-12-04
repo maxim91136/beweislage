@@ -23,10 +23,10 @@
     "platte_gb": 400
   },
   "s6": {
-    "zweck": "Experiment S6 (REGELN.md): von oben, den veröffentlichten Schaltkreis mit 16 Gattern verkleinern.",
+    "zweck": "Experiment S6 (REGELN.md): von oben, den veröffentlichten Schaltkreis mit 16 Gattern verkleinern, 128 Varianten gleichzeitig.",
     "prefix": "s6",
     "ordner": "labor/s6",
-    "befehl": "python3 s6.py --sekunden 72000 --stufe hard",
+    "befehl": "python3 s6.py --varianten 128 --sekunden 10800 --stufe hard",
     "stand": "ergebnis.json"
   }
 }

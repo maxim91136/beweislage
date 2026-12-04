@@ -190,3 +190,18 @@ s k
     assert r["stimmt"]
     # falscher Schaltkreis fällt durch
     assert not s6.pruefen(ckt.replace("k u v 0111", "k u v 0001"), n=3)["stimmt"]
+
+
+def test_s6_varianten_gleichwertig():
+    """S6: Jede Variante ist dieselbe Funktion (Eingänge umbenannt, Gatter umsortiert) und besteht die Prüfung."""
+    import importlib.util, pathlib, sys
+    w = pathlib.Path(__file__).parent.parent / "labor"
+    sys.path.insert(0, str(w / "s3"))
+    spec = importlib.util.spec_from_file_location("s6", w / "s6" / "s6.py")
+    s6 = importlib.util.module_from_spec(spec); spec.loader.exec_module(s6)
+    ckt = "3 5 2\na b c\ns c t 0110\nt a b 0110\nu a b 0001\nv c t 0001\nk u v 0111\ns k\n"
+    assert s6.variante(ckt, 0) == ckt
+    vs = [s6.variante(ckt, i) for i in range(1, 20)]
+    assert len(set(vs)) > 5
+    assert all(s6.pruefen(v, n=3)["stimmt"] for v in vs)
+    assert s6.variante(ckt, 7) == s6.variante(ckt, 7)

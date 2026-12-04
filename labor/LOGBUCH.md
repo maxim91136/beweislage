@@ -7,7 +7,7 @@ Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos
 ## 04.12.2026, 9:30 Uhr · S6 · festgelegt: Von oben (P gegen NP)
 
 - **Frage:** Lässt sich der veröffentlichte Schaltkreis für SUM_6 mit 16 Gattern verkleinern?
-- **Verfahren:** lokale Verbesserung mit dem offenen Werkzeug von Kulikov und anderen, jedes Ergebnis mit unserem eigenen Prüfprogramm an allen 64 Eingaben nachgerechnet. Festlegung in `REGELN.md` (Regeln 2.4).
+- **Verfahren:** lokale Verbesserung mit dem offenen Werkzeug von Kulikov und anderen, 128 Varianten gleichzeitig auf einem großen Server, jedes Ergebnis mit unserem eigenen Prüfprogramm an allen 64 Eingaben nachgerechnet. Festlegung in `REGELN.md` (Regeln 2.4, vor dem Start geändert in 2.5).
 - **Ergebnis:** steht noch aus.
 
 ## 04.12.2026, 4:50 Uhr · S4 · Ergebnis: 13 Gatter reichen vorläufig nicht (P gegen NP)

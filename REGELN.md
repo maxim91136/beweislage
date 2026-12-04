@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.4 · 04.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.5 · 04.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -385,10 +385,11 @@ Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgel
 
 **Verfahren.** `labor/s6/s6.py`:
 1. Den Ausgangsschaltkreis mit unserem eigenen Prüfprogramm `labor/s3/pruef.py` an allen 64 Eingaben nachrechnen. Besteht er nicht oder hat er nicht 16 Gatter, bricht S6 ab.
-2. Ihn mit dem Werkzeug aus demselben Repository verkleinern (`improve_circuit_iteratively`, Basis aller zweistelligen Gatter, Stufe „hard“: Ausschnitte bis 10 Gatter und 8 Eingänge, 30 Sekunden je Löser-Aufruf). Das Werkzeug ersetzt kleine Ausschnitte durch kleinere, solange es etwas findet. Zeitgrenze 20 Stunden.
-3. Das Ergebnis wieder mit `pruef.py` an allen 64 Eingaben nachrechnen.
+2. 128 gleichwertige Schreibweisen desselben Schaltkreises bilden: Variante 0 unverändert, die übrigen mit umbenannten Eingängen (SUM_6 ist symmetrisch, die Funktion bleibt dieselbe) und umsortierten Gattern, fester Zufallswert 2026. Jede Variante wird vor dem Start mit `pruef.py` nachgerechnet.
+3. Jede Variante mit dem Werkzeug aus demselben Repository verkleinern (`improve_circuit_iteratively`, Basis aller zweistelligen Gatter, Stufe „hard“: Ausschnitte bis 10 Gatter und 8 Eingänge, 30 Sekunden je Löser-Aufruf), je eine Suche pro Kern, alle gleichzeitig. Das Werkzeug ersetzt kleine Ausschnitte durch kleinere, solange es etwas findet. Zeitgrenze 3 Stunden je Suche.
+4. Jedes Ergebnis wieder mit `pruef.py` an allen 64 Eingaben nachrechnen. Gezählt wird nur, was diese Prüfung besteht.
 
-Gerechnet wird auf einem kleinen Server bei AWS (Spot) über `labor/cloud/`; Steve gibt den Start frei.
+Gerechnet wird auf einem Server mit 128 Kernen bei AWS (Spot, Obergrenze 4 Stunden) über `labor/cloud/`; Steve gibt den Start frei. Verschiedene Schreibweisen führen das Werkzeug durch verschiedene Ausschnitte; so steigt die Chance, aus einem Schaltkreis herauszukommen, in dem eine einzelne Suche stecken bleibt.
 
 **Mögliche Ausgänge.**
 - *Kleinerer Schaltkreis.* Er hat 15 oder weniger Gatter und besteht die Prüfung an allen 64 Eingaben. Dann gilt SUM_6 ≤ 15 (oder weniger). Das ist ein Fund, denn ein gefundener Schaltkreis ist durch Nachrechnen vollständig geprüft und hängt an keiner Regel. Er wird veröffentlicht, mit Dank an die Urheber des Werkzeugs, und vor einer Meldung nach außen mit der Literatur abgeglichen.
@@ -397,13 +398,14 @@ Gerechnet wird auf einem kleinen Server bei AWS (Spot) über `labor/cloud/`; Ste
 
 **Grenze der Aussage.** Nur obere Schranke. Die Urheber haben ihr Werkzeug in ihrer Arbeit von 2022 schon auf solche Schaltkreise angewandt; dass wir mit längerer Zeit und größeren Ausschnitten weiterkommen, ist möglich, aber nicht wahrscheinlich.
 
-**Vor der Festlegung gerechnet.** Nichts. Gelesen wurde nur der Code des Werkzeugs und die Datei des Schaltkreises. Getestet wurde vor dem Start nur unser eigener Umwandler mit einem selbst geschriebenen Volladdierer (`tests/test_labor.py`).
+**Vor der Festlegung gerechnet.** Nichts. Gelesen wurde nur der Code des Werkzeugs und die Datei des Schaltkreises. Getestet wurde vor dem Start nur unser eigener Umwandler und die Bildung der Varianten mit einem selbst geschriebenen Volladdierer (`tests/test_labor.py`).
 
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.5 | 04.12.2026 | S6 vor dem Start geändert: 128 Varianten gleichzeitig statt einer Suche, 3 Stunden je Suche statt 20 | Das Werkzeug nutzt nur einen Kern; viele verschiedene Suchen nutzen einen großen Server und sind schneller fertig. Gerechnet war noch nichts. |
 | 2.4 | 04.12.2026 | Experiment S6 festgelegt | Nach S4 liegt die Zahl vorläufig zwischen 14 und 16; S6 sucht von oben |
 | 2.3 | 03.12.2026 | Experiment S5 festgelegt | Der Fund aus S3/S3K soll nicht mehr an der selbst hergeleiteten Regel E hängen |
 | 2.2 | 02.12.2026 | Experiment S4 festgelegt | Nächste Zahl nach dem Fund aus S3/S3K |
