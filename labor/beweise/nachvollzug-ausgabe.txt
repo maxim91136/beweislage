@@ -1,0 +1,17 @@
+A. Abgleich der Klauseln
+  erlaubte Verknuepfungen (o1,o2,o3): ['ODER', 'UND', 'XOR', 'j&~l', '~j&l'] | genau die fuenf: True
+  _gleiches_paar erlaubt genau zahl(g_{i+1}) > zahl(g_i) mit zahl = 4*o1+2*o2+o3: True
+  Reihenfolge der fuenf nach dieser Zahl: ['UND', 'j&~l', '~j&l', 'XOR', 'ODER'] [1, 2, 4, 6, 7]
+B. Satz empirisch: Formel mit allen Regeln, kleinstes k und darueber
+  n=2  k=1:nein  k=2:ja  k=3:ja  k=4:ja  k=5:ja
+  n=3  k=4:nein  k=5:ja  k=6:ja  k=7:ja  k=8:ja
+  n=4  k=8:nein  k=9:ja  k=10:ja  k=11:ja  k=12:ja
+D. Gegenprobe: Schritt 3 allein aus den genannten Eigenschaften von D?
+  Kette mit doppeltem Gatter: {'N': True, 'V': True, 'Z': True, 'konstant': False, 'doppelt': True}
+  kleinster Vertreter: [(0, 1, 'UND'), (0, 1, 'XOR'), (0, 1, 'XOR'), (2, 4, 'UND'), (2, 5, 'XOR'), (3, 6, 'ODER')]
+  (R) nach Text: False | (S): True | (E): True | (X): True | Code-Formel erfuellt: False
+  irgendein Vertreter dieser Klasse mit (R): False
+C. Konstruktion des Beweises nachgebaut: kleinste Kette -> auffuellen -> kleinster Vertreter -> Code-Formel
+  n=2, k=2..6: {'ketten': 4, 'geprueft': 16, 'voraus_ok': 16, 'direkt_ok': 16, 'code_ok': 16, 'ohne_auffuellen_code_ok': 4}  (0 s)
+  n=3, k=5..8: {'ketten': 840, 'geprueft': 2520, 'voraus_ok': 2520, 'direkt_ok': 2520, 'code_ok': 2520, 'ohne_auffuellen_code_ok': 840}  (31 s)
+  n=4, k=9..11: {'ketten': 60, 'geprueft': 120, 'voraus_ok': 120, 'direkt_ok': 120, 'code_ok': 120, 'ohne_auffuellen_code_ok': 60}  (11 s)
