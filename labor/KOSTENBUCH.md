@@ -1,12 +1,14 @@
 # Kassenbuch des Labors
 
-**Ein Labor, das Behauptungen prüft, zeigt auch, wofür es Geld ausgibt.** Hier steht alles, was das Labor an Geld oder Guthaben bekommen hat, jeder gemietete Server mit seinen Kosten und was übrig ist. Angelegt am 04.12.2026 auf Wunsch von Steve, rückwirkend für alle bisherigen Läufe. Neue Läufe werden nach ihrem Ende nachgetragen. Zeiten in UTC.
+**Ein Labor, das Behauptungen prüft, zeigt auch, wofür es Geld ausgibt.** Hier steht alles, was das Labor an Geld oder Guthaben bekommen hat, jeder gemietete Server mit seinen Kosten, die festen Kosten der Seite, die geteilten Werkzeuge und was übrig ist. Angelegt am 04.12.2026 auf Wunsch von Steve, rückwirkend für alle bisherigen Läufe. Neue Läufe werden nach ihrem Ende nachgetragen. Zeiten in UTC.
 
 ## Überblick (Stand 04.12.2026, 18:30 UTC)
 
+Rechenzeit bei AWS:
+
 | | $ | Quelle |
 |---|---|---|
-| Einnahmen | 180,00 | AWS-Abrechnung (ausgestelltes Guthaben) |
+| Guthaben erhalten | 180,00 | AWS-Abrechnung (ausgestelltes Guthaben) |
 | Ausgaben laut AWS | 16,33 | Cost Explorer, abgefragt 04.12.2026, 14:45 UTC, bis 24 Stunden verzögert |
 | Ausgaben nach eigener Schätzung | etwa 29 | Summe der abgeschlossenen Läufe unten |
 | Rest laut AWS | 163,67 | ausgestellt minus verbraucht |
@@ -14,13 +16,16 @@
 
 Die beiden Ausgabenzahlen weichen ab, weil die Abrechnung von AWS nachläuft. Maßgeblich ist AWS; die Schätzung zeigt, was noch nicht abgerechnet ist.
 
+Dazu kommen aus Steves eigener Tasche: 11,17 $ im Jahr für die Domain (nur Beweislage) und geteilte Werkzeuge für alle Projekte von Dreier Labs (9 $ im Monat für Auslieferung und Code-Ablage, knapp 300 € im Monat für KI-Werkzeuge). Einzelheiten unten.
+
 ## Einnahmen
 
 | Datum | Herkunft | $ | Hinweis |
 |---|---|---|---|
 | 03.12.2026 | AWS-Starterguthaben für neue Konten | 180,00 | gültig bis 03.12.2027 |
 | – | AWS Open Source Credits | 0,00 | Antrag in Vorbereitung, nichts bewilligt |
-| – | Eigenes Geld (Steve) | 0,00 | bisher nichts; jeder Betrag wird hier mit Datum eingetragen |
+| Datum nicht belegt | Eigenes Geld (Steve): Domain beweislage.com | 11,17 | ein Jahr; Angabe von Steve vom 04.12.2026 |
+| laufend | Eigenes Geld (Steve): geteilte Werkzeuge | siehe unten | nicht allein für Beweislage, deshalb hier nicht als Betrag |
 
 Spenden, Sponsoren oder andere Geldgeber gibt es nicht.
 
@@ -49,17 +54,35 @@ Noch offen: S7, Start 04.12. 17:09, c7a.metal-48xl (192), Spot, etwa 2,00 $ je S
 
 Wofür die Experimente stehen: S4 und S5 sichern die untere Schranke (mindestens 13, vorläufig 14 Gatter), S6 suchte von oben, S7 fragt nach 14 Gattern, S8 hat die Größe von S7 geschätzt. Festlegungen in [`REGELN.md`](../REGELN.md), Verlauf im [`LOGBUCH.md`](LOGBUCH.md).
 
+## Ausgaben: feste Kosten nur für Beweislage
+
+| Was | Betrag | Zeitraum | Bezahlt von | Beleg |
+|---|---|---|---|---|
+| Domain beweislage.com | 11,17 $ | je Jahr | Steve, eigenes Geld | Angabe von Steve vom 04.12.2026; Kaufdatum nicht belegt |
+
+## Geteilte Werkzeuge (nicht allein für Beweislage)
+
+Diese Kosten trägt Steve für alle Projekte von Dreier Labs. Beweislage ist eines davon. Ein Anteil für Beweislage wird nicht herausgerechnet, weil er nur geschätzt wäre; die Beträge stehen deshalb voll hier und zählen nicht in die Summe des Labors.
+
+| Was | Betrag | Zeitraum | Wofür | Beleg |
+|---|---|---|---|---|
+| Cloudflare Workers (bezahlter Plan) und GitHub Pro | zusammen 9 $ | je Monat | Auslieferung der Seite, Code-Ablage und automatische Abläufe | Angabe von Steve vom 04.12.2026 |
+| KI-Werkzeuge: Claude und Google Gemini (jeweils der größte Plan) | zusammen knapp 300 € | je Monat | Programmieren, Prüfen, Texte, Bilder und Ton der Seite | Angabe von Steve vom 04.12.2026 |
+
+Das Projekt läuft seit dem 29.11.2026.
+
 ## Abgleich mit der Abrechnung von AWS
 
 | Abgefragt | Verbraucht laut Cost Explorer ($) | Guthaben ausgestellt ($) | Rest ($) | Hinweis |
 |---|---|---|---|---|
 | 04.12.2026, 14:45 UTC | 16,33 | 180,00 | 163,67 | enthält die Läufe vom 04.12. noch nicht vollständig |
 
-Bezahlt wurde bisher alles aus dem Starterguthaben; eigenes Geld ist nicht geflossen.
+Die Rechenzeit wurde bisher ganz aus dem Starterguthaben bezahlt; dafür ist kein eigenes Geld geflossen.
 
 ## Lücken
 
 - Der erste Lauf (03.12., 09:50) stand noch nicht im Statusprotokoll; Laufzeit aus dem Serverprotokoll (116 Minuten), Preis ist der Listenpreis vom 04.12.2026.
 - Vor dem 03.12. gab es kurze Funktionstests der Einrichtung (wenige Minuten auf kleinen Servern). Sie sind hier nicht einzeln belegt; ihr Betrag steckt in der Abrechnung von AWS.
 - Speicher (Platten der Server, Ablage der Ergebnisse) ist nicht je Lauf aufgeteilt.
-- Nicht enthalten sind Kosten außerhalb von AWS (etwa die Domain); sie laufen nicht über das Labor.
+- Die festen Kosten und die geteilten Werkzeuge beruhen auf Steves Angaben; Rechnungen liegen hier nicht bei. Kaufdatum der Domain und Beginn der Pläne sind nicht belegt.
+- Arbeitszeit ist nicht erfasst.
