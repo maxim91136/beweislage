@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-04T11:50:56Z",
+ "stand": "2026-12-04T12:00:54Z",
  "zustand": "laeuft",
  "laeufe": [
   {
@@ -8,12 +8,12 @@
    "markt": "spot",
    "zustand": "running",
    "seit": "2026-12-04T08:42:29Z",
-   "laufzeit_min": 188,
+   "laufzeit_min": 198,
    "obergrenze_h": 4,
    "lauf": "47299037544",
    "instanz": "i-09c94e24fe3b0c08a",
    "preis_usd_h": 1.4995,
-   "kosten_usd_bisher": 4.71,
+   "kosten_usd_bisher": 4.96,
    "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
    "erledigt_beim_start": 0
   }
@@ -29,7 +29,7 @@
  "preise_usd_h": {
   "c7a.large": {
    "normal": 0.1099,
-   "spot": 0.0361
+   "spot": 0.0358
   },
   "c7a.xlarge": {
    "normal": 0.2198,
@@ -41,7 +41,7 @@
   },
   "c7a.4xlarge": {
    "normal": 0.879,
-   "spot": 0.1794
+   "spot": 0.1795
   },
   "c7a.8xlarge": {
    "normal": 1.7581,
@@ -80,6 +80,7 @@
   "s4",
   "s5",
   "s6",
+  "s7",
   "test"
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
