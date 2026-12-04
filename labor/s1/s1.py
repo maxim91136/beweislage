@@ -68,7 +68,8 @@ def _gleiches_paar(o, s, i, j, l):
 
 def _reihenfolge(o, s, i):
     """Verwendet Gatter i+1 das Gatter i nicht, dann muss sein Eingangspaar (größerer Knoten zuerst
-    verglichen) später kommen, bei gleichem Paar die Verknüpfung. Jede Kette lässt sich so umordnen."""
+    verglichen) später kommen, bei gleichem Paar die Verknüpfung. Jede Kette ohne zwei Gatter mit gleichem
+    Paar und gleicher Verknüpfung lässt sich so umordnen (siehe labor/beweise/REGELN-E-X.md, Invariante D)."""
     kl = []
     for j in range(i):
         for l in range(j + 1, i):
