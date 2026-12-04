@@ -24,3 +24,7 @@ npm test       # bauen und prüfen, vor jedem Push
 Keine Abhängigkeiten außer Node. Schriften: Bodoni Moda und Courier Prime, beide SIL Open Font License 1.1.
 
 Spielregeln für die Mitarbeit stehen in `CLAUDE.md`.
+
+## Lizenz
+
+Programme unter MIT, Texte und eigene Daten (auch alle Labor-Ergebnisse) unter CC BY 4.0. Einzelheiten und Ausnahmen in [`LIZENZ.md`](LIZENZ.md).
