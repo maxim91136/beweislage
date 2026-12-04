@@ -1,23 +1,7 @@
 {
- "stand": "2026-12-04T16:40:55Z",
- "zustand": "laeuft",
- "laeufe": [
-  {
-   "experiment": "s8",
-   "typ": "c7a.4xlarge",
-   "markt": "spot",
-   "zustand": "running",
-   "seit": "2026-12-04T16:22:30Z",
-   "laufzeit_min": 18,
-   "obergrenze_h": 8,
-   "lauf": "47373627625",
-   "instanz": "i-053d7525e8f5c2453",
-   "preis_usd_h": 0.1795,
-   "kosten_usd_bisher": 0.06,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 490
-  }
- ],
+ "stand": "2026-12-04T16:50:55Z",
+ "zustand": "aus",
+ "laeufe": [],
  "guthaben": {
   "usd": 163.67,
   "ausgestellt_usd": 180.0,
@@ -86,6 +70,22 @@
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
  "letzte": [
+  {
+   "experiment": "s8",
+   "typ": "c7a.4xlarge",
+   "markt": "spot",
+   "zustand": "beendet",
+   "seit": "2026-12-04T16:22:30Z",
+   "laufzeit_min": 18,
+   "obergrenze_h": 8,
+   "lauf": "47373627625",
+   "instanz": "i-053d7525e8f5c2453",
+   "preis_usd_h": 0.1795,
+   "kosten_usd_bisher": 0.06,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
+   "erledigt_beim_start": 490,
+   "ende": "Ende 2026-12-04T16:49:12Z, Rückgabewert 0"
+  },
   {
    "experiment": "s8",
    "typ": "c7a.metal-48xl",
@@ -163,30 +163,6 @@
     "minuten": 220
    },
    "ende": "Ende 2026-12-04T03:50:17Z, Rückgabewert 0"
-  },
-  {
-   "experiment": "s5",
-   "typ": "c7a.32xlarge",
-   "markt": "spot",
-   "zustand": "beendet",
-   "seit": "2026-12-03T20:18:55Z",
-   "laufzeit_min": 192,
-   "obergrenze_h": 4,
-   "lauf": "47193317571",
-   "instanz": "i-0a9af74fdcff3dfe4",
-   "preis_usd_h": 1.4682,
-   "kosten_usd_bisher": 4.7,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 506,
-   "fortschritt": {
-    "loeser": "cadical153 + drat-trim",
-    "geht_nicht": 5909,
-    "nicht_bestaetigt": 0,
-    "weiter_zerlegt": 291,
-    "wartend": 0,
-    "minuten": 193
-   },
-   "ende": "Ende 2026-12-03T23:33:08Z, Rückgabewert 0"
   }
  ]
 }
