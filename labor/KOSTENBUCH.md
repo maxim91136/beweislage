@@ -18,9 +18,9 @@ Die beiden Ausgabenzahlen weichen ab, weil die Abrechnung von AWS nachläuft. Ma
 
 | Datum | Herkunft | $ | Hinweis |
 |---|---|---|---|
-| 03.12.2026 | AWS-Starterguthaben für neue Konten (Free Tier): 100 $ bei der Anmeldung, je 20 $ für vier abgeschlossene Einstiegsaufgaben | 180,00 | fünf Gutschriften, gültig bis 03.12.2027; eine weitere Aufgabe (20 $) ist noch offen |
+| 03.12.2026 | AWS-Starterguthaben für neue Konten | 180,00 | gültig bis 03.12.2027 |
 | – | AWS Open Source Credits | 0,00 | Antrag in Vorbereitung, nichts bewilligt |
-| – | Eigenes Geld (Steve) | 0,00 | bisher nichts |
+| – | Eigenes Geld (Steve) | 0,00 | bisher nichts; jeder Betrag wird hier mit Datum eingetragen |
 
 Spenden, Sponsoren oder andere Geldgeber gibt es nicht.
 
@@ -62,5 +62,4 @@ Bezahlt wurde bisher alles aus dem Starterguthaben; eigenes Geld ist nicht geflo
 - Der erste Lauf (03.12., 09:50) stand noch nicht im Statusprotokoll; Laufzeit aus dem Serverprotokoll (116 Minuten), Preis ist der Listenpreis vom 04.12.2026.
 - Vor dem 03.12. gab es kurze Funktionstests der Einrichtung (wenige Minuten auf kleinen Servern). Sie sind hier nicht einzeln belegt; ihr Betrag steckt in der Abrechnung von AWS.
 - Speicher (Platten der Server, Ablage der Ergebnisse) ist nicht je Lauf aufgeteilt.
-- Die Aufteilung des Starterguthabens (100 $ plus viermal 20 $) folgt den Bedingungen von AWS für neue Konten; belegt ist hier die Summe von 180 $ aus der Abrechnung.
 - Nicht enthalten sind Kosten außerhalb von AWS (etwa die Domain); sie laufen nicht über das Labor.
