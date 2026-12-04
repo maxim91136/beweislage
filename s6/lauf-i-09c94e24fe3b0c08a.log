@@ -1,0 +1,6 @@
+Kein Stand in S3: Lauf beginnt neu.
+Start 2026-12-04T08:43:22Z | Instanz i-09c94e24fe3b0c08a (c7a.32xlarge, 128 Kerne) | Commit 4c8f33b0c1561f45a74e0d078c7c65425ae6344a | Obergrenze 4 h
+Stand beim Start: 0 erledigte Teilfragen
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+S6: Ausgangsschaltkreis 16 Gatter, Prüfung an 64 Eingaben: bestanden
+S6: 128 Varianten geprüft, starte 128 Suchen gleichzeitig, Stufe hard, je höchstens 10800 s
