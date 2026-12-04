@@ -21,5 +21,12 @@
     "befehl": "python3 s5.py --drat /opt/drat-trim/drat-trim",
     "stand": "stand-n6-k12.jsonl",
     "platte_gb": 400
+  },
+  "s6": {
+    "zweck": "Experiment S6 (REGELN.md): von oben, den veröffentlichten Schaltkreis mit 16 Gattern verkleinern.",
+    "prefix": "s6",
+    "ordner": "labor/s6",
+    "befehl": "python3 s6.py --sekunden 72000 --stufe hard",
+    "stand": "ergebnis.json"
   }
 }

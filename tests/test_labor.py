@@ -164,3 +164,29 @@ def test_status_fortschritt_mit_beweis():
     st = importlib.util.module_from_spec(spec); spec.loader.exec_module(st)
     f = st.lies_protokoll("  4 'geht nicht' (davon 0 nicht bestätigt), 1 weiter zerlegt, 18 in Arbeit oder wartend, 4 min")["fortschritt"]
     assert f["geht_nicht"] == 4 and f["nicht_bestaetigt"] == 0 and f["wartend"] == 18
+
+
+def test_s6_umwandeln_und_pruefen():
+    """S6: .ckt lesen, in das Format von pruef.py umwandeln (Reihenfolge, j < l, verneinte Ausgänge) und prüfen."""
+    import importlib.util, pathlib, sys
+    w = pathlib.Path(__file__).parent.parent / "labor"
+    sys.path.insert(0, str(w / "s3"))
+    spec = importlib.util.spec_from_file_location("s6", w / "s6" / "s6.py")
+    s6 = importlib.util.module_from_spec(spec); spec.loader.exec_module(s6)
+    # Volladdierer (SUM_3) mit 5 Gattern, eigene Schreibweise; Gatter absichtlich nicht in Reihenfolge, ein Gatter mit (spät, früh)
+    ckt = """3 5 2
+a b c
+s c t 0110
+t a b 0110
+u a b 0001
+v c t 0001
+k u v 0111
+s k
+"""
+    r = s6.pruefen(ckt, n=3)
+    assert r["gatter"] == 5 and r["stimmt"]
+    # verneinter Ausgang: Summe als XNOR berechnet und am Ausgang verneint
+    r = s6.pruefen(ckt.replace("s c t 0110", "s c t 1001").replace("\ns k", "\n-s k"), n=3)
+    assert r["stimmt"]
+    # falscher Schaltkreis fällt durch
+    assert not s6.pruefen(ckt.replace("k u v 0111", "k u v 0001"), n=3)["stimmt"]

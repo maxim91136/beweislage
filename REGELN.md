@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.3 · 03.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.4 · 04.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -375,11 +375,36 @@ Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgel
 - Testläufe von `s5.py`: vier Bits mit 8 Gattern „geht nicht“, alle 11 Beweise bestätigt; vier Bits mit 9 Gattern: Schaltkreis gefunden. Fünf Bits mit 10 Gattern mit und ohne Regel E je 5 Minuten angerechnet und ohne Ergebnis abgebrochen.
 - Abgleich: Die Formel von `s5.py` stimmt für sechs Bits und 12 Gatter Klausel für Klausel mit der aus S1 überein.
 
+### Experiment S6: Von oben – geht es mit weniger als 16 Gattern? (Spur 2, festgelegt am 04.12.2026)
+
+**Hintergrund.** Für SUM_6 ist ein Schaltkreis mit 16 Gattern veröffentlicht. Von unten wissen wir vorläufig: mindestens 14 (S4, Kontrolle steht aus). Die genaue Zahl liegt also zwischen 14 und 16. S6 sucht von oben: Lässt sich der bekannte Schaltkreis verkleinern?
+
+**Frage.** Findet die lokale Verbesserung einen Schaltkreis für SUM_6 mit 15 oder weniger Gattern?
+
+**Daten.** Der Schaltkreis `circuits/sum/sum06_size16.ckt` aus dem Repository `alexanderskulikov/circuit_improvement` (Kulikov und andere, GPL-3.0), Stand `451e420`. Er wird beim Start heruntergeladen und nicht in dieses Repository kopiert. Kein Zufall.
+
+**Verfahren.** `labor/s6/s6.py`:
+1. Den Ausgangsschaltkreis mit unserem eigenen Prüfprogramm `labor/s3/pruef.py` an allen 64 Eingaben nachrechnen. Besteht er nicht oder hat er nicht 16 Gatter, bricht S6 ab.
+2. Ihn mit dem Werkzeug aus demselben Repository verkleinern (`improve_circuit_iteratively`, Basis aller zweistelligen Gatter, Stufe „hard“: Ausschnitte bis 10 Gatter und 8 Eingänge, 30 Sekunden je Löser-Aufruf). Das Werkzeug ersetzt kleine Ausschnitte durch kleinere, solange es etwas findet. Zeitgrenze 20 Stunden.
+3. Das Ergebnis wieder mit `pruef.py` an allen 64 Eingaben nachrechnen.
+
+Gerechnet wird auf einem kleinen Server bei AWS (Spot) über `labor/cloud/`; Steve gibt den Start frei.
+
+**Mögliche Ausgänge.**
+- *Kleinerer Schaltkreis.* Er hat 15 oder weniger Gatter und besteht die Prüfung an allen 64 Eingaben. Dann gilt SUM_6 ≤ 15 (oder weniger). Das ist ein Fund, denn ein gefundener Schaltkreis ist durch Nachrechnen vollständig geprüft und hängt an keiner Regel. Er wird veröffentlicht, mit Dank an die Urheber des Werkzeugs, und vor einer Meldung nach außen mit der Literatur abgeglichen.
+- *Keine Verbesserung.* Kein Fund. Das sagt nichts darüber, ob es kleinere Schaltkreise gibt; die lokale Verbesserung kann in einem Schaltkreis stecken bleiben, der sich nur im Ganzen verkleinern ließe.
+- *Fehler.* Das Ergebnis besteht die Prüfung nicht. Dann wird nichts behauptet und der Fehler untersucht.
+
+**Grenze der Aussage.** Nur obere Schranke. Die Urheber haben ihr Werkzeug in ihrer Arbeit von 2022 schon auf solche Schaltkreise angewandt; dass wir mit längerer Zeit und größeren Ausschnitten weiterkommen, ist möglich, aber nicht wahrscheinlich.
+
+**Vor der Festlegung gerechnet.** Nichts. Gelesen wurde nur der Code des Werkzeugs und die Datei des Schaltkreises. Getestet wurde vor dem Start nur unser eigener Umwandler mit einem selbst geschriebenen Volladdierer (`tests/test_labor.py`).
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.4 | 04.12.2026 | Experiment S6 festgelegt | Nach S4 liegt die Zahl vorläufig zwischen 14 und 16; S6 sucht von oben |
 | 2.3 | 03.12.2026 | Experiment S5 festgelegt | Der Fund aus S3/S3K soll nicht mehr an der selbst hergeleiteten Regel E hängen |
 | 2.2 | 02.12.2026 | Experiment S4 festgelegt | Nächste Zahl nach dem Fund aus S3/S3K |
 | 2.1 | 01.12.2026 | Experiment S3K festgelegt | Kontrolle zu S3 nach dessen eigener Fund-Bedingung: ohne Regel X, jede Antwort mit geprüftem Beweis |

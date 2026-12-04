@@ -4,6 +4,12 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 04.12.2026, 9:30 Uhr · S6 · festgelegt: Von oben (P gegen NP)
+
+- **Frage:** Lässt sich der veröffentlichte Schaltkreis für SUM_6 mit 16 Gattern verkleinern?
+- **Verfahren:** lokale Verbesserung mit dem offenen Werkzeug von Kulikov und anderen, jedes Ergebnis mit unserem eigenen Prüfprogramm an allen 64 Eingaben nachgerechnet. Festlegung in `REGELN.md` (Regeln 2.4).
+- **Ergebnis:** steht noch aus.
+
 ## 04.12.2026, 4:50 Uhr · S4 · Ergebnis: 13 Gatter reichen vorläufig nicht (P gegen NP)
 
 - **Frage:** Gibt es einen Schaltkreis mit 13 Gattern, der sechs Bits zählt?

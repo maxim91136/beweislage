@@ -11,7 +11,7 @@
 
 export const REPO = "maxim91136/beweislage";
 export const ERLAUBT = {
-  experiment: ["test", "s4", "s5"],
+  experiment: ["test", "s4", "s5", "s6"],
   typ: ["c7a.large", "c7a.xlarge", "c7a.2xlarge", "c7a.4xlarge", "c7a.8xlarge", "c7a.12xlarge", "c7a.16xlarge", "c7a.24xlarge", "c7a.32xlarge", "c7a.48xlarge", "c7a.metal-48xl"],
   stunden: ["1", "2", "4", "8", "12", "24"],
   markt: ["normal", "spot"],
