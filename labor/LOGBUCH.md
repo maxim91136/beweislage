@@ -4,6 +4,12 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 04.12.2026, 15:15 Uhr · S7 · Messlauf: deutlich größer als S4 (P gegen NP)
+
+- **Gemessen:** 1 Stunde auf 128 Kernen (etwa 1,30 $). 100 Teilfragen „geht nicht“, 442 weiter zerlegt, über 8 000 warten, die Warteschlange wächst.
+- **Schätzung:** S7 braucht grob 500 bis 10 000 $ Rechenzeit. Pausiert mit gesichertem Stand, bis Credits da sind oder eine bessere Zerlegung festgelegt ist.
+- **Unterlagen:** `labor/s7/PROTOKOLL.md`
+
 ## 04.12.2026, 13:38 Uhr · S6 · Ergebnis: von oben keine Verbesserung (P gegen NP)
 
 - **Ergebnis:** Kein kleinerer Schaltkreis. 95 von 128 Suchen wurden fertig, alle bei 16 Gattern; 33 liefen über ihre Zeitgrenze und wurden an der Obergrenze des Servers abgebrochen. Kein Fund.
