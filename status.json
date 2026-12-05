@@ -1,7 +1,22 @@
 {
- "stand": "2026-12-05T09:30:57Z",
- "zustand": "aus",
- "laeufe": [],
+ "stand": "2026-12-05T10:55:01Z",
+ "zustand": "laeuft",
+ "laeufe": [
+  {
+   "experiment": "s7",
+   "typ": "c7a.metal-48xl",
+   "markt": "spot",
+   "zustand": "running",
+   "seit": "2026-12-05T10:54:48Z",
+   "laufzeit_min": 0,
+   "obergrenze_h": 24,
+   "lauf": "47506299430",
+   "instanz": "i-0d83e025c6100ad81",
+   "preis_usd_h": 1.9374,
+   "kosten_usd_bisher": 0.01,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen"
+  }
+ ],
  "guthaben": {
   "usd": 150.0,
   "ausgestellt_usd": 180.0,
@@ -17,7 +32,7 @@
   },
   "c7a.xlarge": {
    "normal": 0.2198,
-   "spot": 0.0604
+   "spot": 0.0601
   },
   "c7a.2xlarge": {
    "normal": 0.4395,
@@ -45,7 +60,7 @@
   },
   "c7a.32xlarge": {
    "normal": 7.0323,
-   "spot": 1.4083
+   "spot": 1.4193
   },
   "c7a.48xlarge": {
    "normal": 10.5485,
@@ -53,7 +68,7 @@
   },
   "c7a.metal-48xl": {
    "normal": 10.5485,
-   "spot": 1.9531
+   "spot": 1.9374
   }
  },
  "kontingent_kerne": {
