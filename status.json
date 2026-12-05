@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-05T04:20:56Z",
+ "stand": "2026-12-05T04:30:55Z",
  "zustand": "laeuft",
  "laeufe": [
   {
@@ -8,20 +8,20 @@
    "markt": "spot",
    "zustand": "running",
    "seit": "2026-12-04T17:09:11Z",
-   "laufzeit_min": 672,
+   "laufzeit_min": 682,
    "obergrenze_h": 24,
    "lauf": "47383451106",
    "instanz": "i-02e22e264d6e5c38a",
    "preis_usd_h": 1.9531,
-   "kosten_usd_bisher": 21.87,
+   "kosten_usd_bisher": 22.19,
    "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
    "erledigt_beim_start": 624,
    "fortschritt": {
     "loeser": "cadical153",
-    "geht_nicht": 5591,
-    "weiter_zerlegt": 11065,
-    "wartend": 249972,
-    "minuten": 670
+    "geht_nicht": 5593,
+    "weiter_zerlegt": 11256,
+    "wartend": 254563,
+    "minuten": 680
    }
   }
  ],
