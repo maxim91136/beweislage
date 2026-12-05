@@ -10,9 +10,9 @@ Rechenzeit bei AWS:
 |---|---|---|
 | Guthaben erhalten | 180,00 | AWS-Abrechnung (ausgestelltes Guthaben) |
 | Ausgaben laut AWS | 16,33 | Cost Explorer, abgefragt 04.12.2026, 14:45 UTC, bis 24 Stunden verzögert |
-| Ausgaben nach eigener Schätzung | etwa 29 | Summe der abgeschlossenen Läufe unten |
+| Ausgaben nach eigener Schätzung | etwa 61 | Summe der abgeschlossenen Läufe unten |
 | Rest laut AWS | 163,67 | ausgestellt minus verbraucht |
-| Rest nach eigener Schätzung | etwa 151 | ohne den laufenden S7-Lauf |
+| Rest nach eigener Schätzung | etwa 119 | nach dem ersten S7-Lauf (16 h) |
 
 Die beiden Ausgabenzahlen weichen ab, weil die Abrechnung von AWS nachläuft. Maßgeblich ist AWS; die Schätzung zeigt, was noch nicht abgerechnet ist.
 
@@ -47,10 +47,9 @@ Gemietete Server bei AWS (Region Stockholm), eine Zeile je Server. Die Spalte �
 | 04.12. 12:59 | S7 | c7a.32xlarge (128) | Spot | 0,8 | 1,4995 | 1,28 | Obergrenze (Messlauf) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
 | 04.12. 14:44 | S8 | c7a.metal-48xl (192) | Spot | 0,8 | 2,0021 | 1,53 | Abbruch durch Programmfehler | [`labor/s8/PROTOKOLL.md`](../labor/s8/PROTOKOLL.md) |
 | 04.12. 16:22 | S8 | c7a.4xlarge (16) | Spot | 0,5 | 0,1795 | 0,08 | fertig | [`labor/s8/PROTOKOLL.md`](../labor/s8/PROTOKOLL.md) |
+| 04.12. 17:09 | S7 | c7a.metal-48xl (192) | Spot | 16,2 | 1,9531 | 31,63 | Spot-Abbruch (Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
 
-**Summe der abgeschlossenen Läufe (geschätzt): etwa 29 $.**
-
-Noch offen: S7, Start 04.12. 17:09, c7a.metal-48xl (192), Spot, etwa 2,00 $ je Stunde, Obergrenze 24 Stunden. Wird nach dem Ende eingetragen.
+**Summe der abgeschlossenen Läufe (geschätzt): etwa 61 $.**
 
 Wofür die Experimente stehen: S4 und S5 sichern die untere Schranke (mindestens 13, vorläufig 14 Gatter), S6 suchte von oben, S7 fragt nach 14 Gattern, S8 hat die Größe von S7 geschätzt. Festlegungen in [`REGELN.md`](../REGELN.md), Verlauf im [`LOGBUCH.md`](LOGBUCH.md).
 
