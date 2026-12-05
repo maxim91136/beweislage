@@ -11,7 +11,9 @@ Ein Labor von Dreier Labs (Generation 3: Regeln zuerst, dann rechnen). Unabhäng
 - `bau/bau.mjs`: erzeugt die statische Seite nach `site/` (Deutsch und Englisch). `bau/statisch/` enthält Stil, Schriften, Kopfzeilen.
 - `site/`: die fertige Seite, so wie sie ausgeliefert wird.
 - `tests/`: prüft Daten und gebaute Seite.
-- `labor/`: Rechenexperimente, getrennt von der Seite. Jedes mit Programm, Ergebnis und Protokoll.
+- `labor/`: Rechenexperimente, getrennt von der Seite. Jedes mit Programm, Ergebnis und Protokoll. Die Rechenläufe in der Cloud laufen über [Burstdeck](https://burstdeck.dev).
+- `labor/KOSTENBUCH.md`: öffentliches Kassenbuch der Rechenkosten.
+- `pult/`: kleine, nicht öffentlich zugängliche Steuerseite für die Rechenläufe; nicht Teil der Seite.
 - `entwurf/`: Recherche, Entscheidungen, Gestaltungsentwürfe, Experimentvorschläge.
 
 ## Arbeiten
@@ -21,7 +23,7 @@ npm run bau    # Seite neu erzeugen
 npm test       # bauen und prüfen, vor jedem Push
 ```
 
-Keine Abhängigkeiten außer Node. Schriften: Bodoni Moda und Courier Prime, beide SIL Open Font License 1.1.
+Die Seite braucht nur Node, keine weiteren Abhängigkeiten. Das Labor nutzt zusätzlich Python und Cloud-Rechenläufe, siehe `labor/`. Schriften: Bodoni Moda und Courier Prime, beide SIL Open Font License 1.1.
 
 Spielregeln für die Mitarbeit stehen in `CLAUDE.md`.
 
