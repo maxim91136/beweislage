@@ -20,3 +20,16 @@ c7a.32xlarge (128 Kerne, Spot), Obergrenze 1 Stunde, Kosten etwa 1,30 $. Stand g
 **Schätzung (grob, Annahmen offen):** Hat der Baum von S7 das 10- bis 50-Fache der Blätter von S4 und werden die Teilfragen weiter unten 1 bis 5 je Kern-Stunde schnell, braucht S7 etwa 50 000 bis 1 000 000 Kern-Stunden, auf c7a.metal-48xl (Spot, etwa 0,010 $ je Kern-Stunde) also **etwa 500 bis 10 000 $**. Das liegt über dem Guthaben. **Nachtrag 04.12.2026:** S8 hat die Größe mit 500 Zufallspfaden geschätzt: etwa 33 000 Kern-Stunden (Bootstrap-Spanne 21 000 bis 50 000), also etwa 210 bis 510 $; Einzelheiten in `labor/s8/PROTOKOLL.md`.
 
 **Entscheidung:** S7 pausiert mit gesichertem Stand, bis Credits da sind oder eine bessere Zerlegung festgelegt ist. Kein Ergebnis.
+
+## Lange Läufe (04.12. bis 06.12.2026)
+
+Beide auf c7a.metal-48xl (192 Kerne, Spot), Obergrenze 24 Stunden, Programm unverändert.
+
+| Lauf | Start (UTC) | Dauer | Ende | Kosten (geschätzt) | Protokoll |
+|---|---|---|---|---|---|
+| 1 | 04.12. 17:09 | 16,2 h | Spot-Abbruch, Stand gesichert | 31,63 $ | `protokolle/lauf-i-02e22e264d6e5c38a.log` |
+| 2 | 05.12. 10:54 | 23,9 h | Obergrenze, Stand gesichert | 46,56 $ | `protokolle/lauf-i-0d83e025c6100ad81.log` |
+
+Stand der Fortsetzungsdatei nach Lauf 2: 107 404 Zeilen. Lauf 2 begann mit 30 861 erledigten Teilfragen und endete bei 81 014 „geht nicht“ (nur dieser Lauf gezählt), 21 841 weiter zerlegt, 470 092 offen.
+
+**Fortschritt nach Kern-Stunden:** 16,2 h plus 23,9 h auf 192 Kernen sind etwa 7 700 Kern-Stunden. Gegen die S8-Schätzung (32 859, Spanne 20 705 bis 50 396) sind das etwa 23 % (15 bis 37 %). Das ist eine Schätzung, kein Zählstand: Die Warteschlange ist kein Maß, weil der Baum noch wächst. **Ergebnis: keins.** Die Frage ist offen.

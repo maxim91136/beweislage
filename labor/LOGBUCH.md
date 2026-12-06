@@ -4,6 +4,14 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 06.12.2026, 11:50 Uhr · S7 · Zwischenstand: zweiter Lauf zu Ende, etwa ein Viertel geschafft (P gegen NP)
+
+- **Gerechnet:** zweiter langer Lauf auf 192 Kernen, 23,9 Stunden bis zur festgelegten Obergrenze, Kosten etwa 47 $. Der erste Lauf (16 Stunden) lief davor. Zusammen etwa 7 600 von etwa 32 900 Kern-Stunden (S8-Schätzung), also etwa 23 % (Spanne 15 bis 37 %). Stand gesichert, eine Fortsetzung macht dort weiter.
+- **Stand der Teilfragen (nur dieser Lauf):** 81 014 mal „geht nicht“, 21 841 weiter zerlegt, 470 092 offen. Die offene Zahl wächst, solange der Baum noch breiter wird; sie taugt nicht als Fortschrittsanzeige.
+- **Ergebnis:** Keins. Die Frage „Reichen 14 Gatter?“ ist offen. Kein Schaltkreis gefunden, aber auch nichts bewiesen.
+- **Kosten bis hierher:** S7 etwa 79 $, Labor insgesamt etwa 107 $ (Kassenbuch). Geschätzt bis zum Ende von S7: noch etwa 130 bis 435 $.
+- **Unterlagen:** `labor/s7/PROTOKOLL.md`, `labor/s7/protokolle/`
+
 ## 04.12.2026, 18:00 Uhr · S8 · Ergebnis: S7 kostet etwa 210 bis 510 $ (P gegen NP)
 
 - **Gerechnet:** die zehn fehlenden Pfade auf 16 Kernen (26 Minuten, unter 1 $), mit der Korrektur gegen den Abbruch. Alle 500 Pfade fertig.

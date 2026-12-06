@@ -346,15 +346,15 @@ const REPO = "https://github.com/maxim91136/beweislage";
 
 // Stand des Labors an einer Stelle: Startseite und Laborseite zeigen dieselbe Leiste. Quelle: labor/LOGBUCH.md und die Protokolle.
 const LABORSTAND = {
-  stand: "2026-12-04",
+  stand: "2026-12-06",
   de: { ueber: "Aus dem Labor", h: "Sechs Schalter zählen: Wie viele Bausteine braucht man mindestens?", antwort: "14, 15 oder 16",
-    satz: "Wir rechnen selbst an einer offenen Frage aus dem Umfeld von P gegen NP. Veröffentlicht war nur: 16 Bausteine (Logikgatter) reichen. Unser Labor hat gezeigt, dass 12 nicht reichen, und vorläufig auch 13 nicht. Ob 14 reichen, rechnet es gerade aus.",
-    leiste: [["12", "nein", "reicht nicht", "geprüft, mit Maschinenbeweisen"], ["13", "vorl", "reicht nicht", "vorläufig, Kontrolle fehlt"], ["14", "laeuft", "wird gerechnet", "Experiment S7"], ["15", "frei", "offen", ""], ["16", "ja", "reicht", "veröffentlicht"]],
+    satz: "Wir rechnen selbst an einer offenen Frage aus dem Umfeld von P gegen NP. Veröffentlicht war nur: 16 Bausteine (Logikgatter) reichen. Unser Labor hat gezeigt, dass 12 nicht reichen, und vorläufig auch 13 nicht. Ob 14 reichen, rechnet es in Etappen aus; die Rechnung ist angefangen, aber nicht fertig.",
+    leiste: [["12", "nein", "reicht nicht", "geprüft, mit Maschinenbeweisen"], ["13", "vorl", "reicht nicht", "vorläufig, Kontrolle fehlt"], ["14", "laeuft", "in Arbeit", "Experiment S7, nicht fertig"], ["15", "frei", "offen", ""], ["16", "ja", "reicht", "veröffentlicht"]],
     fuss: "Ein Rechenergebnis ist ein Indiz, kein Beweis. Stufe: behauptet.", zuLabor: "Ins Labor", zuKasse: "Kassenbuch: was es kostet", standAm: "Stand",
     kasseTitel: "Kassenbuch", kasseLead: "Einnahmen, Ausgaben und Rest des Labors, Lauf für Lauf.", kasseZurueck: "Zurück ins Labor", mehr: "Mehr im Labor", mehrLinks: [["Kassenbuch", "Was das Labor einnimmt und ausgibt"], ["Regeln", "Was vor jeder Rechnung festgelegt wird"]] },
   en: { ueber: "From the lab", h: "Counting six switches: how many gates does it take at least?", antwort: "14, 15 or 16",
-    satz: "We compute on an open question near P versus NP ourselves. All that had been published was: 16 logic gates are enough. Our lab has shown that 12 are not enough, and provisionally that 13 are not either. Whether 14 are enough is being computed right now.",
-    leiste: [["12", "nein", "not enough", "checked, with machine proofs"], ["13", "vorl", "not enough", "provisional, control missing"], ["14", "laeuft", "being computed", "experiment S7"], ["15", "frei", "open", ""], ["16", "ja", "enough", "published"]],
+    satz: "We compute on an open question near P versus NP ourselves. All that had been published was: 16 logic gates are enough. Our lab has shown that 12 are not enough, and provisionally that 13 are not either. Whether 14 are enough is being computed in stages; the computation has begun but is not finished.",
+    leiste: [["12", "nein", "not enough", "checked, with machine proofs"], ["13", "vorl", "not enough", "provisional, control missing"], ["14", "laeuft", "in progress", "experiment S7, not finished"], ["15", "frei", "open", ""], ["16", "ja", "enough", "published"]],
     fuss: "A computed result is evidence, not a proof. Stage: claimed.", zuLabor: "Go to the lab", zuKasse: "Cash book: what it costs", standAm: "As of",
     kasseTitel: "Cash book", kasseLead: "What the lab receives, spends and has left, run by run.", kasseZurueck: "Back to the lab", mehr: "More in the lab", mehrLinks: [["Cash book", "What the lab receives and spends"], ["Rules", "What is fixed before every computation"]] },
 };
