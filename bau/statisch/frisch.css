@@ -1,0 +1,13 @@
+/* Herunterziehen zum Aktualisieren (nur Home-Bildschirm-App, siehe frisch.js) */
+@media (display-mode: standalone){html{overscroll-behavior-y:contain}}
+.frisch{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:9999;display:flex;align-items:center;gap:8px;
+  padding:7px 14px 7px 9px;border-radius:999px;background:#070c0a;color:#e9dfc4;border:1px solid rgba(243,216,152,.35);
+  white-space:nowrap;font:700 13px/1.2 "Courier Prime","Courier New",monospace;box-shadow:0 6px 18px rgba(0,0,0,.55);pointer-events:none;
+  opacity:0;transform:translate(-50%,calc(var(--zug,0px) - 60px));transition:opacity .15s}
+.frisch.sichtbar,.frisch.laedt{opacity:1}
+.frisch-ring{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(243,216,152,.3);border-top-color:#f3d898;
+  transform:rotate(calc(var(--fuell,0) * 360deg))}
+.frisch.bereit .frisch-ring{border-color:#f3d898}
+.frisch.laedt .frisch-ring{animation:frisch-dreh .7s linear infinite;border-color:rgba(243,216,152,.3);border-top-color:#f3d898}
+@keyframes frisch-dreh{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.frisch{transition:none}.frisch.laedt .frisch-ring{animation:none}}

@@ -128,6 +128,7 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad, bild
 ${kopf}<link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="${root}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="${root}apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Beweislage"><meta name="theme-color" content="#0b1310">
 <link rel="stylesheet" href="${root}stil.css">
 <script src="${root}alt.js" defer></script>
+<script src="${root}frisch.js" defer></script>
 <script src="${root}dl360.js" data-domain="beweislage.com" data-ziel=".fuss" defer></script>
 </head>
 <body>
@@ -513,7 +514,7 @@ export function bauen(ziel = standardziel) {
     schreib(pre + t.pfad.datenschutz, recht(t, "datenschutz"));
   }
   schreib("404.html", seite(T.de, { titel: "Nicht gefunden – Beweislage.com", tiefe: 0, aktiv: "", gegen: "index.html", beschreibung: T.de.nf[0],
-    inhalt: `<article class="blatt text"><h1>${T.de.nf[0]}</h1><p>${T.de.nf[1]} <a href="/">${T.de.nf[2]}</a></p><p lang="en">${T.en.nf[0]}. <a href="/en/">${T.en.nf[2]}</a></p></article>` }).replaceAll('href="stil.css"', 'href="/stil.css"').replaceAll('href="favicon', 'href="/favicon').replaceAll('href="apple-touch', 'href="/apple-touch').replaceAll('src="alt.js"', 'src="/alt.js"').replaceAll('href="index.html"', 'href="/"').replaceAll('href="regeln.html"', 'href="/regeln.html"').replaceAll('href="labor.html"', 'href="/labor.html"').replaceAll('href="en/index.html"', 'href="/en/"').replaceAll('href="impressum.html"', 'href="/impressum.html"').replaceAll('href="datenschutz.html"', 'href="/datenschutz.html"'));
+    inhalt: `<article class="blatt text"><h1>${T.de.nf[0]}</h1><p>${T.de.nf[1]} <a href="/">${T.de.nf[2]}</a></p><p lang="en">${T.en.nf[0]}. <a href="/en/">${T.en.nf[2]}</a></p></article>` }).replaceAll('href="stil.css"', 'href="/stil.css"').replaceAll('href="favicon', 'href="/favicon').replaceAll('href="apple-touch', 'href="/apple-touch').replaceAll('src="alt.js"', 'src="/alt.js"').replaceAll('src="frisch.js"', 'src="/frisch.js"').replaceAll('href="index.html"', 'href="/"').replaceAll('href="regeln.html"', 'href="/regeln.html"').replaceAll('href="labor.html"', 'href="/labor.html"').replaceAll('href="en/index.html"', 'href="/en/"').replaceAll('href="impressum.html"', 'href="/impressum.html"').replaceAll('href="datenschutz.html"', 'href="/datenschutz.html"'));
   cpSync(join(wurzel, "bau/statisch"), ziel, { recursive: true });
   // Kopf-Ausschnitte der drei Figuren: dieselbe Zeichnung, engerer Ausschnitt
   for (const [n, vb] of [["inspektor", "175 100 340 340"], ["folio", "165 165 340 340"], ["epsilon", "180 130 340 340"]])
