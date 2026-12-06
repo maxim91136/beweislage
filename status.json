@@ -1,31 +1,7 @@
 {
- "stand": "2026-12-06T10:50:59Z",
- "zustand": "laeuft",
- "laeufe": [
-  {
-   "experiment": "s7",
-   "typ": "c7a.metal-48xl",
-   "markt": "spot",
-   "zustand": "running",
-   "seit": "2026-12-05T10:54:48Z",
-   "laufzeit_min": 1436,
-   "obergrenze_h": 24,
-   "lauf": "47506299430",
-   "instanz": "i-0d83e025c6100ad81",
-   "preis_usd_h": 1.9452,
-   "kosten_usd_bisher": 46.56,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 30861,
-   "fortschritt": {
-    "loeser": "cadical153",
-    "geht_nicht": 81014,
-    "weiter_zerlegt": 21841,
-    "wartend": 470092,
-    "minuten": 1434
-   },
-   "ereignis": "obergrenze"
-  }
- ],
+ "stand": "2026-12-06T11:00:54Z",
+ "zustand": "aus",
+ "laeufe": [],
  "guthaben": {
   "usd": 103.99,
   "ausgestellt_usd": 180.0,
@@ -69,15 +45,15 @@
   },
   "c7a.32xlarge": {
    "normal": 7.0323,
-   "spot": 1.5026
+   "spot": 1.5032
   },
   "c7a.48xlarge": {
    "normal": 10.5485,
-   "spot": 2.8459
+   "spot": 2.7779
   },
   "c7a.metal-48xl": {
    "normal": 10.5485,
-   "spot": 1.9452
+   "spot": 1.9569
   }
  },
  "kontingent_kerne": {
@@ -94,6 +70,29 @@
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
  "letzte": [
+  {
+   "experiment": "s7",
+   "typ": "c7a.metal-48xl",
+   "markt": "spot",
+   "zustand": "beendet",
+   "seit": "2026-12-05T10:54:48Z",
+   "laufzeit_min": 1436,
+   "obergrenze_h": 24,
+   "lauf": "47506299430",
+   "instanz": "i-0d83e025c6100ad81",
+   "preis_usd_h": 1.9452,
+   "kosten_usd_bisher": 46.56,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
+   "erledigt_beim_start": 30861,
+   "fortschritt": {
+    "loeser": "cadical153",
+    "geht_nicht": 81014,
+    "weiter_zerlegt": 21841,
+    "wartend": 470092,
+    "minuten": 1434
+   },
+   "ereignis": "obergrenze"
+  },
   {
    "experiment": "s7",
    "typ": "c7a.metal-48xl",
@@ -169,22 +168,6 @@
     "wartend": 8160,
     "minuten": 53
    },
-   "ereignis": "obergrenze"
-  },
-  {
-   "experiment": "s6",
-   "typ": "c7a.32xlarge",
-   "markt": "spot",
-   "zustand": "beendet",
-   "seit": "2026-12-04T08:42:29Z",
-   "laufzeit_min": 228,
-   "obergrenze_h": 4,
-   "lauf": "47299037544",
-   "instanz": "i-09c94e24fe3b0c08a",
-   "preis_usd_h": 1.4995,
-   "kosten_usd_bisher": 5.71,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 0,
    "ereignis": "obergrenze"
   }
  ]
