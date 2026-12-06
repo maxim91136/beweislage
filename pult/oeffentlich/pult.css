@@ -225,3 +225,13 @@ button.haupt:active { transform: translateY(1px); }
   details { border-top-color: rgba(247, 227, 168, .1); }
 }
 @media (prefers-reduced-motion: reduce) { button.haupt { transition: none; } }
+
+/* Runterziehen zum Aktualisieren (wie in Apps): Anzeige oben, folgt dem Finger */
+html { overscroll-behavior-y: contain; }
+#zug {
+  position: fixed; z-index: 3; left: 50%; top: calc(env(safe-area-inset-top) + .5rem);
+  transform: translate(-50%, calc(var(--zug, 0) * 1px - 2.5rem));
+  margin: 0; padding: .35rem .8rem; border-radius: 999px; pointer-events: none;
+  background: var(--karte); border: 1px solid var(--linie); color: var(--leise); font-size: .8rem; white-space: nowrap;
+}
+#zug.bereit { color: var(--lampe); border-color: var(--lampe); }

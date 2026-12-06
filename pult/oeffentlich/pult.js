@@ -191,6 +191,34 @@ async function laden() {
   }
 }
 
+// Runterziehen zum Aktualisieren: am Seitenanfang nach unten ziehen und loslassen lädt die Seite neu
+// (neuer Stand und, falls es eine gibt, die neue Fassung des Pults).
+function ziehen() {
+  const SCHWELLE = 90;
+  const z = $("zug");
+  let y0 = null, weg = 0;
+  const aus = () => { y0 = null; weg = 0; z.hidden = true; z.className = ""; };
+  document.addEventListener("touchstart", (ev) => {
+    y0 = window.scrollY <= 0 && ev.touches.length === 1 ? ev.touches[0].clientY : null;
+    weg = 0;
+  }, { passive: true });
+  document.addEventListener("touchmove", (ev) => {
+    if (y0 === null) return;
+    weg = ev.touches[0].clientY - y0;
+    if (weg < 12 || window.scrollY > 0) { z.hidden = true; return; }
+    z.hidden = false;
+    z.style.setProperty("--zug", Math.min(weg, SCHWELLE + 30).toFixed(0));
+    const bereit = weg >= SCHWELLE;
+    z.className = bereit ? "bereit" : "";
+    z.textContent = bereit ? "Loslassen zum Aktualisieren" : "Zum Aktualisieren ziehen";
+  }, { passive: true });
+  document.addEventListener("touchend", () => {
+    if (y0 !== null && weg >= SCHWELLE && window.scrollY <= 0) { z.textContent = "Lade neu …"; location.reload(); return; }
+    aus();
+  }, { passive: true });
+  document.addEventListener("touchcancel", aus, { passive: true });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   ["f-typ", "f-stunden", "f-markt"].forEach((id) => $(id).addEventListener("change", hoechstens));
   $("startform").addEventListener("submit", (ev) => {
@@ -199,6 +227,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   $("aktualisieren").addEventListener("click", () => senden("/api/aktualisieren"));
   $("stoppalle").addEventListener("click", () => { if (nochmal("Alle Labor-Server stoppen?")) senden("/api/stopp", {}); });
+  ziehen();
   laden();
   setInterval(laden, 60000);
 });

@@ -6,5 +6,6 @@ Kleine Steuerseite für die Rechenläufe auf AWS (Brief #81). Eigener Cloudflare
 - **Zugang:** nur über Cloudflare Access (nur Steve). Der Worker prüft das Access-Token selbst und bleibt zu, solange `ACCESS_TEAM` und `ACCESS_AUD` fehlen.
 - **Geheimnis:** `GITHUB_TOKEN` als Secret im Worker: fein begrenztes Token nur für `maxim91136/beweislage` mit *Actions: Read and write*, *Deployments: Read and write*, *Contents: Read-only*. Liegt nie im Repo.
 - **Seite:** strenge CSP, kein fremdes Skript, keine Cookies, nichts gespeichert.
+- **Aktualisieren:** am Seitenanfang nach unten ziehen und loslassen lädt die Seite neu (Stand und neue Fassung des Pults). Die Seite wird nicht zwischengespeichert (`no-store`).
 
 Tests: `tests/pult.test.mjs` (Zugang, Eingaben, Freigabe nur für `aws-labor`).
