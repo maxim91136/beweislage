@@ -1,0 +1,19 @@
+{
+ "experiment": "S3",
+ "n": 6,
+ "k": 14,
+ "grenze": 600,
+ "durchgaenge": [
+  {
+   "loeser": "cadical153",
+   "teilfragen_nein": 58838,
+   "weiter_zerlegt": 18913,
+   "restfragen_nein": 3346,
+   "fehler": "Programmfehler: ValueError('Cannot close a process while it is still running. You should first call join() or terminate().')",
+   "sekunden_dieser_aufruf": 6193,
+   "rechenzeit_sekunden": 32594312,
+   "urteil": "FEHLER"
+  }
+ ],
+ "urteil": "FEHLER"
+}
