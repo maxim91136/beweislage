@@ -4,6 +4,15 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 06.12.2026, 21:05 Uhr · S7 · Vierter Lauf nach 26 Minuten vom Spot-Markt beendet (P gegen NP)
+
+- **Gerechnet:** vierter Lauf auf 192 Kernen, gestartet 06.12. 19:14 UTC, nach 26 Minuten durch einen Spot-Abbruch beendet. Kosten etwa 0,83 $.
+- **Gesichert:** Die Fortsetzungsdatei wuchs von 121 071 auf 122 162 Zeilen (+1 091).
+- **Fortschritt:** etwa 8 750 von etwa 32 900 Kern-Stunden, also etwa 27 % (Spanne 17 bis 42 %).
+- **Ergebnis:** Keins. Die Frage „Reichen 14 Gatter?“ ist offen.
+- **Kosten bis hierher:** S7 etwa 90 $, Labor insgesamt etwa 117 $ (Kassenbuch).
+- **Unterlagen:** `labor/s7/PROTOKOLL.md`, `labor/s7/protokolle/`
+
 ## 06.12.2026, 19:00 Uhr · S7 · Dritter Lauf nach 5 Stunden vom Spot-Markt beendet, Stand gesichert (P gegen NP)
 
 - **Gerechnet:** dritter Lauf auf 192 Kernen, gestartet 06.12. 11:22 UTC, nach 298 Minuten durch einen Spot-Abbruch beendet (angekündigt 16:21 UTC). Kosten etwa 9,57 $.
