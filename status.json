@@ -1,14 +1,29 @@
 {
- "stand": "2026-12-06T19:50:54Z",
- "zustand": "aus",
- "laeufe": [],
+ "stand": "2026-12-06T21:34:13Z",
+ "zustand": "laeuft",
+ "laeufe": [
+  {
+   "experiment": "s7",
+   "typ": "c7a.48xlarge",
+   "markt": "spot",
+   "zustand": "running",
+   "seit": "2026-12-06T21:33:58Z",
+   "laufzeit_min": 0,
+   "obergrenze_h": 24,
+   "lauf": "47704368385",
+   "instanz": "i-00ec28a93c3ecfe4a",
+   "preis_usd_h": 2.7728,
+   "kosten_usd_bisher": 0.01,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen"
+  }
+ ],
  "guthaben": {
-  "usd": 90.39,
+  "usd": 74.84,
   "ausgestellt_usd": 180.0,
-  "verbraucht_usd": 89.61,
+  "verbraucht_usd": 105.16,
   "ab": "2026-12-03",
   "quelle": "Abrechnung (ausgestellt) und Cost Explorer (verbraucht), bis 24 h verzögert",
-  "abgefragt": "2026-12-06T15:21:33Z"
+  "abgefragt": "2026-12-06T21:34:44Z"
  },
  "preise_usd_h": {
   "c7a.large": {
@@ -21,7 +36,7 @@
   },
   "c7a.2xlarge": {
    "normal": 0.4395,
-   "spot": 0.1182
+   "spot": 0.1169
   },
   "c7a.4xlarge": {
    "normal": 0.879,
