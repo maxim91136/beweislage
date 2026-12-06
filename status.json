@@ -1,30 +1,7 @@
 {
- "stand": "2026-12-06T19:40:55Z",
- "zustand": "laeuft",
- "laeufe": [
-  {
-   "experiment": "s7",
-   "typ": "c7a.metal-48xl",
-   "markt": "spot",
-   "zustand": "running",
-   "seit": "2026-12-06T19:14:46Z",
-   "laufzeit_min": 26,
-   "obergrenze_h": 24,
-   "lauf": "47688075042",
-   "instanz": "i-0816b142a9194b93d",
-   "preis_usd_h": 1.8976,
-   "kosten_usd_bisher": 0.83,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 121071,
-   "fortschritt": {
-    "loeser": "cadical153",
-    "geht_nicht": 44265,
-    "weiter_zerlegt": 16313,
-    "wartend": 349498,
-    "minuten": 20
-   }
-  }
- ],
+ "stand": "2026-12-06T19:50:54Z",
+ "zustand": "aus",
+ "laeufe": [],
  "guthaben": {
   "usd": 90.39,
   "ausgestellt_usd": 180.0,
@@ -93,6 +70,29 @@
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
  "letzte": [
+  {
+   "experiment": "s7",
+   "typ": "c7a.metal-48xl",
+   "markt": "spot",
+   "zustand": "beendet",
+   "seit": "2026-12-06T19:14:46Z",
+   "laufzeit_min": 26,
+   "obergrenze_h": 24,
+   "lauf": "47688075042",
+   "instanz": "i-0816b142a9194b93d",
+   "preis_usd_h": 1.8976,
+   "kosten_usd_bisher": 0.83,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
+   "erledigt_beim_start": 121071,
+   "fortschritt": {
+    "loeser": "cadical153",
+    "geht_nicht": 47321,
+    "weiter_zerlegt": 16725,
+    "wartend": 358477,
+    "minuten": 28
+   },
+   "ereignis": "spot_abbruch"
+  },
   {
    "experiment": "s7",
    "typ": "c7a.metal-48xl",
@@ -176,22 +176,6 @@
    "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
    "erledigt_beim_start": 490,
    "ende": "Ende 2026-12-04T16:49:12Z, Rückgabewert 0"
-  },
-  {
-   "experiment": "s8",
-   "typ": "c7a.metal-48xl",
-   "markt": "spot",
-   "zustand": "beendet",
-   "seit": "2026-12-04T14:44:58Z",
-   "laufzeit_min": 46,
-   "obergrenze_h": 4,
-   "lauf": "47355786098",
-   "instanz": "i-02dbb712dd4f48b86",
-   "preis_usd_h": 2.0021,
-   "kosten_usd_bisher": 1.53,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 0,
-   "ende": "Ende 2026-12-04T15:35:16Z, Rückgabewert 1"
   }
  ]
 }
