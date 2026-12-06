@@ -4,6 +4,17 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 07.12.2026, 01:00 Uhr · S7 · Fünfter Lauf nach 1,6 Stunden durch einen Programmfehler beendet (P gegen NP)
+
+- **Gerechnet:** fünfter Lauf auf 192 Kernen (diesmal c7a.48xlarge statt der metal-Variante, Spot 2,73 $/h), gestartet 06.12. 21:33 UTC, Ende 23:18 UTC. Kosten etwa 4,41 $.
+- **Was schiefging:** Beim Aufräumen nach einer Teilfrage meldete Python einmal „Cannot close a process while it is still running“. Das Programm wertet jeden unerwarteten Fehler als Grund, sofort anzuhalten, und beendete den Lauf mit dem Urteil FEHLER. Das ist kein Ergebnis zur Frage. Der Fehler trat in fünf Läufen und über 90 000 neuen Teilfragen einmal auf.
+- **Gesichert:** Die Fortsetzungsdatei wuchs von 122 162 auf 125 689 Zeilen (+3 527). Die Teilfrage, bei der der Fehler auftrat, wurde nicht gespeichert und wird neu gerechnet.
+- **Behoben:** `labor/s3/s3.py` räumt jetzt so auf, dass ein Fehler beim Schließen eines Prozesses die Antwort nicht mehr verdirbt (Prozess wird dann hart beendet). An den Fragen, der Zerlegung und der Zeitgrenze ändert das nichts.
+- **Fortschritt:** etwa 9 050 von etwa 32 900 Kern-Stunden, also etwa 28 % (Spanne 18 bis 44 %).
+- **Ergebnis:** Keins. Die Frage „Reichen 14 Gatter?“ ist offen.
+- **Kosten bis hierher:** S7 etwa 94 $, Labor insgesamt etwa 122 $ (Kassenbuch).
+- **Unterlagen:** `labor/s7/PROTOKOLL.md`, `labor/s7/protokolle/`
+
 ## 06.12.2026, 21:05 Uhr · S7 · Vierter Lauf nach 26 Minuten vom Spot-Markt beendet (P gegen NP)
 
 - **Gerechnet:** vierter Lauf auf 192 Kernen, gestartet 06.12. 19:14 UTC, nach 26 Minuten durch einen Spot-Abbruch beendet. Kosten etwa 0,83 $.

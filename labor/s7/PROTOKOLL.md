@@ -23,7 +23,7 @@ c7a.32xlarge (128 Kerne, Spot), Obergrenze 1 Stunde, Kosten etwa 1,30 $. Stand g
 
 ## Lange Läufe (04.12. bis 06.12.2026)
 
-Alle vier auf c7a.metal-48xl (192 Kerne, Spot), Obergrenze 24 Stunden, Programm unverändert.
+Läufe 1 bis 4 auf c7a.metal-48xl, Lauf 5 auf c7a.48xlarge (je 192 Kerne, Spot), Obergrenze 24 Stunden. Programm bis Lauf 5 unverändert; nach Lauf 5 wurde das Aufräumen in `labor/s3/s3.py` berichtigt (siehe unten).
 
 | Lauf | Start (UTC) | Dauer | Ende | Kosten (geschätzt) | Protokoll |
 |---|---|---|---|---|---|
@@ -31,7 +31,10 @@ Alle vier auf c7a.metal-48xl (192 Kerne, Spot), Obergrenze 24 Stunden, Programm 
 | 2 | 05.12. 10:54 | 23,9 h | Obergrenze, Stand gesichert | 46,56 $ | `protokolle/lauf-i-0d83e025c6100ad81.log` |
 | 3 | 06.12. 11:22 | 5,0 h | Spot-Abbruch, Stand gesichert | 9,57 $ | `protokolle/lauf-i-0af9d64257327c958.log` |
 | 4 | 06.12. 19:14 | 0,4 h | Spot-Abbruch, Stand gesichert | 0,83 $ | `protokolle/lauf-i-0816b142a9194b93d.log` |
+| 5 | 06.12. 21:33 | 1,6 h | Programmfehler, Stand gesichert | 4,41 $ | `protokolle/lauf-i-00ec28a93c3ecfe4a.log` |
 
-Stand der Fortsetzungsdatei nach Lauf 2: 107 404 Zeilen, nach Lauf 3: 121 071 (+13 667), nach Lauf 4: 122 162 (+1 091). Berichtigung vom 06.12., 19:00 Uhr: Hier standen zunächst 112 835 Zeilen und ein Verlust von etwa 3,2 Stunden; das beruhte auf einer veralteten Kopie der Ergebnisse und war falsch. Lauf 2 begann mit 30 861 erledigten Teilfragen und endete bei 81 014 „geht nicht“ (nur dieser Lauf gezählt), 21 841 weiter zerlegt, 470 092 offen.
+Stand der Fortsetzungsdatei nach Lauf 2: 107 404 Zeilen, nach Lauf 3: 121 071 (+13 667), nach Lauf 4: 122 162 (+1 091), nach Lauf 5: 125 689 (+3 527).
 
-**Fortschritt nach Kern-Stunden:** 16,2 h plus 23,9 h plus 5,0 h plus 0,4 h auf 192 Kernen sind etwa 8 750 Kern-Stunden. Gegen die S8-Schätzung (32 859, Spanne 20 705 bis 50 396) sind das etwa 27 % (17 bis 42 %). Das ist eine Schätzung, kein Zählstand: Die Warteschlange ist kein Maß, weil der Baum noch wächst. **Ergebnis: keins.** Die Frage ist offen.
+**Programmfehler in Lauf 5:** Nach 103 Minuten meldete Python beim Schließen eines Löser-Prozesses „Cannot close a process while it is still running“. Das Programm hält bei jedem unerwarteten Fehler an (Urteil FEHLER, `zusammenfassung-n6-k14.json` im Ergebnis-Zweig); das ist kein Ergebnis zur Frage. Die betroffene Teilfrage wurde nicht gespeichert. Berichtigung: Das Aufräumen in `frage()` fängt diesen Fall jetzt ab und beendet den Prozess hart. Fragen, Zerlegung und Zeitgrenze sind unverändert. Berichtigung vom 06.12., 19:00 Uhr: Hier standen zunächst 112 835 Zeilen und ein Verlust von etwa 3,2 Stunden; das beruhte auf einer veralteten Kopie der Ergebnisse und war falsch. Lauf 2 begann mit 30 861 erledigten Teilfragen und endete bei 81 014 „geht nicht“ (nur dieser Lauf gezählt), 21 841 weiter zerlegt, 470 092 offen.
+
+**Fortschritt nach Kern-Stunden:** 16,2 h plus 23,9 h plus 5,0 h plus 0,4 h plus 1,6 h auf 192 Kernen sind etwa 9 050 Kern-Stunden. Gegen die S8-Schätzung (32 859, Spanne 20 705 bis 50 396) sind das etwa 28 % (18 bis 44 %). Das ist eine Schätzung, kein Zählstand: Die Warteschlange ist kein Maß, weil der Baum noch wächst. **Ergebnis: keins.** Die Frage ist offen.

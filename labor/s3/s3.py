@@ -49,7 +49,20 @@ def frage(n, k, name, fest, verboten, grenze):
     p.terminate(); p.join()
     # Rohre und Prozess ausdrücklich schließen: Bei vielen gleichzeitigen Fragen über Stunden (S8)
     # gingen sonst die Dateigriffe aus (OSError 24 nach 490 Pfaden).
-    kanal.close(); kanal.join_thread(); p.close()
+    # Das Aufräumen darf die Antwort nie verderben: In S7 (Lauf 5, 06.12.2026) meldete p.close() einmal
+    # „still running“, obwohl join() schon zurück war; das hielt den ganzen Lauf an. Dann hart beenden und
+    # den Prozess notfalls dem System überlassen.
+    try:
+        kanal.close(); kanal.join_thread()
+    except Exception:
+        pass
+    try:
+        p.close()
+    except ValueError:
+        try:
+            p.kill(); p.join(5); p.close()
+        except Exception:
+            pass
     return antwort, round(time.time() - t0, 1)
 
 
