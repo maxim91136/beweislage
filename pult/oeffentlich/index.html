@@ -95,6 +95,16 @@
     </details>
 
     <details>
+      <summary>Zahlen lesen</summary>
+      <ul class="liste">
+        <li><b>geht nicht</b> und <b>zerlegt</b> sind Gesamtstände von S7. Nach jedem Neustart zählen sie bei null los und holen zuerst den gesicherten Stand ein, ohne neu zu rechnen.</li>
+        <li><b>Echter Fortschritt</b> beginnt erst, wenn beide Zahlen die Marken vom Ende des letzten Laufs überschreiten. Marken nach Lauf 2: 81.014 geht nicht, 21.841 zerlegt.</li>
+        <li><b>wartend</b> ist die Warteschlange jetzt. Nach einem Neustart ist sie erst kleiner und baut sich wieder auf. Sie ist kein Maß für den Fortschritt.</li>
+        <li><b>Kosten</b> zählen nur den laufenden Lauf. Den Fortschritt in Prozent schätzt Claude aus den Kernstunden (192 Kerne mal Laufzeit).</li>
+      </ul>
+    </details>
+
+    <details>
       <summary>Werkzeuge</summary>
       <div class="knoepfe">
         <button type="button" id="aktualisieren">Status neu lesen</button>
