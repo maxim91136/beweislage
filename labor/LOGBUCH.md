@@ -4,6 +4,15 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 06.12.2026, 17:40 Uhr · S7 · Dritter Lauf nach 5 Stunden vom Spot-Markt beendet, nur gut 1,5 Stunden gesichert (P gegen NP)
+
+- **Gerechnet:** dritter Lauf auf 192 Kernen, gestartet 06.12. 11:22 UTC, nach 298 Minuten (etwa 16:20 UTC) durch einen Spot-Abbruch beendet. Kosten etwa 9,57 $.
+- **Gesichert:** Der Stand im Speicher wurde zuletzt gegen 13:05 UTC aktualisiert (Protokoll bricht bei Minute 102 ab). Die Fortsetzungsdatei wuchs dadurch nur von 107 404 auf 112 835 Zeilen (+5 431). Die Arbeit der restlichen etwa 3,2 Stunden (etwa 9 000 Teilfragen nach dem Tempo der Läufe davor, etwa 6 $) ist verloren und muss bei einer Fortsetzung neu gerechnet werden. Warum die Sicherung nach Minute 102 nicht mehr ankam, ist nicht geklärt; der Server ist weg, nur das Protokoll liegt vor. Das Programm sichert laut Skript alle 5 Minuten.
+- **Fortschritt:** gesichert etwa 8 000 von etwa 32 900 Kern-Stunden, also etwa 24 % (Spanne 16 bis 39 %).
+- **Ergebnis:** Keins. Die Frage „Reichen 14 Gatter?“ ist offen.
+- **Kosten bis hierher:** S7 etwa 89 $, Labor insgesamt etwa 117 $ (Kassenbuch).
+- **Unterlagen:** `labor/s7/PROTOKOLL.md`, `labor/s7/protokolle/`
+
 ## 06.12.2026, 11:50 Uhr · S7 · Zwischenstand: zweiter Lauf zu Ende, etwa ein Viertel geschafft (P gegen NP)
 
 - **Gerechnet:** zweiter langer Lauf auf 192 Kernen, 23,9 Stunden bis zur festgelegten Obergrenze, Kosten etwa 47 $. Der erste Lauf (16 Stunden) lief davor. Zusammen etwa 7 600 von etwa 32 900 Kern-Stunden (S8-Schätzung), also etwa 23 % (Spanne 15 bis 37 %). Stand gesichert, eine Fortsetzung macht dort weiter.
