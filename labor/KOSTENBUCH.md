@@ -49,7 +49,7 @@ Gemietete Server bei AWS (Region Stockholm), eine Zeile je Server. Die Spalte �
 | 04.12. 16:22 | S8 | c7a.4xlarge (16) | Spot | 0,5 | 0,1795 | 0,08 | fertig | [`labor/s8/PROTOKOLL.md`](../labor/s8/PROTOKOLL.md) |
 | 04.12. 17:09 | S7 | c7a.metal-48xl (192) | Spot | 16,2 | 1,9531 | 31,63 | Spot-Abbruch (Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
 | 05.12. 10:54 | S7 | c7a.metal-48xl (192) | Spot | 23,9 | 1,9452 | 46,56 | Obergrenze (24 h, Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
-| 06.12. 11:22 | S7 | c7a.metal-48xl (192) | Spot | 5,0 | 1,9259 | 9,57 | Spot-Abbruch (Stand nur bis etwa 13:05 UTC gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
+| 06.12. 11:22 | S7 | c7a.metal-48xl (192) | Spot | 5,0 | 1,9259 | 9,57 | Spot-Abbruch (Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
 
 **Summe der abgeschlossenen Läufe (geschätzt): etwa 117 $.**
 

@@ -29,8 +29,8 @@ Alle drei auf c7a.metal-48xl (192 Kerne, Spot), Obergrenze 24 Stunden, Programm 
 |---|---|---|---|---|---|
 | 1 | 04.12. 17:09 | 16,2 h | Spot-Abbruch, Stand gesichert | 31,63 $ | `protokolle/lauf-i-02e22e264d6e5c38a.log` |
 | 2 | 05.12. 10:54 | 23,9 h | Obergrenze, Stand gesichert | 46,56 $ | `protokolle/lauf-i-0d83e025c6100ad81.log` |
-| 3 | 06.12. 11:22 | 5,0 h | Spot-Abbruch, Stand nur bis etwa 13:05 UTC gesichert | 9,57 $ | `protokolle/lauf-i-0af9d64257327c958.log` |
+| 3 | 06.12. 11:22 | 5,0 h | Spot-Abbruch, Stand gesichert | 9,57 $ | `protokolle/lauf-i-0af9d64257327c958.log` |
 
-Stand der Fortsetzungsdatei nach Lauf 2: 107 404 Zeilen, nach Lauf 3: 112 835 (+5 431; die Sicherung brach in Lauf 3 bei Minute 102 ab, die Arbeit der übrigen etwa 3,2 Stunden ist verloren, Ursache nicht geklärt). Lauf 2 begann mit 30 861 erledigten Teilfragen und endete bei 81 014 „geht nicht“ (nur dieser Lauf gezählt), 21 841 weiter zerlegt, 470 092 offen.
+Stand der Fortsetzungsdatei nach Lauf 2: 107 404 Zeilen, nach Lauf 3: 121 071 (+13 667). Berichtigung vom 06.12., 19:00 Uhr: Hier standen zunächst 112 835 Zeilen und ein Verlust von etwa 3,2 Stunden; das beruhte auf einer veralteten Kopie der Ergebnisse und war falsch. Lauf 2 begann mit 30 861 erledigten Teilfragen und endete bei 81 014 „geht nicht“ (nur dieser Lauf gezählt), 21 841 weiter zerlegt, 470 092 offen.
 
-**Fortschritt nach Kern-Stunden (gesichert):** 16,2 h plus 23,9 h plus 1,7 h auf 192 Kernen sind etwa 8 000 Kern-Stunden. Gegen die S8-Schätzung (32 859, Spanne 20 705 bis 50 396) sind das etwa 24 % (16 bis 39 %). Das ist eine Schätzung, kein Zählstand: Die Warteschlange ist kein Maß, weil der Baum noch wächst. **Ergebnis: keins.** Die Frage ist offen.
+**Fortschritt nach Kern-Stunden:** 16,2 h plus 23,9 h plus 5,0 h auf 192 Kernen sind etwa 8 700 Kern-Stunden. Gegen die S8-Schätzung (32 859, Spanne 20 705 bis 50 396) sind das etwa 26 % (17 bis 42 %). Das ist eine Schätzung, kein Zählstand: Die Warteschlange ist kein Maß, weil der Baum noch wächst. **Ergebnis: keins.** Die Frage ist offen.
