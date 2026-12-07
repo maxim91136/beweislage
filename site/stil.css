@@ -399,3 +399,10 @@ h2.mit img{width:54px;height:54px;flex:none;border:2.5px solid #050807;box-shado
   .leiste b{font-size:28px;min-width:38px}
   .leiste .klein{flex-basis:100%;padding-left:50px;margin-top:-4px}
 }
+
+/* Satz: keine einzelnen Wörter in der letzten Zeile, ausgewogene Überschriften, Code bricht um statt überzulaufen */
+p,li,dd,figcaption{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+.blatt.text li{margin:6px 0}
+.blatt.text code{overflow-wrap:anywhere}
+.laie+.laie{margin-top:-6px}

@@ -354,7 +354,7 @@ test("Anhören ist in den Akten aufgegangen: keine eigene Seite mehr, alte Adres
 test("Laien-Einstieg auf der Startseite und Hinweis ohne JavaScript, beide Sprachen", () => {
   for (const [f, lang] of [["index.html", "de"], ["en/index.html", "en"]]) {
     const h = readFileSync(join(site, f), "utf8");
-    assert.ok(h.includes(`<p class="laie">${T[lang].laie}</p>`), `${f}: Laien-Einstieg fehlt`);
+    for (const absatz of T[lang].laie.split("\n\n")) assert.ok(h.includes(`<p class="laie">${absatz}</p>`), `${f}: Laien-Einstieg fehlt`);
     assert.match(T[lang].laie, /Clay/, `${f}: Clay genannt`);
   }
   for (const f of html.filter((x) => !x.endsWith("404.html"))) {
