@@ -373,7 +373,7 @@ function kassenbuch(t) {
 }
 
 export function md(text) {
-  const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>")
+  const inl = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(?<![\w*])\*(?!\s)([^*\n]+?)(?<!\s)\*(?![\w*])/g, "<em>$1</em>").replace(/`(.+?)`/g, "<code>$1</code>")
     .replace(/\[(.+?)\]\((.+?)\)/g, (_, text, ziel) => `<a href="${/^https?:/.test(ziel) ? ziel : REPO + "/blob/main/" + (ziel.startsWith("../") ? ziel.slice(3) : "labor/" + ziel)}" rel="noopener noreferrer">${text}</a>`);
   const out = []; const z = text.split("\n"); let i = 0;
   while (i < z.length) {
@@ -388,8 +388,15 @@ export function md(text) {
     }
     if (/^(- |\d+\. )/.test(l)) {
       const ord = /^\d/.test(l); const items = [];
-      while (i < z.length && /^(- |\d+\. |  )/.test(z[i]) && z[i].trim()) { if (/^(- |\d+\. )/.test(z[i])) items.push(z[i].replace(/^(- |\d+\. )/, "")); else items[items.length - 1] += " " + z[i].trim(); i++; }
-      out.push(`<${ord ? "ol" : "ul"}>${items.map((x) => `<li>${inl(x)}</li>`).join("")}</${ord ? "ol" : "ul"}>`); continue;
+      // Leerzeile und danach eingerückter Text: neuer Absatz im selben Listenpunkt.
+      while (i < z.length && ((/^(- |\d+\. |  )/.test(z[i]) && z[i].trim()) || (!z[i].trim() && /^  \S/.test(z[i + 1] || "")))) {
+        if (!z[i].trim()) items[items.length - 1] += "\n\n";
+        else if (/^(- |\d+\. )/.test(z[i])) items.push(z[i].replace(/^(- |\d+\. )/, ""));
+        else items[items.length - 1] += (items[items.length - 1].endsWith("\n\n") ? "" : " ") + z[i].trim();
+        i++;
+      }
+      const punkt = (x) => x.includes("\n\n") ? x.split("\n\n").map((y) => `<p>${inl(y)}</p>`).join("") : inl(x);
+      out.push(`<${ord ? "ol" : "ul"}>${items.map((x) => `<li>${punkt(x)}</li>`).join("")}</${ord ? "ol" : "ul"}>`); continue;
     }
     const p = []; while (i < z.length && z[i].trim() && !/^(#|\||- |\d+\. )/.test(z[i])) { p.push(z[i]); i++; }
     out.push(`<p>${inl(p.join(" "))}</p>`);

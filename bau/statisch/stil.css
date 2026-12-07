@@ -406,3 +406,12 @@ h1,h2,h3{text-wrap:balance}
 .blatt.text li{margin:6px 0}
 .blatt.text code{overflow-wrap:anywhere}
 .laie+.laie{margin-top:-6px}
+.blatt.text li>p{margin:0 0 8px}
+.blatt.text li>p:last-child{margin-bottom:0}
+.stufe .quelle{display:block;margin-top:6px;font-size:14px;line-height:1.5}
+.verlauf li{grid-template-columns:12ch 1fr}
+.verlauf time{white-space:nowrap}
+@media (max-width:640px){.verlauf li{grid-template-columns:12ch 1fr}}
+/* Tabellen auf dem Handy: Spalten so breit wie ihr Inhalt (seitlich wischen), statt gequetschter, hoher Zeilen */
+@media (max-width:640px){.tabelle table{width:max-content;min-width:100%}.tabelle th,.tabelle td{max-width:30ch}}
+.stufe p+p{margin-top:8px}

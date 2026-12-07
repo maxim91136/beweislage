@@ -115,7 +115,9 @@ Ein Fund ist ein Indiz und wird so genannt. Kein Fund wird ebenfalls veröffentl
 
 **Frage.** Wie viele Gatter braucht jede der 65 536 Booleschen Funktionen mit vier Eingängen mindestens, und wie viele Funktionen entfallen auf jede Gatterzahl?
 
-**Was gezählt wird.** Ein Schaltkreis ist eine Kette von Gattern. Jedes Gatter verknüpft zwei frühere Werte (Eingänge oder Gatter) mit einer beliebigen der 16 zweistelligen Verknüpfungen. Zwischenergebnisse dürfen mehrfach verwendet werden. Die Kosten einer Funktion sind die kleinste Zahl von Gattern, mit der sie sich berechnen lässt. Konstanten, einzelne Eingänge und verneinte einzelne Eingänge haben Kosten 0. Das ist die Zählweise der Fachliteratur (kombinatorische Komplexität C(f)).
+**Was gezählt wird.** Ein Schaltkreis ist eine Kette von Gattern. Jedes Gatter verknüpft zwei frühere Werte (Eingänge oder Gatter) mit einer beliebigen der 16 zweistelligen Verknüpfungen. Zwischenergebnisse dürfen mehrfach verwendet werden.
+
+Die Kosten einer Funktion sind die kleinste Zahl von Gattern, mit der sie sich berechnen lässt. Konstanten, einzelne Eingänge und verneinte einzelne Eingänge haben Kosten 0. Das ist die Zählweise der Fachliteratur (kombinatorische Komplexität C(f)).
 
 **Daten.** Keine fremden. Alle Funktionen werden vollständig erfasst, kein Zufall. Fester Zufallswert für die Löser: 0.
 
@@ -210,7 +212,9 @@ Eine Kurve besteht, wenn |S − n| < 10⁻⁸ für eine ganze Zahl n ≥ 1 gilt 
 
 **Daten.** Keine fremden. Kein Zufall.
 
-**Verfahren.** Eigenes Programm in C (`labor/p4/p4.c`). Es baut alle Ketten aus höchstens 6 Gattern auf. Jedes Gatter verknüpft zwei frühere Knoten mit einer der fünf Verknüpfungen, die bei zwei Nullen null ergeben und von beiden Eingängen abhängen (und, und-nicht in beiden Richtungen, oder, entweder-oder). Verneinungen sind damit wie in P1 kostenlos; eine Funktion und ihre Verneinung haben dieselben Kosten. Für jede Funktion wird die kleinste Gatterzahl vermerkt, bei der sie als Knoten auftritt.
+**Verfahren.** Eigenes Programm in C (`labor/p4/p4.c`). Es baut alle Ketten aus höchstens 6 Gattern auf. Jedes Gatter verknüpft zwei frühere Knoten mit einer der fünf Verknüpfungen, die bei zwei Nullen null ergeben und von beiden Eingängen abhängen (und, und-nicht in beiden Richtungen, oder, entweder-oder).
+
+Verneinungen sind damit wie in P1 kostenlos; eine Funktion und ihre Verneinung haben dieselben Kosten. Für jede Funktion wird die kleinste Gatterzahl vermerkt, bei der sie als Knoten auftritt.
 
 Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn ein Gatter einen Wert liefert, den es in der Kette schon gibt oder der konstant null ist. Und von zwei aufeinanderfolgenden Gattern, von denen das spätere das frühere nicht verwendet, muss das spätere die größere Wertetabelle haben; jede kürzeste Kette lässt sich so umordnen.
 
@@ -242,7 +246,11 @@ Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn e
 
 **Kein Fund.** Alle Kurven bestehen alle drei Prüfungen.
 
-**Vor der Festlegung gerechnet (offengelegt).** Das eigene Programm wurde an Kurven außerhalb der Familie gegen PARI entwickelt (`entwicklung.py`: 1 500 Zufallskurven mit |a4| > 20 oder |a6| > 100, Zufallswert 20261129; `entwicklung_torsion.py`: 1 546 Kurven mit viel Torsion). Dabei fielen drei eigene Fehler auf und wurden behoben: eine Verschiebung im Tate-Algorithmus, die nicht modulo p gekürzt werden darf; ein Nullstellenzähler, der bei großen Primzahlen nicht fertig wurde; eine zu ungenaue numerische Integration der Periode, ersetzt durch das arithmetisch-geometrische Mittel. Nach den Korrekturen gab es auf beiden Entwicklungsmengen keine Abweichung. Zwei Kurven der Torsionsprobe, [1, 1, 1, 0, 0] und [0, 1, 1, 0, 0], liegen im Koeffizientenbereich der Familie; für sie wurde vorab nur die Torsionsordnung mit PARI verglichen. Außerdem wurde die Laufzeit an Kurven der Familie gemessen, ohne Ergebnisse anzusehen.
+**Vor der Festlegung gerechnet (offengelegt).** Das eigene Programm wurde an Kurven außerhalb der Familie gegen PARI entwickelt (`entwicklung.py`: 1 500 Zufallskurven mit |a4| > 20 oder |a6| > 100, Zufallswert 20261129; `entwicklung_torsion.py`: 1 546 Kurven mit viel Torsion).
+
+Dabei fielen drei eigene Fehler auf und wurden behoben: eine Verschiebung im Tate-Algorithmus, die nicht modulo p gekürzt werden darf; ein Nullstellenzähler, der bei großen Primzahlen nicht fertig wurde; eine zu ungenaue numerische Integration der Periode, ersetzt durch das arithmetisch-geometrische Mittel. Nach den Korrekturen gab es auf beiden Entwicklungsmengen keine Abweichung.
+
+Zwei Kurven der Torsionsprobe, [1, 1, 1, 0, 0] und [0, 1, 1, 0, 0], liegen im Koeffizientenbereich der Familie; für sie wurde vorab nur die Torsionsordnung mit PARI verglichen. Außerdem wurde die Laufzeit an Kurven der Familie gemessen, ohne Ergebnisse anzusehen.
 
 **Grenze der Aussage.** Die Formel für den L-Wert setzt voraus, dass das Vorzeichen der Funktionalgleichung +1 ist; das wird nicht unabhängig bestimmt. Welche Kurven Rang 0 haben, stammt aus B1. Rang 1 bleibt ungeprüft. Der Tate-Algorithmus ist an den Entwicklungsmengen geprüft, die nicht jeden Reduktionstyp an jeder Primzahl enthalten.
 
@@ -296,14 +304,18 @@ Zwei Abkürzungen, beide ohne Verlust: Eine Kette wird nicht fortgesetzt, wenn e
 
 **Verfahren.** `labor/s3/s3.py` mit der Formel aus `labor/s3/formel.py`: die Formel aus S1, dazu Regel E (Eingänge werden der Reihe nach zum ersten Mal verwendet) und Regel X (speist ein Eingang genau ein Gatter, ist es ein Entweder-oder). Die Begründungen stehen in `formel.py`; die Messungen an bekannten Fällen stehen in `labor/s3/VORARBEIT.md`.
 
-Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgelegt). Bekommt eine Teilfrage in 10 Minuten keine Antwort, wird sie nach dem nächsten Gatter weiter zerlegt. Zu jeder Zerlegung gehört eine Restfrage, die alle aufgezählten Fälle zugleich verbietet und „geht nicht“ ergeben muss; so ist belegt, dass nichts übersehen wurde. Der ganze Vorgang läuft zweimal, mit CaDiCaL 1.5.3 und mit Glucose 4, jeweils mit eigener Zerlegung. Gerechnet wird auf einem privaten Rechner.
+Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgelegt). Bekommt eine Teilfrage in 10 Minuten keine Antwort, wird sie nach dem nächsten Gatter weiter zerlegt. Zu jeder Zerlegung gehört eine Restfrage, die alle aufgezählten Fälle zugleich verbietet und „geht nicht“ ergeben muss; so ist belegt, dass nichts übersehen wurde.
+
+Der ganze Vorgang läuft zweimal, mit CaDiCaL 1.5.3 und mit Glucose 4, jeweils mit eigener Zerlegung. Gerechnet wird auf einem privaten Rechner.
 
 **Mögliche Ausgänge.**
 - *Geht nicht, bei beiden Lösern.* Dann braucht SUM_6 mindestens 13 Gatter. Nach unserem Stand wäre das eine neue untere Schranke.
 - *Schaltkreis gefunden.* Dann wird er vom getrennten Prüfprogramm auf allen 64 Eingaben nachgerechnet. Besteht er, wäre SUM_6 = 12, weit unter dem veröffentlichten „höchstens 16“.
 - *Offen.* Wenn der Lauf abgebrochen wird oder die Löser sich nicht einig sind.
 
-**Fund.** Beide ersten Ausgänge wären ein Fund. Jeder gilt zuerst als eigener Fehler: Die Regeln E und X sind selbst hergeleitet und von niemandem gegengelesen, und eine falsche Regel könnte Schaltkreise verbieten, die es gibt. Deshalb wird ein „geht nicht“ erst dann als Fund berichtet, wenn zusätzlich ein Lauf ohne die Regel X und einer mit den Beweisprotokollen wie in P3 vorliegt oder ausdrücklich als fehlend genannt ist. In der Akte stünde ein Fund als „behauptet“, mit uns als Autoren.
+**Fund.** Beide ersten Ausgänge wären ein Fund. Jeder gilt zuerst als eigener Fehler: Die Regeln E und X sind selbst hergeleitet und von niemandem gegengelesen, und eine falsche Regel könnte Schaltkreise verbieten, die es gibt.
+
+Deshalb wird ein „geht nicht“ erst dann als Fund berichtet, wenn zusätzlich ein Lauf ohne die Regel X und einer mit den Beweisprotokollen wie in P3 vorliegt oder ausdrücklich als fehlend genannt ist. In der Akte stünde ein Fund als „behauptet“, mit uns als Autoren.
 
 **Grenze der Aussage.** Eine untere Schranke 13 liegt weit unter der oberen Schranke 16; der exakte Wert bliebe offen. Die Aussage gilt für Schaltkreise aus zweistelligen Gattern mit beliebigen Verknüpfungen. Über P gegen NP sagt sie nichts.
 
@@ -315,7 +327,9 @@ Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgel
 
 **Frage.** Wie S3: Gibt es einen Schaltkreis mit genau 12 Gattern, der sechs Bits zählt?
 
-**Verfahren.** `labor/s3k/s3k.py`. Die Formel aus S3 ohne Regel X (mit der Reihenfolge-Regel aus S1, dem ersten Gatter auf den Eingängen 0 und 1 und Regel E). Zerlegung wie in S3, Grenze 600 Sekunden zum Lösen je Teilfrage, mit Restfragen. Nur CaDiCaL 1.5.3; zu jedem „geht nicht“ schreibt der Löser ein Beweisprotokoll (DRAT), und das getrennte Programm `drat-trim` prüft es gegen genau die Formel der Teilfrage, mit 20 000 Sekunden je Prüfung. Danach wird das Protokoll gelöscht. Gerechnet wird auf Steves Rechner, wo `drat-trim` schon für P3 lief.
+**Verfahren.** `labor/s3k/s3k.py`. Die Formel aus S3 ohne Regel X (mit der Reihenfolge-Regel aus S1, dem ersten Gatter auf den Eingängen 0 und 1 und Regel E). Zerlegung wie in S3, Grenze 600 Sekunden zum Lösen je Teilfrage, mit Restfragen.
+
+Nur CaDiCaL 1.5.3; zu jedem „geht nicht“ schreibt der Löser ein Beweisprotokoll (DRAT), und das getrennte Programm `drat-trim` prüft es gegen genau die Formel der Teilfrage, mit 20 000 Sekunden je Prüfung. Danach wird das Protokoll gelöscht. Gerechnet wird auf Steves Rechner, wo `drat-trim` schon für P3 lief.
 
 **Mögliche Ausgänge.**
 - *Geht nicht, jede Antwort bestätigt.* Jede Teilfrage und jede Restfrage hat „geht nicht“, und drat-trim meldet für jede „s VERIFIED“.
@@ -323,7 +337,9 @@ Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgel
 - *Schaltkreis gefunden.* Dann wird er mit dem Prüfprogramm aus S3 nachgerechnet. Besteht er, stünde S3 im Widerspruch dazu, und Regel X wäre falsch.
 - *Offen.* Bei Abbruch oder Programmfehler.
 
-**Fund.** Ergibt S3K „geht nicht, jede Antwort bestätigt“, gelten die Bedingungen aus S3 als erfüllt, und das Ergebnis von S3 wird als Fund berichtet: SUM_6 braucht mindestens 13 Gatter, mit uns als Autoren, Stufe „behauptet“. Dabei wird ausdrücklich genannt, worauf es noch beruht: Regel E (selbst hergeleitet, in S3K nicht abgeschaltet), die Richtigkeit der Formel aus S1 (dass sie genau die Schaltkreise beschreibt) und die Vollständigkeit der Zerlegung (durch Restfragen belegt, deren Beweise ebenfalls geprüft sind).
+**Fund.** Ergibt S3K „geht nicht, jede Antwort bestätigt“, gelten die Bedingungen aus S3 als erfüllt, und das Ergebnis von S3 wird als Fund berichtet: SUM_6 braucht mindestens 13 Gatter, mit uns als Autoren, Stufe „behauptet“.
+
+Dabei wird ausdrücklich genannt, worauf es noch beruht: Regel E (selbst hergeleitet, in S3K nicht abgeschaltet), die Richtigkeit der Formel aus S1 (dass sie genau die Schaltkreise beschreibt) und die Vollständigkeit der Zerlegung (durch Restfragen belegt, deren Beweise ebenfalls geprüft sind).
 
 **Grenze der Aussage.** Ein geprüfter Beweis zeigt, dass die Formel keine Lösung hat. Er zeigt nicht, dass die Formel die Frage richtig stellt. Dafür stehen nur die Begründungen in `formel.py` und die Gegenproben an kleinen Fällen.
 
@@ -357,7 +373,13 @@ Die Frage wird in Teilfragen zerlegt (Eingangsknoten des zweiten Gatters festgel
 
 **Daten.** Keine fremden. Kein Zufall.
 
-**Verfahren.** `labor/s5/s5.py`. Das ist das Programm aus S3K mit genau zwei Änderungen: Die Formel wird ohne Regel E und ohne Regel X gebaut; sie ist damit Klausel für Klausel die Formel aus S1 (mit der Reihenfolge-Regel und dem ersten Gatter auf den Eingängen 0 und 1). Die Zerlegung in Teilfragen lässt Regel E ebenfalls weg. Sonst wie S3K: Grenze 600 Sekunden zum Lösen je Teilfrage, danach weitere Zerlegung, zu jeder Zerlegung eine Restfrage; nur CaDiCaL 1.5.3; zu jedem „geht nicht“ ein Beweisprotokoll, das `drat-trim` (Stand `2e3b2dc` aus dem öffentlichen Repository des Autors) mit 20 000 Sekunden je Prüfung gegen genau die Formel der Teilfrage prüft. Gerechnet wird auf Servern bei AWS in Stockholm über den Ablauf in `labor/cloud/`. Jeden Start gibt Steve frei, mit Preisobergrenze. Der Lauf darf unterbrochen und fortgesetzt werden; ein unterbrochener Spot-Server ändert keine Antwort, weil das Programm keinen Zufall benutzt. Am Ende baut eine Auswertung wie in S3K den Baum der Teilfragen aus der Stand-Datei neu auf, mit der Zerlegung ohne Regel E.
+**Verfahren.** `labor/s5/s5.py`. Das ist das Programm aus S3K mit genau zwei Änderungen: Die Formel wird ohne Regel E und ohne Regel X gebaut; sie ist damit Klausel für Klausel die Formel aus S1 (mit der Reihenfolge-Regel und dem ersten Gatter auf den Eingängen 0 und 1). Die Zerlegung in Teilfragen lässt Regel E ebenfalls weg.
+
+Sonst wie S3K: Grenze 600 Sekunden zum Lösen je Teilfrage, danach weitere Zerlegung, zu jeder Zerlegung eine Restfrage; nur CaDiCaL 1.5.3; zu jedem „geht nicht“ ein Beweisprotokoll, das `drat-trim` (Stand `2e3b2dc` aus dem öffentlichen Repository des Autors) mit 20 000 Sekunden je Prüfung gegen genau die Formel der Teilfrage prüft.
+
+Gerechnet wird auf Servern bei AWS in Stockholm über den Ablauf in `labor/cloud/`. Jeden Start gibt Steve frei, mit Preisobergrenze. Der Lauf darf unterbrochen und fortgesetzt werden; ein unterbrochener Spot-Server ändert keine Antwort, weil das Programm keinen Zufall benutzt.
+
+Am Ende baut eine Auswertung wie in S3K den Baum der Teilfragen aus der Stand-Datei neu auf, mit der Zerlegung ohne Regel E.
 
 **Mögliche Ausgänge.**
 - *Geht nicht, jede Antwort bestätigt.* Dann hängt SUM_6 ≥ 13 an keiner selbst hergeleiteten Regel mehr, nur noch an der Formel aus S1.
@@ -423,7 +445,11 @@ Gerechnet wird auf einem Server mit 128 Kernen bei AWS (Spot, Obergrenze 4 Stund
 
 **Frage.** Wie viel Rechenzeit braucht S7 insgesamt, mit welcher Unsicherheit?
 
-**Verfahren.** `labor/s8/s8.py`, Schätzer nach Knuth (1975, „Estimating the efficiency of backtrack programs“). 500 Zufallspfade von der Wurzel bis zu einem Blatt, genau nach der Zerlegung von `labor/s3/s3.py` mit k = 14 (Formel mit Regel E und X, Grenze 600 Sekunden, nur CaDiCaL): An jedem Knoten wird die Teilfrage gestellt; ist sie offen, wird auch ihre Restfrage gerechnet, und der Pfad geht zu einem gleich wahrscheinlich gewählten Kind (Zufallswert 2026 + Pfadnummer). Antworten, die der Messlauf von S7 schon kennt (`labor/s7/stand-n6-k14-cadical153.jsonl`), werden übernommen. Aus jedem Pfad ergibt sich eine Schätzung für Knoten, Blätter und Rechenzeit; angegeben werden Mittelwert, Standardfehler, eine Bootstrap-Spanne (95 %) und der Anteil des größten Pfades. Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 04.12.2026). Gerechnet auf AWS über `labor/cloud/`; Steve gibt den Start frei. Der Lauf darf unterbrochen und fortgesetzt werden (fertige Pfade werden gespeichert).
+**Verfahren.** `labor/s8/s8.py`, Schätzer nach Knuth (1975, „Estimating the efficiency of backtrack programs“). 500 Zufallspfade von der Wurzel bis zu einem Blatt, genau nach der Zerlegung von `labor/s3/s3.py` mit k = 14 (Formel mit Regel E und X, Grenze 600 Sekunden, nur CaDiCaL): An jedem Knoten wird die Teilfrage gestellt; ist sie offen, wird auch ihre Restfrage gerechnet, und der Pfad geht zu einem gleich wahrscheinlich gewählten Kind (Zufallswert 2026 + Pfadnummer).
+
+Antworten, die der Messlauf von S7 schon kennt (`labor/s7/stand-n6-k14-cadical153.jsonl`), werden übernommen. Aus jedem Pfad ergibt sich eine Schätzung für Knoten, Blätter und Rechenzeit; angegeben werden Mittelwert, Standardfehler, eine Bootstrap-Spanne (95 %) und der Anteil des größten Pfades.
+
+Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 04.12.2026). Gerechnet auf AWS über `labor/cloud/`; Steve gibt den Start frei. Der Lauf darf unterbrochen und fortgesetzt werden (fertige Pfade werden gespeichert).
 
 **Mögliche Ausgänge.**
 - *Schätzung.* Eine Spanne für S7 in Kern-Stunden und Dollar. Kein mathematisches Ergebnis; sie dient der Planung und wird so berichtet, mit ihrer Unsicherheit.
