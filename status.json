@@ -1,31 +1,7 @@
 {
- "stand": "2026-12-08T08:50:54Z",
- "zustand": "laeuft",
- "laeufe": [
-  {
-   "experiment": "s7",
-   "typ": "c7a.metal-48xl",
-   "markt": "spot",
-   "zustand": "shutting-down",
-   "seit": "2026-12-07T08:52:29Z",
-   "laufzeit_min": 1438,
-   "obergrenze_h": 24,
-   "lauf": "47784272625",
-   "instanz": "i-073dd01b56ddfd4bb",
-   "preis_usd_h": 1.7618,
-   "kosten_usd_bisher": 42.24,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 125689,
-   "fortschritt": {
-    "loeser": "cadical153",
-    "geht_nicht": 129145,
-    "weiter_zerlegt": 34198,
-    "wartend": 765486,
-    "minuten": 1434
-   },
-   "ereignis": "obergrenze"
-  }
- ],
+ "stand": "2026-12-08T09:00:56Z",
+ "zustand": "aus",
+ "laeufe": [],
  "guthaben": {
   "usd": 43.12,
   "ausgestellt_usd": 180.0,
@@ -41,7 +17,7 @@
   },
   "c7a.xlarge": {
    "normal": 0.2198,
-   "spot": 0.0577
+   "spot": 0.0579
   },
   "c7a.2xlarge": {
    "normal": 0.4395,
@@ -65,7 +41,7 @@
   },
   "c7a.24xlarge": {
    "normal": 5.2742,
-   "spot": 1.1535
+   "spot": 1.1747
   },
   "c7a.32xlarge": {
    "normal": 7.0323,
@@ -94,6 +70,29 @@
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
  "letzte": [
+  {
+   "experiment": "s7",
+   "typ": "c7a.metal-48xl",
+   "markt": "spot",
+   "zustand": "beendet",
+   "seit": "2026-12-07T08:52:29Z",
+   "laufzeit_min": 1438,
+   "obergrenze_h": 24,
+   "lauf": "47784272625",
+   "instanz": "i-073dd01b56ddfd4bb",
+   "preis_usd_h": 1.7618,
+   "kosten_usd_bisher": 42.24,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
+   "erledigt_beim_start": 125689,
+   "fortschritt": {
+    "loeser": "cadical153",
+    "geht_nicht": 129145,
+    "weiter_zerlegt": 34198,
+    "wartend": 765486,
+    "minuten": 1434
+   },
+   "ereignis": "obergrenze"
+  },
   {
    "experiment": "s7",
    "typ": "c7a.48xlarge",
@@ -185,28 +184,6 @@
     "minuten": 1434
    },
    "ereignis": "obergrenze"
-  },
-  {
-   "experiment": "s7",
-   "typ": "c7a.metal-48xl",
-   "markt": "spot",
-   "zustand": "beendet",
-   "seit": "2026-12-04T17:09:11Z",
-   "laufzeit_min": 972,
-   "obergrenze_h": 24,
-   "lauf": "47383451106",
-   "instanz": "i-02e22e264d6e5c38a",
-   "preis_usd_h": 1.9531,
-   "kosten_usd_bisher": 31.63,
-   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
-   "erledigt_beim_start": 624,
-   "fortschritt": {
-    "loeser": "cadical153",
-    "geht_nicht": 15372,
-    "weiter_zerlegt": 14066,
-    "wartend": 307549,
-    "minuten": 961
-   }
   }
  ]
 }
