@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-08T10:51:00Z",
+ "stand": "2026-12-08T11:01:00Z",
  "zustand": "laeuft",
  "laeufe": [
   {
@@ -8,12 +8,12 @@
    "markt": "spot",
    "zustand": "running",
    "seit": "2026-12-08T10:27:32Z",
-   "laufzeit_min": 23,
+   "laufzeit_min": 33,
    "obergrenze_h": 1,
    "lauf": "48036780033",
    "instanz": "i-0353487088ec0a47f",
    "preis_usd_h": 1.7618,
-   "kosten_usd_bisher": 0.69,
+   "kosten_usd_bisher": 0.98,
    "preis_quelle": "aktueller Spotpreis, höchster über die Zonen",
    "erledigt_beim_start": 0
   }
@@ -45,11 +45,11 @@
   },
   "c7a.8xlarge": {
    "normal": 1.7581,
-   "spot": 0.3926
+   "spot": 0.3928
   },
   "c7a.12xlarge": {
    "normal": 2.6371,
-   "spot": 0.6778
+   "spot": 0.6725
   },
   "c7a.16xlarge": {
    "normal": 3.5162,
