@@ -13,6 +13,7 @@ Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos
 - **Fortschritt:** etwa 13 650 von etwa 32 900 Kern-Stunden, also etwa 42 % (Spanne 27 bis 66 %). Das ist eine Schätzung aus der S8-Hochrechnung, kein Zählstand. Die Warteschlange (zuletzt 765 486) taugt nicht als Maß, weil der Baum noch breiter wird.
 - **Ergebnis:** Keins. Die Frage „Reichen 14 Gatter?“ ist offen.
 - **Kosten bis hierher:** S7 etwa 137 $, Labor insgesamt etwa 164 $ (Kassenbuch). Vom Guthaben bleiben nach eigener Schätzung etwa 16 $; laut AWS-Anzeige (bis 24 Stunden verzögert) 43,12 $.
+- **Entscheidung (08.12.2026):** S7 pausiert mit gesichertem Stand. Es startet kein weiterer Lauf, bis Guthaben da ist; ein Antrag auf Open-Source-Guthaben bei AWS wird vorbereitet, noch nichts eingereicht. Eigenes Geld fließt für diese Rechnung vorerst nicht.
 - **Unterlagen:** `labor/s7/PROTOKOLL.md`, `labor/s7/protokolle/`
 
 ## 07.12.2026, 01:00 Uhr · S7 · Fünfter Lauf nach 1,6 Stunden durch einen Programmfehler beendet (P gegen NP)
