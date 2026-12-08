@@ -223,3 +223,35 @@ def test_s8_schaetzer():
     assert e["arbeit_s"] == 12 + 3 * 6 + 12 * 1
     z = s8.zusammenfassen([{"x": 1}, {"x": 3}], "x", wiederholungen=200)
     assert z["mittel"] == 2 and z["bootstrap_95"][0] >= 1 and z["bootstrap_95"][1] <= 3
+
+
+def test_s9_teilauswertung():
+    """S9: Auswertung nur der fertigen Pfade; Hinweis bei Abbruch, keine Schätzung unter 50 Pfaden."""
+    import importlib.util, json, pathlib, shutil, subprocess, sys, tempfile
+    w = pathlib.Path(__file__).parent.parent / "labor"
+    with tempfile.TemporaryDirectory() as t:
+        shutil.copytree(w, pathlib.Path(t) / "labor", ignore=shutil.ignore_patterns("__pycache__", "*.jsonl", "s7", "s5", "s6", "cloud"))
+        s8 = pathlib.Path(t) / "labor" / "s8" / "s8.py"
+        for d in ("s3", "s1"):
+            sys.path.insert(0, str(w / d))
+        spec = importlib.util.spec_from_file_location("s8test", w / "s8" / "s8.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        zeilen = []
+        for i in range(60):
+            weg = [{"antwort": "offen", "sekunden": 5 + i, "rest_sekunden": 1, "kinder": 2 + i % 3},
+                   {"antwort": "nein", "sekunden": 1, "rest_sekunden": 0, "kinder": 0}]
+            zeilen.append(json.dumps({"pfad": i, "weg": weg, **m.schaetzer(weg)}))
+        d = s8.parent / "pfade-n4-k8.jsonl"
+        gr = ["--n", "4", "--k", "8", "--pfade", "60", "--auswerten", "--name", "S9"]
+
+        def lauf():
+            return json.loads(subprocess.run([sys.executable, str(s8), *gr], check=True, capture_output=True, text=True).stdout)
+        d.write_text("\n".join(zeilen) + "\n")
+        ganz = lauf()
+        assert ganz["experiment"] == "S9" and ganz["pfade_fertig"] == 60 and ganz["alle_pfade_fertig"] is True and "hinweis" not in ganz
+        d.write_text("\n".join(zeilen[:55]) + "\n")
+        teil = lauf()
+        assert teil["pfade_fertig"] == 55 and teil["alle_pfade_fertig"] is False and "Untergrenze" in teil["hinweis"]
+        d.write_text("\n".join(zeilen[:49]) + "\n")
+        keine = lauf()
+        assert keine["pfade_fertig"] == 49 and "keine_schaetzung" in keine

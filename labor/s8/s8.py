@@ -82,6 +82,28 @@ def zusammenfassen(werte, schluessel, wiederholungen=2000):
             "groesster_pfad_anteil": max(xs) / (m * len(xs)) if m else None}
 
 
+MIN_PFADE = 50   # S9: darunter gibt es keine Schätzung
+
+
+def bericht(werte, a, vollstaendig, name="S8"):
+    """Auswertung der fertigen Pfade; Aufbau wie bisher bei S8, dazu die Zahl der fertigen Pfade."""
+    gefunden = [x for w in werte for x in w["weg"] if x["antwort"] == "ja"]
+    arbeit = zusammenfassen(werte, "arbeit_s")
+    erg = {"experiment": name, "n": a.n, "k": a.k, "pfade": a.pfade, "grenze_s": a.grenze, "zufall": ZUFALL,
+           "knoten": zusammenfassen(werte, "knoten"), "blaetter": zusammenfassen(werte, "blaetter"), "arbeit_s": arbeit,
+           "tiefen": {str(t): sum(1 for w in werte if w["tiefe"] == t) for t in sorted({w["tiefe"] for w in werte})},
+           "restfragen_offen": sum(1 for w in werte for x in w["weg"] if x.get("rest_antwort") == "offen"),
+           "schaltkreis_unterwegs": bool(gefunden), "preis_kernstunde": a.preis_kernstunde,
+           "pfade_fertig": len(werte), "alle_pfade_fertig": vollstaendig}
+    if not vollstaendig:
+        erg["hinweis"] = ("Nicht alle Pfade sind fertig. Lange Pfade bleiben eher unfertig; die Schätzung liegt deshalb eher "
+                          "unter dem wahren Wert (Untergrenze-Tendenz).")
+    kh = [arbeit["mittel"] / 3600] + [g / 3600 for g in arbeit["bootstrap_95"]]
+    erg["kern_stunden"] = {"mittel": kh[0], "bootstrap_95": kh[1:]}
+    erg["kosten_usd"] = {"mittel": kh[0] * a.preis_kernstunde, "bootstrap_95": [x * a.preis_kernstunde for x in kh[1:]]}
+    return erg
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--n", type=int, default=6); p.add_argument("--k", type=int, default=14)
@@ -89,6 +111,8 @@ def main():
     p.add_argument("--kerne", type=int, default=max(1, (os.cpu_count() or 2) - 1))
     p.add_argument("--s7", default=os.path.join(HIER, "..", "s7", "stand-n6-k14-cadical153.jsonl"))
     p.add_argument("--preis_kernstunde", type=float, default=0.0102, help="Spot-Preis je Kern-Stunde in $ (c7a.metal-48xl, Stand 04.12.2026)")
+    p.add_argument("--auswerten", action="store_true", help="nur die fertigen Pfade auswerten (S9), nichts rechnen")
+    p.add_argument("--name", default="S8", help="Name des Experiments im Ergebnis")
     a = p.parse_args()
     wissen = bekannte(a.s7) if (a.n, a.k) == (6, 14) else {}
     datei = os.path.join(HIER, f"pfade-n{a.n}-k{a.k}.jsonl")
@@ -96,6 +120,16 @@ def main():
     if os.path.exists(datei):
         for z in open(datei):
             e = json.loads(z); fertig[e["pfad"]] = e
+    if a.auswerten:
+        werte = [fertig[i] for i in sorted(fertig)]
+        if len(werte) < MIN_PFADE:
+            erg = {"experiment": a.name, "n": a.n, "k": a.k, "pfade": a.pfade, "pfade_fertig": len(werte),
+                   "keine_schaetzung": f"weniger als {MIN_PFADE} fertige Pfade"}
+        else:
+            erg = bericht(werte, a, len(werte) == a.pfade, a.name)
+        json.dump(erg, open(os.path.join(HIER, f"ergebnis-n{a.n}-k{a.k}.json"), "w"), indent=1, ensure_ascii=False)
+        print(json.dumps(erg, indent=1, ensure_ascii=False))
+        return
     schloss = threading.Lock()
     print(f"S8: {a.pfade} Pfade, {a.n} Bits, {a.k} Gatter, Grenze {a.grenze} s, {a.kerne} gleichzeitig, "
           f"{len(wissen)} Antworten aus S7 übernommen, {len(fertig)} Pfade schon fertig.", flush=True)
@@ -114,16 +148,7 @@ def main():
         list(ex.map(eins, [i for i in range(a.pfade) if i not in fertig]))
 
     werte = [fertig[i] for i in range(a.pfade)]
-    gefunden = [x for w in werte for x in w["weg"] if x["antwort"] == "ja"]
-    arbeit = zusammenfassen(werte, "arbeit_s")
-    erg = {"experiment": "S8", "n": a.n, "k": a.k, "pfade": a.pfade, "grenze_s": a.grenze, "zufall": ZUFALL,
-           "knoten": zusammenfassen(werte, "knoten"), "blaetter": zusammenfassen(werte, "blaetter"), "arbeit_s": arbeit,
-           "tiefen": {str(t): sum(1 for w in werte if w["tiefe"] == t) for t in sorted({w["tiefe"] for w in werte})},
-           "restfragen_offen": sum(1 for w in werte for x in w["weg"] if x.get("rest_antwort") == "offen"),
-           "schaltkreis_unterwegs": bool(gefunden), "preis_kernstunde": a.preis_kernstunde}
-    kh = [arbeit["mittel"] / 3600] + [g / 3600 for g in arbeit["bootstrap_95"]]
-    erg["kern_stunden"] = {"mittel": kh[0], "bootstrap_95": kh[1:]}
-    erg["kosten_usd"] = {"mittel": kh[0] * a.preis_kernstunde, "bootstrap_95": [x * a.preis_kernstunde for x in kh[1:]]}
+    erg = bericht(werte, a, True, a.name)
     json.dump(erg, open(os.path.join(HIER, f"ergebnis-n{a.n}-k{a.k}.json"), "w"), indent=1, ensure_ascii=False)
     print(json.dumps(erg, indent=1, ensure_ascii=False))
 

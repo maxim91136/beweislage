@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.7 · 04.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.8 · 08.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -460,11 +460,35 @@ Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 0
 
 **Vor der Festlegung gerechnet.** Nur ein Funktionstest des Programms mit vier Bits und 8 Gattern (4 Pfade, Grenze 0,05 Sekunden) auf dem Arbeitsrechner von DL 17; nichts für k = 14.
 
+### Experiment S9: Wie groß wäre die Frage für 15 Gatter? (Spur 2, festgelegt am 08.12.2026)
+
+**Hintergrund.** S7 fragt, ob 14 Gatter für sechs Bits reichen, und ist mit gesichertem Stand pausiert (etwa 42 % geschätzt, Spanne 27 bis 66 %). Reichen 14 nicht, ist 15 die nächste Frage. Wie viel sie kosten würde, ist nicht bekannt. Für den Antrag auf Rechenguthaben soll das vor jedem Betrag gemessen sein, wie bei S8 für S7.
+
+**Frage.** Wie viel Rechenzeit bräuchte die Frage „Reichen 15 Gatter für sechs Bits?“ im Verfahren von S7, mit welcher Unsicherheit?
+
+**Verfahren.** Wie S8, dasselbe Programm: `labor/s8/s8.py --k 15 --pfade 500`. Schätzer nach Knuth, Zufallspfade von der Wurzel bis zu einem Blatt, Formel mit Regel E und X, Grenze 600 Sekunden je Teilfrage, nur CaDiCaL, Zufallswert 2026 + Pfadnummer. Antworten aus S7 gelten für eine andere Frage und werden nicht übernommen; alles wird neu gerechnet. Gerechnet wird auf AWS über `labor/cloud/` mit c7a.metal-48xl (Spot) und einer harten Obergrenze von **1 Stunde** (Kosten etwa 2 $). Steve gibt den Start frei.
+
+**Auswertung, vorher festgelegt, weil die Obergrenze Pfade abschneiden kann.**
+- Ein Pfad zählt nur, wenn er fertig ist. Unfertige Pfade werden mit ihrer Zahl genannt, nicht eingerechnet.
+- Sind mindestens 50 Pfade fertig, wird wie bei S8 ausgewertet (Mittelwert, Standardfehler, Bootstrap-Spanne 95 %, Anteil des größten Pfades, Umrechnung in Dollar mit dem Spot-Preis des Laufs). Ist nicht jeder der 500 Pfade fertig, steht dabei: Die Schätzung liegt eher unter dem wahren Wert, weil lange Pfade eher unfertig bleiben. Sie gilt dann nur als Untergrenze-Tendenz.
+- Sind weniger als 50 Pfade fertig, gibt es keine Schätzung. Berichtet wird nur, wie viele Pfade fertig waren und wie weit die unfertigen kamen.
+- Dominiert ein einzelner Pfad den Mittelwert (über 50 %), wird das gesagt und die Spanne nicht als belastbar angegeben.
+
+**Mögliche Ausgänge.**
+- *Schätzung.* Eine Spanne für „Reichen 15 Gatter?“ in Kern-Stunden und Dollar, mit den Einschränkungen oben. Kein mathematisches Ergebnis; sie dient der Planung.
+- *Schaltkreis unterwegs.* Findet ein Pfad einen Schaltkreis mit 15 Gattern, wird er wie in S4 und S7 festgelegt geprüft. Das wäre ein Ergebnis zur Frage 15, noch vor S7.
+- *Keine Schätzung.* Zu wenige fertige Pfade. Dann wird das so berichtet; ein weiterer Lauf braucht Steves neue Freigabe.
+
+**Grenze der Aussage.** Wie bei S8: Der Schätzer ist im Mittel richtig, streut aber stark, und sehr seltene, sehr teure Zweige kann jede Stichprobe übersehen. Bei abgeschnittener Obergrenze kommt die Verzerrung nach unten dazu.
+
+**Vor der Festlegung gerechnet.** Nur ein Funktionstest der Auswertung mit Pfaden, die der Test selbst erfindet (`tests/test_labor.py`), und ein abgebrochener Probelauf des Programms mit vier Bits und 8 Gattern auf dem Arbeitsrechner von DL 17; nichts für k = 15.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.8 | 08.12.2026 | Experiment S9 festgelegt | S7 ist pausiert, das Guthaben ist fast aufgebraucht. Für den Antrag auf Rechenguthaben soll die nächste Frage (15 Gatter) vor jedem Betrag gemessen sein |
 | 2.7 | 04.12.2026 | Experiment S8 festgelegt | Die Schätzung für S7 ist zu breit für Antrag und Entscheidung |
 | 2.6 | 04.12.2026 | Experiment S7 festgelegt | Nach S4 und S6 liegt die Zahl vorläufig bei 14, 15 oder 16 |
 | 2.5 | 04.12.2026 | S6 vor dem Start geändert: 128 Varianten gleichzeitig statt einer Suche, 3 Stunden je Suche statt 20 | Das Werkzeug nutzt nur einen Kern; viele verschiedene Suchen nutzen einen großen Server und sind schneller fertig. Gerechnet war noch nichts. |

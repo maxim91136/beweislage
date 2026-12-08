@@ -42,5 +42,12 @@
     "ordner": "labor/s8",
     "befehl": "python3 s8.py --pfade 500",
     "stand": "pfade-n6-k14.jsonl"
+  },
+  "s9": {
+    "zweck": "Experiment S9 (REGELN.md): Größe der Frage für 15 Gatter per Zufallspfaden schätzen, Obergrenze 1 Stunde.",
+    "prefix": "s9",
+    "ordner": "labor/s8",
+    "befehl": "python3 s8.py --k 15 --pfade 500 --name S9",
+    "stand": "pfade-n6-k15.jsonl"
   }
 }

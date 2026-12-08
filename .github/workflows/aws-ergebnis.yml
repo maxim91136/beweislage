@@ -9,7 +9,7 @@ on:
       experiment:
         description: "Experiment (Präfix im Speicher)"
         type: choice
-        options: [s4, s5, s6, s7, s8, test]
+        options: [s4, s5, s6, s7, s8, s9, test]
 permissions:
   contents: write
   id-token: write
