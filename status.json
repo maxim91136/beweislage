@@ -1,7 +1,22 @@
 {
- "stand": "2026-12-08T09:00:56Z",
- "zustand": "aus",
- "laeufe": [],
+ "stand": "2026-12-08T10:27:52Z",
+ "zustand": "laeuft",
+ "laeufe": [
+  {
+   "experiment": "s9",
+   "typ": "c7a.metal-48xl",
+   "markt": "spot",
+   "zustand": "running",
+   "seit": "2026-12-08T10:27:32Z",
+   "laufzeit_min": 0,
+   "obergrenze_h": 1,
+   "lauf": "48036780033",
+   "instanz": "i-0353487088ec0a47f",
+   "preis_usd_h": 1.7618,
+   "kosten_usd_bisher": 0.01,
+   "preis_quelle": "aktueller Spotpreis, höchster über die Zonen"
+  }
+ ],
  "guthaben": {
   "usd": 43.12,
   "ausgestellt_usd": 180.0,
@@ -37,7 +52,7 @@
   },
   "c7a.16xlarge": {
    "normal": 3.5162,
-   "spot": 0.9355
+   "spot": 0.9247
   },
   "c7a.24xlarge": {
    "normal": 5.2742,
@@ -66,6 +81,7 @@
   "s6",
   "s7",
   "s8",
+  "s9",
   "test"
  ],
  "hinweis": "Kosten sind eine Schätzung (Stundenpreis mal Laufzeit, ohne Speicher). Maßgeblich ist die Abrechnung bei AWS.",
