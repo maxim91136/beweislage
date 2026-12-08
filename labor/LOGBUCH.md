@@ -4,6 +4,17 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 08.12.2026, 12:45 Uhr · S9 · Wie groß wäre die Frage für 15 Gatter? Etwa sechsmal so groß wie S7 (P gegen NP)
+
+- **Festgelegt:** Regeln 2.8, Commit `8b894f2`, vor der Rechnung. Zufallspfade wie bei S8, aber für 15 Gatter, mit harter Obergrenze von 1 Stunde (etwa 2 $).
+- **Gerechnet:** 192 Kerne (c7a.metal-48xl, Spot) von 10:28 bis 11:23 UTC, Kosten etwa 1,57 $. Kein Fehler, kein Spot-Abbruch.
+- **Ergebnis:** 159 von 500 Pfaden wurden fertig. Danach braucht „Reichen 15 Gatter?“ etwa 209 000 Kern-Stunden (Spanne 120 000 bis 315 000), das sind etwa 1 900 $ (1 100 bis 2 900 $).
+
+  Das ist rund das Sechsfache von S7. Kein einzelner Pfad dominiert (größter Anteil 15 %).
+- **Grenze der Aussage:** Die 341 unfertigen Pfade sind die längeren; die Schätzung liegt deshalb eher unter dem wahren Wert (Untergrenze-Tendenz). Es steht damit nichts darüber fest, ob 15 Gatter reichen.
+- **Kosten bis hierher:** Labor insgesamt etwa 166 $ (Kassenbuch). Vom Guthaben bleiben nach eigener Schätzung etwa 14 $.
+- **Unterlagen:** `labor/s8/PROTOKOLL-S9.md`, `labor/s8/protokolle/`
+
 ## 08.12.2026, 10:30 Uhr · S7 · Sechster Lauf bis zur 24-Stunden-Grenze durchgelaufen (P gegen NP)
 
 - **Gerechnet:** sechster Lauf auf 192 Kernen (c7a.metal-48xl, Spot, etwa 1,76 $/h), gestartet 07.12. 08:52 UTC, nach 24 Stunden an der festgelegten Obergrenze beendet (Abschaltung ab 08.12. 08:48 UTC). Kosten etwa 42,24 $. Es gab keinen Spot-Abbruch und keinen Fehler.

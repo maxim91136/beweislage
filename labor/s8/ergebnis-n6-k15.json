@@ -1,0 +1,60 @@
+{
+ "experiment": "S9",
+ "n": 6,
+ "k": 15,
+ "pfade": 500,
+ "grenze_s": 600,
+ "zufall": 2026,
+ "knoten": {
+  "mittel": 4699243.333333333,
+  "standardfehler": 1014178.8692687083,
+  "bootstrap_95": [
+   2886522.893081761,
+   6901294.880503145
+  ],
+  "groesster_pfad_anteil": 0.12633596344140458
+ },
+ "blaetter": {
+  "mittel": 4487871.301886792,
+  "standardfehler": 974504.187387082,
+  "bootstrap_95": [
+   2739271.257861635,
+   6612821.503144654
+  ],
+  "groesster_pfad_anteil": 0.12806430086069984
+ },
+ "arbeit_s": {
+  "mittel": 751490229.9383649,
+  "standardfehler": 181727880.36573198,
+  "bootstrap_95": [
+   430389500.71886796,
+   1133715642.2232704
+  ],
+  "groesster_pfad_anteil": 0.14981697997430218
+ },
+ "tiefen": {
+  "4": 45,
+  "5": 69,
+  "6": 45
+ },
+ "restfragen_offen": 0,
+ "schaltkreis_unterwegs": false,
+ "preis_kernstunde": 0.009176,
+ "pfade_fertig": 159,
+ "alle_pfade_fertig": false,
+ "hinweis": "Nicht alle Pfade sind fertig. Lange Pfade bleiben eher unfertig; die Schätzung liegt deshalb eher unter dem wahren Wert (Untergrenze-Tendenz).",
+ "kern_stunden": {
+  "mittel": 208747.28609399023,
+  "bootstrap_95": [
+   119552.63908857443,
+   314921.0117286862
+  ]
+ },
+ "kosten_usd": {
+  "mittel": 1915.4650971984545,
+  "bootstrap_95": [
+   1097.015016276759,
+   2889.7152036224247
+  ]
+ }
+}

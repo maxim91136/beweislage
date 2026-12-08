@@ -2,7 +2,7 @@
 
 **Ein Labor, das Behauptungen prüft, zeigt auch, wofür es Geld ausgibt.** Hier steht alles, was das Labor an Geld oder Guthaben bekommen hat, jeder gemietete Server mit seinen Kosten, die festen Kosten der Seite, die geteilten Werkzeuge und was übrig ist. Angelegt am 04.12.2026 auf Wunsch von Steve, rückwirkend für alle bisherigen Läufe. Neue Läufe werden nach ihrem Ende nachgetragen. Zeiten in UTC.
 
-## Überblick (Stand 08.12.2026, 09:30 UTC)
+## Überblick (Stand 08.12.2026, 11:45 UTC)
 
 Rechenzeit bei AWS:
 
@@ -10,9 +10,9 @@ Rechenzeit bei AWS:
 |---|---|---|
 | Guthaben erhalten | 180,00 | AWS-Abrechnung (ausgestelltes Guthaben) |
 | Ausgaben laut AWS | 136,88 | Cost Explorer, abgefragt 08.12.2026, 06:01 UTC, bis 24 Stunden verzögert (sechster S7-Lauf noch nicht vollständig enthalten) |
-| Ausgaben nach eigener Schätzung | etwa 164 | Summe der abgeschlossenen Läufe unten |
+| Ausgaben nach eigener Schätzung | etwa 166 | Summe der abgeschlossenen Läufe unten |
 | Rest laut AWS | 43,12 | ausgestellt minus verbraucht |
-| Rest nach eigener Schätzung | etwa 16 | nach dem sechsten S7-Lauf (24 h, Obergrenze) |
+| Rest nach eigener Schätzung | etwa 14 | nach S9 (0,9 h, Obergrenze) |
 
 Die beiden Ausgabenzahlen weichen ab, weil die Abrechnung von AWS nachläuft. Maßgeblich ist AWS; die Schätzung zeigt, was noch nicht abgerechnet ist.
 
@@ -53,10 +53,11 @@ Gemietete Server bei AWS (Region Stockholm), eine Zeile je Server. Die Spalte �
 | 06.12. 19:14 | S7 | c7a.metal-48xl (192) | Spot | 0,4 | 1,8976 | 0,83 | Spot-Abbruch (Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
 | 06.12. 21:33 | S7 | c7a.48xlarge (192) | Spot | 1,6 | 2,73 | 4,41 | Abbruch durch Programmfehler (Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
 | 07.12. 08:52 | S7 | c7a.metal-48xl (192) | Spot | 24,0 | 1,7618 | 42,24 | Obergrenze (24 h, Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
+| 08.12. 10:27 | S9 | c7a.metal-48xl (192) | Spot | 0,9 | 1,7618 | 1,57 | Obergrenze (1 h, Stand gesichert) | [`labor/s8/PROTOKOLL-S9.md`](../labor/s8/PROTOKOLL-S9.md) |
 
-**Summe der abgeschlossenen Läufe (geschätzt): etwa 164 $.**
+**Summe der abgeschlossenen Läufe (geschätzt): etwa 166 $.**
 
-Wofür die Experimente stehen: S4 und S5 sichern die untere Schranke (mindestens 13, vorläufig 14 Gatter), S6 suchte von oben, S7 fragt nach 14 Gattern, S8 hat die Größe von S7 geschätzt. Festlegungen in [`REGELN.md`](../REGELN.md), Verlauf im [`LOGBUCH.md`](LOGBUCH.md).
+Wofür die Experimente stehen: S4 und S5 sichern die untere Schranke (mindestens 13, vorläufig 14 Gatter), S6 suchte von oben, S7 fragt nach 14 Gattern, S8 hat die Größe von S7 geschätzt, S9 die Größe der Frage für 15 Gatter. Festlegungen in [`REGELN.md`](../REGELN.md), Verlauf im [`LOGBUCH.md`](LOGBUCH.md).
 
 ## Ausgaben: feste Kosten nur für Beweislage
 
