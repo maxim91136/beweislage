@@ -21,9 +21,9 @@ c7a.32xlarge (128 Kerne, Spot), Obergrenze 1 Stunde, Kosten etwa 1,30 $. Stand g
 
 **Entscheidung:** S7 pausiert mit gesichertem Stand, bis Credits da sind oder eine bessere Zerlegung festgelegt ist. Kein Ergebnis.
 
-## Lange Läufe (04.12. bis 06.12.2026)
+## Lange Läufe (04.12. bis 08.12.2026)
 
-Läufe 1 bis 4 auf c7a.metal-48xl, Lauf 5 auf c7a.48xlarge (je 192 Kerne, Spot), Obergrenze 24 Stunden. Programm bis Lauf 5 unverändert; nach Lauf 5 wurde das Aufräumen in `labor/s3/s3.py` berichtigt (siehe unten).
+Läufe 1 bis 4 und 6 auf c7a.metal-48xl, Lauf 5 auf c7a.48xlarge (je 192 Kerne, Spot), Obergrenze 24 Stunden. Programm bis Lauf 5 unverändert; nach Lauf 5 wurde das Aufräumen in `labor/s3/s3.py` berichtigt (siehe unten), Lauf 6 lief mit der berichtigten Fassung.
 
 | Lauf | Start (UTC) | Dauer | Ende | Kosten (geschätzt) | Protokoll |
 |---|---|---|---|---|---|
@@ -32,9 +32,12 @@ Läufe 1 bis 4 auf c7a.metal-48xl, Lauf 5 auf c7a.48xlarge (je 192 Kerne, Spot),
 | 3 | 06.12. 11:22 | 5,0 h | Spot-Abbruch, Stand gesichert | 9,57 $ | `protokolle/lauf-i-0af9d64257327c958.log` |
 | 4 | 06.12. 19:14 | 0,4 h | Spot-Abbruch, Stand gesichert | 0,83 $ | `protokolle/lauf-i-0816b142a9194b93d.log` |
 | 5 | 06.12. 21:33 | 1,6 h | Programmfehler, Stand gesichert | 4,41 $ | `protokolle/lauf-i-00ec28a93c3ecfe4a.log` |
+| 6 | 07.12. 08:52 | 24,0 h | Obergrenze, Stand gesichert | 42,24 $ | `protokolle/lauf-i-073dd01b56ddfd4bb.log` |
 
-Stand der Fortsetzungsdatei nach Lauf 2: 107 404 Zeilen, nach Lauf 3: 121 071 (+13 667), nach Lauf 4: 122 162 (+1 091), nach Lauf 5: 125 689 (+3 527).
+Stand der Fortsetzungsdatei nach Lauf 2: 107 404 Zeilen, nach Lauf 3: 121 071 (+13 667), nach Lauf 4: 122 162 (+1 091), nach Lauf 5: 125 689 (+3 527), nach Lauf 6: 183 775 (+58 086).
 
 **Programmfehler in Lauf 5:** Nach 103 Minuten meldete Python beim Schließen eines Löser-Prozesses „Cannot close a process while it is still running“. Das Programm hält bei jedem unerwarteten Fehler an (Urteil FEHLER, `zusammenfassung-n6-k14.json` im Ergebnis-Zweig); das ist kein Ergebnis zur Frage. Die betroffene Teilfrage wurde nicht gespeichert. Berichtigung: Das Aufräumen in `frage()` fängt diesen Fall jetzt ab und beendet den Prozess hart. Fragen, Zerlegung und Zeitgrenze sind unverändert. Berichtigung vom 06.12., 19:00 Uhr: Hier standen zunächst 112 835 Zeilen und ein Verlust von etwa 3,2 Stunden; das beruhte auf einer veralteten Kopie der Ergebnisse und war falsch. Lauf 2 begann mit 30 861 erledigten Teilfragen und endete bei 81 014 „geht nicht“ (nur dieser Lauf gezählt), 21 841 weiter zerlegt, 470 092 offen.
 
-**Fortschritt nach Kern-Stunden:** 16,2 h plus 23,9 h plus 5,0 h plus 0,4 h plus 1,6 h auf 192 Kernen sind etwa 9 050 Kern-Stunden. Gegen die S8-Schätzung (32 859, Spanne 20 705 bis 50 396) sind das etwa 28 % (18 bis 44 %). Das ist eine Schätzung, kein Zählstand: Die Warteschlange ist kein Maß, weil der Baum noch wächst. **Ergebnis: keins.** Die Frage ist offen.
+**Lauf 6:** Er lief ohne Unterbrechung bis zur Obergrenze (Log: „Obergrenze gleich erreicht 2026-12-08T08:48:18Z“). Die Zähler im Log (129 145 „geht nicht“, 34 198 weiter zerlegt, 765 486 offen) beginnen bei jedem Lauf bei null und mischen erneut durchlaufene mit neuen Teilfragen; als Fortschritt zählt die Zeilenzahl der Fortsetzungsdatei. Die Datei `zusammenfassung-n6-k14.json` im Ergebnis-Zweig zeigt noch das Urteil FEHLER von Lauf 5; Lauf 6 hat sie nicht überschrieben. Ein Urteil zur Frage steht dort nicht.
+
+**Fortschritt nach Kern-Stunden:** 16,2 h plus 23,9 h plus 5,0 h plus 0,4 h plus 1,6 h plus 24,0 h auf 192 Kernen sind etwa 13 650 Kern-Stunden. Gegen die S8-Schätzung (32 859, Spanne 20 705 bis 50 396) sind das etwa 42 % (27 bis 66 %). Das ist eine Schätzung, kein Zählstand: Die Warteschlange ist kein Maß, weil der Baum noch wächst. **Ergebnis: keins.** Die Frage ist offen.

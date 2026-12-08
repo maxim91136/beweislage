@@ -2,17 +2,17 @@
 
 **Ein Labor, das Behauptungen prüft, zeigt auch, wofür es Geld ausgibt.** Hier steht alles, was das Labor an Geld oder Guthaben bekommen hat, jeder gemietete Server mit seinen Kosten, die festen Kosten der Seite, die geteilten Werkzeuge und was übrig ist. Angelegt am 04.12.2026 auf Wunsch von Steve, rückwirkend für alle bisherigen Läufe. Neue Läufe werden nach ihrem Ende nachgetragen. Zeiten in UTC.
 
-## Überblick (Stand 07.12.2026, 00:00 UTC)
+## Überblick (Stand 08.12.2026, 09:30 UTC)
 
 Rechenzeit bei AWS:
 
 | | $ | Quelle |
 |---|---|---|
 | Guthaben erhalten | 180,00 | AWS-Abrechnung (ausgestelltes Guthaben) |
-| Ausgaben laut AWS | 76,01 | Cost Explorer, abgefragt 06.12.2026, 09:21 UTC, bis 24 Stunden verzögert (dritter bis fünfter S7-Lauf noch nicht enthalten) |
-| Ausgaben nach eigener Schätzung | etwa 122 | Summe der abgeschlossenen Läufe unten |
-| Rest laut AWS | 103,99 | ausgestellt minus verbraucht |
-| Rest nach eigener Schätzung | etwa 58 | nach dem fünften S7-Lauf (1,6 h, Programmfehler) |
+| Ausgaben laut AWS | 136,88 | Cost Explorer, abgefragt 08.12.2026, 06:01 UTC, bis 24 Stunden verzögert (sechster S7-Lauf noch nicht vollständig enthalten) |
+| Ausgaben nach eigener Schätzung | etwa 164 | Summe der abgeschlossenen Läufe unten |
+| Rest laut AWS | 43,12 | ausgestellt minus verbraucht |
+| Rest nach eigener Schätzung | etwa 16 | nach dem sechsten S7-Lauf (24 h, Obergrenze) |
 
 Die beiden Ausgabenzahlen weichen ab, weil die Abrechnung von AWS nachläuft. Maßgeblich ist AWS; die Schätzung zeigt, was noch nicht abgerechnet ist.
 
@@ -52,8 +52,9 @@ Gemietete Server bei AWS (Region Stockholm), eine Zeile je Server. Die Spalte �
 | 06.12. 11:22 | S7 | c7a.metal-48xl (192) | Spot | 5,0 | 1,9259 | 9,57 | Spot-Abbruch (Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
 | 06.12. 19:14 | S7 | c7a.metal-48xl (192) | Spot | 0,4 | 1,8976 | 0,83 | Spot-Abbruch (Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
 | 06.12. 21:33 | S7 | c7a.48xlarge (192) | Spot | 1,6 | 2,73 | 4,41 | Abbruch durch Programmfehler (Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
+| 07.12. 08:52 | S7 | c7a.metal-48xl (192) | Spot | 24,0 | 1,7618 | 42,24 | Obergrenze (24 h, Stand gesichert) | [`labor/s7/PROTOKOLL.md`](../labor/s7/PROTOKOLL.md) |
 
-**Summe der abgeschlossenen Läufe (geschätzt): etwa 122 $.**
+**Summe der abgeschlossenen Läufe (geschätzt): etwa 164 $.**
 
 Wofür die Experimente stehen: S4 und S5 sichern die untere Schranke (mindestens 13, vorläufig 14 Gatter), S6 suchte von oben, S7 fragt nach 14 Gattern, S8 hat die Größe von S7 geschätzt. Festlegungen in [`REGELN.md`](../REGELN.md), Verlauf im [`LOGBUCH.md`](LOGBUCH.md).
 
@@ -80,6 +81,7 @@ Das Projekt läuft seit dem 29.11.2026.
 |---|---|---|---|---|
 | 04.12.2026, 14:45 UTC | 16,33 | 180,00 | 163,67 | enthält die Läufe vom 04.12. noch nicht vollständig |
 | 06.12.2026, 09:21 UTC | 76,01 | 180,00 | 103,99 | zweiter S7-Lauf (05.12. bis 06.12.) noch nicht vollständig enthalten |
+| 08.12.2026, 06:01 UTC | 136,88 | 180,00 | 43,12 | sechster S7-Lauf (07.12. bis 08.12.) noch nicht vollständig enthalten |
 
 Die Rechenzeit wurde bisher ganz aus dem Starterguthaben bezahlt; dafür ist kein eigenes Geld geflossen.
 

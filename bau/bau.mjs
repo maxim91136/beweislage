@@ -347,7 +347,7 @@ const REPO = "https://github.com/maxim91136/beweislage";
 
 // Stand des Labors an einer Stelle: Startseite und Laborseite zeigen dieselbe Leiste. Quelle: labor/LOGBUCH.md und die Protokolle.
 const LABORSTAND = {
-  stand: "2026-12-06",
+  stand: "2026-12-08",
   de: { ueber: "Aus dem Labor", h: "Sechs Schalter zählen: Wie viele Bausteine braucht man mindestens?", antwort: "14, 15 oder 16",
     satz: "Wir rechnen selbst an einer offenen Frage aus dem Umfeld von P gegen NP. Veröffentlicht war nur: 16 Bausteine (Logikgatter) reichen. Unser Labor hat gezeigt, dass 12 nicht reichen, und vorläufig auch 13 nicht. Ob 14 reichen, rechnet es in Etappen aus; die Rechnung ist angefangen, aber nicht fertig.",
     leiste: [["12", "nein", "reicht nicht", "geprüft, mit Maschinenbeweisen"], ["13", "vorl", "reicht nicht", "vorläufig, Kontrolle fehlt"], ["14", "laeuft", "in Arbeit", "Experiment S7, nicht fertig"], ["15", "frei", "offen", ""], ["16", "ja", "reicht", "veröffentlicht"]],

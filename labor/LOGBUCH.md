@@ -4,6 +4,17 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 08.12.2026, 10:30 Uhr · S7 · Sechster Lauf bis zur 24-Stunden-Grenze durchgelaufen (P gegen NP)
+
+- **Gerechnet:** sechster Lauf auf 192 Kernen (c7a.metal-48xl, Spot, etwa 1,76 $/h), gestartet 07.12. 08:52 UTC, nach 24 Stunden an der festgelegten Obergrenze beendet (Abschaltung ab 08.12. 08:48 UTC). Kosten etwa 42,24 $. Es gab keinen Spot-Abbruch und keinen Fehler.
+
+  Es war der erste Lauf mit dem berichtigten Aufräumen in `labor/s3/s3.py`.
+- **Gesichert:** Die Fortsetzungsdatei wuchs von 125 689 auf 183 775 Zeilen (+58 086). Das sind etwa 2 400 neue Zeilen je Stunde, in den früheren Läufen waren es etwa 3 200 (Lauf 2). Die Zeilenzahl ist nur ein grobes Maß, weil tiefere Teilfragen länger dauern.
+- **Fortschritt:** etwa 13 650 von etwa 32 900 Kern-Stunden, also etwa 42 % (Spanne 27 bis 66 %). Das ist eine Schätzung aus der S8-Hochrechnung, kein Zählstand. Die Warteschlange (zuletzt 765 486) taugt nicht als Maß, weil der Baum noch breiter wird.
+- **Ergebnis:** Keins. Die Frage „Reichen 14 Gatter?“ ist offen.
+- **Kosten bis hierher:** S7 etwa 137 $, Labor insgesamt etwa 164 $ (Kassenbuch). Vom Guthaben bleiben nach eigener Schätzung etwa 16 $; laut AWS-Anzeige (bis 24 Stunden verzögert) 43,12 $.
+- **Unterlagen:** `labor/s7/PROTOKOLL.md`, `labor/s7/protokolle/`
+
 ## 07.12.2026, 01:00 Uhr · S7 · Fünfter Lauf nach 1,6 Stunden durch einen Programmfehler beendet (P gegen NP)
 
 - **Gerechnet:** fünfter Lauf auf 192 Kernen (diesmal c7a.48xlarge statt der metal-Variante, Spot 2,73 $/h), gestartet 06.12. 21:33 UTC, Ende 23:18 UTC. Kosten etwa 4,41 $.
