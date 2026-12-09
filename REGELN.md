@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.8 · 08.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.9 · 09.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -483,11 +483,31 @@ Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 0
 
 **Vor der Festlegung gerechnet.** Nur ein Funktionstest der Auswertung mit Pfaden, die der Test selbst erfindet (`tests/test_labor.py`), und ein abgebrochener Probelauf des Programms mit vier Bits und 8 Gattern auf dem Arbeitsrechner von DL 17; nichts für k = 15.
 
+### Experiment S10: Geht S7 billiger? (Spur 2, festgelegt am 09.12.2026)
+
+**Hintergrund.** Die Rechenzeit ist das teuerste am Labor. In der Fortsetzungsdatei von S7 (183 775 Zeilen, Stand nach Lauf 6) stecken 13 633 Kern-Stunden. Davon gingen 6 075 (44,6 %) in Teilfragen, die nach 600 Sekunden ohne Antwort abgebrochen und weiter zerlegt wurden; diese Arbeit ist verloren. Gezählt am 09.12.2026 aus `s7/stand-n6-k14-cadical153.jsonl` im Zweig `labor-ergebnis`. Bevor um Guthaben gebeten wird, soll gemessen sein, ob dieselbe Frage billiger zu beantworten ist.
+
+**Frage.** Wird S7 billiger (a) mit einem anderen Löser oder (b) mit einer kürzeren Zeitgrenze je Teilfrage, bei gleichen Antworten?
+
+**Verfahren.** Gerechnet wird nur auf dem Arbeitsrechner von DL 17 (2 Kerne), kostenlos, ohne AWS. Alle Zeiten werden dort neu gemessen; Zeiten aus S7 dienen nur zur Auswahl der Stichprobe, weil sie auf einem anderen Rechner und unter Volllast entstanden sind. Formel wie S7 (Regel E und X), sechs Bits, 14 Gatter, je Teilfrage ein eigener Prozess. Zufallswert 2026.
+- *Teil A, Löser.* Aus den S7-Teilfragen mit Antwort „geht nicht“ werden je 10 zufällig gezogen aus drei Bändern ihrer S7-Zeit: 10 bis 60 s, 60 bis 200 s, 200 bis 600 s (30 Teilfragen). Jede wird nacheinander mit CaDiCaL 1.5.3 (Bezug, wie S7), CaDiCaL 1.9.5 und Kissat 4.0.4 gelöst (python-sat 1.9.dev25), Obergrenze 1 800 s je Lauf.
+- *Teil B, Zeitgrenze.* Für die 20 Teilfragen aus den Bändern 60 bis 200 s und 200 bis 600 s werden alle Kinder und die Restfrage gelöst, wie `s3.py` sie bilden würde, mit CaDiCaL 1.5.3. Gemessen wird das Verhältnis r = (Summe der Kinder und Restfrage) / (Zeit der Teilfrage selbst), beides auf demselben Rechner. Mit r wird auf dem fertigen Teil des S7-Baums nachgerechnet, wie viel Zeit die Grenzen 60, 120 und 300 s statt 600 s gekostet hätten: Abgebrochene Teilfragen kosten die Grenze plus ihre bekannten Kinder; Teilfragen, deren Antwort länger als die Grenze brauchte, kosten die Grenze plus r mal ihre Zeit.
+
+**Was als Fund gilt, vorher festgelegt.**
+- Ein Löser lohnt sich, wenn er über alle 30 Teilfragen zusammen mindestens 20 % weniger Zeit braucht als CaDiCaL 1.5.3 und bei keiner Teilfrage eine andere Antwort gibt. Gibt ein Löser bei einer Teilfrage „ja“, ist das kein Fund über den Löser, sondern ein möglicher Schaltkreis: Er wird mit `pruef.py` nachgerechnet und gemeldet.
+- Eine Grenze lohnt sich, wenn sie in der Nachrechnung mindestens 20 % spart. Die Nachrechnung ist eine Schätzung (r aus 20 Teilfragen), kein Zählstand; das wird so berichtet, mit der Spanne von r.
+- Weniger als 20 %: kein Fund, S7 bleibt wie es ist.
+
+**Grenze der Aussage.** 30 und 20 Teilfragen sind kleine Stichproben aus über 180 000. Ein schnellerer Löser auf zwei Kernen ist nicht sicher auf 192 Kernen genauso schnell. Ein Fund hier ist ein Hinweis für den nächsten Lauf, keine Messung von S7 selbst. Bevor S7 mit einem neuen Löser oder einer neuen Grenze weiterläuft, wird das als eigene Änderung festgelegt; dafür muss der Löser auch einen prüfbaren Beweis (DRAT) schreiben können. Jeder Lauf auf AWS braucht Steves Freigabe.
+
+**Vor der Festlegung gerechnet.** Nur die Zählung im Hintergrund oben (Summen über die Fortsetzungsdatei) und die Abfrage, welche Löser python-sat hier anbietet. Keine Teilfrage wurde gelöst.
+
 ## Änderungsprotokoll
 
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.9 | 09.12.2026 | Experiment S10 festgelegt | 44,6 % der Rechenzeit von S7 ging in abgebrochene Teilfragen. Vor dem Antrag auf Rechenguthaben soll gemessen sein, ob dieselbe Frage billiger geht |
 | 2.8 | 08.12.2026 | Experiment S9 festgelegt | S7 ist pausiert, das Guthaben ist fast aufgebraucht. Für den Antrag auf Rechenguthaben soll die nächste Frage (15 Gatter) vor jedem Betrag gemessen sein |
 | 2.7 | 04.12.2026 | Experiment S8 festgelegt | Die Schätzung für S7 ist zu breit für Antrag und Entscheidung |
 | 2.6 | 04.12.2026 | Experiment S7 festgelegt | Nach S4 und S6 liegt die Zahl vorläufig bei 14, 15 oder 16 |
