@@ -2,19 +2,19 @@
 
 **Ein Labor, das Behauptungen prüft, zeigt auch, wofür es Geld ausgibt.** Hier steht alles, was das Labor an Geld oder Guthaben bekommen hat, jeder gemietete Server mit seinen Kosten, die festen Kosten der Seite, die geteilten Werkzeuge und was übrig ist. Angelegt am 04.12.2026 auf Wunsch von Steve, rückwirkend für alle bisherigen Läufe. Neue Läufe werden nach ihrem Ende nachgetragen. Zeiten in UTC.
 
-## Überblick (Stand 08.12.2026, 11:45 UTC)
+## Überblick (Stand 09.12.2026, 14:40 UTC)
 
 Rechenzeit bei AWS:
 
 | | $ | Quelle |
 |---|---|---|
 | Guthaben erhalten | 180,00 | AWS-Abrechnung (ausgestelltes Guthaben) |
-| Ausgaben laut AWS | 136,88 | Cost Explorer, abgefragt 08.12.2026, 06:01 UTC, bis 24 Stunden verzögert (sechster S7-Lauf noch nicht vollständig enthalten) |
+| Ausgaben laut AWS | 165,26 | AWS-Abrechnung, Seite „Gutschriften“: geschätzter verbrauchter Betrag, abgefragt 09.12.2026, etwa 14:40 UTC (AWS aktualisiert diese Zahl etwa alle 24 Stunden) |
 | Ausgaben nach eigener Schätzung | etwa 166 | Summe der abgeschlossenen Läufe unten |
-| Rest laut AWS | 43,12 | ausgestellt minus verbraucht |
+| Rest laut AWS | 14,74 | AWS-Abrechnung, Seite „Gutschriften“: geschätzter verbleibender Betrag |
 | Rest nach eigener Schätzung | etwa 14 | nach S9 (0,9 h, Obergrenze) |
 
-Die beiden Ausgabenzahlen weichen ab, weil die Abrechnung von AWS nachläuft. Maßgeblich ist AWS; die Schätzung zeigt, was noch nicht abgerechnet ist.
+Die beiden Ausgabenzahlen liegen jetzt nah beieinander, weil alle Läufe abgerechnet sind. Früher wichen sie ab, weil die Abrechnung von AWS nachläuft. Maßgeblich ist AWS.
 
 Dazu kommen aus Steves eigener Tasche: 11,17 $ im Jahr für die Domain (nur Beweislage) und geteilte Werkzeuge für alle Projekte von Dreier Labs (9 $ im Monat für Auslieferung und Code-Ablage, knapp 300 € im Monat für KI-Werkzeuge). Einzelheiten unten.
 
@@ -83,6 +83,7 @@ Das Projekt läuft seit dem 29.11.2026.
 | 04.12.2026, 14:45 UTC | 16,33 | 180,00 | 163,67 | enthält die Läufe vom 04.12. noch nicht vollständig |
 | 06.12.2026, 09:21 UTC | 76,01 | 180,00 | 103,99 | zweiter S7-Lauf (05.12. bis 06.12.) noch nicht vollständig enthalten |
 | 08.12.2026, 06:01 UTC | 136,88 | 180,00 | 43,12 | sechster S7-Lauf (07.12. bis 08.12.) noch nicht vollständig enthalten |
+| 09.12.2026, etwa 14:40 UTC | 165,26 | 180,00 | 14,74 | Zahl von der Seite „Gutschriften“ (geschätzt), nicht aus dem Cost Explorer; alle Läufe bis S9 enthalten |
 
 Die Rechenzeit wurde bisher ganz aus dem Starterguthaben bezahlt; dafür ist kein eigenes Geld geflossen.
 

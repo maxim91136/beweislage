@@ -11,7 +11,7 @@ Ein Labor von Dreier Labs (Generation 3: Regeln zuerst, dann rechnen). Unabhäng
 - `bau/bau.mjs`: erzeugt die statische Seite nach `site/` (Deutsch und Englisch). `bau/statisch/` enthält Stil, Schriften, Kopfzeilen.
 - `site/`: die fertige Seite, so wie sie ausgeliefert wird.
 - `tests/`: prüft Daten und gebaute Seite.
-- `labor/`: Rechenexperimente, getrennt von der Seite. Jedes mit Programm, Ergebnis und Protokoll. Die Rechenläufe in der Cloud laufen über [Burstdeck](https://burstdeck.dev).
+- `labor/`: Rechenexperimente, getrennt von der Seite. Jedes mit Programm, Ergebnis und Protokoll. Die Rechenläufe in der Cloud laufen heute über die Workflows in `labor/cloud`; künftig sollen sie über [Burstdeck](https://burstdeck.dev) laufen.
 - `labor/KOSTENBUCH.md`: öffentliches Kassenbuch der Rechenkosten.
 - `pult/`: kleine, nicht öffentlich zugängliche Steuerseite für die Rechenläufe; nicht Teil der Seite.
 - `entwurf/`: Recherche, Entscheidungen, Gestaltungsentwürfe, Experimentvorschläge.
