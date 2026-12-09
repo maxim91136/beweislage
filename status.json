@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-09T07:51:00Z",
+ "stand": "2026-12-09T11:01:00Z",
  "zustand": "aus",
  "laeufe": [],
  "guthaben": {
@@ -17,19 +17,19 @@
   },
   "c7a.xlarge": {
    "normal": 0.2198,
-   "spot": 0.0598
+   "spot": 0.0607
   },
   "c7a.2xlarge": {
    "normal": 0.4395,
-   "spot": 0.1193
+   "spot": 0.1207
   },
   "c7a.4xlarge": {
    "normal": 0.879,
-   "spot": 0.1855
+   "spot": 0.1842
   },
   "c7a.8xlarge": {
    "normal": 1.7581,
-   "spot": 0.409
+   "spot": 0.4075
   },
   "c7a.12xlarge": {
    "normal": 2.6371,
@@ -37,15 +37,15 @@
   },
   "c7a.16xlarge": {
    "normal": 3.5162,
-   "spot": 0.9142
+   "spot": 0.9223
   },
   "c7a.24xlarge": {
    "normal": 5.2742,
-   "spot": 1.2363
+   "spot": 1.2264
   },
   "c7a.32xlarge": {
    "normal": 7.0323,
-   "spot": 1.6055
+   "spot": 1.6208
   },
   "c7a.48xlarge": {
    "normal": 10.5485,
