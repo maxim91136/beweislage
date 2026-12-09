@@ -1,0 +1,146 @@
+{
+ "experiment": "S10",
+ "regelversion": "2.9",
+ "teil_a": {
+  "teilfragen_fertig": 30,
+  "cadical153": {
+   "sekunden": 4307.8,
+   "antworten": [
+    "nein"
+   ],
+   "anteil_am_bezug": 1.0,
+   "lohnt_sich": false
+  },
+  "cadical195": {
+   "sekunden": 4358.9,
+   "antworten": [
+    "nein"
+   ],
+   "anteil_am_bezug": 1.012,
+   "lohnt_sich": false
+  },
+  "kissat404": {
+   "sekunden": 4429.1,
+   "antworten": [
+    "nein"
+   ],
+   "anteil_am_bezug": 1.028,
+   "lohnt_sich": false
+  },
+  "je_band": {
+   "10-60": {
+    "cadical153": 263.4,
+    "cadical195": 284.5,
+    "kissat404": 438.4
+   },
+   "60-200": {
+    "cadical153": 792.8,
+    "cadical195": 825.0,
+    "kissat404": 1088.9
+   },
+   "200-600": {
+    "cadical153": 3251.6,
+    "cadical195": 3249.4,
+    "kissat404": 2901.8
+   }
+  }
+ },
+ "teil_b": {
+  "teilfragen_fertig": 11,
+  "einzeln": [
+   {
+    "nr": 10,
+    "eigen": 71.6,
+    "kinder_und_rest": 173.6,
+    "r": 2.425
+   },
+   {
+    "nr": 11,
+    "eigen": 90.8,
+    "kinder_und_rest": 201.0,
+    "r": 2.214
+   },
+   {
+    "nr": 12,
+    "eigen": 94.4,
+    "kinder_und_rest": 496.7,
+    "r": 5.262
+   },
+   {
+    "nr": 13,
+    "eigen": 69.1,
+    "kinder_und_rest": 201.4,
+    "r": 2.915
+   },
+   {
+    "nr": 14,
+    "eigen": 121.2,
+    "kinder_und_rest": 251.0,
+    "r": 2.071
+   },
+   {
+    "nr": 15,
+    "eigen": 55.8,
+    "kinder_und_rest": 158.9,
+    "r": 2.848
+   },
+   {
+    "nr": 16,
+    "eigen": 53.0,
+    "kinder_und_rest": 161.2,
+    "r": 3.042
+   },
+   {
+    "nr": 17,
+    "eigen": 68.2,
+    "kinder_und_rest": 232.5,
+    "r": 3.409
+   },
+   {
+    "nr": 18,
+    "eigen": 104.3,
+    "kinder_und_rest": 388.6,
+    "r": 3.726
+   },
+   {
+    "nr": 19,
+    "eigen": 64.4,
+    "kinder_und_rest": 249.1,
+    "r": 3.868
+   },
+   {
+    "nr": 20,
+    "eigen": 346.5,
+    "kinder_und_rest": 1138.4,
+    "r": 3.285
+   }
+  ],
+  "r_gesamt": 3.206,
+  "r_kleinster_groesster": [
+   2.071,
+   5.262
+  ],
+  "kosten_relativ_zu_600": {
+   "fertige_teilbaeume": 85552,
+   "kern_stunden_darin_bei_600": 7930,
+   "r_gesamt": {
+    "60": 3.231,
+    "120": 2.986,
+    "300": 2.587,
+    "600": 1.0
+   },
+   "r_kleinster": {
+    "60": 2.186,
+    "120": 2.096,
+    "300": 1.952,
+    "600": 1.0
+   },
+   "r_groesster": {
+    "60": 5.121,
+    "120": 4.596,
+    "300": 3.738,
+    "600": 1.0
+   }
+  }
+ }
+}

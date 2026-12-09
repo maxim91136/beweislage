@@ -1,0 +1,408 @@
+{"teil": "A", "nr": 0, "loeser": "cadical195", "fest": [[7, 0, 1], [8, 2, 3], [9, 0, 6], [10, 0, 6], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 12.2}
+{"teil": "A", "nr": 0, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 2, 3], [9, 0, 6], [10, 0, 6], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 12.8}
+{"teil": "A", "nr": 0, "loeser": "kissat404", "fest": [[7, 0, 1], [8, 2, 3], [9, 0, 6], [10, 0, 6], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 26.3}
+{"teil": "A", "nr": 1, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 1, 2], [9, 3, 7], [10, 3, 7], [11, 8, 10]], "verboten": [], "antwort": "nein", "sekunden": 38.9}
+{"teil": "A", "nr": 1, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 1, 2], [9, 3, 7], [10, 3, 7], [11, 8, 10]], "verboten": [], "antwort": "nein", "sekunden": 42.8}
+{"teil": "A", "nr": 2, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 0, 3], [9, 1, 6], [10, 1, 6], [11, 3, 9]], "verboten": [], "antwort": "nein", "sekunden": 17.4}
+{"teil": "A", "nr": 1, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 1, 2], [9, 3, 7], [10, 3, 7], [11, 8, 10]], "verboten": [], "antwort": "nein", "sekunden": 49.4}
+{"teil": "A", "nr": 2, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 0, 3], [9, 1, 6], [10, 1, 6], [11, 3, 9]], "verboten": [], "antwort": "nein", "sekunden": 17.6}
+{"teil": "A", "nr": 3, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 0, 3], [9, 2, 3], [10, 1, 8], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 26.3}
+{"teil": "A", "nr": 2, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 0, 3], [9, 1, 6], [10, 1, 6], [11, 3, 9]], "verboten": [], "antwort": "nein", "sekunden": 43.9}
+{"teil": "A", "nr": 3, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 0, 3], [9, 2, 3], [10, 1, 8], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 25.8}
+{"teil": "A", "nr": 3, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 0, 3], [9, 2, 3], [10, 1, 8], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 44.4}
+{"teil": "A", "nr": 4, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 3], [9, 2, 4], [10, 2, 9], [11, 4, 10]], "verboten": [], "antwort": "nein", "sekunden": 29.4}
+{"teil": "A", "nr": 4, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 2, 3], [9, 2, 4], [10, 2, 9], [11, 4, 10]], "verboten": [], "antwort": "nein", "sekunden": 42.2}
+{"teil": "A", "nr": 4, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 2, 3], [9, 2, 4], [10, 2, 9], [11, 4, 10]], "verboten": [], "antwort": "nein", "sekunden": 44.7}
+{"teil": "A", "nr": 5, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 1, 2], [9, 3, 4], [10, 0, 6], [11, 0, 10]], "verboten": [], "antwort": "nein", "sekunden": 37.7}
+{"teil": "A", "nr": 5, "loeser": "cadical195", "fest": [[7, 0, 1], [8, 1, 2], [9, 3, 4], [10, 0, 6], [11, 0, 10]], "verboten": [], "antwort": "nein", "sekunden": 32.0}
+{"teil": "A", "nr": 6, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 6, 7], [10, 3, 8], [11, 7, 10]], "verboten": [], "antwort": "nein", "sekunden": 20.7}
+{"teil": "A", "nr": 5, "loeser": "kissat404", "fest": [[7, 0, 1], [8, 1, 2], [9, 3, 4], [10, 0, 6], [11, 0, 10]], "verboten": [], "antwort": "nein", "sekunden": 48.4}
+{"teil": "A", "nr": 6, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 0, 2], [9, 6, 7], [10, 3, 8], [11, 7, 10]], "verboten": [], "antwort": "nein", "sekunden": 27.0}
+{"teil": "A", "nr": 7, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 1, 3], [9, 2, 6], [10, 0, 7], [11, 7, 10]], "verboten": [], "antwort": "nein", "sekunden": 18.3}
+{"teil": "A", "nr": 7, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 1, 3], [9, 2, 6], [10, 0, 7], [11, 7, 10]], "verboten": [], "antwort": "nein", "sekunden": 15.5}
+{"teil": "A", "nr": 6, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 0, 2], [9, 6, 7], [10, 3, 8], [11, 7, 10]], "verboten": [], "antwort": "nein", "sekunden": 40.5}
+{"teil": "A", "nr": 7, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 1, 3], [9, 2, 6], [10, 0, 7], [11, 7, 10]], "verboten": [], "antwort": "nein", "sekunden": 27.1}
+{"teil": "A", "nr": 8, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 1, 6], [9, 3, 7], [10, 1, 8], [11, 1, 9]], "verboten": [], "antwort": "nein", "sekunden": 40.8}
+{"teil": "A", "nr": 8, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 1, 6], [9, 3, 7], [10, 1, 8], [11, 1, 9]], "verboten": [], "antwort": "nein", "sekunden": 48.2}
+{"teil": "A", "nr": 9, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 1, 2], [9, 1, 2], [10, 2, 3], [11, 2, 8]], "verboten": [], "antwort": "nein", "sekunden": 21.1}
+{"teil": "A", "nr": 9, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 1, 2], [9, 1, 2], [10, 2, 3], [11, 2, 8]], "verboten": [], "antwort": "nein", "sekunden": 21.2}
+{"teil": "A", "nr": 8, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 1, 6], [9, 3, 7], [10, 1, 8], [11, 1, 9]], "verboten": [], "antwort": "nein", "sekunden": 76.4}
+{"teil": "A", "nr": 9, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 1, 2], [9, 1, 2], [10, 2, 3], [11, 2, 8]], "verboten": [], "antwort": "nein", "sekunden": 37.3}
+{"teil": "A", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9]], "verboten": [], "antwort": "nein", "sekunden": 71.6}
+{"teil": "A", "nr": 10, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9]], "verboten": [], "antwort": "nein", "sekunden": 71.3}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9]], "verboten": [[11, 0, 10], [11, 1, 10], [11, 2, 10], [11, 3, 10], [11, 6, 9], [11, 6, 10], [11, 7, 9], [11, 7, 10], [11, 8, 9], [11, 8, 10], [11, 9, 10]], "art": "rest", "antwort": "nein", "sekunden": 1.0}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 0, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.9}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 1, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.0}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 2, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 14.0}
+{"teil": "A", "nr": 10, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9]], "verboten": [], "antwort": "nein", "sekunden": 106.0}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 6, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.0}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.5}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 3, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 61.0}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 7, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.4}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.2}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 8, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.7}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.1}
+{"teil": "B", "nr": 10, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 2, 6], [9, 0, 7], [10, 6, 9], [11, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.8}
+{"teil": "A", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 90.8}
+{"teil": "A", "nr": 11, "loeser": "cadical195", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 87.4}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10]], "verboten": [[12, 0, 11], [12, 1, 11], [12, 2, 11], [12, 3, 11], [12, 4, 11], [12, 5, 11], [12, 6, 10], [12, 6, 11], [12, 7, 10], [12, 7, 11], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.6}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.5}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.2}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.4}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 7.7}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.2}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 5, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 30.1}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.9}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.4}
+{"teil": "A", "nr": 11, "loeser": "kissat404", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 108.7}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.1}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.7}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 19.8}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 33.7}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.8}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.7}
+{"teil": "B", "nr": 11, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 3, 4], [9, 0, 6], [10, 2, 6], [11, 6, 10], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 7.2}
+{"teil": "A", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8]], "verboten": [], "antwort": "nein", "sekunden": 94.4}
+{"teil": "A", "nr": 12, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8]], "verboten": [], "antwort": "nein", "sekunden": 105.4}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8]], "verboten": [[12, 0, 9], [12, 0, 10], [12, 0, 11], [12, 1, 9], [12, 1, 10], [12, 1, 11], [12, 2, 9], [12, 2, 10], [12, 2, 11], [12, 3, 8], [12, 3, 9], [12, 3, 10], [12, 3, 11], [12, 4, 8], [12, 4, 9], [12, 4, 10], [12, 4, 11], [12, 5, 8], [12, 5, 9], [12, 5, 10], [12, 5, 11], [12, 6, 8], [12, 6, 9], [12, 6, 10], [12, 6, 11], [12, 7, 8], [12, 7, 9], [12, 7, 10], [12, 7, 11], [12, 8, 9], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.7}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 0, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 26.1}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 0, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 14.1}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.7}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 1, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.8}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 1, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.2}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.5}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 2, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 42.0}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 2, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.6}
+{"teil": "A", "nr": 12, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8]], "verboten": [], "antwort": "nein", "sekunden": 149.1}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.9}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 3, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.0}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 3, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.5}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.3}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 3, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.5}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 4, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.1}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 4, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.1}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 4, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 15.0}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.7}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 5, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.4}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 5, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 16.3}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 5, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.0}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 5, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.1}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 6, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 26.9}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 6, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 37.8}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 16.7}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.0}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 7, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 21.0}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 15.4}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 7, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 40.9}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 14.1}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 7.2}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 8, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.4}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.8}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.9}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 15.5}
+{"teil": "B", "nr": 12, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 4], [9, 3, 5], [10, 3, 8], [11, 3, 8], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.5}
+{"teil": "A", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10]], "verboten": [], "antwort": "nein", "sekunden": 69.1}
+{"teil": "A", "nr": 13, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10]], "verboten": [], "antwort": "nein", "sekunden": 89.0}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10]], "verboten": [[12, 0, 11], [12, 1, 11], [12, 2, 11], [12, 3, 11], [12, 4, 11], [12, 5, 11], [12, 6, 11], [12, 7, 11], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.6}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.3}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 30.2}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.0}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 15.2}
+{"teil": "A", "nr": 13, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10]], "verboten": [], "antwort": "nein", "sekunden": 100.7}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.1}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 32.1}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.1}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 5, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 44.9}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.0}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.7}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 7.9}
+{"teil": "B", "nr": 13, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 7], [10, 4, 8], [11, 9, 10], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.3}
+{"teil": "A", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 121.2}
+{"teil": "A", "nr": 14, "loeser": "cadical195", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 123.0}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10]], "verboten": [[12, 0, 11], [12, 1, 11], [12, 2, 11], [12, 3, 11], [12, 4, 11], [12, 5, 11], [12, 6, 10], [12, 6, 11], [12, 7, 10], [12, 7, 11], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.6}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.9}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.8}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.7}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.9}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.6}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 5, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 39.2}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.4}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.2}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 17.5}
+{"teil": "A", "nr": 14, "loeser": "kissat404", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10]], "verboten": [], "antwort": "nein", "sekunden": 144.8}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.9}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.5}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.0}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 19.3}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.1}
+{"teil": "B", "nr": 14, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 1], [9, 2, 3], [10, 4, 8], [11, 6, 10], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 50.4}
+{"teil": "A", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9]], "verboten": [], "antwort": "nein", "sekunden": 55.8}
+{"teil": "A", "nr": 15, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9]], "verboten": [], "antwort": "nein", "sekunden": 48.7}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9]], "verboten": [[12, 0, 10], [12, 0, 11], [12, 1, 10], [12, 1, 11], [12, 2, 10], [12, 2, 11], [12, 3, 10], [12, 3, 11], [12, 4, 10], [12, 4, 11], [12, 6, 9], [12, 6, 10], [12, 6, 11], [12, 7, 9], [12, 7, 10], [12, 7, 11], [12, 8, 9], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.9}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 0, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.5}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.9}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 1, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.8}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.6}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 2, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.7}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.7}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 3, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.7}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.3}
+{"teil": "A", "nr": 15, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9]], "verboten": [], "antwort": "nein", "sekunden": 70.1}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 4, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 23.1}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.3}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 6, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.6}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.7}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.4}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.3}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 7, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.5}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.8}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 8, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.9}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.4}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.8}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.2}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.1}
+{"teil": "B", "nr": 15, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 2], [9, 1, 3], [10, 7, 8], [11, 6, 9], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.7}
+{"teil": "A", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10]], "verboten": [], "antwort": "nein", "sekunden": 53.0}
+{"teil": "A", "nr": 16, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10]], "verboten": [], "antwort": "nein", "sekunden": 55.3}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10]], "verboten": [[12, 0, 11], [12, 1, 11], [12, 2, 11], [12, 3, 10], [12, 3, 11], [12, 4, 10], [12, 4, 11], [12, 5, 10], [12, 5, 11], [12, 6, 10], [12, 6, 11], [12, 7, 10], [12, 7, 11], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 1.2}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.9}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.8}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.7}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 3, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.0}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.7}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 4, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.0}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.0}
+{"teil": "A", "nr": 16, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10]], "verboten": [], "antwort": "nein", "sekunden": 63.4}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 5, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 14.8}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 5, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.5}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.9}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.7}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 17.1}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.3}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.7}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.9}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.1}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.6}
+{"teil": "B", "nr": 16, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 2, 4], [10, 2, 8], [11, 3, 10], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.3}
+{"teil": "A", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10]], "verboten": [], "antwort": "nein", "sekunden": 68.2}
+{"teil": "A", "nr": 17, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10]], "verboten": [], "antwort": "nein", "sekunden": 78.4}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10]], "verboten": [[12, 0, 11], [12, 1, 11], [12, 2, 10], [12, 2, 11], [12, 3, 10], [12, 3, 11], [12, 4, 10], [12, 4, 11], [12, 6, 10], [12, 6, 11], [12, 7, 10], [12, 7, 11], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.7}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.5}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.3}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 2, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.3}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.4}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 3, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.1}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.7}
+{"teil": "A", "nr": 17, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10]], "verboten": [], "antwort": "nein", "sekunden": 103.4}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 4, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 53.9}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 7.1}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.1}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 7.6}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 50.8}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.3}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.4}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.0}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.9}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.2}
+{"teil": "B", "nr": 17, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 7], [9, 6, 8], [10, 8, 9], [11, 2, 10], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.2}
+{"teil": "A", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7]], "verboten": [], "antwort": "nein", "sekunden": 104.3}
+{"teil": "A", "nr": 18, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7]], "verboten": [], "antwort": "nein", "sekunden": 111.0}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7]], "verboten": [[12, 0, 8], [12, 0, 9], [12, 0, 10], [12, 0, 11], [12, 1, 8], [12, 1, 9], [12, 1, 10], [12, 1, 11], [12, 2, 8], [12, 2, 9], [12, 2, 10], [12, 2, 11], [12, 3, 8], [12, 3, 9], [12, 3, 10], [12, 3, 11], [12, 4, 7], [12, 4, 8], [12, 4, 9], [12, 4, 10], [12, 4, 11], [12, 5, 7], [12, 5, 8], [12, 5, 9], [12, 5, 10], [12, 5, 11], [12, 6, 7], [12, 6, 8], [12, 6, 9], [12, 6, 10], [12, 6, 11], [12, 7, 8], [12, 7, 9], [12, 7, 10], [12, 7, 11], [12, 8, 9], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.8}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 0, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.1}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 0, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.6}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 0, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.5}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.7}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 1, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 18.2}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 1, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.2}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 1, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.1}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.5}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 2, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.2}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 2, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.2}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 2, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.2}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.4}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 3, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.6}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 3, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.4}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 3, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.9}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 7.2}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 4, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.9}
+{"teil": "A", "nr": 18, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7]], "verboten": [], "antwort": "nein", "sekunden": 159.6}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 4, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.3}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 4, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.7}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 4, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.6}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.7}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 5, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 19.7}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 5, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 27.4}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 5, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.4}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 5, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.6}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 5, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.6}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 6, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.2}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 6, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.0}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 6, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 22.1}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.8}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.5}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 7, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.4}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 7, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.4}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.9}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.2}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 8, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.6}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.2}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.4}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.1}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.1}
+{"teil": "B", "nr": 18, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 0, 3], [9, 0, 7], [10, 4, 7], [11, 4, 7], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.0}
+{"teil": "A", "nr": 19, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 55.5}
+{"teil": "A", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 64.4}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7]], "verboten": [[12, 0, 8], [12, 0, 9], [12, 0, 10], [12, 0, 11], [12, 1, 8], [12, 1, 9], [12, 1, 10], [12, 1, 11], [12, 2, 8], [12, 2, 9], [12, 2, 10], [12, 2, 11], [12, 3, 8], [12, 3, 9], [12, 3, 10], [12, 3, 11], [12, 4, 8], [12, 4, 9], [12, 4, 10], [12, 4, 11], [12, 6, 7], [12, 6, 8], [12, 6, 9], [12, 6, 10], [12, 6, 11], [12, 7, 8], [12, 7, 9], [12, 7, 10], [12, 7, 11], [12, 8, 9], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.5}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 0, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.7}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 0, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.9}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 0, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.7}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.9}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 1, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.2}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 1, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.5}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 1, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.3}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.2}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 2, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.2}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 2, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.2}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 2, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.8}
+{"teil": "A", "nr": 19, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 83.1}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.3}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 3, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 7.1}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 3, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.8}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 3, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.9}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.2}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 4, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 17.0}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 4, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 28.1}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 4, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.4}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.8}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 6, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.6}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 6, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.1}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 6, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.9}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.8}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.5}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 7, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.5}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.5}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 7, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.4}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.6}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.8}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 8, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.6}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.0}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 4.3}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 2.9}
+{"teil": "B", "nr": 19, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 6], [9, 0, 7], [10, 6, 7], [11, 6, 7], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 2.9}
+{"teil": "A", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5]], "verboten": [], "antwort": "nein", "sekunden": 346.5}
+{"teil": "A", "nr": 20, "loeser": "cadical195", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5]], "verboten": [], "antwort": "nein", "sekunden": 346.9}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5]], "verboten": [[12, 0, 6], [12, 0, 7], [12, 0, 8], [12, 0, 9], [12, 0, 10], [12, 0, 11], [12, 1, 6], [12, 1, 7], [12, 1, 8], [12, 1, 9], [12, 1, 10], [12, 1, 11], [12, 2, 6], [12, 2, 7], [12, 2, 8], [12, 2, 9], [12, 2, 10], [12, 2, 11], [12, 3, 5], [12, 3, 6], [12, 3, 7], [12, 3, 8], [12, 3, 9], [12, 3, 10], [12, 3, 11], [12, 4, 5], [12, 4, 6], [12, 4, 7], [12, 4, 8], [12, 4, 9], [12, 4, 10], [12, 4, 11], [12, 5, 6], [12, 5, 7], [12, 5, 8], [12, 5, 9], [12, 5, 10], [12, 5, 11], [12, 6, 7], [12, 6, 8], [12, 6, 9], [12, 6, 10], [12, 6, 11], [12, 7, 8], [12, 7, 9], [12, 7, 10], [12, 7, 11], [12, 8, 9], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.6}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 0, 6]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 24.1}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 0, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 16.7}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 0, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 16.1}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 0, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 16.9}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 0, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.5}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.7}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 1, 6]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 25.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 1, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 22.4}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 1, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 23.0}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 1, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 19.5}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 1, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 15.7}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 7.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 2, 6]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 23.5}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 2, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 34.7}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 2, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 22.7}
+{"teil": "A", "nr": 20, "loeser": "kissat404", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5]], "verboten": [], "antwort": "nein", "sekunden": 289.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 2, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 24.2}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 15.5}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 2, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 39.9}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 3, 6]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 27.4}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 3, 5]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 36.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 3, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 25.4}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 3, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 22.0}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 3, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.9}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 3, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 19.4}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 3.9}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 4, 5]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 28.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 4, 6]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 32.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 4, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 28.7}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 4, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 17.5}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 4, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.8}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 4, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 53.7}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 16.1}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 5, 6]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 21.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 5, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 34.0}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 5, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 33.5}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 5, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 16.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 5, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 15.9}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 5, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 5.6}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 6, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 22.9}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 6, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 27.1}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 14.2}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 6, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 21.2}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.7}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 7, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 22.0}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 7, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 25.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 17.1}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 7, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 8.5}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 8, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 20.0}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 8, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 26.8}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 8, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 53.3}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 9, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 14.4}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 9, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 6.2}
+{"teil": "B", "nr": 20, "loeser": "cadical153", "fest": [[7, 0, 1], [8, 0, 2], [9, 1, 3], [10, 1, 4], [11, 3, 5], [12, 10, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 20.1}
+{"teil": "A", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 423.1}
+{"teil": "A", "nr": 21, "loeser": "cadical195", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 420.8}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7]], "verboten": [[12, 0, 8], [12, 0, 9], [12, 0, 10], [12, 0, 11], [12, 1, 8], [12, 1, 9], [12, 1, 10], [12, 1, 11], [12, 2, 8], [12, 2, 9], [12, 2, 10], [12, 2, 11], [12, 3, 8], [12, 3, 9], [12, 3, 10], [12, 3, 11], [12, 4, 8], [12, 4, 9], [12, 4, 10], [12, 4, 11], [12, 5, 8], [12, 5, 9], [12, 5, 10], [12, 5, 11], [12, 6, 7], [12, 6, 8], [12, 6, 9], [12, 6, 10], [12, 6, 11], [12, 7, 8], [12, 7, 9], [12, 7, 10], [12, 7, 11], [12, 8, 9], [12, 8, 10], [12, 8, 11], [12, 9, 10], [12, 9, 11], [12, 10, 11]], "art": "rest", "antwort": "nein", "sekunden": 0.5}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 0, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 25.2}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 0, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 26.1}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 0, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 20.6}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 0, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 9.4}
+{"teil": "A", "nr": 21, "loeser": "kissat404", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 311.2}
+{"teil": "A", "nr": 22, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 0, 3], [9, 3, 4], [10, 0, 6], [11, 3, 7]], "verboten": [], "antwort": "nein", "sekunden": 320.4}
+{"teil": "A", "nr": 22, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 0, 3], [9, 3, 4], [10, 0, 6], [11, 3, 7]], "verboten": [], "antwort": "nein", "sekunden": 228.3}
+{"teil": "A", "nr": 22, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 0, 3], [9, 3, 4], [10, 0, 6], [11, 3, 7]], "verboten": [], "antwort": "nein", "sekunden": 278.9}
+{"teil": "A", "nr": 23, "loeser": "cadical153", "fest": [[7, 1, 2], [8, 3, 7], [9, 4, 8], [10, 3, 9], [11, 3, 9]], "verboten": [], "antwort": "nein", "sekunden": 181.2}
+{"teil": "A", "nr": 23, "loeser": "cadical195", "fest": [[7, 1, 2], [8, 3, 7], [9, 4, 8], [10, 3, 9], [11, 3, 9]], "verboten": [], "antwort": "nein", "sekunden": 149.6}
+{"teil": "A", "nr": 23, "loeser": "kissat404", "fest": [[7, 1, 2], [8, 3, 7], [9, 4, 8], [10, 3, 9], [11, 3, 9]], "verboten": [], "antwort": "nein", "sekunden": 252.7}
+{"teil": "A", "nr": 24, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 2, 3], [9, 2, 4], [10, 2, 5], [11, 0, 6]], "verboten": [], "antwort": "nein", "sekunden": 310.1}
+{"teil": "A", "nr": 24, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 2, 3], [9, 2, 4], [10, 2, 5], [11, 0, 6]], "verboten": [], "antwort": "nein", "sekunden": 244.1}
+{"teil": "A", "nr": 24, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 2, 3], [9, 2, 4], [10, 2, 5], [11, 0, 6]], "verboten": [], "antwort": "nein", "sekunden": 368.0}
+{"teil": "A", "nr": 25, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 1, 2], [9, 1, 3], [10, 4, 6], [11, 4, 8]], "verboten": [], "antwort": "nein", "sekunden": 339.4}
+{"teil": "A", "nr": 25, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 1, 2], [9, 1, 3], [10, 4, 6], [11, 4, 8]], "verboten": [], "antwort": "nein", "sekunden": 345.0}
+{"teil": "A", "nr": 26, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 3, 5], [10, 4, 5], [11, 1, 10]], "verboten": [], "antwort": "nein", "sekunden": 286.3}
+{"teil": "A", "nr": 25, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 1, 2], [9, 1, 3], [10, 4, 6], [11, 4, 8]], "verboten": [], "antwort": "nein", "sekunden": 337.5}
+{"teil": "A", "nr": 26, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 3, 4], [9, 3, 5], [10, 4, 5], [11, 1, 10]], "verboten": [], "antwort": "nein", "sekunden": 246.0}
+{"teil": "A", "nr": 26, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 3, 4], [9, 3, 5], [10, 4, 5], [11, 1, 10]], "verboten": [], "antwort": "nein", "sekunden": 269.0}
+{"teil": "A", "nr": 27, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 1, 3], [9, 2, 3], [10, 3, 4], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 299.2}
+{"teil": "A", "nr": 27, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 1, 3], [9, 2, 3], [10, 3, 4], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 308.4}
+{"teil": "A", "nr": 27, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 1, 3], [9, 2, 3], [10, 3, 4], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 250.5}
+{"teil": "A", "nr": 28, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 5], [10, 1, 7], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 423.3}
+{"teil": "A", "nr": 28, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 5], [10, 1, 7], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 497.5}
+{"teil": "A", "nr": 28, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 5], [10, 1, 7], [11, 6, 7]], "verboten": [], "antwort": "nein", "sekunden": 453.0}
+{"teil": "A", "nr": 29, "loeser": "cadical153", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 6], [10, 6, 7], [11, 6, 8]], "verboten": [], "antwort": "nein", "sekunden": 322.1}
+{"teil": "A", "nr": 29, "loeser": "cadical195", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 6], [10, 6, 7], [11, 6, 8]], "verboten": [], "antwort": "nein", "sekunden": 315.9}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 1, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 44.9}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 1, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 44.0}
+{"teil": "A", "nr": 29, "loeser": "kissat404", "fest": [[7, 0, 2], [8, 3, 4], [9, 0, 6], [10, 6, 7], [11, 6, 8]], "verboten": [], "antwort": "nein", "sekunden": 238.6}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 1, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.8}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 1, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.4}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 2, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 38.5}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 2, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 47.0}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 2, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 20.9}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 2, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 13.6}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 3, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 38.2}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 3, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 43.6}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 3, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 14.7}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 3, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 12.9}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 4, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 34.5}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 4, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 19.9}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 4, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 53.5}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 4, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 40.3}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 5, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 57.8}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 5, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 26.3}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 5, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 16.1}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 5, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 36.4}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 6, 7]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 32.8}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 6, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 34.7}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 6, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 10.8}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 6, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 54.7}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 6, 11]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.1}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 7, 9]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 31.5}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 7, 8]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 48.2}
+{"teil": "B", "nr": 21, "loeser": "cadical153", "fest": [[7, 2, 3], [8, 0, 4], [9, 0, 5], [10, 0, 7], [11, 6, 7], [12, 7, 10]], "verboten": [], "art": "kind", "antwort": "nein", "sekunden": 11.4}
