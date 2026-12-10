@@ -84,6 +84,18 @@ export const X = {
   de: { neu: "Was ist neu", neuLead: "Die letzten Änderungen an den Akten und im Labor.", feed: "Feed abonnieren (Atom)", feedHinweis: "Ohne Konto, ohne Tracking.", feedTitel: "Beweislage.com: Was ist neu", feedUnter: "Änderungen an den Akten und im Labor von Beweislage.com, jede mit Datum.", kurz: "Kurz gesagt", kurzStempel: "Stempel", kurzBelege: "Belege stehen unten bei den vier Fragen.", seiten: "Seiten" },
   en: { neu: "What is new", neuLead: "The latest changes to the files and in the lab.", feed: "Subscribe to the feed (Atom)", feedHinweis: "No account, no tracking.", feedTitel: "Beweislage.com: what is new", feedUnter: "Changes to the case files and in the lab at Beweislage.com, each with a date.", kurz: "In short", kurzStempel: "Stamp", kurzBelege: "The sources are below, under the four questions.", seiten: "Pages" },
 };
+// Finanzierung der Rechenläufe (Labor-Seite). Bei neuem Stand: Datum und Status hier ändern, auch bei Ablehnung; Kassenbuch und „Was ist neu“ nachziehen.
+export const FINANZ = {
+  stand: "2026-12-10",
+  de: { h: "Wie die Rechenläufe bezahlt werden", p: [
+    "Die Rechenläufe in der Cloud wurden bisher aus dem AWS-Starterguthaben für neue Konten bezahlt (180 $, Einzelheiten im Kassenbuch). Es ist fast aufgebraucht.",
+    "Am 09.12.2026 haben Beweislage und das Schwesterprojekt Burstdeck gemeinsam beim AWS Open Source Credits Program Rechenguthaben beantragt: 10 000 $ für 12 Monate, zu verwenden für Rechenläufe auf AWS. AWS hat den Eingang bestätigt und prüft den Antrag innerhalb von 30 Tagen. Entschieden ist nichts, eine Zusage gibt es nicht. Auch eine Ablehnung steht hier, sobald sie da ist.",
+    "Der Antrag verweist auf offene Unterlagen, zum Beispiel das Protokoll von S10. Bewilligtes Guthaben würde im Kassenbuch erscheinen."], stand: (d) => `Stand ${d}: beantragt, Entscheidung offen.` },
+  en: { h: "How the computing runs are paid for", p: [
+    "So far the computing runs in the cloud have been paid for from the AWS starter credit for new accounts (USD 180; details in the cash book). It is almost used up.",
+    "On 9 Dec 2026 Beweislage and its sister project Burstdeck jointly applied to the AWS Open Source Credits Program for computing credit: USD 10,000 for 12 months, to be used for computing runs on AWS. AWS has confirmed receipt and will review the application within 30 days. Nothing is decided and there is no commitment. A rejection will be recorded here as well, as soon as there is one.",
+    "The application points to open documents, for example the protocol of S10. Any credit granted would appear in the cash book."], stand: (d) => `As of ${d}: applied for, decision pending.` },
+};
 export const neu = JSON.parse(readFileSync(join(wurzel, "daten", "neu.json"), "utf8")).sort((a, b) => b.datum.localeCompare(a.datum));
 // Ziel eines Eintrags aus daten/neu.json: „akte/<name>“ oder der Schlüssel einer Seite („labor“, „regeln“ …).
 export const neuZiel = (l, t) => (l.startsWith("akte/") ? t.pfad.akte(l.slice(5)) : t.pfad[l]);
@@ -480,7 +492,8 @@ function labor(t) {
   const ki = t.lang === "de" ? "Motiv mit KI erzeugt" : "Scene generated with AI";
   const bildLabor = `<figure class="tatort"><img src="${t.lang === "en" ? "../" : ""}bilder/labor.jpg" width="1100" height="614" alt="" decoding="async"><figcaption>${t.laborBild} <span>${ki}</span></figcaption></figure>`;
   const inhalt = `${laborstand(t, false)}
-<article class="blatt text"><h1>${t.laborTitel}</h1>${bildLabor}<p>${t.labor[0]}</p><ul class="mehr">${[[t.pfad.kassenbuch, 0], [t.pfad.regeln, 1]].map(([h, i]) => `<li><a href="${h}">${LABORSTAND[t.lang].mehrLinks[i][0]}</a> ${LABORSTAND[t.lang].mehrLinks[i][1]}</li>`).join("")}</ul>${t.labor[1].map(([h, x]) => `<section class="versuch"><h2>${h}</h2>${versuch(x)}</section>`).join("")}</article>
+<article class="blatt text"><h1>${t.laborTitel}</h1>${bildLabor}<p>${t.labor[0]}</p><ul class="mehr">${[[t.pfad.kassenbuch, 0], [t.pfad.regeln, 1]].map(([h, i]) => `<li><a href="${h}">${LABORSTAND[t.lang].mehrLinks[i][0]}</a> ${LABORSTAND[t.lang].mehrLinks[i][1]}</li>`).join("")}</ul>
+<section class="finanz" id="finanzierung" aria-labelledby="finanz-h"><h2 id="finanz-h">${FINANZ[t.lang].h}</h2>${FINANZ[t.lang].p.map((x) => `<p>${x}</p>`).join("")}<p class="klein">${FINANZ[t.lang].stand(datum(FINANZ.stand, t.lang))} <a href="${t.pfad.kassenbuch}">${LABORSTAND[t.lang].kasseTitel}</a></p></section>${t.labor[1].map(([h, x]) => `<section class="versuch"><h2>${h}</h2>${versuch(x)}</section>`).join("")}</article>
 <article class="blatt text logbuch" lang="de">${t.lang === "en" ? '<p class="hinweis" lang="en">The lab log is kept in German.</p>' : ""}${md(readFileSync(join(wurzel, "labor/LOGBUCH.md"), "utf8"))}</article>`;
   return seite(t, { titel: `${t.laborTitel} – Beweislage.com`, tiefe: 0, aktiv: "labor", gegen: (t.lang === "de" ? T.en : T.de).pfad.labor, inhalt, beschreibung: t.labor[0], pfad: t.pfad.labor, bild: { url: `${BASIS}/og/${t.lang}/fund.jpg`, alt: t.laborFundAlt } });
 }
