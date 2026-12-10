@@ -4,6 +4,15 @@ Jeder Eintrag: was gefragt war, was festgelegt wurde, was herauskam, was dabei s
 
 Die Uhrzeiten sind mitteleuropäische Zeit und stammen aus dem Verlauf des Repos: Sie zeigen, wann die Festlegung und wann das Ergebnis eingetragen wurden, nicht wann die Rechnung begann.
 
+## 09.12.2026, 18:39 Uhr · S10 · Geht S7 billiger? Teil A: kein Löser lohnt sich, Teil B vorläufig (P gegen NP)
+
+- **Festgelegt:** Regeln 2.9, Commit `9a74a9a`, vor der ersten Messung. Gerechnet nur auf dem Arbeitsrechner (2 Kerne), ohne AWS, kostenlos.
+- **Gerechnet:** Teil A (Löser) fertig, 30 von 30 Teilfragen mit drei Lösern. Teil B (Zeitgrenze) vorläufig, 11 von 20 Teilfragen.
+- **Ergebnis Teil A:** Kein Fund. Kein Löser braucht mindestens 20 % weniger Zeit als CaDiCaL 1.5.3 (CaDiCaL 1.9.5: 1,012-fache Zeit, Kissat 4.0.4: 1,028-fache). Alle Antworten „geht nicht“.
+- **Vorläufig Teil B:** Eine kürzere Zeitgrenze spart nicht, sie kostet etwa das Doppelte bis Fünffache (r gesamt 3,21). Das ist eine Schätzung aus 11 Teilfragen, kein Zählstand; das endgültige Urteil folgt mit allen 20.
+- **Grenze der Aussage:** Kleine Stichprobe, zwei Kerne statt 192, und es ist keine Messung von S7 selbst.
+- **Unterlagen:** `labor/s10/PROTOKOLL.md`
+
 ## 08.12.2026, 12:45 Uhr · S9 · Wie groß wäre die Frage für 15 Gatter? Etwa sechsmal so groß wie S7 (P gegen NP)
 
 - **Festgelegt:** Regeln 2.8, Commit `8b894f2`, vor der Rechnung. Zufallspfade wie bei S8, aber für 15 Gatter, mit harter Obergrenze von 1 Stunde (etwa 2 $).
