@@ -246,8 +246,8 @@ function neuBlock(t) {
 function start(t) {
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>
-${laborstand(t, true)}
 <p class="laie">${t.laie}</p>
+${laborstand(t, true)}
 ${neuBlock(t)}
 ${streifen(t)}
 ${wand(t)}
