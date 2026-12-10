@@ -1,0 +1,62 @@
+[
+  {
+    "id": "labor-s9",
+    "datum": "2026-12-08",
+    "link": "labor",
+    "titel": { "de": "Labor: Wie groß wäre die Frage für 15 Gatter?", "en": "Lab: how big would the question be for 15 gates?" },
+    "satz": {
+      "de": "Hochgerechnet aus 159 von 500 Pfaden: etwa sechsmal so groß wie die Frage für 14 Gatter. Die Schätzung liegt eher unter dem wahren Wert; ob 15 Gatter reichen, ist damit nicht entschieden.",
+      "en": "Extrapolated from 159 of 500 paths: about six times as big as the question for 14 gates. The estimate is more likely too low than too high; whether 15 gates are enough is not settled by it."
+    }
+  },
+  {
+    "id": "labor-s7-pausiert",
+    "datum": "2026-12-08",
+    "link": "labor",
+    "titel": { "de": "Labor: Die Rechnung „Reichen 14 Gatter?“ ist pausiert", "en": "Lab: the computation “are 14 gates enough?” is paused" },
+    "satz": {
+      "de": "Der Stand ist gesichert, ein Ergebnis gibt es nicht. Die Frage bleibt offen, bis wieder Rechenguthaben da ist.",
+      "en": "The state is saved, but there is no result. The question stays open until computing credit is available again."
+    }
+  },
+  {
+    "id": "hodge-stufe-2",
+    "datum": "2026-12-07",
+    "link": "akte/hodge",
+    "titel": { "de": "Hodge: Stufe „Formal geprüft“ auf „laut Autoren“", "en": "Hodge: stage “Formally checked” moved to “per the authors”" },
+    "satz": {
+      "de": "OpenAI führt eine Lean-Formalisierung zu seiner Arbeit. Eine unabhängige Nachrechnung ist nicht belegt.",
+      "en": "OpenAI lists a Lean formalization for its paper. No independent replay is documented."
+    }
+  },
+  {
+    "id": "riemann-stufe-3",
+    "datum": "2026-12-07",
+    "link": "akte/riemann",
+    "titel": { "de": "Riemann: Stufe „Verstanden“ auf „in Arbeit“", "en": "Riemann: stage “Understood” moved to “in progress”" },
+    "satz": {
+      "de": "Eine schriftliche Fassung des Beweises von Baiying Liu liegt auf arXiv vor. Begutachtet ist sie nicht.",
+      "en": "A written account of the proof by Baiying Liu is on arXiv. It has not been refereed."
+    }
+  },
+  {
+    "id": "riemann-clay-erklaerung",
+    "datum": "2026-12-04",
+    "link": "akte/riemann",
+    "titel": { "de": "Riemann: Clay äußert sich, der Status bleibt „Active“", "en": "Riemann: Clay issues a statement, the status stays “Active”" },
+    "satz": {
+      "de": "Clay nennt die Ankündigung historisch bedeutsam. Einen Preisentscheid gibt es nicht.",
+      "en": "Clay calls the announcement historically significant. There is no prize decision."
+    }
+  },
+  {
+    "id": "navier-stokes-stufe-3",
+    "datum": "2026-12-03",
+    "link": "akte/navier-stokes",
+    "titel": { "de": "Navier–Stokes: Stufe „Verstanden“ auf „in Arbeit“", "en": "Navier–Stokes: stage “Understood” moved to “in progress”" },
+    "satz": {
+      "de": "Eine lesbare Fassung des OpenAI-Beweises von Zhen Lei und Xiao Ren liegt vor. Begutachtet ist sie nicht.",
+      "en": "A readable account of OpenAI’s proof by Zhen Lei and Xiao Ren is available. It has not been refereed."
+    }
+  }
+]

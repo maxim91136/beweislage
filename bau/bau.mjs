@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync, readFileSync, cpSync, rmSync, existsSync } fr
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { akten, quellen, geprueft } from "../daten/akten.mjs";
+import { antworten } from "../daten/antworten.mjs";
 
 const wurzel = join(dirname(fileURLToPath(import.meta.url)), "..");
 const standardziel = join(wurzel, "site");
@@ -78,6 +79,15 @@ export const T = {
   },
 };
 
+// Texte für „Was ist neu“, Kurzantwort und Maschinenlesbares. Die Einträge von „Was ist neu“ stehen in daten/neu.json.
+export const X = {
+  de: { neu: "Was ist neu", neuLead: "Die letzten Änderungen an den Akten und im Labor.", feed: "Feed abonnieren (Atom)", feedHinweis: "Ohne Konto, ohne Tracking.", feedTitel: "Beweislage.com: Was ist neu", feedUnter: "Änderungen an den Akten und im Labor von Beweislage.com, jede mit Datum.", kurz: "Kurz gesagt", kurzStempel: "Stempel", kurzBelege: "Belege stehen unten bei den vier Fragen.", seiten: "Seiten" },
+  en: { neu: "What is new", neuLead: "The latest changes to the files and in the lab.", feed: "Subscribe to the feed (Atom)", feedHinweis: "No account, no tracking.", feedTitel: "Beweislage.com: what is new", feedUnter: "Changes to the case files and in the lab at Beweislage.com, each with a date.", kurz: "In short", kurzStempel: "Stamp", kurzBelege: "The sources are below, under the four questions.", seiten: "Pages" },
+};
+export const neu = JSON.parse(readFileSync(join(wurzel, "daten", "neu.json"), "utf8")).sort((a, b) => b.datum.localeCompare(a.datum));
+// Ziel eines Eintrags aus daten/neu.json: „akte/<name>“ oder der Schlüssel einer Seite („labor“, „regeln“ …).
+export const neuZiel = (l, t) => (l.startsWith("akte/") ? t.pfad.akte(l.slice(5)) : t.pfad[l]);
+
 export function stempel(a) {
   if (a.stufen[3].wert === "ja") return "anerkannt";
   if (a.stufen[0].wert === "ja") return "behauptet";
@@ -102,7 +112,7 @@ export function qdatum(d, lang) {
 }
 const wklasse = { ja: "ja", teil: "teil", autoren: "offen", arbeit: "offen", unbelegt: "offen", nein: "nein" };
 
-function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad, bild }) {
+function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad, bild, ld = [], geaendert }) {
   beschreibung = String(beschreibung).split("\n\n")[0];
   const up = "../".repeat(tiefe);            // zur Wurzel der Sprache
   const root = up + (t.lang === "en" ? "../" : ""); // zur Wurzel der Seite
@@ -117,6 +127,10 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad, bild
     kopf = `<link rel="canonical" href="${hier}">\n<link rel="alternate" hreflang="de" href="${de}">\n<link rel="alternate" hreflang="en" href="${en}">\n<link rel="alternate" hreflang="x-default" href="${de}">\n`;
     // Vorschau beim Teilen (WhatsApp, LinkedIn, Telegram): Bild mit Adresse und den drei Figuren
     kopf += `<meta property="og:type" content="website"><meta property="og:site_name" content="Beweislage.com"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschreibung || "")}"><meta property="og:url" content="${hier}">\n<meta property="og:image" content="${bild ? bild.url : BASIS + "/og.png"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${bild ? esc(bild.alt) : "Beweislage.com: Was ist bewiesen, was nur behauptet? Inspektor Quod, Madame Folio und Epsilon."}"><meta name="twitter:card" content="summary_large_image">\n`;
+    kopf += `<link rel="alternate" type="application/atom+xml" href="${root}${t.pfad.pre}feed.xml" title="${esc(X[t.lang].feedTitel)}">\n`;
+    // Maschinenlesbar: schema.org als reine Daten (kein Skript, wird nicht ausgeführt; die CSP berührt das nicht)
+    const seitenLd = { "@context": "https://schema.org", "@type": "WebPage", url: hier, name: titel, description: beschreibung || undefined, inLanguage: t.lang, isPartOf: { "@type": "WebSite", name: "Beweislage.com", url: BASIS + "/" }, ...(geaendert ? { dateModified: geaendert } : {}) };
+    for (const x of [seitenLd, ...ld]) kopf += `<script type="application/ld+json">${JSON.stringify(x).replace(/</g, "\\u003c")}</script>\n`;
     adressen.push({ hier, de, en });
   }
   return `<!doctype html>
@@ -211,15 +225,23 @@ ${szenen}
   return seite(t, { titel: `${g.titel} – Beweislage.com`, tiefe: 0, aktiv: "buero", gegen: (t.lang === "de" ? T.en : T.de).pfad.buero, inhalt, beschreibung: g.lead, pfad: t.pfad.buero });
 }
 
+function neuBlock(t) {
+  const x = X[t.lang];
+  const li = neu.slice(0, 5).map((e) => `<li><time datetime="${e.datum}">${datum(e.datum, t.lang)}</time><a href="${neuZiel(e.link, t)}">${esc(e.titel[t.lang])}</a><span>${esc(e.satz[t.lang])}</span></li>`).join("");
+  return `<section class="neu" aria-labelledby="neu-h"><h2 id="neu-h">${x.neu}</h2><p class="klein">${x.neuLead}</p><ul>${li}</ul><p class="feedlink"><a href="feed.xml" type="application/atom+xml">${x.feed}</a> · ${x.feedHinweis}</p></section>`;
+}
+
 function start(t) {
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>
 ${laborstand(t, true)}
 <p class="laie">${t.laie}</p>
+${neuBlock(t)}
 ${streifen(t)}
 ${wand(t)}
 `;
-  return seite(t, { titel: t.titel, tiefe: 0, aktiv: "akten", gegen: (t.lang === "de" ? T.en : T.de).pfad.start, inhalt, beschreibung: t.unter, pfad: t.pfad.start });
+  return seite(t, { titel: t.titel, tiefe: 0, aktiv: "akten", gegen: (t.lang === "de" ? T.en : T.de).pfad.start, inhalt, beschreibung: t.unter, pfad: t.pfad.start, geaendert: geprueft,
+    ld: [{ "@context": "https://schema.org", "@type": "WebSite", name: "Beweislage.com", url: BASIS + "/", description: t.unter, inLanguage: ["de", "en"], publisher: { "@type": "Organization", name: "Dreier Labs", url: "https://dreierlabs.com" } }] });
 }
 
 function qlink(id, t) { const q = quellen[id]; return `<a href="${esc(q.url)}" rel="noopener noreferrer">${esc((t.lang === "en" && q.name_en) || q.name)}</a>`; }
@@ -299,6 +321,11 @@ function tatort(a, t, wurzelpfad) {
     : `<img src="${wurzelpfad}bilder/tatort/${a.slug}.jpg" width="1100" height="579" alt="" decoding="async">`;
   return `<figure class="tatort">${bild}<figcaption>${x[t.lang]} <span>${ki}</span></figcaption></figure>`;
 }
+// Kurzantwort oben in der Akte: Frage und Antwort aus daten/antworten.mjs, Stempel und Datum aus den Daten.
+function kurzantwort(a, t, st) {
+  const x = X[t.lang], k = antworten[a.slug];
+  return `<section class="kurzantwort" aria-labelledby="kurz-h"><p class="kl" id="kurz-h">${x.kurz}</p><h2>${esc(k.frage[t.lang])}</h2><p class="satz">${esc(k.text[t.lang])}</p><p class="klein">${x.kurzStempel}: <b>${t.stempel[st]}</b> · ${t.aktenSeite.stand(datum(geprueft, t.lang))} ${x.kurzBelege}</p></section>`;
+}
 function akte(a, i, t) {
   const o = t.lang === "de" ? T.en : T.de;
   const st = stempel(a);
@@ -320,6 +347,7 @@ function akte(a, i, t) {
   const blaettern = `<nav class="blaettern" aria-label="${t.reiter}">${vorher ? `<a class="zur" rel="prev" href="${vorher.slug}.html"><span>${t.zurueckAkte}</span>${vorher.titel[t.lang]}</a>` : "<span></span>"}${nachher ? `<a class="vor" rel="next" href="${nachher.slug}.html"><span>${t.vor}</span>${nachher.titel[t.lang]}</a>` : `<a class="vor" href="../${t.pfad.akten}"><span>${t.zurueck}</span>${t.reiter}</a>`}</nav>`;
   const inhalt = `${reiter}
 <article class="blatt akte-blatt" data-geprueft="${geprueft}"><header class="akte-kopf"><div><p>${t.kopf(i + 1, datum(geprueft, t.lang))}</p><h1>${a.titel[t.lang]}</h1><p>${a.herkunft[t.lang]}</p></div><span class="stempel gross ${st}">${t.stempel[st]}</span></header>
+${kurzantwort(a, t, st)}
 <p class="veraltet" hidden>${t.alt}</p>
 ${tatort(a, t, wurzelpfad)}
 ${ton(a, t, wurzelpfad)}
@@ -339,7 +367,10 @@ ${zeugen}
 ${zettel}
 </aside></div></article>
 ${blaettern}`;
-  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage.com`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang], pfad: t.pfad.akte(a.slug), bild: { url: `${BASIS}/og/${t.lang}/${a.slug}.jpg`, alt: `${a.titel[t.lang]}: ${T[t.lang].stempel[stempel(a)]}. ${t.lang === "de" ? "Akte bei Beweislage.com" : "Case file at Beweislage.com"}` } });
+  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage.com`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang], pfad: t.pfad.akte(a.slug), geaendert: geprueft,
+    ld: [{ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: t.lang, mainEntity: [{ "@type": "Question", name: antworten[a.slug].frage[t.lang], acceptedAnswer: { "@type": "Answer", text: antworten[a.slug].text[t.lang] } }] },
+      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Beweislage.com", item: fest(t.pfad.pre + t.pfad.start) }, { "@type": "ListItem", position: 2, name: a.titel[t.lang], item: fest(t.pfad.pre + t.pfad.akte(a.slug)) }] }],
+    bild: { url: `${BASIS}/og/${t.lang}/${a.slug}.jpg`, alt: `${a.titel[t.lang]}: ${T[t.lang].stempel[stempel(a)]}. ${t.lang === "de" ? "Akte bei Beweislage.com" : "Case file at Beweislage.com"}` } });
 }
 
 // Kleiner Umsetzer für REGELN.md: Überschriften, Absätze, Listen, Tabellen, fett, Code.
@@ -518,6 +549,45 @@ export function satz(html) {
     .replace(/\b(z|u|d)\. (B|a|h)\./g, "$1.\u202F$2.")).join("");
 }
 
+// Atom-Feed „Was ist neu“, je Sprache. Einträge aus daten/neu.json; kein Tracking, nichts Externes.
+function atom(t) {
+  const x = X[t.lang], self = fest(t.pfad.pre + "feed.xml");
+  const eintrag = (e) => `<entry><id>tag:beweislage.com,${e.datum}:${e.id}</id><title>${esc(e.titel[t.lang])}</title><link rel="alternate" type="text/html" href="${fest(t.pfad.pre + neuZiel(e.link, t))}"/><updated>${e.datum}T00:00:00Z</updated><summary type="text">${esc(e.satz[t.lang])}</summary></entry>`;
+  return `<?xml version="1.0" encoding="utf-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${t.lang}"><id>${self}</id><title>${esc(x.feedTitel)}</title><subtitle>${esc(x.feedUnter)}</subtitle><link rel="self" type="application/atom+xml" href="${self}"/><link rel="alternate" type="text/html" href="${fest(t.pfad.pre + t.pfad.start)}"/><updated>${neu[0].datum}T00:00:00Z</updated><author><name>Beweislage.com</name></author>\n${neu.map(eintrag).join("\n")}\n</feed>\n`;
+}
+
+// llms.txt für KI-Assistenten und KI-Suche: Aufbau nach llmstxt.org. Alles aus den Daten, nichts von Hand.
+function llms() {
+  const zeile = (t, a) => `- [${a.titel[t.lang]}](${fest(t.pfad.pre + t.pfad.akte(a.slug))}) – ${X[t.lang].kurzStempel}: ${t.stempel[stempel(a)]}. ${antworten[a.slug].text[t.lang]}`;
+  const seiten = (t) => [["regeln", t.regelnTitel], ["labor", t.laborTitel], ["buero", t.nav[3]], ["kassenbuch", LABORSTAND[t.lang].kasseTitel]].map(([k, n]) => `- [${n}](${fest(t.pfad.pre + t.pfad[k])})`);
+  return `# Beweislage.com
+
+> Beweislage.com zeigt für die sieben Millennium-Probleme der Mathematik, wie weit jeder Lösungsanspruch wirklich belegt ist. Vier getrennte Fragen je Akte: behauptet, formal geprüft, von Menschen verstanden, von Clay anerkannt. Jede Angabe mit Quelle und Datum. Stand der Akten: ${datum(geprueft, "de")}.
+> Beweislage.com shows, for each of the seven Millennium Prize Problems, how far every claimed solution is actually backed up: four separate questions per file (claimed, formally checked, understood by humans, recognised by Clay), every entry with a source and a date. Files checked on ${datum(geprueft, "en")}.
+
+Unabhängig, kein Angebot des Clay Mathematics Institute. Independent, not a service of the Clay Mathematics Institute. Ein Rechenergebnis des Labors ist ein Indiz, kein Beweis. A computed result from the lab is evidence, not a proof. Beim Zitieren bitte den Stempel und das Datum der Akte mitnennen; der Stand ändert sich schnell. When quoting, please give the stamp and the date of the file; the status changes quickly.
+
+## Akten (Deutsch)
+
+${akten.map((a) => zeile(T.de, a)).join("\n")}
+
+## Files (English)
+
+${akten.map((a) => zeile(T.en, a)).join("\n")}
+
+## Weitere Seiten
+
+${seiten(T.de).join("\n")}
+- [${X.de.neu} (Atom-Feed)](${fest("feed.xml")})
+- [Sitemap](${BASIS}/sitemap.xml)
+
+## More pages
+
+${seiten(T.en).join("\n")}
+- [${X.en.neu} (Atom feed)](${fest("en/feed.xml")})
+`;
+}
+
 export function bauen(ziel = standardziel) {
   if (existsSync(ziel)) rmSync(ziel, { recursive: true });
   adressen.length = 0;
@@ -539,6 +609,8 @@ export function bauen(ziel = standardziel) {
   // Kopf-Ausschnitte der drei Figuren: dieselbe Zeichnung, engerer Ausschnitt
   for (const [n, vb] of [["inspektor", "175 100 340 340"], ["folio", "165 165 340 340"], ["epsilon", "180 130 340 340"]])
     writeFileSync(join(ziel, "bilder", `kopf-${n}.svg`), readFileSync(join(ziel, "bilder", `${n}.svg`), "utf8").replace(/viewBox="[^"]+"/, `viewBox="${vb}"`));
+  for (const t of [T.de, T.en]) schreib(t.pfad.pre + "feed.xml", atom(t));
+  schreib("llms.txt", llms());
   schreib("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${adressen.map((a) => `<url><loc>${a.hier}</loc><lastmod>${geprueft}</lastmod><xhtml:link rel="alternate" hreflang="de" href="${a.de}"/><xhtml:link rel="alternate" hreflang="en" href="${a.en}"/></url>`).join("\n")}\n</urlset>\n`);
   const KI_CRAWLER = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Google-Extended", "Applebot-Extended", "CCBot"];
   schreib("robots.txt", `User-agent: *\nAllow: /\n\n# KI-Crawler und Suchassistenten ausdrücklich willkommen\n${KI_CRAWLER.map((a) => `User-agent: ${a}`).join("\n")}\nAllow: /\n\nSitemap: ${BASIS}/sitemap.xml\n`);

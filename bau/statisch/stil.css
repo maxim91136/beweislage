@@ -415,3 +415,23 @@ h1,h2,h3{text-wrap:balance}
 /* Tabellen auf dem Handy: Spalten so breit wie ihr Inhalt (seitlich wischen), statt gequetschter, hoher Zeilen */
 @media (max-width:640px){.tabelle table{width:max-content;min-width:100%}.tabelle th,.tabelle td{max-width:30ch}}
 .stufe p+p{margin-top:8px}
+
+/* Was ist neu (Startseite) */
+.neu{max-width:64ch;margin:22px 0 26px;padding:16px 20px 14px;border:1px solid rgba(243,216,152,.28);border-left:4px solid var(--stempel);background:rgba(243,216,152,.05)}
+.neu h2{font:italic 500 26px/1.15 var(--display);color:var(--lampe);margin:0 0 2px}
+.neu .klein{color:#b9b092;margin:0 0 12px}
+.neu ul{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+.neu li{display:grid;gap:2px}
+.neu time{font-size:14px;color:#c9b48a}
+.neu li a{color:var(--lampe);font-weight:700;text-underline-offset:3px}
+.neu li span{color:#d6cdb0;font-size:16px;line-height:1.45}
+.neu .feedlink{margin:14px 0 0;font-size:15px;color:#b9b092}
+@media(max-width:760px){.neu{padding:14px 16px 12px}}
+
+/* Kurzantwort oben in jeder Akte */
+.kurzantwort{margin:20px 0 4px;padding:14px 18px 12px;border-left:4px solid var(--stempel);background:rgba(27,23,18,.07);max-width:72ch}
+.kurzantwort .kl{margin:0 0 2px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blass)}
+.blatt .kurzantwort h2{font:500 clamp(24px,3.4vw,32px)/1.15 var(--display);margin:0 0 8px}
+.kurzantwort .satz{margin:0 0 10px;font-size:18px;line-height:1.5}
+.kurzantwort .klein{margin:0;max-width:none}
+@media(max-width:760px){.kurzantwort{margin-top:16px;padding:12px 14px 10px}.kurzantwort .satz{font-size:17px}}
