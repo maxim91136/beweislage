@@ -1,4 +1,4 @@
-// Steuerpult für die Rechenläufe des Labors (Brief #81). Eigener Worker, nicht Teil von Beweislage.com.
+// Steuerpult für die Rechenläufe des Labors. Eigener Worker, nicht Teil von Beweislage.com.
 //
 // Das Pult spricht nur mit GitHub, nie mit AWS: Es liest status.json (Zweig labor-status), listet die Läufe von
 // aws-start und stößt die Workflows aws-start, aws-stopp und aws-status an. Den Start gibt Steve frei, hier mit

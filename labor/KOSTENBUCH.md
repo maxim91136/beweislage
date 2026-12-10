@@ -23,7 +23,7 @@ Dazu kommen aus Steves eigener Tasche: 11,17 $ im Jahr für die Domain (nur Bewe
 | Datum | Herkunft | $ | Hinweis |
 |---|---|---|---|
 | 03.12.2026 | AWS-Starterguthaben für neue Konten | 180,00 | gültig bis 03.12.2027 |
-| 09.12.2026 | AWS Open Source Credits | 0,00 | Antrag eingereicht am 09.12.2026 (10 000 $ für 12 Monate), nichts bewilligt |
+| 09.12.2026 | AWS Open Source Credits | 0,00 | Antrag gemeinsam mit Burstdeck eingereicht am 09.12.2026 (10 000 $ für 12 Monate für Rechenläufe auf AWS); AWS hat den Eingang bestätigt und prüft innerhalb von 30 Tagen; Stand 10.12.2026: nichts bewilligt, Entscheidung offen. Eine Ablehnung wird hier ebenfalls eingetragen |
 | Datum nicht belegt | Eigenes Geld (Steve): Domain beweislage.com | 11,17 | ein Jahr; Angabe von Steve vom 04.12.2026 |
 | laufend | Eigenes Geld (Steve): geteilte Werkzeuge | siehe unten | nicht allein für Beweislage, deshalb hier nicht als Betrag |
 

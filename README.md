@@ -29,4 +29,4 @@ Spielregeln für die Mitarbeit stehen in `CLAUDE.md`.
 
 ## Lizenz
 
-Programme unter MIT, Texte und eigene Daten (auch alle Labor-Ergebnisse) unter CC BY 4.0. Einzelheiten und Ausnahmen in [`LIZENZ.md`](LIZENZ.md).
+**Zwei Lizenzen:** Die Programme stehen unter MIT ([`LICENSE`](LICENSE); das zeigt GitHub an). Die Texte und eigenen Daten, auch alle Labor-Ergebnisse, stehen unter CC BY 4.0 ([`LICENSE-TEXT.md`](LICENSE-TEXT.md)). Bilder, Filme und Töne sind nicht frei. Einzelheiten und Ausnahmen in [`LIZENZ.md`](LIZENZ.md).

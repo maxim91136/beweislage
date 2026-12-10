@@ -1,6 +1,6 @@
 # Protokoll S10: Geht S7 billiger?
 
-Festlegung: `REGELN.md`, Version 2.9, Abschnitt „Experiment S10“, committet am 09.12.2026 vor der ersten Messung (9a74a9a). Gerechnet auf dem Arbeitsrechner von DL 17 (2 Kerne), ohne AWS. Programm: `s10.py`. Rohdaten: `messungen.jsonl` (jede Einzelmessung), Stichprobe: `stichprobe.json`, Auswertung: `ergebnis.json`.
+Festlegung: `REGELN.md`, Version 2.9, Abschnitt „Experiment S10“, committet am 09.12.2026 vor der ersten Messung (9a74a9a). Gerechnet auf dem Arbeitsrechner des Labors (2 Kerne), ohne AWS. Programm: `s10.py`. Rohdaten: `messungen.jsonl` (jede Einzelmessung), Stichprobe: `stichprobe.json`, Auswertung: `ergebnis.json`.
 
 **Stand: Teil A fertig, Teil B vorläufig (11 von 20 Teilfragen).** Teil B rechnet weiter; dieses Protokoll wird nachgetragen, sobald er fertig ist.
 

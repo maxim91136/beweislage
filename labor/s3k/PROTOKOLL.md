@@ -49,6 +49,6 @@ Stufe: **behauptet**, Autoren: wir (Beweislage-Labor). Nicht begutachtet, nicht 
 
 `gegenprobe_regeln.py 4 12 3`, unverändertes Programm. Alle 106 Fälle (die Parität allein, mit einer und mit zwei weiteren symmetrischen Funktionen): **keine Abweichung.** In jedem Fall ergeben die Formel aus S1 (ohne E und X), nur E, nur X und E mit X dieselbe kleinste Gatterzahl. Verteilung: 3 Gatter 1-mal, 6 Gatter 6-mal, 7 Gatter 9-mal, 8 Gatter 35-mal, 9 Gatter 53-mal, 10 Gatter 2-mal.
 
-Gerechnet: die ersten 41 Fälle auf Steves Rechner bis 02.12., die übrigen 65 am 03.12. auf dem Arbeitsrechner von DL 17 (zwei Kerne, die offenen Fälle mit einem kleinen Hilfsskript auf zwei Prozesse verteilt, das dieselbe Funktion `kleinste` aufruft). Die Rechnung benutzt keinen Zufall. `gegenprobe-n4.json` entstand am Ende durch einen Lauf, der nur die fertigen Fälle einlas; die Angabe `sekunden: 0` ist darum keine Rechenzeit.
+Gerechnet: die ersten 41 Fälle auf Steves Rechner bis 02.12., die übrigen 65 am 03.12. auf dem Arbeitsrechner des Labors (zwei Kerne, die offenen Fälle mit einem kleinen Hilfsskript auf zwei Prozesse verteilt, das dieselbe Funktion `kleinste` aufruft). Die Rechnung benutzt keinen Zufall. `gegenprobe-n4.json` entstand am Ende durch einen Lauf, der nur die fertigen Fälle einlas; die Angabe `sekunden: 0` ist darum keine Rechenzeit.
 
 **Was es heißt:** Die Regeln E und X schließen an keinem der 128 geprüften kleinen Fälle (22 mit drei, 106 mit vier Eingängen) eine Lösung aus, die es gibt. Das stützt sie, beweist sie aber nicht für sechs Eingänge.
