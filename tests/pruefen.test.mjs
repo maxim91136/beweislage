@@ -75,7 +75,8 @@ test("jede Seite: Unabhängigkeitshinweis, Sprache, keine Inline-Skripte oder -S
     assert.match(s, /Clay Mathematics Institute/, f);
     assert.match(s, /kein Angebot|not a service/, f);
     assert.match(s, /<html lang="(de|en)">/, f);
-    assert.doesNotMatch(s, /<script(?![^>]*\bsrc=)[^>]*>/, f + ": Inline-Skript");
+    // JSON-LD ist ein Datenblock (wird nicht ausgeführt, die CSP berührt ihn nicht) und darf inline stehen; jedes andere Inline-Skript nicht.
+    assert.doesNotMatch(s, /<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/, f + ": Inline-Skript");
     assert.doesNotMatch(s, /<style|\sstyle=|\son[a-z]+=/, f + ": Inline-Stil oder Ereignis");
     assert.doesNotMatch(s, /(\ssrc|<link rel="stylesheet"[^>]*href)="https?:/, f + ": fremde Datei geladen");
     assert.doesNotMatch(s, /undefined|\[object Object\]/, f);
@@ -360,6 +361,6 @@ test("Laien-Einstieg auf der Startseite und Hinweis ohne JavaScript, beide Sprac
   for (const f of html.filter((x) => !x.endsWith("404.html"))) {
     const h = readFileSync(f, "utf8");
     assert.match(h, /<noscript><p class="ohnejs">/, `${f}: <noscript>-Hinweis fehlt`);
-    assert.ok(!/<script(?![^>]*\bsrc=)[^>]*>/.test(h), `${f}: Inline-Skript`);
+    assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/.test(h), `${f}: Inline-Skript`);
   }
 });

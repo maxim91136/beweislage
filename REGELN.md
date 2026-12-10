@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.9 · 09.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.10 · 10.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -73,6 +73,9 @@ Widersprechen sich Quellen, zeigt die Akte beide und entscheidet nicht.
 - Vor jeder Änderung einer Stufe wird neu nachgesehen, nie aus dem Gedächtnis geschrieben.
 - Ist eine Akte länger als 14 Tage nicht geprüft, zeigt die Seite das sichtbar an („Stand kann veraltet sein“).
 - Jede Stufenänderung steht mit Datum im Verlauf der Akte. Alte Einträge werden nicht gelöscht, sondern als überholt markiert.
+- **Kurzantwort.** Oben in jeder Akte steht die Frage, die Leute wirklich stellen, mit einer Antwort in ein paar Sätzen. Sie gibt nur wieder, was die vier Stufen der Akte belegen; was dort fehlt, fehlt auch hier. Ein „Ja“ gibt es nur bei einem Stempel „Anerkannt“. Stempel und „geprüft am“ darunter kommen aus den Daten. Ändert sich eine Stufe, wird die Kurzantwort im selben Schritt geprüft.
+- **Was ist neu.** Die Seite zeigt die letzten fünf Änderungen an Akten und Labor und bietet sie als Atom-Feed an (Quelle: `daten/neu.json`). Jeder Eintrag hat Datum, Titel, Link und einen Satz, und beschreibt nur, was in der Akte oder im Labor-Logbuch schon steht. Der Feed ist ohne Konto und ohne Tracking.
+- **Maschinenlesbar.** `llms.txt` und die schema.org-Datenblöcke (JSON-LD) in den Seiten entstehen aus denselben Daten wie die Seite und enthalten nichts, was dort nicht steht. Die Datenblöcke sind keine Skripte und werden nicht ausgeführt.
 
 ## 6. Was die Seite ausdrücklich nicht tut
 
@@ -507,6 +510,7 @@ Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 0
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.10 | 10.12.2026 | Abschnitt 5: Kurzantwort je Akte, „Was ist neu“ mit Atom-Feed, `llms.txt` und JSON-LD aus denselben Daten | Mehr echte Menschen sollen den Stand schnell finden, auch über KI-Assistenten und KI-Suche; die Regeln legen fest, dass dabei nichts Neues behauptet wird |
 | 2.9 | 09.12.2026 | Experiment S10 festgelegt | 44,6 % der Rechenzeit von S7 ging in abgebrochene Teilfragen. Vor dem Antrag auf Rechenguthaben soll gemessen sein, ob dieselbe Frage billiger geht |
 | 2.8 | 08.12.2026 | Experiment S9 festgelegt | S7 ist pausiert, das Guthaben ist fast aufgebraucht. Für den Antrag auf Rechenguthaben soll die nächste Frage (15 Gatter) vor jedem Betrag gemessen sein |
 | 2.7 | 04.12.2026 | Experiment S8 festgelegt | Die Schätzung für S7 ist zu breit für Antrag und Entscheidung |
