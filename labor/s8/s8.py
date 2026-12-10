@@ -19,7 +19,7 @@ c0, c1, ... (Sekunden der Teilfrage plus Restfrage), dann ist
 Der Mittelwert über alle Pfade ist erwartungstreu. Angegeben werden Mittelwert, Standardfehler, eine Bootstrap-Spanne
 (95 %, 2 000 Wiederholungen, Zufallswert 2026) und der Anteil, den der größte einzelne Pfad am Mittelwert hat.
 """
-import argparse, json, math, os, random, sys, threading, time
+import argparse, json, math, os, random, sys, threading
 from concurrent.futures import ThreadPoolExecutor
 
 HIER = os.path.dirname(os.path.abspath(__file__))

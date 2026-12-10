@@ -30,7 +30,7 @@ def bauen(experiment, stunden, bucket):
         text = f.read()
     for k, v in werte.items():
         neu = f"{k}={v}" if k == "MAX_STUNDEN" else f'{k}="{v}"'
-        text, n = re.subn(rf"^{k}=.*$", lambda _m: neu, text, count=1, flags=re.M)
+        text, n = re.subn(rf"^{k}=.*$", lambda _m, neu=neu: neu, text, count=1, flags=re.M)
         if n != 1:
             raise SystemExit(f"Zeile {k}= fehlt in aws-lauf.sh")
     return text

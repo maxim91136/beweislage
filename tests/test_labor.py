@@ -144,7 +144,7 @@ def test_guthaben_cost_explorer(monkeypatch):
 
 def test_s5_formel_und_zerlegung():
     """S5: Formel = Formel aus S1; Zerlegung ohne Regel E enthält jede Wahl der Zerlegung mit Regel E."""
-    import importlib.util, pathlib, sys
+    import pathlib, sys
     w = pathlib.Path(__file__).parent.parent / "labor"
     for d in ("s3k", "s3", "s1", "s5"):
         sys.path.insert(0, str(w / d))
