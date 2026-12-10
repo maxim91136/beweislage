@@ -164,7 +164,7 @@ def kleinster(n, kette):
             m = min(b[0] for b in bereit)
             if best is not None and folge + [m] > best[:len(folge) + 1]:
                 continue
-            for key, i, g in bereit:
+            for key, i, _g in bereit:
                 if key == m:                                        # bei Gleichstand alle Moeglichkeiten
                     nn = dict(name); nn[n + i] = n + len(folge)
                     stapel.append((nn, folge + [key], gesetzt | {i}))
@@ -219,7 +219,7 @@ def teil_C():
             K0 = kleinster(n, C)
             st["ohne_auffuellen_code_ok"] += code_sagt_ja(n, K0)
             D = C
-            for schritt in range(plus):
+            for _schritt in range(plus):
                 D = auffuellen(n, D)
                 e = eigenschaften(n, D)
                 st["geprueft"] += 1

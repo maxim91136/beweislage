@@ -88,7 +88,7 @@ def variante(text, i, zufall=2026):
     n, g, _ = map(int, z[0])
     eing, gatter, ausg = z[1], z[2:2 + g], z[2 + g]
     perm = eing[:]; r.shuffle(perm)
-    neu = dict(zip(eing, perm))
+    neu = dict(zip(eing, perm, strict=False))
     gatter = [[x[0], neu.get(x[1], x[1]), neu.get(x[2], x[2]), x[3]] for x in gatter]
     r.shuffle(gatter)
     return "\n".join([" ".join(z[0]), " ".join(eing)] + [" ".join(x) for x in gatter] + [" ".join(ausg)]) + "\n"
