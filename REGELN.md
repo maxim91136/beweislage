@@ -510,7 +510,7 @@ Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 0
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
-| 2.11 | 10.12.2026 | Nur Wortlaut: in den Experimenten S5, S8, S9 und S10 „Arbeitsrechner von DL 17“ durch „Arbeitsrechner des Labors“ ersetzt | Interne Rollenbezeichnungen gehören nicht in ein öffentliches Repository; Inhalt, Zahlen und Festlegungen unverändert (alter Wortlaut im Git-Verlauf) |
+| 2.11 | 10.12.2026 | Nur Wortlaut: in den Experimenten S5, S8, S9 und S10 die interne Rollenbezeichnung beim Arbeitsrechner durch „des Labors“ ersetzt; 10.12.2026 außerdem in Protokollen und Lauf-Logs (nur Ausgabetext, Messwerte unverändert) | Interne Rollenbezeichnungen gehören nicht in ein öffentliches Repository; Inhalt, Zahlen und Festlegungen unverändert (alter Wortlaut im Git-Verlauf) |
 | 2.10 | 10.12.2026 | Abschnitt 5: Kurzantwort je Akte, „Was ist neu“ mit Atom-Feed, `llms.txt` und JSON-LD aus denselben Daten | Mehr echte Menschen sollen den Stand schnell finden, auch über KI-Assistenten und KI-Suche; die Regeln legen fest, dass dabei nichts Neues behauptet wird |
 | 2.9 | 09.12.2026 | Experiment S10 festgelegt | 44,6 % der Rechenzeit von S7 ging in abgebrochene Teilfragen. Vor dem Antrag auf Rechenguthaben soll gemessen sein, ob dieselbe Frage billiger geht |
 | 2.8 | 08.12.2026 | Experiment S9 festgelegt | S7 ist pausiert, das Guthaben ist fast aufgebraucht. Für den Antrag auf Rechenguthaben soll die nächste Frage (15 Gatter) vor jedem Betrag gemessen sein |
