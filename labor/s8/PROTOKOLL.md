@@ -16,7 +16,7 @@ Kosten beider Läufe zusammen: etwa 2 $ (Spot).
 
 ## Ergebnis (500 Pfade)
 
-Quelle: `ergebnis-n6-k14.json` (vom Server ausgegeben, aus dem Protokoll `protokolle/lauf-2.log` übernommen, weil das Startskript die Datei damals nicht hochlud) und `pfade-n6-k14.jsonl`. DL 17 hat alle Kennzahlen aus den 500 Pfaden mit `s8.zusammenfassen` nachgerechnet: identisch.
+Quelle: `ergebnis-n6-k14.json` (vom Server ausgegeben, aus dem Protokoll `protokolle/lauf-2.log` übernommen, weil das Startskript die Datei damals nicht hochlud) und `pfade-n6-k14.jsonl`. Das Labor hat alle Kennzahlen aus den 500 Pfaden mit `s8.zusammenfassen` nachgerechnet: identisch.
 
 | Größe | Mittel | Bootstrap 95 % | Anteil größter Pfad |
 |---|---|---|---|

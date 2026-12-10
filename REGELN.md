@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.10 · 10.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.11 · 10.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -395,7 +395,7 @@ Am Ende baut eine Auswertung wie in S3K den Baum der Teilfragen aus der Stand-Da
 **Grenze der Aussage.** Wie bei S3K: Ein geprüfter Beweis zeigt, dass die Formel keine Lösung hat, nicht, dass sie die Frage richtig stellt. Die Formel aus S1 ist an bekannten Werten geprüft (P1 gegen Knuths Tabelle, SUM_3 = 5, SUM_4 = 9, SUM_5 = 11), aber von niemandem außer uns gegengelesen.
 
 **Vor der Festlegung gerechnet (offengelegt).**
-- Zwei Teilfragen aus der Probe von S3K, ohne Beweis gelöst, je mit und ohne Regel E, auf dem Arbeitsrechner von DL 17: 17,9 gegen 31,7 Sekunden und 70,1 gegen 109,6 Sekunden, beide „geht nicht“.
+- Zwei Teilfragen aus der Probe von S3K, ohne Beweis gelöst, je mit und ohne Regel E, auf dem Arbeitsrechner des Labors: 17,9 gegen 31,7 Sekunden und 70,1 gegen 109,6 Sekunden, beide „geht nicht“.
 - Größe der Zerlegung: Die Wurzel hat ohne Regel E 21 statt 7 Kinder, zwei Ebenen tief 378 statt 77 Teilfragen. Die Dauer ist darum nicht abschätzbar; sie wird beim ersten Start gemessen und vor jedem weiteren Start mit Preis genannt.
 - Testläufe von `s5.py`: vier Bits mit 8 Gattern „geht nicht“, alle 11 Beweise bestätigt; vier Bits mit 9 Gattern: Schaltkreis gefunden. Fünf Bits mit 10 Gattern mit und ohne Regel E je 5 Minuten angerechnet und ohne Ergebnis abgebrochen.
 - Abgleich: Die Formel von `s5.py` stimmt für sechs Bits und 12 Gatter Klausel für Klausel mit der aus S1 überein.
@@ -461,7 +461,7 @@ Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 0
 
 **Grenze der Aussage.** Der Schätzer ist im Mittel richtig, streut aber stark; sehr seltene, sehr teure Zweige kann jede Stichprobe übersehen. Die Zeiten hängen vom Server ab.
 
-**Vor der Festlegung gerechnet.** Nur ein Funktionstest des Programms mit vier Bits und 8 Gattern (4 Pfade, Grenze 0,05 Sekunden) auf dem Arbeitsrechner von DL 17; nichts für k = 14.
+**Vor der Festlegung gerechnet.** Nur ein Funktionstest des Programms mit vier Bits und 8 Gattern (4 Pfade, Grenze 0,05 Sekunden) auf dem Arbeitsrechner des Labors; nichts für k = 14.
 
 ### Experiment S9: Wie groß wäre die Frage für 15 Gatter? (Spur 2, festgelegt am 08.12.2026)
 
@@ -484,7 +484,7 @@ Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 0
 
 **Grenze der Aussage.** Wie bei S8: Der Schätzer ist im Mittel richtig, streut aber stark, und sehr seltene, sehr teure Zweige kann jede Stichprobe übersehen. Bei abgeschnittener Obergrenze kommt die Verzerrung nach unten dazu.
 
-**Vor der Festlegung gerechnet.** Nur ein Funktionstest der Auswertung mit Pfaden, die der Test selbst erfindet (`tests/test_labor.py`), und ein abgebrochener Probelauf des Programms mit vier Bits und 8 Gattern auf dem Arbeitsrechner von DL 17; nichts für k = 15.
+**Vor der Festlegung gerechnet.** Nur ein Funktionstest der Auswertung mit Pfaden, die der Test selbst erfindet (`tests/test_labor.py`), und ein abgebrochener Probelauf des Programms mit vier Bits und 8 Gattern auf dem Arbeitsrechner des Labors; nichts für k = 15.
 
 ### Experiment S10: Geht S7 billiger? (Spur 2, festgelegt am 09.12.2026)
 
@@ -492,7 +492,7 @@ Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 0
 
 **Frage.** Wird S7 billiger (a) mit einem anderen Löser oder (b) mit einer kürzeren Zeitgrenze je Teilfrage, bei gleichen Antworten?
 
-**Verfahren.** Gerechnet wird nur auf dem Arbeitsrechner von DL 17 (2 Kerne), kostenlos, ohne AWS. Alle Zeiten werden dort neu gemessen; Zeiten aus S7 dienen nur zur Auswahl der Stichprobe, weil sie auf einem anderen Rechner und unter Volllast entstanden sind. Formel wie S7 (Regel E und X), sechs Bits, 14 Gatter, je Teilfrage ein eigener Prozess. Zufallswert 2026.
+**Verfahren.** Gerechnet wird nur auf dem Arbeitsrechner des Labors (2 Kerne), kostenlos, ohne AWS. Alle Zeiten werden dort neu gemessen; Zeiten aus S7 dienen nur zur Auswahl der Stichprobe, weil sie auf einem anderen Rechner und unter Volllast entstanden sind. Formel wie S7 (Regel E und X), sechs Bits, 14 Gatter, je Teilfrage ein eigener Prozess. Zufallswert 2026.
 - *Teil A, Löser.* Aus den S7-Teilfragen mit Antwort „geht nicht“ werden je 10 zufällig gezogen aus drei Bändern ihrer S7-Zeit: 10 bis 60 s, 60 bis 200 s, 200 bis 600 s (30 Teilfragen). Jede wird nacheinander mit CaDiCaL 1.5.3 (Bezug, wie S7), CaDiCaL 1.9.5 und Kissat 4.0.4 gelöst (python-sat 1.9.dev25), Obergrenze 1 800 s je Lauf.
 - *Teil B, Zeitgrenze.* Für die 20 Teilfragen aus den Bändern 60 bis 200 s und 200 bis 600 s werden alle Kinder und die Restfrage gelöst, wie `s3.py` sie bilden würde, mit CaDiCaL 1.5.3. Gemessen wird das Verhältnis r = (Summe der Kinder und Restfrage) / (Zeit der Teilfrage selbst), beides auf demselben Rechner. Mit r wird auf dem fertigen Teil des S7-Baums nachgerechnet, wie viel Zeit die Grenzen 60, 120 und 300 s statt 600 s gekostet hätten: Abgebrochene Teilfragen kosten die Grenze plus ihre bekannten Kinder; Teilfragen, deren Antwort länger als die Grenze brauchte, kosten die Grenze plus r mal ihre Zeit.
 
@@ -510,6 +510,7 @@ Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 0
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.11 | 10.12.2026 | Nur Wortlaut: in den Experimenten S5, S8, S9 und S10 „Arbeitsrechner von DL 17“ durch „Arbeitsrechner des Labors“ ersetzt | Interne Rollenbezeichnungen gehören nicht in ein öffentliches Repository; Inhalt, Zahlen und Festlegungen unverändert (alter Wortlaut im Git-Verlauf) |
 | 2.10 | 10.12.2026 | Abschnitt 5: Kurzantwort je Akte, „Was ist neu“ mit Atom-Feed, `llms.txt` und JSON-LD aus denselben Daten | Mehr echte Menschen sollen den Stand schnell finden, auch über KI-Assistenten und KI-Suche; die Regeln legen fest, dass dabei nichts Neues behauptet wird |
 | 2.9 | 09.12.2026 | Experiment S10 festgelegt | 44,6 % der Rechenzeit von S7 ging in abgebrochene Teilfragen. Vor dem Antrag auf Rechenguthaben soll gemessen sein, ob dieselbe Frage billiger geht |
 | 2.8 | 08.12.2026 | Experiment S9 festgelegt | S7 ist pausiert, das Guthaben ist fast aufgebraucht. Für den Antrag auf Rechenguthaben soll die nächste Frage (15 Gatter) vor jedem Betrag gemessen sein |

@@ -435,3 +435,8 @@ h1,h2,h3{text-wrap:balance}
 .kurzantwort .satz{margin:0 0 10px;font-size:18px;line-height:1.5}
 .kurzantwort .klein{margin:0;max-width:none}
 @media(max-width:760px){.kurzantwort{margin-top:16px;padding:12px 14px 10px}.kurzantwort .satz{font-size:17px}}
+
+/* Finanzierung der Rechenläufe (Labor-Seite) */
+.finanz{margin:26px 0 8px;padding:14px 18px 10px;border-left:4px solid var(--stempel);background:rgba(27,23,18,.07);max-width:72ch}
+.blatt.text .finanz h2{margin:0 0 8px}
+.finanz .klein{margin:6px 0 0}

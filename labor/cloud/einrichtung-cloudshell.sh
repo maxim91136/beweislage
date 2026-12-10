@@ -1,5 +1,5 @@
 #!/bin/bash
-# Einmalige Einrichtung für die Workflows aws-start, aws-stopp und aws-status (Brief #81).
+# Einmalige Einrichtung für die Workflows aws-start, aws-stopp und aws-status.
 # Ausführen in der AWS CloudShell (Konsole oben rechts, Symbol „>_“), Region Europa (Stockholm).
 # Das Skript legt an: die Anmeldung von GitHub per OIDC, eine Sicherheitsgruppe ohne Zugang von außen
 # und zwei eng begrenzte Rollen. Es legt keine Schlüssel an. Mehrfaches Ausführen schadet nicht.
@@ -53,7 +53,7 @@ aws iam put-role-policy --role-name beweislage-labor-steuer --policy-name nur-la
 
 # Die drei Werte ausgeben, die GitHub als Secrets braucht (keine Zugangsdaten, aber nicht öffentlich).
 echo
-echo "Fertig. Diese drei Werte an DL 17 geben:"
+echo "Fertig. Diese drei Werte als Repository-Secrets eintragen (siehe README):"
 echo "AWS_KONTO=$KONTO"
 echo "LABOR_BUCKET=$BUCKET"
 echo "LABOR_SG=$SG"

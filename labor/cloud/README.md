@@ -13,9 +13,9 @@ Konto, Bezahlung und jeder Start: nur Steve, nach Freigabe mit Kostenschätzung.
 - **Ende:** letzte Sicherung, Zusammenfassung nach S3, Server löscht sich.
 - **Zugang:** keine Schlüssel, kein SSH. Der Server hat nur eine Rolle mit Lese- und Schreibrecht für diesen einen Speicher (`rolle-s3.json`). Fortschritt: Datei `lauf-<instanz>.log` im Speicher.
 
-Region: **Europa (Stockholm) eu-north-1** (Brief #78).
+Region: **Europa (Stockholm) eu-north-1**.
 
-## Steuern per Workflow (seit 03.12.2026, Brief #81)
+## Steuern per Workflow (seit 03.12.2026)
 
 Rechnungen werden über drei Workflows in GitHub gestartet, beendet und beobachtet, ohne Klicken in der AWS-Oberfläche und ohne Schlüssel:
 
@@ -67,7 +67,7 @@ Holt AWS den Spot-Server zurück: denselben Start noch einmal (am besten als Sta
 
 ## Nachher
 
-Stand, Protokoll und Zusammenfassung liegen im Speicher unter `s4/`. Herunterladen und ins Repo legen (DL 17). Kontrolle: EC2 → Instances ist leer, EC2 → Spot-Anfragen ohne offene Anfrage.
+Stand, Protokoll und Zusammenfassung liegen im Speicher unter `s4/`. Herunterladen und ins Repo legen (Labor). Kontrolle: EC2 → Instances ist leer, EC2 → Spot-Anfragen ohne offene Anfrage.
 
 ## Kosten (Stand 03.12.2026, schwankt stündlich)
 

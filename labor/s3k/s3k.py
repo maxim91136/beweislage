@@ -213,7 +213,7 @@ def probe(drat, pruefgrenze):
         print(json.dumps(z), flush=True)
         aus.append(z)
     json.dump(aus, open(os.path.join(HIER, "probe.json"), "w"), indent=1)
-    print("\nBitte diese Zeilen an DL 17 schicken (Foto reicht).")
+    print("\nBitte diese Zeilen an das Labor schicken (Foto reicht).")
 
 
 if __name__ == "__main__":
@@ -237,4 +237,4 @@ if __name__ == "__main__":
     print(json.dumps({x: v for x, v in erg.items() if x != "schaltkreis"}, indent=1, ensure_ascii=False))
     print("Urteil: " + erg["urteil"])
     print("=" * 60)
-    print("Bitte diese Zusammenfassung an DL 17 schicken (Foto reicht).")
+    print("Bitte diese Zusammenfassung an das Labor schicken (Foto reicht).")

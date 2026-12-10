@@ -216,4 +216,4 @@ if __name__ == "__main__":
         print(json.dumps(kurz, indent=1, ensure_ascii=False))
     print("Gesamturteil:", gesamt["urteil"])
     print("=" * 60)
-    print("Bitte diese Zusammenfassung an DL 17 schicken (Foto reicht).")
+    print("Bitte diese Zusammenfassung an das Labor schicken (Foto reicht).")

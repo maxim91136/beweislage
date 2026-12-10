@@ -1,6 +1,6 @@
 # Warum die Regeln E und X nichts ausschließen – Beweisentwurf
 
-**Stand:** Entwurf von DL 17, 04.12.2026, überarbeitet nach der Prüfung durch „Revision“ (Claude Fable, unabhängiger Gutachter, Prüfung von Commit `8bc2188`, Befunde siehe unten). **Von Menschen geprüft: nein. Formal geprüft (Lean): nein.** Bis beides geschehen ist, gilt dieser Text als Behauptung mit Begründung, nicht als Beweis im Sinne der vier Stufen.
+**Stand:** Entwurf des Labors, 04.12.2026, überarbeitet nach der unabhängigen Prüfung (Claude Fable als Gutachter, Prüfung von Commit `8bc2188`, Befunde siehe unten). **Von Menschen geprüft: nein. Formal geprüft (Lean): nein.** Bis beides geschehen ist, gilt dieser Text als Behauptung mit Begründung, nicht als Beweis im Sinne der vier Stufen.
 
 **Wozu:** Die Rechnungen S3, S4 und S7 benutzen die selbst hergeleiteten Regeln E und X; die Kontrollen S3K und S5 rechneten deshalb ohne sie neu, was sehr teuer ist. Ist der folgende Beweis richtig, braucht eine Kontrolle die Rechnung ohne Regeln nicht mehr, sondern nur noch Beweisprotokolle für dieselbe Formel. Der Text schließt außerdem eine Lücke, die alle bisherigen Aussagen der Form „mit k Gattern geht nicht, also mindestens k + 1“ betrifft (Schritt 1).
 
@@ -15,7 +15,7 @@ Eine **Kette** über n Eingängen x₀ … x_{n−1} ist eine Folge von Gattern 
 - **(Z) Ziele:** Jedes Ausgangsbit von SUM_n liegt an einem Gatter. Alle Bits von SUM_n sind normal (Wert 0 bei lauter Nullen), Bit 0 ist die Parität.
 - **(R) Reihenfolge:** Verwendet g_{i+1} das Gatter g_i nicht, so ist sein Paar (l, j), größerer Knoten zuerst verglichen, nicht kleiner als das von g_i; bei gleichem Paar ist die Verknüpfung (als 3-Bit-Zahl) größer.
 - **(S) erstes Gatter:** g_n verknüpft x₀ und x₁.
-- **(D) keine Doppelten:** Keine zwei Gatter haben dasselbe Paar und dieselbe Verknüpfung. (D) steht nicht als eigene Klausel im Code, wird aber gebraucht, weil (R) bei gleichem Paar *echt* größer verlangt (`_gleiches_paar` verbietet Gleichheit). Ohne (D) ist (R) nicht immer erreichbar: Ein Volladdierer, der x₀⊕x₁ zweimal baut und beide Kopien verwendet, erfüllt (N), (V), (Z), aber kein Vertreter seiner Klasse erfüllt (R) (Gegenbeispiel von Revision). Der Satz im Docstring von `_reihenfolge`, jede Kette lasse sich so umordnen, gilt deshalb nur für Ketten mit (D).
+- **(D) keine Doppelten:** Keine zwei Gatter haben dasselbe Paar und dieselbe Verknüpfung. (D) steht nicht als eigene Klausel im Code, wird aber gebraucht, weil (R) bei gleichem Paar *echt* größer verlangt (`_gleiches_paar` verbietet Gleichheit). Ohne (D) ist (R) nicht immer erreichbar: Ein Volladdierer, der x₀⊕x₁ zweimal baut und beide Kopien verwendet, erfüllt (N), (V), (Z), aber kein Vertreter seiner Klasse erfüllt (R) (Gegenbeispiel der unabhängigen Prüfung). Der Satz im Docstring von `_reihenfolge`, jede Kette lasse sich so umordnen, gilt deshalb nur für Ketten mit (D).
 
 Dazu kommen die beiden Regeln aus `labor/s3/formel.py`:
 
@@ -58,7 +58,7 @@ Bei (S) und (E) entscheidet schon das Paar über den kleineren Schlüssel; dass 
 
 ## Was noch zu prüfen ist
 
-1. **Abgleich mit dem Code:** Von Revision durchgeführt, ohne Abweichung: (N) mit den drei Klauseln in `_gatter`, (V), (Z) (der Code verlangt genau ein Gatter je Ausgang, unschädlich), (R) samt gleichem Paar strikt (alle 25 Paare per SAT geprüft), (S), (E) (die Klausel gilt für jede Verwendung von x_{e+1}, gleichwertig), (X) als Tabelle (1, 1, 0). Revision hat außerdem die Konstruktion für n = 2, 3, 4 nachgebaut (alle kleinsten Ketten, aufgefüllt, kleinster Vertreter) und gegen die Klauseln geprüft: alle Fälle bestanden; nicht geprüft für n = 5, 6.
+1. **Abgleich mit dem Code:** Von der unabhängigen Prüfung durchgeführt, ohne Abweichung: (N) mit den drei Klauseln in `_gatter`, (V), (Z) (der Code verlangt genau ein Gatter je Ausgang, unschädlich), (R) samt gleichem Paar strikt (alle 25 Paare per SAT geprüft), (S), (E) (die Klausel gilt für jede Verwendung von x_{e+1}, gleichwertig), (X) als Tabelle (1, 1, 0). Die unabhängige Prüfung hat außerdem die Konstruktion für n = 2, 3, 4 nachgebaut (alle kleinsten Ketten, aufgefüllt, kleinster Vertreter) und gegen die Klauseln geprüft: alle Fälle bestanden; nicht geprüft für n = 5, 6.
 2. **Zerlegung:** `labor/s3/s3.py` (`kinder`) nutzt (R) und (E) zum Aufzählen. Weil zu jeder Zerlegung eine Restfrage „geht nicht“ ergeben muss, hängt die Vollständigkeit nicht an `kinder`; trotzdem gegenlesen.
 3. **Gegenlesen durch Menschen** und, wenn möglich, **Formalisierung in Lean**.
 4. **Lücke aus Schritt 1 nachtragen:** Die Aussagen „mindestens 13“ (S3, S3K, S5) und „vorläufig mindestens 14“ (S4) hängen an Lemma 1. Auch S5 ist nicht regelfrei: Es enthält weiter (R), (S) und „genau k“; Lemma 1 und die Invariante (D) betreffen also auch diese Kontrolle.
@@ -66,7 +66,7 @@ Bei (S) und (E) entscheidet schon das Paar über den kleineren Schlüssel; dass 
 
 Ist das alles bestätigt, braucht eine Kontrolle von S4 oder S7 keine Rechnung ohne Regeln mehr, sondern nur Beweisprotokolle (DRAT) für dieselbe Formel, geprüft mit drat-trim: grob das Zwei- bis Dreifache der ursprünglichen Rechnung.
 
-## Prüfung durch Revision (04.12.2026)
+## Unabhängige Prüfung (04.12.2026)
 
 Urteil: „Der Satz hält nach meinem Nachvollzug, der Entwurf beweist ihn aber so noch nicht.“ Befunde und wie sie eingearbeitet sind:
 
@@ -80,4 +80,4 @@ Urteil: „Der Satz hält nach meinem Nachvollzug, der Entwurf beweist ihn aber 
 | Umweg in Schritt 2 überflüssig, (N) als Voraussetzung von Lemma 2 | Schritt 2 |
 | S5 ist nicht regelfrei; DRAT prüft nur die Klauselmenge | „Was noch zu prüfen ist“, Punkte 4 und 5 |
 
-Revisions Prüfskript liegt unverändert als [`nachvollzug.py`](nachvollzug.py) bei. Aufruf vom Repo-Wurzelverzeichnis: `python3 -I labor/beweise/nachvollzug.py .` (braucht python-sat mit CaDiCaL 1.5.3, Laufzeit unter einer Minute, fester Zufallswert 4122026). Es prüft vier Dinge: (A) die Klauseln des Codes erlauben genau die fünf Verknüpfungen und bei gleichem Paar genau „echt größer“; (B) die Formel mit allen Regeln findet für n = 2, 3, 4 das bekannte kleinste k und jedes größere; (D) das Gegenbeispiel mit doppeltem Gatter hat keinen Vertreter mit (R); (C) die Konstruktion des Beweises (auffüllen, kleinster Vertreter) liefert für n = 2, 3, 4 stets eine Kette, die die Code-Formel erfüllt. DL 17 hat es am 04.12.2026 auf Commit nach `89beb94` selbst laufen lassen, alle Teile bestanden; die Ausgabe steht in [`nachvollzug-ausgabe.txt`](nachvollzug-ausgabe.txt). Das ist ein Indiz für kleine n, kein Beweis für n = 6.
+Das Prüfskript der unabhängigen Prüfung liegt unverändert als [`nachvollzug.py`](nachvollzug.py) bei. Aufruf vom Repo-Wurzelverzeichnis: `python3 -I labor/beweise/nachvollzug.py .` (braucht python-sat mit CaDiCaL 1.5.3, Laufzeit unter einer Minute, fester Zufallswert 4122026). Es prüft vier Dinge: (A) die Klauseln des Codes erlauben genau die fünf Verknüpfungen und bei gleichem Paar genau „echt größer“; (B) die Formel mit allen Regeln findet für n = 2, 3, 4 das bekannte kleinste k und jedes größere; (D) das Gegenbeispiel mit doppeltem Gatter hat keinen Vertreter mit (R); (C) die Konstruktion des Beweises (auffüllen, kleinster Vertreter) liefert für n = 2, 3, 4 stets eine Kette, die die Code-Formel erfüllt. DL 17 hat es am 04.12.2026 auf Commit nach `89beb94` selbst laufen lassen, alle Teile bestanden; die Ausgabe steht in [`nachvollzug-ausgabe.txt`](nachvollzug-ausgabe.txt). Das ist ein Indiz für kleine n, kein Beweis für n = 6.
