@@ -63,7 +63,7 @@ test("Vorschau beim Teilen: Bild 1200x630 vorhanden, auf Startseiten verlinkt (A
   for (const f of ["index.html", "en/index.html"]) {
     const h = readFileSync(new URL("../site/" + f, import.meta.url), "utf8");
     assert.ok(h.includes('property="og:image" content="https://beweislage.com/og.png"'), f);
-    assert.ok(h.includes('name="twitter:card" content="summary_large_image"'), f);
+    assert.ok(!h.includes('twitter:'), f);
   }
 });
 
