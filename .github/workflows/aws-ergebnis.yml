@@ -10,11 +10,13 @@ on:
         description: "Experiment (Präfix im Speicher)"
         type: choice
         options: [s4, s5, s6, s7, s8, s9, test]
-permissions:
-  contents: write
-  id-token: write
+# Rechte nur je Job, nicht für den ganzen Workflow (geringste Rechte; zizmor excessive-permissions).
+permissions: {}
 jobs:
   holen:
+    permissions:
+      contents: write
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: aws-steuer

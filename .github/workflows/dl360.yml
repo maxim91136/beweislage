@@ -5,11 +5,13 @@ on:
   schedule:
     - cron: "37 7 * * *"   # nach den Audit-Läufen bei Dreier Labs
   workflow_dispatch:
-permissions:
-  contents: write
+# Rechte nur je Job, nicht für den ganzen Workflow (geringste Rechte; zizmor excessive-permissions).
+permissions: {}
 concurrency: dl360
 jobs:
   siegel:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
