@@ -5,6 +5,12 @@ name: aws-status
 on:
   workflow_dispatch:
   workflow_call:
+    # Nur diese zwei Geheimnisse, ausdrücklich übergeben statt geerbt (zizmor secrets-inherit).
+    secrets:
+      AWS_KONTO:
+        required: true
+      LABOR_BUCKET:
+        required: true
   schedule:
     - cron: "7,37 * * * *"   # Reserve; GitHub lässt diesen Zeitplan oft ausfallen. Taktgeber ist der Pult-Worker (alle 10 min).
 # Rechte nur je Job, nicht für den ganzen Workflow (geringste Rechte; zizmor excessive-permissions).
