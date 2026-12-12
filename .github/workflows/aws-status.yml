@@ -7,11 +7,13 @@ on:
   workflow_call:
   schedule:
     - cron: "7,37 * * * *"   # Reserve; GitHub lässt diesen Zeitplan oft ausfallen. Taktgeber ist der Pult-Worker (alle 10 min).
-permissions:
-  contents: write
-  id-token: write
+# Rechte nur je Job, nicht für den ganzen Workflow (geringste Rechte; zizmor excessive-permissions).
+permissions: {}
 jobs:
   status:
+    permissions:
+      contents: write
+      id-token: write
     runs-on: ubuntu-latest
     concurrency: aws-status
     timeout-minutes: 10

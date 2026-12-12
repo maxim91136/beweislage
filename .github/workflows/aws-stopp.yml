@@ -8,12 +8,14 @@ on:
         description: "Nur dieses Experiment beenden (leer = alle Labor-Server)"
         required: false
         default: ""
-permissions:
-  contents: write
-  id-token: write
+# Rechte nur je Job, nicht für den ganzen Workflow (geringste Rechte; zizmor excessive-permissions).
+permissions: {}
 concurrency: aws-steuern
 jobs:
   stopp:
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: aws-steuer
@@ -36,6 +38,9 @@ jobs:
           aws ec2 terminate-instances --instance-ids $ids --query "TerminatingInstances[].CurrentState.Name" --output text
           echo "Beendet: $(wc -w <<< "$ids") Server." | tee -a "$GITHUB_STEP_SUMMARY"
   status:
+    permissions:
+      contents: write  # aws-status schreibt status.json auf den Zweig labor-status
+      id-token: write
     needs: stopp
     uses: ./.github/workflows/aws-status.yml
     secrets: inherit

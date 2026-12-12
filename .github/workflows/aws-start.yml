@@ -28,12 +28,14 @@ on:
         type: choice
         options: [normal, spot]
         default: normal
-permissions:
-  contents: write
-  id-token: write
+# Rechte nur je Job, nicht für den ganzen Workflow (geringste Rechte; zizmor excessive-permissions).
+permissions: {}
 concurrency: aws-steuern
 jobs:
   schaetzung:
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: aws-steuer
@@ -85,6 +87,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   start:
+    permissions:
+      contents: read
+      id-token: write
     needs: schaetzung
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -93,6 +98,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
+          persist-credentials: false
       - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
         with:
           role-to-assume: arn:aws:iam::${{ secrets.AWS_KONTO }}:role/beweislage-labor-start
@@ -128,6 +134,9 @@ jobs:
           echo "Gestartet: $EXPERIMENT auf $TYP ($MARKT), Obergrenze $STUNDEN h. Instanz $id" | tee -a "$GITHUB_STEP_SUMMARY"
 
   status:
+    permissions:
+      contents: write  # aws-status schreibt status.json auf den Zweig labor-status
+      id-token: write
     needs: start
     uses: ./.github/workflows/aws-status.yml
     secrets: inherit
