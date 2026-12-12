@@ -1,6 +1,6 @@
 # REGELN – Beweislage.com
 
-**Regelversion 2.11 · 10.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
+**Regelversion 2.12 · 12.12.2026 · Status: gilt.** Verantwortlich für Regeln und Inhalt ist Steve Dreier (siehe Impressum).
 
 Erst festlegen, dann rechnen. Was hier steht, gilt für Seite und Labor. Änderungen nur als neue Version mit Datum und Begründung (siehe Änderungsprotokoll unten).
 
@@ -14,7 +14,9 @@ Beweislage.com ist ein Labor mit zwei Aufgaben.
 
 **Eigene Ergebnisse gehen durch dieselben vier Fragen.** Findet das Labor etwas, steht es in der Akte wie jede fremde Behauptung: zuerst als behauptet, mit uns als Autoren. „Formal geprüft“ gilt auch für uns erst, wenn jemand Unabhängiges nachgerechnet hat. Wir stempeln eigene Arbeit nie selbst ab.
 
-## 2. Die vier Stufen
+## 2. Die vier Stufen (Dreier-Beweisstufen)
+
+Die vier Stufen (auf der Seite: die vier Fragen) und der Stempel heißen zusammen **Dreier-Beweisstufen** (englisch: *Dreier Proof Levels*), ein offenes Verfahren von Steve Dreier (Dreier Labs). Nachnutzung unter CC BY 4.0 mit Namensnennung „Dreier-Beweisstufen von Steve Dreier (Dreier Labs), Beweislage.com, CC BY 4.0“; die Namen sind nicht Teil der Lizenz.
 
 Die Stufen sind **vier getrennte Fragen, keine Leiter**. Eine Akte kann Stufe 3 und 4 haben, aber nicht Stufe 2 (Beispiel: ein anerkannter Beweis, den nie jemand maschinell geprüft hat). Die Stufen werden nie zusammengezählt und nie zu einer Prozentzahl verrechnet.
 
@@ -510,6 +512,7 @@ Umgerechnet in Dollar mit 0,0102 $ je Kern-Stunde (c7a.metal-48xl, Spot, Stand 0
 | Version | Datum | Änderung | Begründung |
 |---|---|---|---|
 | 1.0 | 29.11.2026 | Erste Fassung | Start des Projekts |
+| 2.12 | 12.12.2026 | Nur Name: Stufen und Stempel heißen zusammen Dreier-Beweisstufen (Dreier Proof Levels); Namensnennung vereinheitlicht | Einheitliches Namensschema aller Dreier-Labs-Modelle (Entscheidung Steve, 12.12.2026); Stufen, Werte und Stempel unverändert |
 | 2.11 | 10.12.2026 | Nur Wortlaut: in den Experimenten S5, S8, S9 und S10 die interne Rollenbezeichnung beim Arbeitsrechner durch „des Labors“ ersetzt; 10.12.2026 außerdem in Protokollen und Lauf-Logs (nur Ausgabetext, Messwerte unverändert) | Interne Rollenbezeichnungen gehören nicht in ein öffentliches Repository; Inhalt, Zahlen und Festlegungen unverändert (alter Wortlaut im Git-Verlauf) |
 | 2.10 | 10.12.2026 | Abschnitt 5: Kurzantwort je Akte, „Was ist neu“ mit Atom-Feed, `llms.txt` und JSON-LD aus denselben Daten | Mehr echte Menschen sollen den Stand schnell finden, auch über KI-Assistenten und KI-Suche; die Regeln legen fest, dass dabei nichts Neues behauptet wird |
 | 2.9 | 09.12.2026 | Experiment S10 festgelegt | 44,6 % der Rechenzeit von S7 ging in abgebrochene Teilfragen. Vor dem Antrag auf Rechenguthaben soll gemessen sein, ob dieselbe Frage billiger geht |
