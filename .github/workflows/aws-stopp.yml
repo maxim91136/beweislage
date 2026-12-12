@@ -43,4 +43,6 @@ jobs:
       id-token: write
     needs: stopp
     uses: ./.github/workflows/aws-status.yml
-    secrets: inherit
+    secrets:
+      AWS_KONTO: ${{ secrets.AWS_KONTO }}
+      LABOR_BUCKET: ${{ secrets.LABOR_BUCKET }}
