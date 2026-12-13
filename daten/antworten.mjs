@@ -5,8 +5,8 @@ export const antworten = {
   riemann: {
     frage: { de: "Ist die Riemannsche Vermutung bewiesen?", en: "Has the Riemann hypothesis been proved?" },
     text: {
-      de: "Anerkannt ist das noch nicht. Ein Beweis ist behauptet (20.11.2026) und als Lean-Code maschinell bescheinigt (21.11.2026, Lean FRO und Mathlib Initiative). Dass Fachleute ihn verstanden haben, ist noch nicht belegt: Eine schriftliche Fassung liegt vor, begutachtet erschienen ist nichts. Clay führt das Problem weiter als „Active“, einen Preisentscheid gibt es nicht.",
-      en: "Not recognised yet. A proof is claimed (20 Nov 2026) and has been certified by machine as Lean code (21 Nov 2026, Lean FRO and Mathlib Initiative). That experts have understood it is not documented yet: a written account exists, but nothing has appeared in a refereed journal. Clay still lists the problem as “Active”; there is no prize decision.",
+      de: "Anerkannt ist das noch nicht. Ein Beweis ist behauptet (20.11.2026) und als Lean-Code maschinell bescheinigt (21.11.2026, Lean FRO und Mathlib Initiative). Dass Fachleute ihn verstanden haben, ist noch nicht belegt: Eine schriftliche Fassung liegt vor, begutachtet erschienen ist nichts. Seit dem 12.12.2026 liegt ein zweiter Anspruch von OpenAI vor, zur erweiterten Fassung, die die klassische einschließt; auch er ist nicht begutachtet. Clay führt das Problem weiter als „Active“, einen Preisentscheid gibt es nicht.",
+      en: "Not recognised yet. A proof is claimed (20 Nov 2026) and has been certified by machine as Lean code (21 Nov 2026, Lean FRO and Mathlib Initiative). That experts have understood it is not documented yet: a written account exists, but nothing has appeared in a refereed journal. Since 12 Dec 2026 there is a second claim by OpenAI, on the extended version, which includes the classical one; it has not been refereed either. Clay still lists the problem as “Active”; there is no prize decision.",
     },
   },
   "navier-stokes": {

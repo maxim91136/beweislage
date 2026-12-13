@@ -53,6 +53,7 @@ test("jede Quelle hat Name, Art, Datum und https-Adresse", () => {
 test("kein Datum liegt in der Zukunft", () => {
   assert.ok(geprueft <= heute);
   for (const a of akten) {
+    if (a.geprueft) assert.ok(a.geprueft >= geprueft && a.geprueft <= heute, `${a.slug}: geprüft am`);
     for (const s of a.stufen) if (s.datum) assert.ok(s.datum <= heute, `${a.slug}: ${s.datum}`);
     for (const [d] of a.verlauf) assert.ok(d <= heute, `${a.slug}: ${d}`);
   }
@@ -98,7 +99,7 @@ test("jede Aktenseite zeigt alle vier Fragen, das Prüfdatum und verweist auf ih
   for (const a of akten) for (const t of [T.de, T.en]) {
     const s = readFileSync(join(site, t.pfad.pre, t.pfad.akte(a.slug)), "utf8");
     for (const f of t.fragen) assert.ok(s.includes(`<h3>${f}</h3>`), `${a.slug} ${t.lang}: ${f}`);
-    assert.ok(s.includes(`data-geprueft="${geprueft}"`));
+    assert.ok(s.includes(`data-geprueft="${a.geprueft || geprueft}"`));
     assert.match(s, /hreflang="(de|en)"/);
   }
 });

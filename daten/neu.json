@@ -1,5 +1,18 @@
 [
   {
+    "id": "riemann-openai-erh",
+    "datum": "2026-12-13",
+    "link": "akte/riemann",
+    "titel": {
+      "de": "Riemann: zweiter Anspruch, von OpenAI",
+      "en": "Riemann: a second claim, by OpenAI"
+    },
+    "satz": {
+      "de": "OpenAI beansprucht die erweiterte Riemannsche Vermutung, die klassische eingeschlossen. Lean-Code nachgerechnet, Arbeit nicht begutachtet, Stufen unverändert.",
+      "en": "OpenAI claims the extended Riemann hypothesis, the classical one included. Lean code replayed, paper not refereed, questions unchanged."
+    }
+  },
+  {
     "id": "aws-antrag",
     "datum": "2026-12-10",
     "link": "labor",
