@@ -63,7 +63,7 @@ test("Kurzantwort: jede Akte, beide Sprachen, Stempel und Datum aus den Daten", 
     const block = /<section class="kurzantwort"[^]*?<\/section>/.exec(s)[0];
     assert.ok(block.includes(k.text[t.lang]), `${a.slug} ${t.lang}`);
     assert.ok(block.includes(`<b>${t.stempel[stempel(a)]}</b>`), `${a.slug} ${t.lang}: Stempel`);
-    assert.ok(block.includes(t.aktenSeite.stand(datum(geprueft, t.lang))), `${a.slug} ${t.lang}: Datum`);
+    assert.ok(block.includes(t.aktenSeite.stand(datum(a.geprueft || geprueft, t.lang))), `${a.slug} ${t.lang}: Datum`);
     assert.ok(s.indexOf('class="kurzantwort"') < s.indexOf('class="spalten"'), "Kurzantwort steht oben");
   }
   // Ein klares Ja nur beim anerkannten Fall, sonst „Nein“ oder „Anerkannt ist das noch nicht“/„Not recognised yet“.

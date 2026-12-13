@@ -336,7 +336,7 @@ function tatort(a, t, wurzelpfad) {
 // Kurzantwort oben in der Akte: Frage und Antwort aus daten/antworten.mjs, Stempel und Datum aus den Daten.
 function kurzantwort(a, t, st) {
   const x = X[t.lang], k = antworten[a.slug];
-  return `<section class="kurzantwort" aria-labelledby="kurz-h"><p class="kl" id="kurz-h">${x.kurz}</p><h2>${esc(k.frage[t.lang])}</h2><p class="satz">${esc(k.text[t.lang])}</p><p class="klein">${x.kurzStempel}: <b>${t.stempel[st]}</b> · ${t.aktenSeite.stand(datum(geprueft, t.lang))} ${x.kurzBelege}</p></section>`;
+  return `<section class="kurzantwort" aria-labelledby="kurz-h"><p class="kl" id="kurz-h">${x.kurz}</p><h2>${esc(k.frage[t.lang])}</h2><p class="satz">${esc(k.text[t.lang])}</p><p class="klein">${x.kurzStempel}: <b>${t.stempel[st]}</b> · ${t.aktenSeite.stand(datum(a.geprueft || geprueft, t.lang))} ${x.kurzBelege}</p></section>`;
 }
 function akte(a, i, t) {
   const o = t.lang === "de" ? T.en : T.de;
@@ -358,7 +358,7 @@ function akte(a, i, t) {
   const vorher = akten[i - 1], nachher = akten[i + 1];
   const blaettern = `<nav class="blaettern" aria-label="${t.reiter}">${vorher ? `<a class="zur" rel="prev" href="${vorher.slug}.html"><span>${t.zurueckAkte}</span>${vorher.titel[t.lang]}</a>` : "<span></span>"}${nachher ? `<a class="vor" rel="next" href="${nachher.slug}.html"><span>${t.vor}</span>${nachher.titel[t.lang]}</a>` : `<a class="vor" href="../${t.pfad.akten}"><span>${t.zurueck}</span>${t.reiter}</a>`}</nav>`;
   const inhalt = `${reiter}
-<article class="blatt akte-blatt" data-geprueft="${geprueft}"><header class="akte-kopf"><div><p>${t.kopf(i + 1, datum(geprueft, t.lang))}</p><h1>${a.titel[t.lang]}</h1><p>${a.herkunft[t.lang]}</p></div><span class="stempel gross ${st}">${t.stempel[st]}</span></header>
+<article class="blatt akte-blatt" data-geprueft="${a.geprueft || geprueft}"><header class="akte-kopf"><div><p>${t.kopf(i + 1, datum(a.geprueft || geprueft, t.lang))}</p><h1>${a.titel[t.lang]}</h1><p>${a.herkunft[t.lang]}</p></div><span class="stempel gross ${st}">${t.stempel[st]}</span></header>
 ${kurzantwort(a, t, st)}
 <p class="veraltet" hidden>${t.alt}</p>
 ${tatort(a, t, wurzelpfad)}
@@ -379,7 +379,7 @@ ${zeugen}
 ${zettel}
 </aside></div></article>
 ${blaettern}`;
-  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage.com`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang], pfad: t.pfad.akte(a.slug), geaendert: geprueft,
+  return seite(t, { titel: `${a.titel[t.lang]} – Beweislage.com`, tiefe: 1, aktiv: "", gegen: o.pfad.akte(a.slug), inhalt, beschreibung: a.lehrling[t.lang], pfad: t.pfad.akte(a.slug), geaendert: a.geprueft || geprueft,
     ld: [{ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: t.lang, mainEntity: [{ "@type": "Question", name: antworten[a.slug].frage[t.lang], acceptedAnswer: { "@type": "Answer", text: antworten[a.slug].text[t.lang] } }] },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Beweislage.com", item: fest(t.pfad.pre + t.pfad.start) }, { "@type": "ListItem", position: 2, name: a.titel[t.lang], item: fest(t.pfad.pre + t.pfad.akte(a.slug)) }] }],
     bild: { url: `${BASIS}/og/${t.lang}/${a.slug}.jpg`, alt: `${a.titel[t.lang]}: ${T[t.lang].stempel[stempel(a)]}. ${t.lang === "de" ? "Akte bei Beweislage.com" : "Case file at Beweislage.com"}` } });
