@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-14T03:31:00Z",
+ "stand": "2026-12-14T05:33:18Z",
  "zustand": "aus",
  "laeufe": [],
  "guthaben": {
@@ -33,11 +33,11 @@
   },
   "c7a.12xlarge": {
    "normal": 2.6371,
-   "spot": 0.5524
+   "spot": 0.5416
   },
   "c7a.16xlarge": {
    "normal": 3.5162,
-   "spot": 0.8938
+   "spot": 0.8727
   },
   "c7a.24xlarge": {
    "normal": 5.2742,
@@ -49,7 +49,7 @@
   },
   "c7a.48xlarge": {
    "normal": 10.5485,
-   "spot": 3.1711
+   "spot": 3.125
   },
   "c7a.metal-48xl": {
    "normal": 10.5485,
