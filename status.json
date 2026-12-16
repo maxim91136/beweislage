@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-16T17:20:55Z",
+ "stand": "2026-12-16T20:30:57Z",
  "zustand": "aus",
  "laeufe": [],
  "guthaben": {
@@ -8,7 +8,7 @@
   "verbraucht_usd": 165.56,
   "ab": "2026-12-03",
   "quelle": "Abrechnung (ausgestellt) und Cost Explorer (verbraucht), bis 24 h verzögert",
-  "abgefragt": "2026-12-16T14:11:29Z"
+  "abgefragt": "2026-12-16T20:31:29Z"
  },
  "preise_usd_h": {
   "c7a.large": {
@@ -17,7 +17,7 @@
   },
   "c7a.xlarge": {
    "normal": 0.2198,
-   "spot": 0.0527
+   "spot": 0.0522
   },
   "c7a.2xlarge": {
    "normal": 0.4395,
@@ -25,7 +25,7 @@
   },
   "c7a.4xlarge": {
    "normal": 0.879,
-   "spot": 0.1667
+   "spot": 0.164
   },
   "c7a.8xlarge": {
    "normal": 1.7581,
@@ -53,7 +53,7 @@
   },
   "c7a.metal-48xl": {
    "normal": 10.5485,
-   "spot": 1.9844
+   "spot": 1.9354
   }
  },
  "kontingent_kerne": {
