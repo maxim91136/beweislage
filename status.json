@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-18T11:01:13Z",
+ "stand": "2026-12-18T14:10:59Z",
  "zustand": "aus",
  "laeufe": [],
  "guthaben": {
@@ -13,7 +13,7 @@
  "preise_usd_h": {
   "c7a.large": {
    "normal": 0.1099,
-   "spot": 0.0283
+   "spot": 0.0282
   },
   "c7a.xlarge": {
    "normal": 0.2198,
@@ -25,7 +25,7 @@
   },
   "c7a.4xlarge": {
    "normal": 0.879,
-   "spot": 0.1546
+   "spot": 0.153
   },
   "c7a.8xlarge": {
    "normal": 1.7581,
@@ -33,11 +33,11 @@
   },
   "c7a.12xlarge": {
    "normal": 2.6371,
-   "spot": 0.4511
+   "spot": 0.4475
   },
   "c7a.16xlarge": {
    "normal": 3.5162,
-   "spot": 0.9532
+   "spot": 0.9545
   },
   "c7a.24xlarge": {
    "normal": 5.2742,
