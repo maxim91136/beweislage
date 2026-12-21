@@ -1,7 +1,7 @@
 # Beweislage.com
 
-> Beweislage.com zeigt für die sieben Millennium-Probleme der Mathematik, wie weit jeder Lösungsanspruch wirklich belegt ist. Vier getrennte Fragen je Akte: behauptet, formal geprüft, von Menschen verstanden, von Clay anerkannt. Jede Angabe mit Quelle und Datum. Stand der Akten: 14.12.2026.
-> Beweislage.com shows, for each of the seven Millennium Prize Problems, how far every claimed solution is actually backed up: four separate questions per file (claimed, formally checked, understood by humans, recognised by Clay), every entry with a source and a date. Files checked on 14 Dec 2026.
+> Beweislage.com zeigt für die sieben Millennium-Probleme der Mathematik, wie weit jeder Lösungsanspruch wirklich belegt ist. Vier getrennte Fragen je Akte: behauptet, formal geprüft, von Menschen verstanden, von Clay anerkannt. Jede Angabe mit Quelle und Datum. Stand der Akten: 21.12.2026.
+> Beweislage.com shows, for each of the seven Millennium Prize Problems, how far every claimed solution is actually backed up: four separate questions per file (claimed, formally checked, understood by humans, recognised by Clay), every entry with a source and a date. Files checked on 21 Dec 2026.
 
 Das Verfahren (vier Fragen und Stempel) heißt Dreier-Beweisstufen (Dreier Proof Levels), von Steve Dreier (Dreier Labs), CC BY 4.0. The method (four questions and the stamp) is called the Dreier Proof Levels.
 
