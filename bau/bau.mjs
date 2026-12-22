@@ -86,15 +86,15 @@ export const X = {
 };
 // Finanzierung der Rechenläufe (Labor-Seite). Bei neuem Stand: Datum und Status hier ändern, auch bei Ablehnung; Kassenbuch und „Was ist neu“ nachziehen.
 export const FINANZ = {
-  stand: "2026-12-10",
+  stand: "2026-12-21",
   de: { h: "Wie die Rechenläufe bezahlt werden", p: [
     "Die Rechenläufe in der Cloud wurden bisher aus dem AWS-Starterguthaben für neue Konten bezahlt (180 $, Einzelheiten im Kassenbuch). Es ist fast aufgebraucht.",
-    "Am 09.12.2026 haben Beweislage und das Schwesterprojekt Burstdeck gemeinsam beim AWS Open Source Credits Program Rechenguthaben beantragt: 10 000 $ für 12 Monate, zu verwenden für Rechenläufe auf AWS. AWS hat den Eingang bestätigt und prüft den Antrag innerhalb von 30 Tagen. Entschieden ist nichts, eine Zusage gibt es nicht. Auch eine Ablehnung steht hier, sobald sie da ist.",
-    "Der Antrag verweist auf offene Unterlagen, zum Beispiel das Protokoll von S10. Bewilligtes Guthaben würde im Kassenbuch erscheinen."], stand: (d) => `Stand ${d}: beantragt, Entscheidung offen.` },
+    "Am 09.12.2026 haben Beweislage und das Schwesterprojekt Burstdeck gemeinsam beim AWS Open Source Credits Program Rechenguthaben beantragt: 10 000 $ für 12 Monate, zu verwenden für Rechenläufe auf AWS. AWS hat den Eingang bestätigt. Am 21.12.2026 hat AWS den Antrag abgelehnt; einen Grund hat AWS nicht genannt. Eine erneute Bewerbung in einem späteren Zeitraum ist möglich.",
+    "Die Rechenläufe ruhen deshalb vorerst. Der Antrag verwies auf offene Unterlagen, zum Beispiel das Protokoll von S10; sie bleiben unverändert, ebenso die bereits verbuchten Kosten im Kassenbuch. Dokumentiert wird weiter, wie es bei den Problemen steht, und neue Beweise werden eingetragen."], stand: (d) => `Stand ${d}: Antrag abgelehnt, Rechnen pausiert.` },
   en: { h: "How the computing runs are paid for", p: [
     "So far the computing runs in the cloud have been paid for from the AWS starter credit for new accounts (USD 180; details in the cash book). It is almost used up.",
-    "On 9 Dec 2026 Beweislage and its sister project Burstdeck jointly applied to the AWS Open Source Credits Program for computing credit: USD 10,000 for 12 months, to be used for computing runs on AWS. AWS has confirmed receipt and will review the application within 30 days. Nothing is decided and there is no commitment. A rejection will be recorded here as well, as soon as there is one.",
-    "The application points to open documents, for example the protocol of S10. Any credit granted would appear in the cash book."], stand: (d) => `As of ${d}: applied for, decision pending.` },
+    "On 9 Dec 2026 Beweislage and its sister project Burstdeck jointly applied to the AWS Open Source Credits Program for computing credit: USD 10,000 for 12 months, to be used for computing runs on AWS. AWS confirmed receipt. On 21 Dec 2026 AWS rejected the application; AWS gave no reason. Reapplying in a later cycle is possible.",
+    "The computing runs are therefore on hold for now. The application pointed to open documents, for example the protocol of S10; they stay unchanged, as do the costs already booked in the cash book. Documentation of where the problems stand continues, and new evidence will be recorded."], stand: (d) => `As of ${d}: application rejected, computing paused.` },
 };
 export const neu = JSON.parse(readFileSync(join(wurzel, "daten", "neu.json"), "utf8")).sort((a, b) => b.datum.localeCompare(a.datum));
 // Ziel eines Eintrags aus daten/neu.json: „akte/<name>“ oder der Schlüssel einer Seite („labor“, „regeln“ …).

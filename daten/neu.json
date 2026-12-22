@@ -13,6 +13,19 @@
     }
   },
   {
+    "id": "aws-absage",
+    "datum": "2026-12-21",
+    "link": "labor",
+    "titel": {
+      "de": "Labor: AWS lehnt Rechenguthaben ab, Rechnen pausiert",
+      "en": "Lab: AWS rejects computing credit, computing paused"
+    },
+    "satz": {
+      "de": "AWS hat den Antrag vom 09.12.2026 am 21.12.2026 abgelehnt, ohne Grund zu nennen. Die Rechenläufe ruhen vorerst; die Dokumentation der Probleme geht weiter.",
+      "en": "AWS rejected the application of 9 Dec 2026 on 21 Dec 2026 without giving a reason. The computing runs are on hold for now; documentation of the problems continues."
+    }
+  },
+  {
     "id": "aws-antrag",
     "datum": "2026-12-10",
     "link": "labor",

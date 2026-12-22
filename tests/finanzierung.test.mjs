@@ -14,8 +14,8 @@ test("Labor-Seite nennt den AWS-Antrag mit Betrag, Zeitraum, Datum und offenem S
     const block = /<section class="finanz"[^]*?<\/section>/.exec(s)[0].replace(/ | /g, " ");
     assert.ok(block.includes(t.lang === "de" ? "10 000 $ für 12 Monate" : "USD 10,000 for 12 months"));
     assert.ok(block.includes(t.lang === "de" ? "09.12.2026" : "9 Dec 2026"));
-    assert.match(block, t.lang === "de" ? /Entscheidung offen/ : /decision pending/);
-    assert.match(block, t.lang === "de" ? /Ablehnung/ : /rejection/);
+    assert.match(block, t.lang === "de" ? /abgelehnt/ : /rejected/);
+    assert.match(block, t.lang === "de" ? /pausiert|ruhen/ : /paused|on hold/);
     assert.match(block, /Burstdeck/);
     assert.doesNotMatch(block, /\b\d{10,}\b|@|amazon\.com/i, "Konto-ID, Mailadresse oder Namen von AWS-Leuten gehören nicht auf die Seite");
   }
