@@ -255,3 +255,11 @@ def test_s9_teilauswertung():
         d.write_text("\n".join(zeilen[:49]) + "\n")
         keine = lauf()
         assert keine["pfade_fertig"] == 49 and "keine_schaetzung" in keine
+
+
+class Teilauswertung(unittest.TestCase):
+    """Als bloße Funktion fand unittest den Test oben nie; hier läuft er mit."""
+
+    @unittest.skipUnless(HAT_SAT, "python-sat fehlt")
+    def test_s9(self):
+        test_s9_teilauswertung()

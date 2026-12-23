@@ -3,9 +3,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
-const quelle = readFileSync(new URL("../bau/statisch/frisch.js", import.meta.url), "utf8");
+const pfad = fileURLToPath(new URL("../bau/statisch/frisch.js", import.meta.url)), quelle = readFileSync(pfad, "utf8");
 
 function welt({ standalone = false, anzeige = false, scrollY = 0, lang = "de" } = {}) {
   const h = {}, zaehler = { reload: 0 }, klassen = new Set();
@@ -30,7 +31,7 @@ function welt({ standalone = false, anzeige = false, scrollY = 0, lang = "de" } 
   vm.runInNewContext(quelle, {
     window: win, document: doc, location: { pathname: "/", reload: () => zaehler.reload++ },
     fetch: () => Promise.resolve({ ok: false }), Date,
-  });
+  }, { filename: pfad });
   const el = (eigen) => ({ closest: () => eigen });
   const t = (y, x = 0) => ({ touches: [{ clientY: y, clientX: x }], target: el(false) });
   return { h, zaehler, klassen, text, win, t, el };
