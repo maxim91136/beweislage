@@ -3,9 +3,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 
-const quelle = readFileSync(new URL("../bau/statisch/frisch.js", import.meta.url), "utf8");
+for (const ort of ["bau/statisch", "site"]) {                       // Quelle und ausgelieferte Fassung
+const pfad = fileURLToPath(new URL(`../${ort}/frisch.js`, import.meta.url)), quelle = readFileSync(pfad, "utf8");
 
 function welt({ standalone = false, anzeige = false, scrollY = 0, lang = "de" } = {}) {
   const h = {}, zaehler = { reload: 0 }, klassen = new Set();
@@ -30,23 +32,23 @@ function welt({ standalone = false, anzeige = false, scrollY = 0, lang = "de" } 
   vm.runInNewContext(quelle, {
     window: win, document: doc, location: { pathname: "/", reload: () => zaehler.reload++ },
     fetch: () => Promise.resolve({ ok: false }), Date,
-  });
+  }, { filename: pfad });
   const el = (eigen) => ({ closest: () => eigen });
   const t = (y, x = 0) => ({ touches: [{ clientY: y, clientX: x }], target: el(false) });
   return { h, zaehler, klassen, text, win, t, el };
 }
 
-test("im normalen Browser passiert nichts", () => {
+test(`${ort}: im normalen Browser passiert nichts`, () => {
   const w = welt();
   assert.deepEqual(Object.keys(w.h), []);
 });
 
-test("Standalone wird per navigator.standalone und per display-mode erkannt", () => {
+test(`${ort}: Standalone wird per navigator.standalone und per display-mode erkannt`, () => {
   assert.ok(welt({ standalone: true }).h.touchstart);
   assert.ok(welt({ anzeige: true }).h.touchstart);
 });
 
-test("Ziehen unter der Schwelle lädt nicht neu, über der Schwelle schon", () => {
+test(`${ort}: Ziehen unter der Schwelle lädt nicht neu, über der Schwelle schon`, () => {
   let w = welt({ standalone: true });
   w.h.touchstart(w.t(100)); w.h.touchmove(w.t(200)); w.h.touchend();   // 100 * 0,55 = 55 < 80
   assert.equal(w.zaehler.reload, 0);
@@ -57,7 +59,7 @@ test("Ziehen unter der Schwelle lädt nicht neu, über der Schwelle schon", () =
   assert.equal(w.text.textContent, "Wird aktualisiert …");
 });
 
-test("englische Seite zeigt englische Texte", () => {
+test(`${ort}: englische Seite zeigt englische Texte`, () => {
   const w = welt({ standalone: true, lang: "en" });
   w.h.touchstart(w.t(100)); w.h.touchmove(w.t(150));
   assert.equal(w.text.textContent, "Pull to refresh");
@@ -65,13 +67,13 @@ test("englische Seite zeigt englische Texte", () => {
   assert.equal(w.text.textContent, "Release to refresh");
 });
 
-test("nicht ganz oben: keine Zuggeste", () => {
+test(`${ort}: nicht ganz oben: keine Zuggeste`, () => {
   const w = welt({ standalone: true, scrollY: 40 });
   w.h.touchstart(w.t(100)); w.h.touchmove(w.t(400)); w.h.touchend();
   assert.equal(w.zaehler.reload, 0);
 });
 
-test("eigene Gesten haben Vorrang: Tonspur, Tafeln, Felder", () => {
+test(`${ort}: eigene Gesten haben Vorrang: Tonspur, Tafeln, Felder`, () => {
   const w = welt({ standalone: true });
   w.h.touchstart({ touches: [{ clientY: 100, clientX: 0 }], target: w.el(true) });
   w.h.touchmove(w.t(400)); w.h.touchend();
@@ -79,7 +81,7 @@ test("eigene Gesten haben Vorrang: Tonspur, Tafeln, Felder", () => {
   assert.match(quelle, /audio, video/); assert.match(quelle, /\.panels/); assert.match(quelle, /input, textarea/);
 });
 
-test("seitwärts, zwei Finger oder Abbruch lösen nichts aus", () => {
+test(`${ort}: seitwärts, zwei Finger oder Abbruch lösen nichts aus`, () => {
   let w = welt({ standalone: true });
   w.h.touchstart(w.t(100, 0)); w.h.touchmove(w.t(180, 200)); w.h.touchmove(w.t(400, 200)); w.h.touchend();
   assert.equal(w.zaehler.reload, 0);
@@ -91,6 +93,7 @@ test("seitwärts, zwei Finger oder Abbruch lösen nichts aus", () => {
   w.h.touchstart(w.t(100)); w.h.touchmove(w.t(400)); w.h.touchcancel(); w.h.touchend();
   assert.equal(w.zaehler.reload, 0);
 });
+}
 
 test("Seiten binden frisch.js ein, CSP bleibt streng", async () => {
   const { readdirSync } = await import("node:fs");

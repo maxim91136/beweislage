@@ -1,5 +1,31 @@
 [
   {
+    "id": "bsd-behauptet",
+    "datum": "2026-12-22",
+    "link": "akte/birch-swinnerton-dyer",
+    "titel": {
+      "de": "Birch und Swinnerton-Dyer: jetzt „behauptet“",
+      "en": "Birch and Swinnerton-Dyer: now “claimed”"
+    },
+    "satz": {
+      "de": "OpenAI beansprucht seit dem 19.12.2026 die Rangvermutung, also die Preisfrage. Der Lean-Code ist unabhängig nachgerechnet, begutachtet ist nichts. Der Stempel wechselt von „offen“ auf „behauptet“.",
+      "en": "Since 19 Dec 2026 OpenAI claims the rank conjecture, which is the prize question. The Lean code has been replayed independently, nothing is refereed. The stamp changes from “open” to “claimed”."
+    }
+  },
+  {
+    "id": "akten-quellen-dezember",
+    "datum": "2026-12-22",
+    "link": "akte/yang-mills",
+    "titel": {
+      "de": "Yang–Mills und Navier–Stokes: näher an den Originalquellen",
+      "en": "Yang–Mills and Navier–Stokes: closer to the original sources"
+    },
+    "satz": {
+      "de": "Die Bewertung der Gross-Gruppe und ein Einwand gegen den Lean-Beweis bei Navier–Stokes sind jetzt mit Originalquelle in den Akten. Die Stufen bleiben gleich.",
+      "en": "The Gross group’s assessment and an objection to the Navier–Stokes Lean proof are now in the files with their original sources. The answers stay the same."
+    }
+  },
+  {
     "id": "riemann-openai-erh",
     "datum": "2026-12-13",
     "link": "akte/riemann",
@@ -34,8 +60,8 @@
       "en": "Lab: application for AWS computing credit submitted"
     },
     "satz": {
-      "de": "Gemeinsam mit Burstdeck am 09.12.2026 beantragt: 10 000 $ für 12 Monate. AWS hat den Eingang bestätigt, entschieden ist nichts.",
-      "en": "Applied for together with Burstdeck on 9 Dec 2026: USD 10,000 for 12 months. AWS has confirmed receipt; nothing is decided."
+      "de": "Gemeinsam mit Burstdeck am 09.12.2026 beantragt: 10 000 $ für 12 Monate. AWS hat den Eingang bestätigt.",
+      "en": "Applied for together with Burstdeck on 9 Dec 2026: USD 10,000 for 12 months. AWS has confirmed receipt."
     }
   },
   {

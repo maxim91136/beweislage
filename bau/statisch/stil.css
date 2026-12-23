@@ -11,8 +11,8 @@
   --lampe:#f3d898;       /* Lampenlicht */
   --manila:#dbc898;      /* Aktenpapier */
   --tinte:#1b1712;
-  --blass:#6a5f45;       /* Bleistift auf Papier */
-  --stempel:#a3261d;     /* Stempelrot */
+  --blass:#554b33;       /* Bleistift auf Papier */
+  --stempel:#961f17;     /* Stempelrot */
   --blau:#23406a;        /* Durchschlagblau */
   --gruen:#24512f;
   --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
@@ -57,8 +57,8 @@ a:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
 /* Werte der Stufen: Worte statt Punkte */
 .w{font-weight:700}
 .w.ja{color:var(--gruen)}
-.w.teil{color:#7a4e00}
-.w.offen{color:#6b5320;font-weight:400;font-style:italic}   /* kein Unterstrich: sah aus wie ein Verweis */
+.w.teil{color:#6b4400}
+.w.offen{color:#5c4616;font-weight:400;font-style:italic}   /* kein Unterstrich: sah aus wie ein Verweis */
 .w.nein{color:#3d382d;font-weight:400}
 .dat{display:block;font-size:13px;color:var(--blass);font-weight:400}
 
@@ -408,6 +408,7 @@ h1,h2,h3{text-wrap:balance}
 .blatt.text li{margin:6px 0}
 .blatt.text code{overflow-wrap:anywhere}
 .laie+.laie{margin-top:-6px}
+.direkt a{display:inline-block;padding:6px 0;color:var(--lampe);font-weight:700;text-underline-offset:4px}
 .blatt.text li>p{margin:0 0 8px}
 .blatt.text li>p:last-child{margin-bottom:0}
 .stufe .quelle{display:block;margin-top:6px;font-size:14px;line-height:1.5}
@@ -442,3 +443,28 @@ h1,h2,h3{text-wrap:balance}
 .finanz{margin:26px 0 8px;padding:14px 18px 10px;border-left:4px solid var(--stempel);background:rgba(27,23,18,.07);max-width:72ch}
 .blatt.text .finanz h2{margin:0 0 8px}
 .finanz .klein{margin:6px 0 0}
+
+/* Was die Antworten bedeuten, zum Aufklappen */
+.woerter{margin-top:16px;font-size:15px}
+.woerter summary{cursor:pointer;color:var(--blau);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.woerter .legende{margin-top:8px;border-top:0;padding-top:0}
+.stufe~.woerter .legende{grid-template-columns:1fr}
+
+/* Akte: die vier Antworten als Zeile, führt zu den Belegen */
+.vier ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--tinte)}
+.vier li+li{border-left:1px solid rgba(27,23,18,.4)}
+.vier a{display:block;height:100%;padding:10px 14px 9px;text-decoration:none;font-size:14px;color:var(--blass)}
+.vier a b{display:block;font-size:17px;margin-top:2px}
+.vier a:hover{background:rgba(255,244,205,.5)}
+.stufe:target{background:rgba(255,244,205,.55);box-shadow:0 0 0 8px rgba(255,244,205,.55)}
+.stufe,.zeugen li{scroll-margin-top:16px}
+@media(max-width:760px){.vier ol{grid-template-columns:repeat(2,minmax(0,1fr))}.vier li:nth-child(3){border-left:0}.vier li:nth-child(n+3){border-top:1px solid rgba(27,23,18,.4)}}
+
+/* Quellen: Nummern aus Madame Folios Liste */
+.quelle a{text-decoration-color:rgba(27,23,18,.3)}
+.quelle b{font-size:12px;color:var(--blau);vertical-align:.25em;line-height:1}
+.zeugen li{position:relative;padding-left:32px}
+.zeugen i{position:absolute;left:0;top:9px;font-style:normal;font-weight:700;font-size:14px;color:var(--blau)}
+.anspruch+.anspruch{margin-top:10px}
+.fuss p{margin:0 0 6px}
+.tabelle:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
