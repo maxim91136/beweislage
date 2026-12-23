@@ -39,6 +39,13 @@ class Nachrechnen(unittest.TestCase):
             self.assertEqual(erg["anzahl_luecken"], 0)
             self.assertEqual(erg, gespeichert[name])
 
+    def test_s5_baum_ohne_regel_e_lueckenlos_und_bestaetigt(self):
+        m, gespeichert = lade("s5_auswertung", "s5", "auswertung.py"), lies("s5", "auswertung.json")
+        m.s3k_auswertung.kinder = m.s5.kinder
+        erg = wie_gespeichert(m.s3k_auswertung.pruefe(os.path.join(LABOR, "s5", "stand-n6-k12.jsonl")))
+        self.assertEqual(erg, {k: v for k, v in gespeichert.items() if k in erg})
+        self.assertEqual(erg["anzahl_luecken"], 0)
+
     def test_s3k_baum_lueckenlos_und_bestaetigt(self):
         m = lade("s3k_auswertung", "s3k", "auswertung.py")
         self.assertEqual(wie_gespeichert(m.pruefe(os.path.join(LABOR, "s3k", "stand-n6-k12.jsonl"))), lies("s3k", "auswertung.json"))
@@ -108,6 +115,36 @@ class Nachrechnen(unittest.TestCase):
         weg = m.pfad(0, 3, 4, 20, {})                 # vier Gatter reichen für drei Bits nicht
         self.assertEqual(weg[-1]["antwort"], "nein")
         self.assertEqual([x["tiefe"] for x in weg], list(range(len(weg))))
+
+
+class Schaltkreise(unittest.TestCase):
+    """Gefundene Schaltkreise und Kurvenwerte, ohne Löser: Eingaben durchrechnen genügt."""
+
+    def test_p1_jeder_schaltkreis_rechnet_seine_funktion(self):
+        m, summe = lade("p1_pruef", "p1", "pruef.py"), 0
+        for a in lies("p1", "ergebnis.json")["akten"]:
+            f = int(a["vertreter"], 16)
+            if a["gatter"]:
+                self.assertEqual(len(a["schaltkreis"]), a["gatter"])
+                self.assertTrue(m.stimmt(a["schaltkreis"], f), a["vertreter"])
+            summe += a["groesse"]
+        self.assertEqual(summe, 65536)          # alle Funktionen mit vier Eingängen sind erfasst
+
+    def test_s2_schaltkreis_mit_elf_gattern_zaehlt_richtig(self):
+        m, elf = lade("s2_pruef", "s2", "pruef.py"), lies("s2", "ergebnis.json")["elf"]
+        self.assertEqual(len(elf["schaltkreis"]), 11)
+        self.assertTrue(m.summe_stimmt(5, elf["schaltkreis"], elf["ausgaenge"]))
+        self.assertFalse(m.summe_stimmt(5, elf["schaltkreis"], elf["ausgaenge"][::-1]))
+
+    def test_b4_stichprobe_gegen_die_werte_von_pari(self):
+        with mock.patch.object(sys, "path", [os.path.join(LABOR, "b4"), *sys.path]):
+            m = lade("b4_lauf", "b4", "b4.py")
+        vergleich = lies("b4", "vergleich.json")
+        for v in vergleich[::len(vergleich) // 40]:
+            e = m.messen(v)
+            self.assertEqual(e.get("fuehrer"), v["fuehrer_pari"], v["kurve"])
+            self.assertLess(abs(e["c"] - v["c_pari"]) / v["c_pari"], 1e-9)
+            self.assertLess(abs(e["S"] - v["n_b1"]), 1e-8)
 
 
 @unittest.skipUnless(HAT_SAT, "python-sat fehlt")
