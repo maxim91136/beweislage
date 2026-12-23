@@ -28,7 +28,7 @@ const LAEUFE = [
 async function pult(antwort) {
   const rufe = [];
   const u = umgebung({ url: "https://localhost/", lang: "de", fetch: async (pfad, o = {}) => { rufe.push([pfad, o.body && JSON.parse(o.body)]); return antwort(pfad, o); } });
-  html(u.doc, SEITE.slice(SEITE.indexOf("<body"), SEITE.indexOf("</body>")).replace(/<body[^>]*>/, "").replace(/<!--[^]*?-->/g, ""), u.doc.body);
+  html(u.doc, SEITE.slice(SEITE.indexOf("<body"), SEITE.indexOf("</body>")).replace(/<body[^>]*>/, ""), u.doc.body);
   const createElement = u.doc.createElement.bind(u.doc);
   u.doc.createElement = (t) => { const e = createElement(t); e.style.setProperty = (k, v) => { e.style[k] = v; }; return e; };
   const $ = (id) => u.doc.getElementById(id);
