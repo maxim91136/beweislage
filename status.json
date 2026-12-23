@@ -1,5 +1,5 @@
 {
- "stand": "2026-12-23T02:30:58Z",
+ "stand": "2026-12-23T03:34:06Z",
  "zustand": "aus",
  "laeufe": [],
  "guthaben": {
@@ -17,7 +17,7 @@
   },
   "c7a.xlarge": {
    "normal": 0.2198,
-   "spot": 0.0516
+   "spot": 0.052
   },
   "c7a.2xlarge": {
    "normal": 0.4395,
