@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { akten, quellen, geprueft } from "../daten/akten.mjs";
-import { stempel, T, md, qdatum, BASIS, fest } from "../bau/bau.mjs";
+import { stempel, T, md, qdatum, qkurz, BASIS, fest } from "../bau/bau.mjs";
 
 const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const WERTE = ["ja", "teil", "autoren", "arbeit", "nein", "unbelegt"];
@@ -324,7 +324,16 @@ test("Startseite zeigt die Fotowand: jede Akte als Karte, geschlossene getrennt,
     const zu = w.split("<h3>")[2] || "";
     for (const a of akten) assert.equal(zu.includes(`${pre}${a.slug}.html`), stempel(a) === "anerkannt", `${f}: ${a.slug} im falschen Abschnitt`);
     assert.match(h, /<a[^>]+href="index\.html#akten"[^>]*>(Akten|Files)<\/a>/);
-    assert.ok(!h.includes('class="register"'), "keine Tabelle mehr auf der Startseite");
+    // Übersicht oben: sieben Zeilen, je vier Antworten aus den Daten und der Stempel
+    const l = h.slice(h.indexOf('<section class="blatt lage"'), h.indexOf("</section>", h.indexOf('class="blatt lage"')));
+    const reihen = l.split("<tbody>")[1].split("</tr>").slice(0, -1);
+    assert.equal(reihen.length, akten.length);
+    akten.forEach((a, i) => {
+      const t = f.startsWith("en") ? T.en : T.de;
+      assert.ok(reihen[i].includes(`href="${pre}${a.slug}.html"`), a.slug);
+      assert.deepEqual([...reihen[i].matchAll(/<td data-f[^>]*><span class="w \w+">([^<]+)</g)].map((m) => m[1]), a.stufen.map((s) => t.wert[s.wert]), a.slug);
+      assert.ok(reihen[i].includes(`class="stempel ${stempel(a)}"`), a.slug);
+    });
   }
   assert.ok(!existsSync(join(site, "akten.html")) && !existsSync(join(site, "en", "files.html")));
   assert.match(readFileSync(join(site, "_redirects"), "utf8"), /^\/akten \/ 301$/m);
@@ -363,5 +372,38 @@ test("Laien-Einstieg auf der Startseite und Hinweis ohne JavaScript, beide Sprac
     const h = readFileSync(f, "utf8");
     assert.match(h, /<noscript><p class="ohnejs">/, `${f}: <noscript>-Hinweis fehlt`);
     assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>/.test(h), `${f}: Inline-Skript`);
+  }
+});
+
+test("Akten: vier Antworten oben, jede Quellennummer passt zu Madame Folios Liste, Verlauf mit dem Neuesten zuerst", () => {
+  for (const a of akten) for (const t of [T.de, T.en]) {
+    const s = readFileSync(join(site, t.pfad.pre, t.pfad.akte(a.slug)), "utf8");
+    assert.equal((s.match(/<a href="#frage-[1-4]">/g) || []).length, 4, a.slug);
+    for (const n of [1, 2, 3, 4]) assert.ok(s.includes(`<div class="stufe" id="frage-${n}">`), a.slug);
+    const liste = [...s.matchAll(/<li><i>(\d+)<\/i><b><a href="([^"]+)"/g)].map((m) => [Number(m[1]), m[2]]);
+    const adresse = Object.fromEntries(liste);
+    const zeilen = [...s.matchAll(/<span class="quelle">(.*?)<\/span>/g)].flatMap((m) => [...m[1].matchAll(/href="([^"]+)"[^>]*>[^<]+<b>(\d+)<\/b>/g)]);
+    assert.equal(zeilen.length, [...a.stufen, ...(a.neben || [])].reduce((n, x) => n + x.q.length, 0), a.slug);
+    for (const [, url, n] of zeilen) assert.equal(adresse[n], url, `${a.slug}: Nummer ${n}`);
+    const tage = [...s.slice(s.indexOf('<ul class="verlauf">')).matchAll(/<time datetime="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(tage.length, a.verlauf.length, a.slug);
+    assert.deepEqual(tage, a.verlauf.map((v) => v[0]).reverse(), a.slug);
+  }
+});
+
+test("Kurznamen der Quellen: Herausgeber oder erster Name, nie leer", () => {
+  assert.equal(qkurz(quellen["lean"], "de"), "Lean FRO und Mathlib Initiative");
+  assert.equal(qkurz(quellen["leiren-1"], "de"), "Z. Lei und X. Ren");
+  assert.equal(qkurz(quellen["leiren-1"], "en"), "Z. Lei and X. Ren");
+  assert.equal(qkurz(quellen["arxiv-poinc"], "en"), "Qin et al.");
+  assert.equal(qkurz(quellen["lean-eval"], "de"), "lean-lang.org");
+  for (const q of Object.values(quellen)) for (const l of ["de", "en"]) assert.ok(qkurz(q, l).length >= 3 && qkurz(q, l).length < 50, q.name);
+});
+
+test("Fotowand: jedes Foto gibt es klein und groß als WebP", () => {
+  for (const f of ["index.html", "en/index.html"]) {
+    const satz = [...readFileSync(join(site, f), "utf8").matchAll(/srcset="([^"]+)"/g)];
+    assert.equal(satz.length, akten.length);
+    for (const [, s] of satz) for (const teil of s.split(", ")) assert.ok(existsSync(resolve(dirname(join(site, f)), teil.split(" ")[0])), teil);
   }
 });

@@ -16,7 +16,8 @@ export const T = {
   de: {
     lang: "de", fragen: ["Behauptet", "Formal geprüft", "Von Menschen verstanden", "Von Clay anerkannt"], fragenKurz: ["Behauptet", "Formal geprüft", "Verstanden", "Von Clay anerkannt"],
     wert: { ja: "ja", teil: "Teilfall", autoren: "laut Autoren", arbeit: "in Arbeit", nein: "nein", unbelegt: "nicht belegt" },
-    legende: [["ja", "ja", "belegt, mit Quelle und Datum."], ["Teilfall", "teil", "gilt nur für einen Teil des Problems."], ["laut Autoren", "offen", "nur die Autoren sagen es; niemand Unabhängiges hat es bestätigt."], ["nein", "nein", "belegt nicht erfüllt."]],
+    legende: [["ja", "ja", "belegt, mit Quelle und Datum."], ["Teilfall", "teil", "gilt nur für einen Teil des Problems."], ["laut Autoren", "offen", "nur die Autoren sagen es; niemand Unabhängiges hat es bestätigt."], ["in Arbeit", "offen", "ein lesbarer Text liegt vor, begutachtet ist er nicht."], ["nein", "nein", "belegt nicht erfüllt."], ["nicht belegt", "offen", "dazu gibt es keine Quelle, weder dafür noch dagegen."]],
+    lage: { h: "Die Lage auf einen Blick", problem: "Problem", stand: "Stempel", woerter: "Was die Antworten bedeuten", streifen: "Vier Fragen, vier Antworten", aelter: (n) => `${n} ältere Einträge` },
     stempel: { offen: "Offen", behauptet: "Behauptet", anerkannt: "Anerkannt" },
     art: { primaer: "Erste Hand", fach: "Fachquelle", sekundaer: "Presse oder Nachschlagewerk" },
     nav: ["Akten", "Regeln", "Labor", "Story"],
@@ -29,14 +30,14 @@ export const T = {
     register: "Die sieben Millennium-Probleme", registerHinweis: (d) => `Geprüft am ${d}. Die vier Fragen sind einzeln zu lesen: Eine Maschine kann einen Beweis nachrechnen, den noch kein Mensch versteht.`,
     akte: "Akte", rollen: [["Der Ermittler", "stellt die vier Fragen und hält fest, was offen bleibt."], ["Die Archivarin", "belegt jede Angabe mit Quelle und Datum. Ohne Beleg kein Eintrag."], ["Der Lehrling", "erklärt jede Akte so, dass man sie in zwei Minuten versteht."]],
     fuss: "Beweislage.com ist ein unabhängiges Labor und kein Angebot des Clay Mathematics Institute. In den Akten steht, wer was behauptet und wer es geprüft hat. Im Labor arbeiten wir selbst an den Problemen; was wir finden, muss durch dieselben vier Fragen. Keine Cookies, kein Tracking, kein Konto.",
-    zurueck: "Alle Akten", reiter: "Die sieben Akten", vor: "Nächste Akte", zurueckAkte: "Vorige Akte", kurzname: { "birch-swinnerton-dyer": "Birch–Swinnerton-Dyer", "p-gegen-np": "P gegen NP", "riemann": "Riemann", "navier-stokes": "Navier–Stokes", "yang-mills": "Yang–Mills", "hodge": "Hodge", "poincare": "Poincaré" }, kopf: (i, d) => `Akte ${i} von 7, geprüft am ${d}`,
+    zurueck: "Alle Akten", reiter: "Die sieben Akten", blaettern: "Vorige und nächste Akte", vor: "Nächste Akte", zurueckAkte: "Vorige Akte", kurzname: { "birch-swinnerton-dyer": "Birch–Swinnerton-Dyer", "p-gegen-np": "P gegen NP", "riemann": "Riemann", "navier-stokes": "Navier–Stokes", "yang-mills": "Yang–Mills", "hodge": "Hodge", "poincare": "Poincaré" }, kopf: (i, d) => `Akte ${i} von 7, geprüft am ${d}`,
     tonH: "Akte anhören", tonHinweis: (d, l) => `${l} Minuten, zwei Stimmen. Von KI erzeugt (Gemini Notebook) am ${d} und vom Büro geprüft. Die Folge erklärt das Problem, den Stand zeigt die Akte.`, tonKnapp: (d) => `Zwei Stimmen, erzeugt am ${d}.`, tonLesen: "Zum Nachlesen (gekürzte Mitschrift)", tonGrund: "Zum Nachlesen: der Text, auf dem die Folge beruht", tonKurz: (l) => `anhören, ${l} Min.`,
     hLehrling: "Epsilon erklärt", hAnspruch: "Was genau behauptet wird", hErmittler: "Inspektor Quod fragt", hArchiv: "Madame Folio belegt", hOffen: "Noch ungeklärt", hVerlauf: "Verlauf", hNeben: "Nebenakten",
     hLabor: "Aus dem Labor", laborHinweis: "Eigene Ergebnisse unseres Labors zu einer kleinen Teilfrage. Sie gehen durch dieselben Fragen wie fremde Ansprüche und ändern den Stempel dieser Akte nicht.", laborGeprueft: "Geprüft", laborOffen: "Offen", laborBelege: (e) => `Experiment ${e}, Protokoll und Daten`, laborStand: "Stand",
     nebenHinweis: "Verwandte Meldungen. Sie betreffen nicht das Problem selbst und ändern den Stempel nicht.",
     am: "am", seit: "seit", quelle: "Quelle", aussage: "Entspricht der geprüfte Satz dem Problem?", zettel: "Ein geprüfter Code beweist nur den Satz, der im Code steht. Ob das der richtige Satz ist, müssen Menschen prüfen.",
     alt: "Diese Akte wurde seit mehr als 14 Tagen nicht geprüft. Der Stand kann veraltet sein.",
-    regelnTitel: "Regeln", laborTitel: "Labor", laborBild: "Im Hinterzimmer des Büros rechnet die alte Maschine, wenn niemand hinsieht.", laborFundAlt: "Aus dem Labor: Sechs Bits zählen braucht mindestens 13 Gatter, Stempel behauptet. Beweislage.com",
+    regelnTitel: "Regeln", regelnWorum: "Nach welchen Regeln Beweislage.com urteilt: die vier Fragen je Problem, was als Beleg zählt und was vor jeder eigenen Rechnung festgelegt wird.", laborTitel: "Labor", laborBild: "Im Hinterzimmer des Büros rechnet die alte Maschine, wenn niemand hinsieht.", laborFundAlt: "Aus dem Labor: Sechs Bits zählen braucht mindestens 13 Gatter, Stempel behauptet. Beweislage.com",
     labor: ["Im Labor arbeiten wir selbst an den Problemen. Das Ziel ist hoch gesteckt: etwas finden, das vorher niemand wusste, im besten Fall einen Beitrag zu einer Lösung. Der Weg dorthin sind kleine Rechenexperimente. Für jedes steht vorher fest, was gemessen wird und was als Fund gilt. Ein Fund ist ein Indiz, kein Beweis, und muss durch dieselben vier Fragen wie jede fremde Behauptung.\n\nBisher: 17 Experimente festgelegt und ein Fund, Stufe „behauptet“. Die große Rechnung S7 ist pausiert. S10 (geht S7 billiger?) ist zum Teil gerechnet: Teil A fertig, Teil B vorläufig.\n\nGrößere Rechnungen laufen seit dem 03.12.2026 über einen eigenen Ablauf auf gemieteten Servern bei Amazon Web Services in Stockholm. Jeder Start wird von Hand freigegeben, jeder Server hat eine feste Obergrenze für die Laufzeit und löscht sich danach selbst, der Zwischenstand wird laufend gesichert. Die Skripte liegen offen im Repository unter labor/cloud.",
       [["P gegen NP: sechs Bits zählen", "Wie viele einfache Logikgatter braucht man mindestens, um zu zählen, wie viele von sechs Schaltern an sind? Veröffentlicht war nur: höchstens 16. Festgelegt und gerechnet vom 30.11. bis 03.12.2026 (Experimente S3, S3K und S5). Ergebnis: Fund. Stufe „behauptet“: Zwölf Gatter reichen nicht, also braucht diese Zählung mindestens 13 Gatter.\n\nZwei verschiedene Löser kamen in S3 zum selben Ergebnis. Die Kontrolle S3K rechnete ohne eine unserer selbst hergeleiteten Regeln, und jede der 447 Teilantworten hat einen Maschinenbeweis, den ein getrenntes Programm (drat-trim) bestätigt hat.\n\nAm 03.12.2026 rechnete S5 die Frage noch einmal ganz ohne unsere selbst hergeleiteten Regeln: wieder „geht nicht“, jede der 5 909 Teilantworten mit einem bestätigten Maschinenbeweis, und eine getrennte Auswertung fand den Baum der Teilfragen lückenlos.\n\nOffen ist: Außer uns hat es niemand geprüft, und es beruht darauf, dass unsere Formel die Frage richtig stellt; das ist nur an bekannten Fällen getestet.\n\nDie Vorstufen S1 und S2 rechneten die bekannten Werte für drei, vier und fünf Bits nach (5, 9 und 11 Gatter) und fanden keine Abweichung.\n\nAls Nächstes fragte S4: Reichen 13 Gatter? Am 04.12.2026 kam „geht nicht“ heraus, also vorläufig mindestens 14. Vorläufig, weil S4 noch mit unseren selbst hergeleiteten Regeln und ohne Beweisprotokolle rechnete; die Kontrolle dazu steht aus.\n\nDas ist ein Rechenergebnis, kein Beweis, und es löst P gegen NP nicht. Den Stand zeigt auch die Akte P gegen NP. Festlegung in den Regeln, Programme und Protokolle im Repository unter labor/s1, labor/s2, labor/s3, labor/s3k, labor/s4 und labor/s5."],
        ["P gegen NP: der kleinste Schaltkreis", "Wie viele Gatter braucht man mindestens für jede der 65 536 Rechenregeln mit vier Eingängen? Festgelegt und gerechnet am 29.11.2026. Ergebnis: kein Fund. Höchstens sieben Gatter sind nötig, und die Verteilung stimmt in jeder Zeile mit der Tabelle von Donald Knuth überein (2 720 Regeln brauchen sieben Gatter). Eine zweite veröffentlichte Tabelle weicht davon ab; unsere Rechnung stützt Knuth. Jeder Schaltkreis wurde von einem getrennten Programm nachgerechnet.\n\nDass es mit weniger Gattern nicht geht, ist dreifach gestützt: durch zwei Löser, durch eine vollständige Suche mit einem eigenen Programm über rund 5 Milliarden Schaltkreise und durch 879 Beweisprotokolle, die ein unabhängiges Prüfprogramm angenommen hat.\n\nDas ist ein Rechenergebnis, kein Beweis, und es sagt nichts über P gegen NP. Festlegung in den Regeln, Programme und Protokolle im Repository unter labor/p1, labor/p3 und labor/p4."],
@@ -48,7 +49,8 @@ export const T = {
   en: {
     lang: "en", fragen: ["Claimed", "Formally checked", "Understood by humans", "Recognised by Clay"], fragenKurz: ["Claimed", "Formally checked", "Understood", "Recognised by Clay"],
     wert: { ja: "yes", teil: "partial case", autoren: "per the authors", arbeit: "in progress", nein: "no", unbelegt: "not documented" },
-    legende: [["yes", "ja", "documented, with source and date."], ["partial case", "teil", "holds only for part of the problem."], ["per the authors", "offen", "only the authors say so; nobody independent has confirmed it."], ["no", "nein", "documented as not met."]],
+    legende: [["yes", "ja", "documented, with source and date."], ["partial case", "teil", "holds only for part of the problem."], ["per the authors", "offen", "only the authors say so; nobody independent has confirmed it."], ["in progress", "offen", "a readable text exists but has not been refereed."], ["no", "nein", "documented as not met."], ["not documented", "offen", "there is no source on this, neither for nor against."]],
+    lage: { h: "Where things stand", problem: "Problem", stand: "Stamp", woerter: "What the answers mean", streifen: "Four questions, four answers", aelter: (n) => `${n} earlier entries` },
     stempel: { offen: "Open", behauptet: "Claimed", anerkannt: "Recognised" },
     art: { primaer: "First hand", fach: "Specialist source", sekundaer: "Press or reference work" },
     nav: ["Files", "Rules", "Lab", "Story"],
@@ -61,14 +63,14 @@ export const T = {
     register: "The seven Millennium Prize Problems", registerHinweis: (d) => `Checked on ${d}. Read the four questions separately: a machine can replay a proof that no human understands yet.`,
     akte: "File", rollen: [["The investigator", "asks the four questions and records what stays open."], ["The archivist", "backs every entry with a source and a date. No source, no entry."], ["The apprentice", "explains each file so that it takes two minutes to understand."]],
     fuss: "Beweislage.com is an independent lab and not a service of the Clay Mathematics Institute (“Beweislage” is German for “state of the evidence”). The files record who has claimed what and who has checked it. In the lab we work on the problems ourselves; whatever we find has to pass the same four questions. No cookies, no tracking, no account.",
-    zurueck: "All case files", reiter: "The seven case files", vor: "Next file", zurueckAkte: "Previous file", kurzname: { "birch-swinnerton-dyer": "Birch–Swinnerton-Dyer", "p-gegen-np": "P vs NP", "riemann": "Riemann", "navier-stokes": "Navier–Stokes", "yang-mills": "Yang–Mills", "hodge": "Hodge", "poincare": "Poincaré" }, kopf: (i, d) => `File ${i} of 7, checked on ${d}`,
+    zurueck: "All case files", reiter: "The seven case files", blaettern: "Previous and next file", vor: "Next file", zurueckAkte: "Previous file", kurzname: { "birch-swinnerton-dyer": "Birch–Swinnerton-Dyer", "p-gegen-np": "P vs NP", "riemann": "Riemann", "navier-stokes": "Navier–Stokes", "yang-mills": "Yang–Mills", "hodge": "Hodge", "poincare": "Poincaré" }, kopf: (i, d) => `File ${i} of 7, checked on ${d}`,
     tonH: "Listen to the file", tonGrundEigen: "Read along: the background text for this episode, written by the office", tonLesenDe: "Read along: shortened transcript of the German episode (German)", tonHinweisEigen: (d, l) => `${l} minutes, two voices. Generated by AI (Gemini Notebook) on ${d} and checked by the office. The episode explains the problem; the file shows the status.`, tonHinweis: (d, l) => `${l} minutes, two voices, in German. Generated by AI (Gemini Notebook) on ${d} and checked by the office. The episode explains the problem; the file shows the status.`, tonKnapp: (d) => `Two voices, in German, generated on ${d}.`, tonLesen: "Read along (shortened transcript, German)", tonGrund: "Read along: the text the episode is based on (German)", tonKurz: (l) => `listen, ${l} min (German)`,
     hLehrling: "Epsilon explains", hAnspruch: "What exactly is claimed", hErmittler: "Inspector Quod asks", hArchiv: "Madame Folio's sources", hOffen: "Still unresolved", hVerlauf: "Timeline", hNeben: "Side files",
     hLabor: "From the lab", laborHinweis: "Our own lab results on a small side question. They go through the same questions as claims by others and do not change the stamp of this file.", laborGeprueft: "Checked", laborOffen: "Open", laborBelege: (e) => `Experiment ${e}, protocol and data`, laborStand: "As of",
     nebenHinweis: "Related news. It does not concern the problem itself and does not change the stamp.",
     am: "on", seit: "since", quelle: "Source", aussage: "Does the checked statement match the problem?", zettel: "Checked code proves only the statement written in the code. Whether that is the right statement is for humans to check.",
     alt: "This file has not been checked for more than 14 days. The status may be out of date.",
-    regelnTitel: "Rules", laborTitel: "Lab", laborBild: "In the back room of the office the old machine keeps computing when nobody is looking.", laborFundAlt: "From the lab: Counting six bits needs at least 13 gates, stamp claimed. Beweislage.com",
+    regelnTitel: "Rules", regelnWorum: "The rules Beweislage.com works by: the four questions per problem, what counts as a source, and what is fixed before every computation of our own.", laborTitel: "Lab", laborBild: "In the back room of the office the old machine keeps computing when nobody is looking.", laborFundAlt: "From the lab: Counting six bits needs at least 13 gates, stamp claimed. Beweislage.com",
     labor: ["In the lab we work on the problems ourselves. The aim is set high: to find something nobody knew before, at best a contribution to a solution. The way there is small computing experiments. For each one it is fixed beforehand what is measured and what counts as a finding. A finding is a piece of evidence, not a proof, and has to pass the same four questions as any outside claim.\n\nSo far: 17 experiments fixed and one finding, at the stage “claimed”. The large computation S7 is paused. S10 (can S7 be done more cheaply?) is partly computed: part A is finished, part B is provisional.\n\nSince 3 Dec 2026, larger computations run through our own workflow on rented servers at Amazon Web Services in Stockholm. Every start is approved by hand, every server has a fixed limit on its running time and deletes itself afterwards, and the intermediate state is saved continuously. The scripts are public in the repository under labor/cloud.",
       [["P versus NP: counting six bits", "What is the smallest number of simple logic gates needed to count how many of six switches are on? All that had been published was: at most 16. Fixed and computed between 30 Nov and 3 Dec 2026 (experiments S3, S3K and S5). Result: finding. Stage “claimed”: twelve gates are not enough, so this count needs at least 13 gates.\n\nTwo different solvers reached the same result in S3. The control S3K ran without one of our self-derived rules, and each of the 447 partial answers has a machine proof that a separate program (drat-trim) confirmed.\n\nOn 3 Dec 2026, S5 computed the question again without any of our self-derived rules: again “not possible”, each of the 5,909 partial answers with a confirmed machine proof, and a separate evaluation found the tree of subquestions complete.\n\nStill open: nobody but us has checked it, and it rests on our formula posing the question correctly; that is tested only on known cases.\n\nThe preliminary experiments S1 and S2 recomputed the known values for three, four and five bits (5, 9 and 11 gates) and found no deviation.\n\nNext, S4 asked: are 13 gates enough? On 4 Dec 2026 the answer was “not possible”, so provisionally at least 14. Provisionally, because S4 still used our self-derived rules and no proof logs; the control for it is still to come.\n\nThis is a computed result, not a proof, and it does not settle P versus NP. The P versus NP file shows the status too. The pre-registration is in the rules; programs and logs are in the repository under labor/s1, labor/s2, labor/s3, labor/s3k, labor/s4 and labor/s5."],
        ["P versus NP: the smallest circuit", "How many gates does it take, at minimum, for each of the 65,536 rules with four inputs? Fixed and computed on 29 Nov 2026. Result: no finding. Seven gates are the most ever needed, and the distribution matches Donald Knuth’s table in every row (2,720 rules need seven gates). A second published table differs; our computation supports Knuth. Every circuit was recomputed by a separate program.\n\nThat fewer gates do not suffice is supported three ways: by two solvers, by an exhaustive search with a program of our own over about 5 billion circuits, and by 879 proof logs accepted by an independent checker.\n\nThis is a computed result, not a proof, and it says nothing about P versus NP. The pre-registration is in the rules; programs and logs are in the repository under labor/p1, labor/p3 and labor/p4."],
@@ -138,7 +140,7 @@ function seite(t, { titel, tiefe, aktiv, gegen, inhalt, beschreibung, pfad, bild
     const de = t.lang === "de" ? hier : dort, en = t.lang === "en" ? hier : dort;
     kopf = `<link rel="canonical" href="${hier}">\n<link rel="alternate" hreflang="de" href="${de}">\n<link rel="alternate" hreflang="en" href="${en}">\n<link rel="alternate" hreflang="x-default" href="${de}">\n`;
     // Vorschau beim Teilen (WhatsApp, LinkedIn, Telegram): Bild mit Adresse und den drei Figuren
-    kopf += `<meta property="og:type" content="website"><meta property="og:site_name" content="Beweislage.com"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschreibung || "")}"><meta property="og:url" content="${hier}">\n<meta property="og:image" content="${bild ? bild.url : BASIS + "/og.png"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${bild ? esc(bild.alt) : "Beweislage.com: Was ist bewiesen, was nur behauptet? Inspektor Quod, Madame Folio und Epsilon."}">\n`;
+    kopf += `<meta property="og:type" content="website"><meta property="og:site_name" content="Beweislage.com"><meta property="og:title" content="${esc(titel)}"><meta property="og:description" content="${esc(beschreibung || "")}"><meta property="og:url" content="${hier}">\n<meta property="og:image" content="${bild ? bild.url : BASIS + "/og.png"}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${bild ? esc(bild.alt) : t.lang === "de" ? "Beweislage.com: Was ist bewiesen, was nur behauptet? Inspektor Quod, Madame Folio und Epsilon." : "Beweislage.com: what is proven, what is only claimed? Inspector Quod, Madame Folio and Epsilon."}">\n`;
     kopf += `<link rel="alternate" type="application/atom+xml" href="${root}${t.pfad.pre}feed.xml" title="${esc(X[t.lang].feedTitel)}">\n`;
     // Maschinenlesbar: schema.org als reine Daten (kein Skript, wird nicht ausgeführt; die CSP berührt das nicht)
     const seitenLd = { "@context": "https://schema.org", "@type": "WebPage", url: hier, name: titel, description: beschreibung || undefined, inLanguage: t.lang, isPartOf: { "@type": "WebSite", name: "Beweislage.com", url: BASIS + "/" }, ...(geaendert ? { dateModified: geaendert } : {}) };
@@ -166,7 +168,7 @@ ${kopf}<link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel
 <main id="inhalt">
 ${inhalt}
 </main>
-<p class="fuss">${t.fuss}<br><a href="${up}${p.impressum}">${t.recht[0]}</a> <a href="${up}${p.datenschutz}">${t.recht[1]}</a></p>
+<footer class="fuss"><p>${t.fuss}</p><p><a href="${up}${p.impressum}">${t.recht[0]}</a> <a href="${up}${p.datenschutz}">${t.recht[1]}</a></p></footer>
 </div>
 </body>
 </html>
@@ -243,9 +245,27 @@ function neuBlock(t) {
   return `<section class="neu" aria-labelledby="neu-h"><h2 id="neu-h">${x.neu}</h2><p class="klein">${x.neuLead}</p><ul>${li}</ul><p class="feedlink"><a href="feed.xml" type="application/atom+xml">${x.feed}</a> · ${x.feedHinweis}</p></section>`;
 }
 
+// Die Lage auf einen Blick: sieben Probleme, vier Antworten, ein Stempel. Alles aus den Daten.
+function legende(t) {
+  return `<dl class="legende">${t.legende.map(([wort, art, sinn]) => `<div><dt class="w ${art}">${wort}</dt><dd>${sinn}</dd></div>`).join("")}</dl>`;
+}
+function lage(t) {
+  const l = t.lage;
+  const zeile = (a) => {
+    const st = stempel(a), marke = (k) => `<span class="stempel ${st}${k}">${t.stempel[st]}</span>`;
+    return `<tr><th scope="row" class="akte"><span class="name"><a href="${t.pfad.akte(a.slug)}">${a.titel[t.lang]}</a>${marke(" mobil-st")}</span></th>${a.stufen.map((s, k) => `<td data-f="${t.fragenKurz[k]}"><span class="w ${wklasse[s.wert]}">${t.wert[s.wert]}</span>${s.datum ? `<span class="dat">${datum(s.datum, t.lang)}</span>` : ""}</td>`).join("")}<td class="st">${marke("")}</td></tr>`;
+  };
+  return `<section class="blatt lage" aria-labelledby="lage-h" data-geprueft="${geprueft}"><h2 id="lage-h">${l.h}</h2><p class="hinweis">${t.registerHinweis(datum(geprueft, t.lang))}</p><p class="veraltet" hidden>${t.alt}</p>
+<table class="register"><thead><tr><th scope="col">${l.problem}</th>${t.fragenKurz.map((f) => `<th scope="col">${f}</th>`).join("")}<th scope="col" class="st">${l.stand}</th></tr></thead><tbody>
+${akten.map(zeile).join("\n")}
+</tbody></table>
+<details class="woerter"><summary>${l.woerter}</summary>${legende(t)}</details></section>`;
+}
+
 function start(t) {
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>
+${lage(t)}
 <p class="laie">${t.laie}</p>
 ${laborstand(t, true)}
 ${neuBlock(t)}
@@ -257,6 +277,16 @@ ${wand(t)}
 }
 
 function qlink(id, t) { const q = quellen[id]; return `<a href="${esc(q.url)}" rel="noopener noreferrer">${esc((t.lang === "en" && q.name_en) || q.name)}</a>`; }
+
+// Kurzform einer Quelle für die Zeile unter jeder Antwort: Herausgeber oder erster Name. Der volle Titel steht in Madame Folios Liste.
+export function qkurz(q, lang) {
+  const name = (lang === "en" && q.name_en) || q.name, vorn = name.split(": ")[0], teile = vorn.split(", ");
+  if (teile.length > 1 && name.includes(": ") && /^\p{Lu}/u.test(teile[0]) && /^\p{Lu}\. |^\p{Lu}\p{Ll}+$/u.test(teile[1])) return teile.length === 2 ? teile.join(lang === "de" ? " und " : " and ") : `${teile[0]} ${lang === "de" ? "u. a." : "et al."}`;
+  return teile[0];
+}
+function belege(q, ids, t) {
+  return `<span class="quelle">${t.quelle}: ${q.map((id) => { const x = quellen[id], n = ids.indexOf(id) + 1; return `<a href="${esc(x.url)}" rel="noopener noreferrer" title="${esc((t.lang === "en" && x.name_en) || x.name)}">${esc(qkurz(x, t.lang))}\u00A0<b>${n}</b></a>`; }).join("\u00A0· ")}</span>`;
+}
 
 // Tonaufnahmen je Akte: Datei in bau/statisch/ton/, Mitschrift in bau/.
 const TON = {
@@ -282,8 +312,8 @@ function ton(a, t, wurzelpfad, kopf) {
 function wand(t) {
   const s = t.aktenSeite;
   const karte = (a) => {
-    const st = stempel(a), x = TATORT[a.slug];
-    return `<li><a class="karte" href="${t.pfad.akte(a.slug)}"><span class="foto"><img src="${t.lang === "en" ? "../" : ""}bilder/tatort/${a.slug}.jpg" width="1100" height="579" alt=""${akten.indexOf(a) > 2 ? ' loading="lazy"' : ""} decoding="async"></span><span class="nr">${t.akte} ${akten.indexOf(a) + 1}<span class="stempel ${st}">${t.stempel[st]}</span></span><span class="titel">${a.titel[t.lang]}</span><span class="kurz">${a.kurz[t.lang]}</span>${x ? `<span class="zeile">${x[t.lang]}</span>` : ""}${a.labor ? `<span class="fundzeile">${t.lang === "de" ? "Eigener Fund im Labor" : "Own finding in the lab"}: ${a.labor[0].titel[t.lang]}</span>` : ""}${TON[a.slug] ? `<span class="hoerbar">${t.lang === "de" ? `Auch zum Anhören, ${TON[a.slug].minuten} Min.` : TON[a.slug].en ? `Also as audio, ${TON[a.slug].en.minuten} min` : `Also as audio, ${TON[a.slug].minuten} min (German)`}</span>` : ""}<span class="mehr">${s.zur}</span></a></li>`;
+    const st = stempel(a), x = TATORT[a.slug], bw = `${t.lang === "en" ? "../" : ""}bilder/tatort/${a.slug}`;
+    return `<li><a class="karte" href="${t.pfad.akte(a.slug)}"><span class="foto"><img src="${bw}.jpg" srcset="${bw}-550.webp 550w, ${bw}.webp 1100w" sizes="(max-width:640px) calc(100vw - 52px), (max-width:1000px) 46vw, 325px" width="1100" height="579" alt="" loading="lazy" decoding="async"></span><span class="nr">${t.akte} ${akten.indexOf(a) + 1}<span class="stempel ${st}">${t.stempel[st]}</span></span><span class="titel">${a.titel[t.lang]}</span><span class="kurz">${a.kurz[t.lang]}</span>${x ? `<span class="zeile">${x[t.lang]}</span>` : ""}${a.labor ? `<span class="fundzeile">${t.lang === "de" ? "Eigener Fund im Labor" : "Own finding in the lab"}: ${a.labor[0].titel[t.lang]}</span>` : ""}${TON[a.slug] ? `<span class="hoerbar">${t.lang === "de" ? `Auch zum Anhören, ${TON[a.slug].minuten} Min.` : TON[a.slug].en ? `Also as audio, ${TON[a.slug].en.minuten} min` : `Also as audio, ${TON[a.slug].minuten} min (German)`}</span>` : ""}<span class="mehr">${s.zur}</span></a></li>`;
   };
   const offen = akten.filter((a) => stempel(a) !== "anerkannt"), zu = akten.filter((a) => stempel(a) === "anerkannt");
   return `<section class="aktenwand" id="akten" aria-labelledby="akten-h" data-geprueft="${geprueft}"><h2 id="akten-h" class="wandtitel">${t.register}</h2><p class="unter">${s.lead} ${s.stand(datum(geprueft, t.lang))}</p><p class="veraltet" hidden>${t.alt}</p>
@@ -338,28 +368,35 @@ function kurzantwort(a, t, st) {
   const x = X[t.lang], k = antworten[a.slug];
   return `<section class="kurzantwort" aria-labelledby="kurz-h"><p class="kl" id="kurz-h">${x.kurz}</p><h2>${esc(k.frage[t.lang])}</h2><p class="satz">${esc(k.text[t.lang])}</p><p class="klein">${x.kurzStempel}: <b>${t.stempel[st]}</b> · ${t.aktenSeite.stand(datum(a.geprueft || geprueft, t.lang))} ${x.kurzBelege}</p></section>`;
 }
+// Verlauf: das Neueste zuerst, die vier jüngsten Einträge offen, ältere zum Aufklappen.
+function verlauf(a, t) {
+  const zeilen = [...a.verlauf].reverse().map(([d, de, en]) => `<li><time datetime="${d}">${datum(d, t.lang)}</time><span>${t.lang === "de" ? de : en}</span></li>`);
+  const n = zeilen.length > 5 ? 4 : zeilen.length, liste = (z) => `<ul class="verlauf">${z.join("")}</ul>`;
+  return liste(zeilen.slice(0, n)) + (n < zeilen.length ? `<details class="woerter"><summary>${t.lage.aelter(zeilen.length - n)}</summary>${liste(zeilen.slice(n))}</details>` : "");
+}
 function akte(a, i, t) {
   const o = t.lang === "de" ? T.en : T.de;
   const st = stempel(a);
   const wurzelpfad = t.lang === "en" ? "../../" : "../";
-  const stufen = a.stufen.map((s, k) => {
-    const wann = s.datum ? ` ${/^\d{4}$/.test(s.datum) ? t.seit : t.am} ${datum(s.datum, t.lang)}` : "";
-    const aus = s.aussage ? `<p class="aussage">${t.aussage} <span class="w ${wklasse[s.aussage]}">${t.wert[s.aussage]}</span></p>` : "";
-    return `<div class="stufe"><h3>${t.fragen[k]}</h3><span class="w ${wklasse[s.wert]}">${t.wert[s.wert]}${wann}</span><p>${s[t.lang]} <span class="quelle">${t.quelle}: ${s.q.map((id) => qlink(id, t)).join("; ")}.</span></p>${aus}</div>`;
-  }).join("\n");
   const ids = [...new Set([...a.stufen.flatMap((s) => s.q), ...(a.neben || []).flatMap((n) => n.q)])];
   const rang = { primaer: 0, fach: 1, sekundaer: 2 };
   ids.sort((x, y) => rang[quellen[x].art] - rang[quellen[y].art]);
-  const zeugen = ids.map((id) => { const q = quellen[id]; return `<li><b>${qlink(id, t)}</b><span><span class="art${q.art === "primaer" ? " erste" : ""}">${t.art[q.art]}.</span> ${esc(qdatum(q.datum, t.lang))}</span></li>`; }).join("\n");
+  const stufen = a.stufen.map((s, k) => {
+    const wann = s.datum ? ` ${/^\d{4}$/.test(s.datum) ? t.seit : t.am} ${datum(s.datum, t.lang)}` : "";
+    const aus = s.aussage ? `<p class="aussage">${t.aussage} <span class="w ${wklasse[s.aussage]}">${t.wert[s.aussage]}</span></p>` : "";
+    return `<div class="stufe" id="frage-${k + 1}"><h3>${t.fragen[k]}</h3><span class="w ${wklasse[s.wert]}">${t.wert[s.wert]}${wann}</span><p>${s[t.lang]} ${belege(s.q, ids, t)}</p>${aus}</div>`;
+  }).join("\n");
+  const zeugen = ids.map((id, n) => { const q = quellen[id]; return `<li><i>${n + 1}</i><b>${qlink(id, t)}</b><span><span class="art${q.art === "primaer" ? " erste" : ""}">${t.art[q.art]}.</span> ${esc(qdatum(q.datum, t.lang))}</span></li>`; }).join("\n");
   const labor = a.labor ? `<section class="laborfund" aria-labelledby="lab-h"><h2 id="lab-h">${t.hLabor}</h2><p class="klein">${t.laborHinweis}</p>${a.labor.map((e) => `<div class="fund"><span class="stempel ${e.stempel}">${t.stempel[e.stempel]}</span><h3>${e.titel[t.lang]}</h3><p>${e.text[t.lang]}</p><p><b>${t.laborGeprueft}:</b> ${e.geprueft[t.lang]}</p><p><b>${t.laborOffen}:</b> ${e.offen[t.lang]}</p><p class="klein">${t.laborStand} ${datum(e.datum, t.lang)} · <a href="https://github.com/maxim91136/beweislage/blob/main/${e.protokoll}">${t.laborBelege(e.experiment)}</a> · <a href="../${t.pfad.labor}">${t.nav[2]}</a></p></div>`).join("")}</section>` : "";
-  const neben = a.neben ? `<h2>${t.hNeben}</h2><p class="klein">${t.nebenHinweis}</p><ul class="neben">${a.neben.map((n) => `<li>${n[t.lang]} <span class="quelle">${t.quelle}: ${n.q.map((id) => qlink(id, t)).join("; ")}.</span></li>`).join("")}</ul>` : "";
+  const neben = a.neben ? `<h2>${t.hNeben}</h2><p class="klein">${t.nebenHinweis}</p><ul class="neben">${a.neben.map((n) => `<li>${n[t.lang]} ${belege(n.q, ids, t)}</li>`).join("")}</ul>` : "";
   const zettel = a.stufen[1].wert === "ja" || a.stufen[1].wert === "autoren" ? `<p class="zettel">${t.zettel}</p>` : "";
   const reiter = `<nav class="reiter" aria-label="${t.reiter}"><a class="alle" href="../${t.pfad.akten}">${t.zurueck}</a><ol>${akten.map((b, k) => b === a ? `<li><span aria-current="page"><b>${k + 1}</b> ${t.kurzname[b.slug]}</span></li>` : `<li><a href="${b.slug}.html"><b>${k + 1}</b> ${t.kurzname[b.slug]}</a></li>`).join("")}</ol></nav>`;
   const vorher = akten[i - 1], nachher = akten[i + 1];
-  const blaettern = `<nav class="blaettern" aria-label="${t.reiter}">${vorher ? `<a class="zur" rel="prev" href="${vorher.slug}.html"><span>${t.zurueckAkte}</span>${vorher.titel[t.lang]}</a>` : "<span></span>"}${nachher ? `<a class="vor" rel="next" href="${nachher.slug}.html"><span>${t.vor}</span>${nachher.titel[t.lang]}</a>` : `<a class="vor" href="../${t.pfad.akten}"><span>${t.zurueck}</span>${t.reiter}</a>`}</nav>`;
+  const blaettern = `<nav class="blaettern" aria-label="${t.blaettern}">${vorher ? `<a class="zur" rel="prev" href="${vorher.slug}.html"><span>${t.zurueckAkte}</span>${vorher.titel[t.lang]}</a>` : "<span></span>"}${nachher ? `<a class="vor" rel="next" href="${nachher.slug}.html"><span>${t.vor}</span>${nachher.titel[t.lang]}</a>` : `<a class="vor" href="../${t.pfad.akten}"><span>${t.zurueck}</span>${t.reiter}</a>`}</nav>`;
   const inhalt = `${reiter}
 <article class="blatt akte-blatt" data-geprueft="${a.geprueft || geprueft}"><header class="akte-kopf"><div><p>${t.kopf(i + 1, datum(a.geprueft || geprueft, t.lang))}</p><h1>${a.titel[t.lang]}</h1><p>${a.herkunft[t.lang]}</p></div><span class="stempel gross ${st}">${t.stempel[st]}</span></header>
 ${kurzantwort(a, t, st)}
+<nav class="vier" aria-label="${t.lage.streifen}"><ol>${a.stufen.map((s, k) => `<li><a href="#frage-${k + 1}"><span>${t.fragenKurz[k]}</span> <b class="w ${wklasse[s.wert]}">${t.wert[s.wert]}</b></a></li>`).join("")}</ol></nav>
 <p class="veraltet" hidden>${t.alt}</p>
 ${tatort(a, t, wurzelpfad)}
 ${ton(a, t, wurzelpfad)}
@@ -368,14 +405,15 @@ ${ton(a, t, wurzelpfad)}
 <h2>${t.hAnspruch}</h2><p class="anspruch">${a.anspruch[t.lang]}</p>
 <h2 class="mit"><img src="${wurzelpfad}bilder/kopf-inspektor.svg" width="54" height="54" alt="">${t.hErmittler}</h2>
 ${stufen}
+<details class="woerter"><summary>${t.lage.woerter}</summary>${legende(t)}</details>
 ${labor}
 ${neben}
 </div><aside>
-<h2 class="mit"><img src="${wurzelpfad}bilder/kopf-folio.svg" width="54" height="54" alt="">${t.hArchiv}</h2><ul class="zeugen">
+<h2 class="mit"><img src="${wurzelpfad}bilder/kopf-folio.svg" width="54" height="54" alt="">${t.hArchiv}</h2><ol class="zeugen">
 ${zeugen}
-</ul>
+</ol>
 <h2>${t.hOffen}</h2><ul class="unklar">${a.offen[t.lang].map((x) => `<li>${x}</li>`).join("")}</ul>
-<h2>${t.hVerlauf}</h2><ul class="verlauf">${a.verlauf.map(([d, de, en]) => `<li><time datetime="${d}">${datum(d, t.lang)}</time><span>${t.lang === "de" ? de : en}</span></li>`).join("")}</ul>
+<h2>${t.hVerlauf}</h2>${verlauf(a, t)}
 ${zettel}
 </aside></div></article>
 ${blaettern}`;
@@ -427,7 +465,7 @@ export function md(text) {
     if (l.startsWith("|")) {
       const rows = []; while (i < z.length && z[i].startsWith("|")) { rows.push(z[i].slice(1, -1).split("|").map((c) => c.trim())); i++; }
       const [h, , ...b] = rows;
-      out.push(`<div class="tabelle"><table><thead><tr>${h.map((c) => `<th scope="col">${inl(c)}</th>`).join("")}</tr></thead><tbody>${b.map((r) => `<tr>${r.map((c) => `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`); continue;
+      out.push(`<div class="tabelle" role="group" aria-label="Tabelle" tabindex="0"><table><thead><tr>${h.map((c) => c ? `<th scope="col">${inl(c)}</th>` : "<td></td>").join("")}</tr></thead><tbody>${b.map((r) => `<tr>${r.map((c) => `<td>${inl(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`); continue;
     }
     if (/^(- |\d+\. )/.test(l)) {
       const ord = /^\d/.test(l); const items = [];
@@ -476,7 +514,7 @@ function regeln(t) {
   const [h, punkte, hinweis] = REGELN_KURZ[t.lang];
   const kurz = `<section class="kern" aria-labelledby="kern"><h2 id="kern">${h}</h2><ol>${punkte.map((x) => `<li>${x}</li>`).join("")}</ol><p class="hinweis">${hinweis}</p></section>`;
   const inhalt = `<article class="blatt text regeln"><div${t.lang === "en" ? ' lang="de"' : ""}>${kopf}</div>${kurz}<div class="puppe"${t.lang === "en" ? ' lang="de"' : ""}>${kapitel}</div></article>`;
-  return seite(t, { titel: `${t.regelnTitel} – Beweislage.com`, tiefe: 0, aktiv: "regeln", gegen: (t.lang === "de" ? T.en : T.de).pfad.regeln, inhalt, beschreibung: t.regelnTitel, pfad: t.pfad.regeln });
+  return seite(t, { titel: `${t.regelnTitel} – Beweislage.com`, tiefe: 0, aktiv: "regeln", gegen: (t.lang === "de" ? T.en : T.de).pfad.regeln, inhalt, beschreibung: t.regelnWorum, pfad: t.pfad.regeln });
 }
 // Laborbericht lesbar machen: Frage vorn, „Festgelegt und gerechnet“ als kleine Zeile, das Ergebnis als Stempel. Der Wortlaut bleibt vollständig.
 export function versuch(x) {
@@ -559,6 +597,7 @@ export function satz(html) {
   return html.split(/(<(?:script|style|code|pre|title)\b[^]*?<\/(?:script|style|code|pre|title)>|<[^>]+>)/).map((teil, i) => i % 2 ? teil : teil
     .replace(/(?<=\d) (?=\d{3}(?!\d))/g, "\u202F")
     .replace(/(?<=\d) (?=(?:\$|%|€|USD|Uhr|UTC|h|min|Min\.)(?![\wäöü]))/g, "\u00A0")
+    .replace(/\bL-(?=Funktion|function|Wert|value)/g, "L\u2060-\u2060")
     .replace(/\b(z|u|d)\. (B|a|h)\./g, "$1.\u202F$2.")).join("");
 }
 

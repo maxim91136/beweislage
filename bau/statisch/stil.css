@@ -11,8 +11,8 @@
   --lampe:#f3d898;       /* Lampenlicht */
   --manila:#dbc898;      /* Aktenpapier */
   --tinte:#1b1712;
-  --blass:#6a5f45;       /* Bleistift auf Papier */
-  --stempel:#a3261d;     /* Stempelrot */
+  --blass:#554b33;       /* Bleistift auf Papier */
+  --stempel:#961f17;     /* Stempelrot */
   --blau:#23406a;        /* Durchschlagblau */
   --gruen:#24512f;
   --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
@@ -57,8 +57,8 @@ a:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
 /* Werte der Stufen: Worte statt Punkte */
 .w{font-weight:700}
 .w.ja{color:var(--gruen)}
-.w.teil{color:#7a4e00}
-.w.offen{color:#6b5320;font-weight:400;font-style:italic}   /* kein Unterstrich: sah aus wie ein Verweis */
+.w.teil{color:#6b4400}
+.w.offen{color:#5c4616;font-weight:400;font-style:italic}   /* kein Unterstrich: sah aus wie ein Verweis */
 .w.nein{color:#3d382d;font-weight:400}
 .dat{display:block;font-size:13px;color:var(--blass);font-weight:400}
 
@@ -442,3 +442,48 @@ h1,h2,h3{text-wrap:balance}
 .finanz{margin:26px 0 8px;padding:14px 18px 10px;border-left:4px solid var(--stempel);background:rgba(27,23,18,.07);max-width:72ch}
 .blatt.text .finanz h2{margin:0 0 8px}
 .finanz .klein{margin:6px 0 0}
+
+/* Startseite: die Lage aller sieben Probleme auf einen Blick */
+.lage{margin-top:36px;padding:30px 38px 22px}
+.lage .hinweis{margin-top:6px}
+.lage .register td,.lage .register th.akte{padding-top:11px;padding-bottom:10px}
+.lage .register th.akte{width:32%}
+.lage .stempel{font-size:12.5px;padding:6px 9px 4px}
+.lage+.laie{margin-top:44px}
+.woerter{margin-top:16px;font-size:15px}
+.woerter summary{cursor:pointer;color:var(--blau);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+.woerter .legende{margin-top:8px;border-top:0;padding-top:0}
+.stufe~.woerter .legende{grid-template-columns:1fr}
+@media(max-width:760px){
+  .lage{margin-top:26px;padding:20px 18px 14px}
+  .lage+.laie{margin-top:34px}
+  /* Handy: eine Kopfzeile, darunter je Problem Name und Stempel, dann die vier Antworten in denselben vier Spalten */
+  .lage .register .dat,.lage .register td[data-f]::before,.lage .register thead th:first-child,.lage .register thead th:last-child{display:none}
+  .lage .register thead{display:block;position:static}
+  .lage .register tr{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 8px;padding:12px 0 11px}
+  .lage .register thead tr{padding:0 0 7px;border-bottom:2px solid var(--tinte);align-items:end}
+  .lage .register thead th{border:0;padding:0;font-size:12px;line-height:1.25;white-space:normal}
+  .lage .register th.akte,.lage .register td{padding:0}
+  .lage .register td{font-size:13.5px;line-height:1.25}
+  .lage .register th.akte{width:auto;margin-bottom:0}
+  .lage .register .akte a{font-size:21px;padding:4px 0 2px}
+}
+
+/* Akte: die vier Antworten als Zeile, führt zu den Belegen */
+.vier ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--tinte)}
+.vier li+li{border-left:1px solid rgba(27,23,18,.4)}
+.vier a{display:block;height:100%;padding:10px 14px 9px;text-decoration:none;font-size:14px;color:var(--blass)}
+.vier a b{display:block;font-size:17px;margin-top:2px}
+.vier a:hover{background:rgba(255,244,205,.5)}
+.stufe:target{background:rgba(255,244,205,.55);box-shadow:0 0 0 8px rgba(255,244,205,.55)}
+.stufe,.zeugen li{scroll-margin-top:16px}
+@media(max-width:760px){.vier ol{grid-template-columns:repeat(2,minmax(0,1fr))}.vier li:nth-child(3){border-left:0}.vier li:nth-child(n+3){border-top:1px solid rgba(27,23,18,.4)}}
+
+/* Quellen: Nummern aus Madame Folios Liste */
+.quelle a{text-decoration-color:rgba(27,23,18,.3)}
+.quelle b{font-size:12px;color:var(--blau);vertical-align:.25em;line-height:1}
+.zeugen li{position:relative;padding-left:32px}
+.zeugen i{position:absolute;left:0;top:9px;font-style:normal;font-weight:700;font-size:14px;color:var(--blau)}
+.anspruch+.anspruch{margin-top:10px}
+.fuss p{margin:0 0 6px}
+.tabelle:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
