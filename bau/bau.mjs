@@ -17,7 +17,7 @@ export const T = {
     lang: "de", fragen: ["Behauptet", "Formal geprüft", "Von Menschen verstanden", "Von Clay anerkannt"], fragenKurz: ["Behauptet", "Formal geprüft", "Verstanden", "Von Clay anerkannt"],
     wert: { ja: "ja", teil: "Teilfall", autoren: "laut Autoren", arbeit: "in Arbeit", nein: "nein", unbelegt: "nicht belegt" },
     legende: [["ja", "ja", "belegt, mit Quelle und Datum."], ["Teilfall", "teil", "gilt nur für einen Teil des Problems."], ["laut Autoren", "offen", "nur die Autoren sagen es; niemand Unabhängiges hat es bestätigt."], ["in Arbeit", "offen", "ein lesbarer Text liegt vor, begutachtet ist er nicht."], ["nein", "nein", "belegt nicht erfüllt."], ["nicht belegt", "offen", "dazu gibt es keine Quelle, weder dafür noch dagegen."]],
-    lage: { h: "Die Lage auf einen Blick", problem: "Problem", stand: "Stempel", woerter: "Was die Antworten bedeuten", streifen: "Vier Fragen, vier Antworten", aelter: (n) => `${n} ältere Einträge` },
+    lage: { h: "Die Lage auf einen Blick", problem: "Problem", stand: "Stempel", woerter: "Was die Antworten bedeuten", streifen: "Vier Fragen, vier Antworten", aelter: (n) => `${n} ältere Einträge`, lean: "Lean ist ein Computerprogramm, das einen Beweis Schritt für Schritt nachrechnet. Ob der geprüfte Satz wirklich das Problem trifft, müssen Menschen beurteilen.", akten: "Direkt zu den sieben Akten" },
     stempel: { offen: "Offen", behauptet: "Behauptet", anerkannt: "Anerkannt" },
     art: { primaer: "Erste Hand", fach: "Fachquelle", sekundaer: "Presse oder Nachschlagewerk" },
     nav: ["Akten", "Regeln", "Labor", "Story"],
@@ -50,7 +50,7 @@ export const T = {
     lang: "en", fragen: ["Claimed", "Formally checked", "Understood by humans", "Recognised by Clay"], fragenKurz: ["Claimed", "Formally checked", "Understood", "Recognised by Clay"],
     wert: { ja: "yes", teil: "partial case", autoren: "per the authors", arbeit: "in progress", nein: "no", unbelegt: "not documented" },
     legende: [["yes", "ja", "documented, with source and date."], ["partial case", "teil", "holds only for part of the problem."], ["per the authors", "offen", "only the authors say so; nobody independent has confirmed it."], ["in progress", "offen", "a readable text exists but has not been refereed."], ["no", "nein", "documented as not met."], ["not documented", "offen", "there is no source on this, neither for nor against."]],
-    lage: { h: "Where things stand", problem: "Problem", stand: "Stamp", woerter: "What the answers mean", streifen: "Four questions, four answers", aelter: (n) => `${n} earlier entries` },
+    lage: { h: "Where things stand", problem: "Problem", stand: "Stamp", woerter: "What the answers mean", streifen: "Four questions, four answers", aelter: (n) => `${n} earlier entries`, lean: "Lean is a computer program that replays a proof step by step. Whether the checked statement really is the problem in question is for people to judge.", akten: "Straight to the seven files" },
     stempel: { offen: "Open", behauptet: "Claimed", anerkannt: "Recognised" },
     art: { primaer: "First hand", fach: "Specialist source", sekundaer: "Press or reference work" },
     nav: ["Files", "Rules", "Lab", "Story"],
@@ -254,6 +254,7 @@ function start(t) {
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>
 <p class="laie">${t.laie}</p>
+<p class="laie direkt"><a href="#akten">${t.lage.akten} ↓</a></p>
 ${laborstand(t, true)}
 ${neuBlock(t)}
 ${streifen(t)}
@@ -392,7 +393,7 @@ ${ton(a, t, wurzelpfad)}
 <h2>${t.hAnspruch}</h2><p class="anspruch">${a.anspruch[t.lang]}</p>
 <h2 class="mit"><img src="${wurzelpfad}bilder/kopf-inspektor.svg" width="54" height="54" alt="">${t.hErmittler}</h2>
 ${stufen}
-<details class="woerter"><summary>${t.lage.woerter}</summary>${legende(t)}</details>
+<details class="woerter"><summary>${t.lage.woerter}</summary>${legende(t)}<p class="klein">${t.lage.lean}</p></details>
 ${labor}
 ${neben}
 </div><aside>

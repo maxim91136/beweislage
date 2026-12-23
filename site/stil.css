@@ -408,6 +408,7 @@ h1,h2,h3{text-wrap:balance}
 .blatt.text li{margin:6px 0}
 .blatt.text code{overflow-wrap:anywhere}
 .laie+.laie{margin-top:-6px}
+.direkt a{display:inline-block;padding:6px 0;color:var(--lampe);font-weight:700;text-underline-offset:4px}
 .blatt.text li>p{margin:0 0 8px}
 .blatt.text li>p:last-child{margin-bottom:0}
 .stufe .quelle{display:block;margin-top:6px;font-size:14px;line-height:1.5}
