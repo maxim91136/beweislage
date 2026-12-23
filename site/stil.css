@@ -444,31 +444,11 @@ h1,h2,h3{text-wrap:balance}
 .blatt.text .finanz h2{margin:0 0 8px}
 .finanz .klein{margin:6px 0 0}
 
-/* Startseite: die Lage aller sieben Probleme auf einen Blick */
-.lage{margin-top:36px;padding:30px 38px 22px}
-.lage .hinweis{margin-top:6px}
-.lage .register td,.lage .register th.akte{padding-top:11px;padding-bottom:10px}
-.lage .register th.akte{width:32%}
-.lage .stempel{font-size:12.5px;padding:6px 9px 4px}
-.lage+.laie{margin-top:44px}
+/* Was die Antworten bedeuten, zum Aufklappen */
 .woerter{margin-top:16px;font-size:15px}
 .woerter summary{cursor:pointer;color:var(--blau);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
 .woerter .legende{margin-top:8px;border-top:0;padding-top:0}
 .stufe~.woerter .legende{grid-template-columns:1fr}
-@media(max-width:760px){
-  .lage{margin-top:26px;padding:20px 18px 14px}
-  .lage+.laie{margin-top:34px}
-  /* Handy: eine Kopfzeile, darunter je Problem Name und Stempel, dann die vier Antworten in denselben vier Spalten */
-  .lage .register .dat,.lage .register td[data-f]::before,.lage .register thead th:first-child,.lage .register thead th:last-child{display:none}
-  .lage .register thead{display:block;position:static}
-  .lage .register tr{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px 8px;padding:12px 0 11px}
-  .lage .register thead tr{padding:0 0 7px;border-bottom:2px solid var(--tinte);align-items:end}
-  .lage .register thead th{border:0;padding:0;font-size:12px;line-height:1.25;white-space:normal}
-  .lage .register th.akte,.lage .register td{padding:0}
-  .lage .register td{font-size:13.5px;line-height:1.25}
-  .lage .register th.akte{width:auto;margin-bottom:0}
-  .lage .register .akte a{font-size:21px;padding:4px 0 2px}
-}
 
 /* Akte: die vier Antworten als Zeile, führt zu den Belegen */
 .vier ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--tinte)}
