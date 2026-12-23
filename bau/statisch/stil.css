@@ -468,3 +468,54 @@ h1,h2,h3{text-wrap:balance}
 .anspruch+.anspruch{margin-top:10px}
 .fuss p{margin:0 0 6px}
 .tabelle:focus-visible{outline:3px solid var(--blau);outline-offset:2px}
+
+/* Schlagzeilen einordnen (Startseite) */
+.schlagzeilen{margin:44px 0 0;max-width:820px}
+.schlagzeilen h2{font:italic 500 clamp(28px,3.4vw,40px)/1.1 var(--display);color:var(--lampe);margin:0 0 6px}
+.schlagzeilen .klein{color:#b9b092;margin:0 0 16px}
+.schlagzeilen details{background:#efe6cf;color:#1b1712;margin:0 0 10px;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.schlagzeilen summary{cursor:pointer;list-style:none;padding:15px 46px 13px 20px;position:relative}
+.schlagzeilen summary::-webkit-details-marker{display:none}
+.schlagzeilen summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:700 24px/1 var(--schreib);color:var(--stempel)}
+.schlagzeilen details[open] summary::after{content:"\2212"}
+.schlagzeilen summary:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
+.schlagzeilen .satz{font:500 clamp(20px,2.5vw,26px)/1.2 var(--display)}
+.schlagzeilen .urteil{padding:4px 20px 14px;border-top:1px solid rgba(27,23,18,.25)}
+.schlagzeilen .urteil p{margin:10px 0 0;max-width:66ch}
+.schlagzeilen .urteil .stempel{margin:14px 0 2px;color:var(--stempel)}
+.schlagzeilen .urteil .stempel.offen{color:#4a4436}.schlagzeilen .urteil .stempel.anerkannt{color:var(--blau)}
+.schlagzeilen .urteil a{font-weight:700;color:var(--stempel);text-underline-offset:3px}
+
+/* Chronik: der rote Faden */
+.blatt.chronik{max-width:none}
+.chronik .wand{margin:26px 0 10px}
+.rotfaden{display:block;width:100%;height:auto;overflow:visible}
+.rotfaden.hoch{display:none}
+.rotfaden .gitter{stroke:rgba(27,23,18,.28);stroke-width:1;stroke-dasharray:2 5;fill:none}
+.rotfaden .monat{font:400 14px var(--schreib);fill:var(--blass)}
+.rotfaden .name{font:500 18px var(--display);fill:var(--tinte)}
+.rotfaden .nummer{font:700 14px var(--schreib);fill:var(--stempel)}
+.rotfaden .faden{fill:none;stroke:var(--stempel);stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 2px 1px rgba(0,0,0,.3))}
+.rotfaden .ziel{fill:transparent}
+.rotfaden .nadel{fill:#efc765;stroke:#3a2a10;stroke-width:1.8;filter:drop-shadow(1px 3px 1.5px rgba(0,0,0,.4))}
+.rotfaden .eigen{fill:var(--blau);stroke:#efe6cf;stroke-width:1.5}
+.rotfaden .zahl{font:700 12px var(--schreib);fill:#1b1712;pointer-events:none}
+.rotfaden .zahl.hell{fill:#fff6dc}
+.rotfaden a:hover .nadel,.rotfaden a:focus-visible .nadel{fill:#fff2c4}
+.rotfaden a:focus-visible{outline:3px solid var(--blau);outline-offset:1px}
+.chronik .spuren{display:none}
+.chronik .tage{list-style:none;padding:0;margin:0}
+.chronik .tage>li{display:grid;grid-template-columns:12ch 1fr;gap:4px 18px;padding:11px 0;margin:0;border-bottom:1px solid rgba(27,23,18,.22);max-width:none;scroll-margin-top:16px}
+.chronik .tage>li:target{background:rgba(255,244,205,.6);box-shadow:0 0 0 8px rgba(255,244,205,.6)}
+.chronik .tage time{color:var(--blass);white-space:nowrap}
+.chronik .tage ul{list-style:none;padding:0;margin:0}
+.chronik .tage ul li{margin:0 0 8px}.chronik .tage ul li:last-child{margin-bottom:0}
+.chronik .tage ul a{font-weight:700;margin-right:4px}
+.chronik .tage .eigen{border-left:4px solid var(--blau);padding-left:12px}
+@media(max-width:760px){
+  .rotfaden.quer{display:none}.rotfaden.hoch{display:block}
+  .chronik .spuren{display:flex;flex-wrap:wrap;gap:4px 50px;margin:14px 0 10px;padding-left:22px;font-size:15px}
+  .chronik .spuren li{margin:0;white-space:nowrap}
+  .chronik .spuren li::marker{color:var(--stempel);font-weight:700}
+  .chronik .tage>li{grid-template-columns:1fr}
+}

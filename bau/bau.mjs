@@ -2,6 +2,7 @@
 import { mkdirSync, writeFileSync, readFileSync, cpSync, rmSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { bild, ereignisse } from "./chronik.mjs";
 import { akten, quellen, geprueft } from "../daten/akten.mjs";
 import { antworten } from "../daten/antworten.mjs";
 
@@ -17,6 +18,13 @@ export const T = {
     lang: "de", fragen: ["Behauptet", "Formal geprüft", "Von Menschen verstanden", "Von Clay anerkannt"], fragenKurz: ["Behauptet", "Formal geprüft", "Verstanden", "Von Clay anerkannt"],
     wert: { ja: "ja", teil: "Teilfall", autoren: "laut Autoren", arbeit: "in Arbeit", nein: "nein", unbelegt: "nicht belegt" },
     legende: [["ja", "ja", "belegt, mit Quelle und Datum."], ["Teilfall", "teil", "gilt nur für einen Teil des Problems."], ["laut Autoren", "offen", "nur die Autoren sagen es; niemand Unabhängiges hat es bestätigt."], ["in Arbeit", "offen", "ein lesbarer Text liegt vor, begutachtet ist er nicht."], ["nein", "nein", "belegt nicht erfüllt."], ["nicht belegt", "offen", "dazu gibt es keine Quelle, weder dafür noch dagegen."]],
+    chronik: { h: "Der rote Faden", lead: "Was in den sieben Akten wann geschah: Ansprüche, Nachprüfungen, Entscheidungen. Jede Nadel führt zum Eintrag, jeder Eintrag zur Akte mit den Quellen.", bild: "Zeitleiste ab September 2026, eine Spur je Akte", eintrag: ["Eintrag", "Einträge"], zeichen: "Runde Nadel: etwas ist passiert. Eckige Nadel: Das Büro hat dabei eine Antwort geändert. Eine Zahl heißt: mehrere Einträge kurz nacheinander; die Nadel führt zum jüngsten.", davor: "Davor", alle: "Alle Ereignisse auf einer Zeitleiste", stand: (n, d) => `${n} Einträge, Stand ${d}.` },
+    schlagzeilen: { h: "Stimmt die Schlagzeile?", lead: "Fünf erfundene Sätze, wie sie in der Zeitung stehen könnten. Ein Tipp auf den Satz zeigt, was davon belegt ist.", stimmt: "Was stimmt", fehlt: "Was fehlt", zur: "Zur Akte", liste: [
+      ["riemann", "„KI beweist die Riemannsche Vermutung“", "Ein Beweis liegt vor, und Maschinen haben ihn unabhängig nachgerechnet.", "Fachleute schreiben ihn noch lesbar auf, begutachtet erschienen ist nichts. Anerkannt hat Clay ihn nicht."],
+      ["birch-swinnerton-dyer", "„Nächstes Millennium-Problem gelöst“", "Seit dem 19.12.2026 gibt es einen Anspruch auf Birch und Swinnerton-Dyer, und ein Computerprogramm hat den formalen Beweis bestätigt.", "Ob dabei genau die Preisfrage geprüft wurde, ist nicht belegt. Begutachtet erschienen ist nichts."],
+      ["p-gegen-np", "„Verschlüsselung geknackt: P gleich NP“", "Es gibt neue Ansprüche zu verwandten Fragen.", "Niemand mit einsehbarem Text beansprucht, P gegen NP entschieden zu haben, weder so noch so."],
+      ["yang-mills", "„Physik-Rätsel um die Kernkraft gelöst“", "OpenAI beansprucht, dass es die Theorie mathematisch gibt.", "Die Massenlücke, die zweite Hälfte der Frage, beansprucht OpenAI nicht."],
+      ["poincare", "„Alle Millennium-Probleme sind noch offen“", "Bei sechs von sieben ist keine Lösung anerkannt.", "Eines ist seit 2010 anerkannt: die Poincaré-Vermutung, bewiesen von Grigori Perelman."]] },
     lage: { h: "Die Lage auf einen Blick", problem: "Problem", stand: "Stempel", woerter: "Was die Antworten bedeuten", streifen: "Vier Fragen, vier Antworten", aelter: (n) => `${n} ältere Einträge`, lean: "Lean ist ein Computerprogramm, das einen Beweis Schritt für Schritt nachrechnet. Ob der geprüfte Satz wirklich das Problem trifft, müssen Menschen beurteilen.", akten: "Direkt zu den sieben Akten" },
     stempel: { offen: "Offen", behauptet: "Behauptet", anerkannt: "Anerkannt" },
     art: { primaer: "Erste Hand", fach: "Fachquelle", sekundaer: "Presse oder Nachschlagewerk" },
@@ -43,13 +51,20 @@ export const T = {
        ["P gegen NP: der kleinste Schaltkreis", "Wie viele Gatter braucht man mindestens für jede der 65 536 Rechenregeln mit vier Eingängen? Festgelegt und gerechnet am 29.11.2026. Ergebnis: kein Fund. Höchstens sieben Gatter sind nötig, und die Verteilung stimmt in jeder Zeile mit der Tabelle von Donald Knuth überein (2 720 Regeln brauchen sieben Gatter). Eine zweite veröffentlichte Tabelle weicht davon ab; unsere Rechnung stützt Knuth. Jeder Schaltkreis wurde von einem getrennten Programm nachgerechnet.\n\nDass es mit weniger Gattern nicht geht, ist dreifach gestützt: durch zwei Löser, durch eine vollständige Suche mit einem eigenen Programm über rund 5 Milliarden Schaltkreise und durch 879 Beweisprotokolle, die ein unabhängiges Prüfprogramm angenommen hat.\n\nDas ist ein Rechenergebnis, kein Beweis, und es sagt nichts über P gegen NP. Festlegung in den Regeln, Programme und Protokolle im Repository unter labor/p1, labor/p3 und labor/p4."],
        ["Birch und Swinnerton-Dyer: eine Quadratzahl", "Die Vermutung sagt für jede elliptische Kurve eine Zahl voraus, die eine ganze Quadratzahl sein muss. Festgelegt und gerechnet am 29.11.2026 für 22 902 selbst erzeugte Kurven. Ergebnis: kein Fund. Alle 19 394 geprüften Kurven liefern eine Quadratzahl, fast immer die 1, 133-mal die 4 und 23-mal die 9. Eine Kontrollkurve aus der Literatur liefert wie erwartet 4. Die übrigen 3 508 Kurven haben Rang 2 oder mehr und wurden wie festgelegt nicht geprüft. Den wichtigsten Baustein, den L-Wert, hat ein zweites, eigenes Programm für alle 7 759 Kurven mit Rang 0 unabhängig bestätigt. Das ist ein Indiz, kein Beweis."]]],
     nf: ["Diese Seite gibt es nicht", "Die Adresse führt zu keiner Akte.", "Zum Register"],
-    pfad: { start: "index.html", akten: "index.html#akten", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", buero: "buero.html", kassenbuch: "kassenbuch.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
+    pfad: { start: "index.html", akten: "index.html#akten", akte: (s) => `akte/${s}.html`, regeln: "regeln.html", labor: "labor.html", buero: "buero.html", kassenbuch: "kassenbuch.html", chronik: "chronik.html", impressum: "impressum.html", datenschutz: "datenschutz.html", pre: "" },
     recht: ["Impressum", "Datenschutz"],
   },
   en: {
     lang: "en", fragen: ["Claimed", "Formally checked", "Understood by humans", "Recognised by Clay"], fragenKurz: ["Claimed", "Formally checked", "Understood", "Recognised by Clay"],
     wert: { ja: "yes", teil: "partial case", autoren: "per the authors", arbeit: "in progress", nein: "no", unbelegt: "not documented" },
     legende: [["yes", "ja", "documented, with source and date."], ["partial case", "teil", "holds only for part of the problem."], ["per the authors", "offen", "only the authors say so; nobody independent has confirmed it."], ["in progress", "offen", "a readable text exists but has not been refereed."], ["no", "nein", "documented as not met."], ["not documented", "offen", "there is no source on this, neither for nor against."]],
+    chronik: { h: "The red thread", lead: "What happened when in the seven files: claims, checks, decisions. Every pin leads to the entry, every entry to the file with its sources.", bild: "Timeline from September 2026, one track per file", eintrag: ["entry", "entries"], zeichen: "Round pin: something happened. Square pin: the office changed an answer along the way. A number means several entries in quick succession; the pin leads to the latest.", davor: "Before that", alle: "All events on one timeline", stand: (n, d) => `${n} entries, as of ${d}.` },
+    schlagzeilen: { h: "Is the headline right?", lead: "Five invented sentences of the kind a newspaper might print. Tap one to see how much of it is backed up.", stimmt: "What is right", fehlt: "What is missing", zur: "Open the file", liste: [
+      ["riemann", "“AI proves the Riemann hypothesis”", "A proof exists, and machines have replayed it independently.", "Experts are still writing it up in readable form, and nothing has appeared in a refereed journal. Clay has not recognised it."],
+      ["birch-swinnerton-dyer", "“Another Millennium Problem solved”", "Since 19 Dec 2026 there is a claim on Birch and Swinnerton-Dyer, and a computer program has confirmed the formal proof.", "Whether that check covers exactly the prize question is not documented. Nothing has appeared in a refereed journal."],
+      ["p-gegen-np", "“Encryption broken: P equals NP”", "There are new claims on related questions.", "Nobody with a text one can inspect claims to have settled P versus NP, either way."],
+      ["yang-mills", "“Riddle of the nuclear force solved”", "OpenAI claims that the theory exists mathematically.", "OpenAI does not claim the mass gap, the second half of the question."],
+      ["poincare", "“All Millennium Problems are still open”", "For six of the seven no solution has been recognised.", "One has been recognised since 2010: the Poincaré conjecture, proved by Grigori Perelman."]] },
     lage: { h: "Where things stand", problem: "Problem", stand: "Stamp", woerter: "What the answers mean", streifen: "Four questions, four answers", aelter: (n) => `${n} earlier entries`, lean: "Lean is a computer program that replays a proof step by step. Whether the checked statement really is the problem in question is for people to judge.", akten: "Straight to the seven files" },
     stempel: { offen: "Open", behauptet: "Claimed", anerkannt: "Recognised" },
     art: { primaer: "First hand", fach: "Specialist source", sekundaer: "Press or reference work" },
@@ -76,7 +91,7 @@ export const T = {
        ["P versus NP: the smallest circuit", "How many gates does it take, at minimum, for each of the 65,536 rules with four inputs? Fixed and computed on 29 Nov 2026. Result: no finding. Seven gates are the most ever needed, and the distribution matches Donald Knuth’s table in every row (2,720 rules need seven gates). A second published table differs; our computation supports Knuth. Every circuit was recomputed by a separate program.\n\nThat fewer gates do not suffice is supported three ways: by two solvers, by an exhaustive search with a program of our own over about 5 billion circuits, and by 879 proof logs accepted by an independent checker.\n\nThis is a computed result, not a proof, and it says nothing about P versus NP. The pre-registration is in the rules; programs and logs are in the repository under labor/p1, labor/p3 and labor/p4."],
        ["Birch and Swinnerton-Dyer: a square number", "For every elliptic curve the conjecture predicts a number that must be a perfect square. Fixed and computed on 29 Nov 2026 for 22,902 curves we generated ourselves. Result: no finding. All 19,394 curves tested give a perfect square: almost always 1, the value 4 in 133 cases and 9 in 23. A control curve from the literature gives 4, as expected. The remaining 3,508 curves have rank 2 or more and, as fixed beforehand, were not tested. The key ingredient, the L-value, was confirmed independently by a second program of our own for all 7,759 curves of rank 0. This is evidence, not a proof."]]],
     nf: ["This page does not exist", "The address leads to no file.", "To the register"],
-    pfad: { start: "index.html", akten: "index.html#akten", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", buero: "office.html", kassenbuch: "cash-book.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
+    pfad: { start: "index.html", akten: "index.html#akten", akte: (s) => `file/${s}.html`, regeln: "rules.html", labor: "lab.html", buero: "office.html", kassenbuch: "cash-book.html", chronik: "timeline.html", impressum: "legal-notice.html", datenschutz: "privacy.html", pre: "en/" },
     recht: ["Legal notice", "Privacy"],
   },
 };
@@ -242,7 +257,7 @@ ${szenen}
 function neuBlock(t) {
   const x = X[t.lang];
   const li = neu.slice(0, 5).map((e) => `<li><time datetime="${e.datum}">${datum(e.datum, t.lang)}</time><a href="${neuZiel(e.link, t)}">${esc(e.titel[t.lang])}</a><span>${esc(e.satz[t.lang])}</span></li>`).join("");
-  return `<section class="neu" aria-labelledby="neu-h"><h2 id="neu-h">${x.neu}</h2><p class="klein">${x.neuLead}</p><ul>${li}</ul><p class="feedlink"><a href="feed.xml" type="application/atom+xml">${x.feed}</a> · ${x.feedHinweis}</p></section>`;
+  return `<section class="neu" aria-labelledby="neu-h"><h2 id="neu-h">${x.neu}</h2><p class="klein">${x.neuLead}</p><ul>${li}</ul><p class="feedlink"><a href="${t.pfad.chronik}"><b>${t.chronik.alle}</b></a></p><p class="feedlink"><a href="feed.xml" type="application/atom+xml">${x.feed}</a> · ${x.feedHinweis}</p></section>`;
 }
 
 // Was die Antworten bedeuten (Wortlaut aus REGELN.md), zum Aufklappen in jeder Akte.
@@ -250,15 +265,41 @@ function legende(t) {
   return `<dl class="legende">${t.legende.map(([wort, art, sinn]) => `<div><dt class="w ${art}">${wort}</dt><dd>${sinn}</dd></div>`).join("")}</dl>`;
 }
 
+// Schlagzeilen einordnen: Sätze, wie sie in der Zeitung stehen könnten (erfunden), darunter Stempel und Stand aus den Daten.
+function schlagzeilen(t) {
+  const x = t.schlagzeilen;
+  const eine = ([slug, satz, stimmt, fehlt]) => {
+    const a = akten.find((b) => b.slug === slug), st = stempel(a);
+    return `<details><summary><span class="satz">${satz}</span></summary><div class="urteil"><span class="stempel ${st}">${t.stempel[st]}</span><p><b>${x.stimmt}:</b> ${stimmt}</p><p><b>${x.fehlt}:</b> ${fehlt}</p><p><a href="${t.pfad.akte(slug)}">${x.zur}: ${a.titel[t.lang]}</a></p></div></details>`;
+  };
+  return `<section class="schlagzeilen" aria-labelledby="sz-h"><h2 id="sz-h">${x.h}</h2><p class="klein">${x.lead}</p>${x.liste.map(eine).join("\n")}</section>`;
+}
+
+// Die Chronik aller Akten (bau/chronik.mjs): roter Faden als Bild, darunter jeder Eintrag mit Akte.
+function chronik(t) {
+  const c = t.chronik, alle = ereignisse(), tag = (d) => datum(d, t.lang), genau = alle.filter((e) => e.datum >= "2026-09"), davor = alle.filter((e) => e.datum < "2026-09");
+  const monat = (m) => new Date(`${m}-15T12:00:00Z`).toLocaleDateString(t.lang === "de" ? "de-DE" : "en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  const liste = (es) => `<ol class="tage">${[...new Set(es.map((e) => e.datum))].map((d) => `<li id="t-${d}"><time datetime="${d}">${tag(d)}</time><ul>${es.filter((e) => e.datum === d).map((e) => `<li${e.eigen ? ' class="eigen"' : ""}><a href="${t.pfad.akte(e.slug)}">${t.kurzname[e.slug]}</a> ${e[t.lang]}</li>`).join("")}</ul></li>`).join("")}</ol>`;
+  const monate = [...new Set(genau.map((e) => e.datum.slice(0, 7)))];
+  const inhalt = `<article class="blatt text chronik"><h1>${c.h}</h1><p>${c.lead}</p>
+<div class="wand">${bild(t, true, geprueft, tag)}${bild(t, false, geprueft, tag)}</div>
+<ol class="spuren">${akten.map((a) => `<li><a href="${t.pfad.akte(a.slug)}">${t.kurzname[a.slug]}</a></li>`).join("")}</ol>
+<p class="klein">${c.zeichen} ${c.stand(alle.length, tag(geprueft))}</p>
+${monate.map((m) => `<h2>${monat(m)}</h2>${liste(genau.filter((e) => e.datum.startsWith(m)))}`).join("\n")}
+<h2>${c.davor}</h2>${liste(davor)}</article>`;
+  return seite(t, { titel: `${c.h} – Beweislage.com`, tiefe: 0, aktiv: "", gegen: (t.lang === "de" ? T.en : T.de).pfad.chronik, inhalt, beschreibung: c.lead, pfad: t.pfad.chronik, geaendert: geprueft });
+}
+
 function start(t) {
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>
 <p class="laie">${t.laie}</p>
 <p class="laie direkt"><a href="#akten">${t.lage.akten} ↓</a></p>
-${laborstand(t, true)}
-${neuBlock(t)}
+${schlagzeilen(t)}
 ${streifen(t)}
 ${wand(t)}
+${laborstand(t, true)}
+${neuBlock(t)}
 `;
   return seite(t, { titel: t.titel, tiefe: 0, aktiv: "akten", gegen: (t.lang === "de" ? T.en : T.de).pfad.start, inhalt, beschreibung: t.unter, pfad: t.pfad.start, geaendert: geprueft,
     ld: [{ "@context": "https://schema.org", "@type": "WebSite", name: "Beweislage.com", url: BASIS + "/", description: t.unter, inLanguage: ["de", "en"], publisher: { "@type": "Organization", name: "Dreier Labs", url: "https://dreierlabs.com" } }] });
@@ -599,7 +640,7 @@ function atom(t) {
 // llms.txt für KI-Assistenten und KI-Suche: Aufbau nach llmstxt.org. Alles aus den Daten, nichts von Hand.
 function llms() {
   const zeile = (t, a) => `- [${a.titel[t.lang]}](${fest(t.pfad.pre + t.pfad.akte(a.slug))}) – ${X[t.lang].kurzStempel}: ${t.stempel[stempel(a)]}. ${antworten[a.slug].text[t.lang]}`;
-  const seiten = (t) => [["regeln", t.regelnTitel], ["labor", t.laborTitel], ["buero", t.nav[3]], ["kassenbuch", LABORSTAND[t.lang].kasseTitel]].map(([k, n]) => `- [${n}](${fest(t.pfad.pre + t.pfad[k])})`);
+  const seiten = (t) => [["regeln", t.regelnTitel], ["labor", t.laborTitel], ["buero", t.nav[3]], ["chronik", t.chronik.h], ["kassenbuch", LABORSTAND[t.lang].kasseTitel]].map(([k, n]) => `- [${n}](${fest(t.pfad.pre + t.pfad[k])})`);
   return `# Beweislage.com
 
 > Beweislage.com zeigt für die sieben Millennium-Probleme der Mathematik, wie weit jeder Lösungsanspruch wirklich belegt ist. Vier getrennte Fragen je Akte: behauptet, formal geprüft, von Menschen verstanden, von Clay anerkannt. Jede Angabe mit Quelle und Datum. Stand der Akten: ${datum(geprueft, "de")}.
@@ -642,6 +683,7 @@ export function bauen(ziel = standardziel) {
     schreib(pre + t.pfad.labor, labor(t));
     schreib(pre + t.pfad.buero, buero(t));
     schreib(pre + t.pfad.kassenbuch, kassenbuch(t));
+    schreib(pre + t.pfad.chronik, chronik(t));
     schreib(pre + t.pfad.impressum, recht(t, "impressum"));
     schreib(pre + t.pfad.datenschutz, recht(t, "datenschutz"));
   }
