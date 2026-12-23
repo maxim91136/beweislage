@@ -116,8 +116,8 @@ a:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
   .buero{grid-template-columns:1fr;gap:22px;margin-top:46px}
   .akte-blatt{padding:24px 18px}
   .akte-kopf{flex-direction:column-reverse;gap:14px}
-  .spalten{grid-template-columns:1fr;gap:0}
-  .verlauf li{grid-template-columns:84px 1fr}
+  .spalten{grid-template-columns:minmax(0,1fr);gap:0}
+  .verlauf li{grid-template-columns:84px minmax(0,1fr)}
 }
 .mobil-st{display:none}
 @media(prefers-reduced-motion:no-preference){.stempel{transition:transform .15s}}
@@ -412,9 +412,9 @@ h1,h2,h3{text-wrap:balance}
 .blatt.text li>p{margin:0 0 8px}
 .blatt.text li>p:last-child{margin-bottom:0}
 .stufe .quelle{display:block;margin-top:6px;font-size:14px;line-height:1.5}
-.verlauf li{grid-template-columns:12ch 1fr}
+.verlauf li{grid-template-columns:12ch minmax(0,1fr)}
 .verlauf time{white-space:nowrap}
-@media (max-width:640px){.verlauf li{grid-template-columns:12ch 1fr}}
+@media (max-width:640px){.verlauf li{grid-template-columns:12ch minmax(0,1fr)}}
 /* Tabellen auf dem Handy: Spalten so breit wie ihr Inhalt (seitlich wischen), statt gequetschter, hoher Zeilen */
 @media (max-width:640px){.tabelle table{width:max-content;min-width:100%}.tabelle th,.tabelle td{max-width:30ch}}
 .stufe p+p{margin-top:8px}
@@ -519,3 +519,7 @@ h1,h2,h3{text-wrap:balance}
   .chronik .spuren li::marker{color:var(--stempel);font-weight:700}
   .chronik .tage>li{grid-template-columns:1fr}
 }
+/* Sehr schmale Handys: Datum über dem Eintrag und kleinere Überschrift, sonst schieben lange Wörter die Seite aus dem Bild. */
+@media (max-width:360px){.verlauf li{grid-template-columns:minmax(0,1fr);gap:0}.blatt.text h1{font-size:23px}.kopf nav{justify-content:flex-start}}
+/* Tippflächen: Einzeln stehende Links sind mindestens 24 px hoch, ohne dass sich der Abstand ändert. */
+.fuss a:not([id]),.reiter .alle,.urteil a,.feedlink a{display:inline-block;padding:5px 0;margin-top:-5px;margin-bottom:-5px}
