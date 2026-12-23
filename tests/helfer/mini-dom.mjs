@@ -191,7 +191,7 @@ export class Dokument extends Knoten {
 /* Baut aus einfachem HTML (ohne Skripte) Knoten; reicht für die festen Gerüste der Seiten in den Tests. */
 export function html(doc, quelle, ziel) {
   const stapel = [ziel];
-  const re = /<\/([\w-]+)\s*>|<([\w-]+)((?:\s+[\w:-]+(?:=(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*(\/?)>|([^<]+)/g;
+  const re = /<\/([\w-]+)\s*>|<([\w-]+)((?:\s+[\w:-]+(?:=(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(\/?)>|([^<]+)/g;
   const leer = new Set(['img', 'input', 'br', 'meta', 'link', 'hr', 'source', 'path', 'circle', 'line', 'rect']);
   let m;
   while ((m = re.exec(quelle))) {

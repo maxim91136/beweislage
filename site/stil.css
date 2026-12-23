@@ -506,7 +506,6 @@ h1,h2,h3{text-wrap:balance}
 .schlagzeilen .urteil a{font-weight:700;color:var(--stempel);text-underline-offset:3px}
 
 /* Chronik: der rote Faden */
-.zurchronik{margin:10px 0 0;font-weight:700}
 .blatt.chronik{max-width:none}
 .chronik .wand{margin:26px 0 10px}
 .rotfaden{display:block;width:100%;height:auto;overflow:visible}

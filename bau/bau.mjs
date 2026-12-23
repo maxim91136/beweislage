@@ -18,7 +18,7 @@ export const T = {
     lang: "de", fragen: ["Behauptet", "Formal geprüft", "Von Menschen verstanden", "Von Clay anerkannt"], fragenKurz: ["Behauptet", "Formal geprüft", "Verstanden", "Von Clay anerkannt"],
     wert: { ja: "ja", teil: "Teilfall", autoren: "laut Autoren", arbeit: "in Arbeit", nein: "nein", unbelegt: "nicht belegt" },
     legende: [["ja", "ja", "belegt, mit Quelle und Datum."], ["Teilfall", "teil", "gilt nur für einen Teil des Problems."], ["laut Autoren", "offen", "nur die Autoren sagen es; niemand Unabhängiges hat es bestätigt."], ["in Arbeit", "offen", "ein lesbarer Text liegt vor, begutachtet ist er nicht."], ["nein", "nein", "belegt nicht erfüllt."], ["nicht belegt", "offen", "dazu gibt es keine Quelle, weder dafür noch dagegen."]],
-    chronik: { h: "Der rote Faden", lead: "Was in den sieben Akten wann geschah: Ansprüche, Nachprüfungen, Entscheidungen. Jede Nadel führt zum Eintrag, jeder Eintrag zur Akte mit den Quellen.", bild: "Zeitleiste ab September 2026, eine Spur je Akte", eintrag: ["Eintrag", "Einträge"], zeichen: "Runde Nadel: etwas ist passiert. Eckige Nadel: Das Büro hat dabei eine Antwort geändert. Eine Zahl heißt: mehrere Einträge kurz nacheinander; die Nadel führt zum jüngsten.", davor: "Davor", alle: "Alle Ereignisse auf einem Faden", stand: (n, d) => `${n} Einträge, Stand ${d}.` },
+    chronik: { h: "Der rote Faden", lead: "Was in den sieben Akten wann geschah: Ansprüche, Nachprüfungen, Entscheidungen. Jede Nadel führt zum Eintrag, jeder Eintrag zur Akte mit den Quellen.", bild: "Zeitleiste ab September 2026, eine Spur je Akte", eintrag: ["Eintrag", "Einträge"], zeichen: "Runde Nadel: etwas ist passiert. Eckige Nadel: Das Büro hat dabei eine Antwort geändert. Eine Zahl heißt: mehrere Einträge kurz nacheinander; die Nadel führt zum jüngsten.", davor: "Davor", alle: "Alle Ereignisse auf einer Zeitleiste", stand: (n, d) => `${n} Einträge, Stand ${d}.` },
     schlagzeilen: { h: "Stimmt die Schlagzeile?", lead: "Fünf erfundene Sätze, wie sie in der Zeitung stehen könnten. Ein Tipp auf den Satz zeigt, was davon belegt ist.", stimmt: "Was stimmt", fehlt: "Was fehlt", zur: "Zur Akte", liste: [
       ["riemann", "„KI beweist die Riemannsche Vermutung“", "Ein Beweis liegt vor, und Maschinen haben ihn unabhängig nachgerechnet.", "Fachleute schreiben ihn noch lesbar auf, begutachtet erschienen ist nichts. Anerkannt hat Clay ihn nicht."],
       ["birch-swinnerton-dyer", "„Nächstes Millennium-Problem gelöst“", "Seit dem 19.12.2026 gibt es einen Anspruch auf Birch und Swinnerton-Dyer, der Code ist nachgerechnet.", "Ob die formale Aussage genau die Preisfrage trifft, ist nicht belegt. Begutachtet erschienen ist nichts."],
@@ -58,7 +58,7 @@ export const T = {
     lang: "en", fragen: ["Claimed", "Formally checked", "Understood by humans", "Recognised by Clay"], fragenKurz: ["Claimed", "Formally checked", "Understood", "Recognised by Clay"],
     wert: { ja: "yes", teil: "partial case", autoren: "per the authors", arbeit: "in progress", nein: "no", unbelegt: "not documented" },
     legende: [["yes", "ja", "documented, with source and date."], ["partial case", "teil", "holds only for part of the problem."], ["per the authors", "offen", "only the authors say so; nobody independent has confirmed it."], ["in progress", "offen", "a readable text exists but has not been refereed."], ["no", "nein", "documented as not met."], ["not documented", "offen", "there is no source on this, neither for nor against."]],
-    chronik: { h: "The red thread", lead: "What happened when in the seven files: claims, checks, decisions. Every pin leads to the entry, every entry to the file with its sources.", bild: "Timeline from September 2026, one track per file", eintrag: ["entry", "entries"], zeichen: "Round pin: something happened. Square pin: the office changed an answer along the way. A number means several entries in quick succession; the pin leads to the latest.", davor: "Before that", alle: "All events on one thread", stand: (n, d) => `${n} entries, as of ${d}.` },
+    chronik: { h: "The red thread", lead: "What happened when in the seven files: claims, checks, decisions. Every pin leads to the entry, every entry to the file with its sources.", bild: "Timeline from September 2026, one track per file", eintrag: ["entry", "entries"], zeichen: "Round pin: something happened. Square pin: the office changed an answer along the way. A number means several entries in quick succession; the pin leads to the latest.", davor: "Before that", alle: "All events on one timeline", stand: (n, d) => `${n} entries, as of ${d}.` },
     schlagzeilen: { h: "Is the headline right?", lead: "Five invented sentences of the kind a newspaper might print. Tap one to see how much of it is backed up.", stimmt: "What is right", fehlt: "What is missing", zur: "Open the file", liste: [
       ["riemann", "“AI proves the Riemann hypothesis”", "A proof exists, and machines have replayed it independently.", "Experts are still writing it up in readable form, and nothing has appeared in a refereed journal. Clay has not recognised it."],
       ["birch-swinnerton-dyer", "“Another Millennium Problem solved”", "Since 19 Dec 2026 there is a claim on Birch and Swinnerton-Dyer, and the code has been replayed.", "Whether the formal statement matches the prize question exactly is not documented. Nothing has appeared in a refereed journal."],
@@ -257,7 +257,7 @@ ${szenen}
 function neuBlock(t) {
   const x = X[t.lang];
   const li = neu.slice(0, 5).map((e) => `<li><time datetime="${e.datum}">${datum(e.datum, t.lang)}</time><a href="${neuZiel(e.link, t)}">${esc(e.titel[t.lang])}</a><span>${esc(e.satz[t.lang])}</span></li>`).join("");
-  return `<section class="neu" aria-labelledby="neu-h"><h2 id="neu-h">${x.neu}</h2><p class="klein">${x.neuLead}</p><ul>${li}</ul><p class="feedlink"><a href="feed.xml" type="application/atom+xml">${x.feed}</a> · ${x.feedHinweis}</p></section>`;
+  return `<section class="neu" aria-labelledby="neu-h"><h2 id="neu-h">${x.neu}</h2><p class="klein">${x.neuLead}</p><ul>${li}</ul><p class="feedlink"><a href="${t.pfad.chronik}"><b>${t.chronik.alle}</b></a></p><p class="feedlink"><a href="feed.xml" type="application/atom+xml">${x.feed}</a> · ${x.feedHinweis}</p></section>`;
 }
 
 // Die Lage auf einen Blick: sieben Probleme, vier Antworten, ein Stempel. Alles aus den Daten.
@@ -274,7 +274,7 @@ function lage(t) {
 <table class="register"><thead><tr><th scope="col">${l.problem}</th>${t.fragenKurz.map((f) => `<th scope="col">${f}</th>`).join("")}<th scope="col" class="st">${l.stand}</th></tr></thead><tbody>
 ${akten.map(zeile).join("\n")}
 </tbody></table>
-<details class="woerter"><summary>${l.woerter}</summary>${legende(t)}</details><p class="zurchronik"><a href="${t.pfad.chronik}">${t.chronik.alle}</a></p></section>`;
+<details class="woerter"><summary>${l.woerter}</summary>${legende(t)}</details></section>`;
 }
 
 // Schlagzeilen einordnen: Sätze, wie sie in der Zeitung stehen könnten (erfunden), darunter Stempel und Stand aus den Daten.
