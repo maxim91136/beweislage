@@ -54,3 +54,12 @@ test("Schlagzeilen: fünf Sätze, Stempel aus den Daten, beide Sprachen gleich a
     t.schlagzeilen.liste.forEach(([slug], i) => assert.ok(stuecke[i].includes(`class="stempel ${stempel(akten.find((a) => a.slug === slug))}"`), slug));
   }
 });
+
+// Die Sätze zu den Schlagzeilen sind von Hand geschrieben. Ändert sich eine Antwort in der Akte, erinnert dieser Test daran, sie neu zu lesen.
+test("Schlagzeilen: Texte passen zum Stand, zu dem sie geschrieben wurden (22.12.2026)", () => {
+  const stand = Object.fromEntries(T.de.schlagzeilen.liste.map(([slug]) => [slug, akten.find((a) => a.slug === slug).stufen.map((s) => s.wert).join(" ")]));
+  assert.deepEqual(stand, {
+    riemann: "ja ja arbeit nein", "birch-swinnerton-dyer": "ja ja nein nein", "p-gegen-np": "nein nein nein nein",
+    "yang-mills": "teil autoren nein nein", poincare: "ja autoren ja ja",
+  }, "Antwort geändert: Schlagzeilen in bau/bau.mjs (DE und EN) prüfen, dann diesen Stand anpassen");
+});
