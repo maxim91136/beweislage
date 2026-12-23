@@ -324,16 +324,7 @@ test("Startseite zeigt die Fotowand: jede Akte als Karte, geschlossene getrennt,
     const zu = w.split("<h3>")[2] || "";
     for (const a of akten) assert.equal(zu.includes(`${pre}${a.slug}.html`), stempel(a) === "anerkannt", `${f}: ${a.slug} im falschen Abschnitt`);
     assert.match(h, /<a[^>]+href="index\.html#akten"[^>]*>(Akten|Files)<\/a>/);
-    // Übersicht oben: sieben Zeilen, je vier Antworten aus den Daten und der Stempel
-    const l = h.slice(h.indexOf('<section class="blatt lage"'), h.indexOf("</section>", h.indexOf('class="blatt lage"')));
-    const reihen = l.split("<tbody>")[1].split("</tr>").slice(0, -1);
-    assert.equal(reihen.length, akten.length);
-    akten.forEach((a, i) => {
-      const t = f.startsWith("en") ? T.en : T.de;
-      assert.ok(reihen[i].includes(`href="${pre}${a.slug}.html"`), a.slug);
-      assert.deepEqual([...reihen[i].matchAll(/<td data-f[^>]*><span class="w \w+">([^<]+)</g)].map((m) => m[1]), a.stufen.map((s) => t.wert[s.wert]), a.slug);
-      assert.ok(reihen[i].includes(`class="stempel ${stempel(a)}"`), a.slug);
-    });
+    assert.ok(!h.includes('class="register"'), "keine Tabelle auf der Startseite: Entscheidung vom 02.12.2026, die vier Fragen stehen in den Akten");
   }
   assert.ok(!existsSync(join(site, "akten.html")) && !existsSync(join(site, "en", "files.html")));
   assert.match(readFileSync(join(site, "_redirects"), "utf8"), /^\/akten \/ 301$/m);

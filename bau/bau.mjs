@@ -245,27 +245,14 @@ function neuBlock(t) {
   return `<section class="neu" aria-labelledby="neu-h"><h2 id="neu-h">${x.neu}</h2><p class="klein">${x.neuLead}</p><ul>${li}</ul><p class="feedlink"><a href="feed.xml" type="application/atom+xml">${x.feed}</a> · ${x.feedHinweis}</p></section>`;
 }
 
-// Die Lage auf einen Blick: sieben Probleme, vier Antworten, ein Stempel. Alles aus den Daten.
+// Was die Antworten bedeuten (Wortlaut aus REGELN.md), zum Aufklappen in jeder Akte.
 function legende(t) {
   return `<dl class="legende">${t.legende.map(([wort, art, sinn]) => `<div><dt class="w ${art}">${wort}</dt><dd>${sinn}</dd></div>`).join("")}</dl>`;
-}
-function lage(t) {
-  const l = t.lage;
-  const zeile = (a) => {
-    const st = stempel(a), marke = (k) => `<span class="stempel ${st}${k}">${t.stempel[st]}</span>`;
-    return `<tr><th scope="row" class="akte"><span class="name"><a href="${t.pfad.akte(a.slug)}">${a.titel[t.lang]}</a>${marke(" mobil-st")}</span></th>${a.stufen.map((s, k) => `<td data-f="${t.fragenKurz[k]}"><span class="w ${wklasse[s.wert]}">${t.wert[s.wert]}</span>${s.datum ? `<span class="dat">${datum(s.datum, t.lang)}</span>` : ""}</td>`).join("")}<td class="st">${marke("")}</td></tr>`;
-  };
-  return `<section class="blatt lage" aria-labelledby="lage-h" data-geprueft="${geprueft}"><h2 id="lage-h">${l.h}</h2><p class="hinweis">${t.registerHinweis(datum(geprueft, t.lang))}</p><p class="veraltet" hidden>${t.alt}</p>
-<table class="register"><thead><tr><th scope="col">${l.problem}</th>${t.fragenKurz.map((f) => `<th scope="col">${f}</th>`).join("")}<th scope="col" class="st">${l.stand}</th></tr></thead><tbody>
-${akten.map(zeile).join("\n")}
-</tbody></table>
-<details class="woerter"><summary>${l.woerter}</summary>${legende(t)}</details></section>`;
 }
 
 function start(t) {
   const inhalt = `<h1 class="frage">${t.frage}</h1>
 <p class="unter">${t.unter}</p>
-${lage(t)}
 <p class="laie">${t.laie}</p>
 ${laborstand(t, true)}
 ${neuBlock(t)}
