@@ -33,8 +33,8 @@ export const antworten = {
   "birch-swinnerton-dyer": {
     frage: { de: "Ist die Birch-und-Swinnerton-Dyer-Vermutung bewiesen?", en: "Has the Birch and Swinnerton-Dyer conjecture been proved?" },
     text: {
-      de: "Anerkannt ist das noch nicht. OpenAI beansprucht seit dem 19.12.2026 die Rangvermutung für alle elliptischen Kurven über den rationalen Zahlen; das ist die Preisfrage von Clay. Der Lean-Code ist unabhängig nachgerechnet (Andrew Sutherland, MIT, 20.12.2026). Ob die formale Aussage genau der Preisfrage entspricht, ist nicht belegt. Begutachtet erschienen ist nichts, und Clay führt das Problem weiter als „Unsolved“.",
-      en: "Not recognised yet. Since 19 Dec 2026 OpenAI claims the rank conjecture for all elliptic curves over the rational numbers, which is Clay’s prize question. The Lean code has been replayed independently (Andrew Sutherland, MIT, 20 Dec 2026). Whether the formal statement matches the prize question exactly is not documented. Nothing has appeared in a refereed journal, and Clay still lists the problem as “Unsolved”.",
+      de: "Anerkannt ist das noch nicht. OpenAI beansprucht seit dem 19.12.2026 die Rangvermutung für alle elliptischen Kurven über den rationalen Zahlen; das ist die Preisfrage von Clay. Ein Computerprogramm hat den formalen Beweis Schritt für Schritt bestätigt, unabhängig nachgerechnet von Andrew Sutherland (MIT, 20.12.2026). Ob dabei genau die Preisfrage geprüft wurde, ist nicht belegt. Von Fachleuten begutachtet erschienen ist nichts, und Clay führt das Problem weiter als „Unsolved“.",
+      en: "Not recognised yet. Since 19 Dec 2026 OpenAI claims the rank conjecture for all elliptic curves over the rational numbers, which is Clay’s prize question. A computer program confirmed the formal proof step by step, replayed independently by Andrew Sutherland (MIT, 20 Dec 2026). Whether that check covers exactly the prize question is not documented. Nothing has appeared in a refereed journal, and Clay still lists the problem as “Unsolved”.",
     },
   },
   hodge: {

@@ -21,11 +21,11 @@ export const T = {
     chronik: { h: "Der rote Faden", lead: "Was in den sieben Akten wann geschah: Ansprüche, Nachprüfungen, Entscheidungen. Jede Nadel führt zum Eintrag, jeder Eintrag zur Akte mit den Quellen.", bild: "Zeitleiste ab September 2026, eine Spur je Akte", eintrag: ["Eintrag", "Einträge"], zeichen: "Runde Nadel: etwas ist passiert. Eckige Nadel: Das Büro hat dabei eine Antwort geändert. Eine Zahl heißt: mehrere Einträge kurz nacheinander; die Nadel führt zum jüngsten.", davor: "Davor", alle: "Alle Ereignisse auf einer Zeitleiste", stand: (n, d) => `${n} Einträge, Stand ${d}.` },
     schlagzeilen: { h: "Stimmt die Schlagzeile?", lead: "Fünf erfundene Sätze, wie sie in der Zeitung stehen könnten. Ein Tipp auf den Satz zeigt, was davon belegt ist.", stimmt: "Was stimmt", fehlt: "Was fehlt", zur: "Zur Akte", liste: [
       ["riemann", "„KI beweist die Riemannsche Vermutung“", "Ein Beweis liegt vor, und Maschinen haben ihn unabhängig nachgerechnet.", "Fachleute schreiben ihn noch lesbar auf, begutachtet erschienen ist nichts. Anerkannt hat Clay ihn nicht."],
-      ["birch-swinnerton-dyer", "„Nächstes Millennium-Problem gelöst“", "Seit dem 19.12.2026 gibt es einen Anspruch auf Birch und Swinnerton-Dyer, der Code ist nachgerechnet.", "Ob die formale Aussage genau die Preisfrage trifft, ist nicht belegt. Begutachtet erschienen ist nichts."],
+      ["birch-swinnerton-dyer", "„Nächstes Millennium-Problem gelöst“", "Seit dem 19.12.2026 gibt es einen Anspruch auf Birch und Swinnerton-Dyer, und ein Computerprogramm hat den formalen Beweis bestätigt.", "Ob dabei genau die Preisfrage geprüft wurde, ist nicht belegt. Begutachtet erschienen ist nichts."],
       ["p-gegen-np", "„Verschlüsselung geknackt: P gleich NP“", "Es gibt neue Ansprüche zu verwandten Fragen.", "Niemand mit einsehbarem Text beansprucht, P gegen NP entschieden zu haben, weder so noch so."],
       ["yang-mills", "„Physik-Rätsel um die Kernkraft gelöst“", "OpenAI beansprucht, dass es die Theorie mathematisch gibt.", "Die Massenlücke, die zweite Hälfte der Frage, beansprucht OpenAI nicht."],
       ["poincare", "„Alle Millennium-Probleme sind noch offen“", "Bei sechs von sieben ist keine Lösung anerkannt.", "Eines ist seit 2010 anerkannt: die Poincaré-Vermutung, bewiesen von Grigori Perelman."]] },
-    lage: { h: "Die Lage auf einen Blick", problem: "Problem", stand: "Stempel", woerter: "Was die Antworten bedeuten", streifen: "Vier Fragen, vier Antworten", aelter: (n) => `${n} ältere Einträge` },
+    lage: { h: "Die Lage auf einen Blick", problem: "Problem", stand: "Stempel", woerter: "Was die Antworten bedeuten", streifen: "Vier Fragen, vier Antworten", aelter: (n) => `${n} ältere Einträge`, lean: "Lean ist ein Computerprogramm, das einen Beweis Schritt für Schritt nachrechnet. Ob der geprüfte Satz wirklich das Problem trifft, müssen Menschen beurteilen.", akten: "Direkt zu den sieben Akten" },
     stempel: { offen: "Offen", behauptet: "Behauptet", anerkannt: "Anerkannt" },
     art: { primaer: "Erste Hand", fach: "Fachquelle", sekundaer: "Presse oder Nachschlagewerk" },
     nav: ["Akten", "Regeln", "Labor", "Story"],
@@ -61,11 +61,11 @@ export const T = {
     chronik: { h: "The red thread", lead: "What happened when in the seven files: claims, checks, decisions. Every pin leads to the entry, every entry to the file with its sources.", bild: "Timeline from September 2026, one track per file", eintrag: ["entry", "entries"], zeichen: "Round pin: something happened. Square pin: the office changed an answer along the way. A number means several entries in quick succession; the pin leads to the latest.", davor: "Before that", alle: "All events on one timeline", stand: (n, d) => `${n} entries, as of ${d}.` },
     schlagzeilen: { h: "Is the headline right?", lead: "Five invented sentences of the kind a newspaper might print. Tap one to see how much of it is backed up.", stimmt: "What is right", fehlt: "What is missing", zur: "Open the file", liste: [
       ["riemann", "“AI proves the Riemann hypothesis”", "A proof exists, and machines have replayed it independently.", "Experts are still writing it up in readable form, and nothing has appeared in a refereed journal. Clay has not recognised it."],
-      ["birch-swinnerton-dyer", "“Another Millennium Problem solved”", "Since 19 Dec 2026 there is a claim on Birch and Swinnerton-Dyer, and the code has been replayed.", "Whether the formal statement matches the prize question exactly is not documented. Nothing has appeared in a refereed journal."],
+      ["birch-swinnerton-dyer", "“Another Millennium Problem solved”", "Since 19 Dec 2026 there is a claim on Birch and Swinnerton-Dyer, and a computer program has confirmed the formal proof.", "Whether that check covers exactly the prize question is not documented. Nothing has appeared in a refereed journal."],
       ["p-gegen-np", "“Encryption broken: P equals NP”", "There are new claims on related questions.", "Nobody with a text one can inspect claims to have settled P versus NP, either way."],
       ["yang-mills", "“Riddle of the nuclear force solved”", "OpenAI claims that the theory exists mathematically.", "OpenAI does not claim the mass gap, the second half of the question."],
       ["poincare", "“All Millennium Problems are still open”", "For six of the seven no solution has been recognised.", "One has been recognised since 2010: the Poincaré conjecture, proved by Grigori Perelman."]] },
-    lage: { h: "Where things stand", problem: "Problem", stand: "Stamp", woerter: "What the answers mean", streifen: "Four questions, four answers", aelter: (n) => `${n} earlier entries` },
+    lage: { h: "Where things stand", problem: "Problem", stand: "Stamp", woerter: "What the answers mean", streifen: "Four questions, four answers", aelter: (n) => `${n} earlier entries`, lean: "Lean is a computer program that replays a proof step by step. Whether the checked statement really is the problem in question is for people to judge.", akten: "Straight to the seven files" },
     stempel: { offen: "Open", behauptet: "Claimed", anerkannt: "Recognised" },
     art: { primaer: "First hand", fach: "Specialist source", sekundaer: "Press or reference work" },
     nav: ["Files", "Rules", "Lab", "Story"],
@@ -308,10 +308,10 @@ function start(t) {
 ${lage(t)}
 <p class="laie">${t.laie}</p>
 ${schlagzeilen(t)}
-${laborstand(t, true)}
-${neuBlock(t)}
 ${streifen(t)}
 ${wand(t)}
+${laborstand(t, true)}
+${neuBlock(t)}
 `;
   return seite(t, { titel: t.titel, tiefe: 0, aktiv: "akten", gegen: (t.lang === "de" ? T.en : T.de).pfad.start, inhalt, beschreibung: t.unter, pfad: t.pfad.start, geaendert: geprueft,
     ld: [{ "@context": "https://schema.org", "@type": "WebSite", name: "Beweislage.com", url: BASIS + "/", description: t.unter, inLanguage: ["de", "en"], publisher: { "@type": "Organization", name: "Dreier Labs", url: "https://dreierlabs.com" } }] });
@@ -446,7 +446,7 @@ ${ton(a, t, wurzelpfad)}
 <h2>${t.hAnspruch}</h2><p class="anspruch">${a.anspruch[t.lang]}</p>
 <h2 class="mit"><img src="${wurzelpfad}bilder/kopf-inspektor.svg" width="54" height="54" alt="">${t.hErmittler}</h2>
 ${stufen}
-<details class="woerter"><summary>${t.lage.woerter}</summary>${legende(t)}</details>
+<details class="woerter"><summary>${t.lage.woerter}</summary>${legende(t)}<p class="klein">${t.lage.lean}</p></details>
 ${labor}
 ${neben}
 </div><aside>
