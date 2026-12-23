@@ -534,7 +534,7 @@ h1,h2,h3{text-wrap:balance}
 .chronik .tage .eigen{border-left:4px solid var(--blau);padding-left:12px}
 @media(max-width:760px){
   .rotfaden.quer{display:none}.rotfaden.hoch{display:block}
-  .chronik .spuren{display:flex;flex-wrap:wrap;gap:4px 32px;margin:14px 0 10px;padding-left:22px;font-size:15px}
+  .chronik .spuren{display:flex;flex-wrap:wrap;gap:4px 50px;margin:14px 0 10px;padding-left:22px;font-size:15px}
   .chronik .spuren li{margin:0;white-space:nowrap}
   .chronik .spuren li::marker{color:var(--stempel);font-weight:700}
   .chronik .tage>li{grid-template-columns:1fr}
