@@ -19,8 +19,8 @@ export const antworten = {
   "yang-mills": {
     frage: { de: "Ist das Yang–Mills-Problem gelöst?", en: "Has the Yang–Mills problem been solved?" },
     text: {
-      de: "Nein. OpenAI beansprucht nur die Existenz der Theorie in vier Dimensionen, nicht die Massenlücke; das Clay-Problem verlangt beides. Eine Gruppe unter David Gross hat den Lean-Code geprüft, aber OpenAI hat sie selbst benannt, und sie sagt, den Beweis noch nicht vollständig zu verstehen. Clay führt das Problem als „Unsolved“.",
-      en: "No. OpenAI claims only the existence of the theory in four dimensions, not the mass gap; the Clay problem asks for both. A group chaired by David Gross has checked the Lean code, but OpenAI named that group itself, and the group says it does not yet fully understand the proof. Clay lists the problem as “Unsolved”.",
+      de: "Nein. OpenAI beansprucht nur die Existenz der Theorie in vier Dimensionen, nicht die Massenlücke; das Clay-Problem verlangt beides. Eine Gruppe unter David Gross hat den Lean-Code geprüft, aber OpenAI hat sie selbst darum gebeten, und sie sagt, den Beweis noch nicht vollständig zu verstehen. Clay führt das Problem als „Unsolved“.",
+      en: "No. OpenAI claims only the existence of the theory in four dimensions, not the mass gap; the Clay problem asks for both. A group chaired by David Gross has checked the Lean code, but OpenAI itself asked that group to do so, and the group says it does not yet fully understand the proof. Clay lists the problem as “Unsolved”.",
     },
   },
   "p-gegen-np": {
@@ -33,8 +33,8 @@ export const antworten = {
   "birch-swinnerton-dyer": {
     frage: { de: "Ist die Birch-und-Swinnerton-Dyer-Vermutung bewiesen?", en: "Has the Birch and Swinnerton-Dyer conjecture been proved?" },
     text: {
-      de: "Nein. Auf die volle Vermutung erhebt niemand Anspruch. OpenAI beansprucht die Formel für eine große Teilklasse elliptischer Kurven (Ergebnis 002, 06.10.2026). Dafür liegt keine Lean-Formalisierung vor, begutachtet erschienen ist nichts, und Clay führt das Problem als „Unsolved“.",
-      en: "No. Nobody claims the full conjecture. OpenAI claims the formula for a large subclass of elliptic curves (result 002, 6 Oct 2026). There is no Lean formalization of it, nothing has appeared in a refereed journal, and Clay lists the problem as “Unsolved”.",
+      de: "Anerkannt ist das noch nicht. OpenAI beansprucht seit dem 19.12.2026 die Rangvermutung für alle elliptischen Kurven über den rationalen Zahlen; das ist die Preisfrage von Clay. Der Lean-Code ist unabhängig nachgerechnet (Andrew Sutherland, MIT, 20.12.2026). Ob die formale Aussage genau der Preisfrage entspricht, ist nicht belegt. Begutachtet erschienen ist nichts, und Clay führt das Problem weiter als „Unsolved“.",
+      en: "Not recognised yet. Since 19 Dec 2026 OpenAI claims the rank conjecture for all elliptic curves over the rational numbers, which is Clay’s prize question. The Lean code has been replayed independently (Andrew Sutherland, MIT, 20 Dec 2026). Whether the formal statement matches the prize question exactly is not documented. Nothing has appeared in a refereed journal, and Clay still lists the problem as “Unsolved”.",
     },
   },
   hodge: {

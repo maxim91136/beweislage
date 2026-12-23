@@ -60,7 +60,7 @@ test("kein Datum liegt in der Zukunft", () => {
 });
 
 test("Stempel folgt mechanisch aus den Stufen", () => {
-  const soll = { riemann: "behauptet", "navier-stokes": "behauptet", "yang-mills": "offen", "p-gegen-np": "offen", "birch-swinnerton-dyer": "offen", hodge: "offen", poincare: "anerkannt" };
+  const soll = { riemann: "behauptet", "navier-stokes": "behauptet", "yang-mills": "offen", "p-gegen-np": "offen", "birch-swinnerton-dyer": "behauptet", hodge: "offen", poincare: "anerkannt" };
   for (const a of akten) assert.equal(stempel(a), soll[a.slug], a.slug);
   for (const a of akten) if (stempel(a) === "anerkannt") assert.equal(a.stufen[3].wert, "ja");
 });
