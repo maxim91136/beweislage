@@ -90,7 +90,7 @@ test("interne Verweise führen zu vorhandenen Dateien", () => {
     const s = readFileSync(f, "utf8");
     for (const m of s.matchAll(/(?:href|src)="([^"#]+)"/g)) {
       if (/^(https?|mailto):/.test(m[1])) continue; // feste Adressen und Quellen
-      assert.ok(existsSync(resolve(dirname(f), m[1])), `${f} -> ${m[1]}`);
+      assert.ok(existsSync(resolve(dirname(f), m[1].split("?")[0])), `${f} -> ${m[1]}`);
     }
   }
 });

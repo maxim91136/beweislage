@@ -10,6 +10,14 @@ test("Beweislage: englischer Browser kommt nach /en/", async () => {
   const r = await worker.fetch(browser("en-US,en;q=0.9"), env);
   assert.equal(r.status, 302); assert.equal(r.headers.get("Location"), "/en/");
 });
+test("Beweislage: DE auf der englischen Startseite bleibt deutsch (Sprachschalter mit ?lang=de)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const link = readFileSync(new URL("../site/en/index.html", import.meta.url), "utf8").match(/<a href="([^"]*)" lang="de" hreflang="de">/)[1];
+  const ziel = new URL(link, "https://beweislage.com/en/");
+  ziel.pathname = ziel.pathname.replace(/index\.html$/, "");
+  const r = await worker.fetch(new Request(ziel, { headers: { "Sec-Fetch-Mode": "navigate", "Sec-Fetch-Site": "cross-site", "Accept-Language": "en-US" } }), env);
+  assert.equal(r.status, 200);
+});
 test("Beweislage: deutscher Browser bleibt, Kopfzeilen bleiben", async () => {
   const r = await worker.fetch(browser("de-DE,de;q=0.9,en;q=0.8"), env);
   assert.equal(r.status, 200); assert.equal(r.headers.get("Content-Security-Policy"), "default-src 'self'");
