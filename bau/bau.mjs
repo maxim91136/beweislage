@@ -178,7 +178,7 @@ ${kopf}<link rel="icon" href="${root}favicon.svg" type="image/svg+xml"><link rel
 <body>
 <a class="sprung" href="#inhalt">${t.sprung}</a>
 <div class="rahmen">
-<header class="kopf"><a class="marke" href="${up}${p.start}">Beweislage<span class="tld">.com</span></a><nav class="wege" aria-label="${t.lang === "de" ? "Hauptwege" : "Main"}">${nav}<a href="${root}${o.pfad.pre}${gegen}" lang="${o.lang}" hreflang="${o.lang}">${t.andere}</a></nav></header>
+<header class="kopf"><a class="marke" href="${up}${p.start}">Beweislage<span class="tld">.com</span></a><nav class="wege" aria-label="${t.lang === "de" ? "Hauptwege" : "Main"}">${nav}<a href="${root}${o.pfad.pre}${gegen}${o.lang === "de" && gegen === o.pfad.start ? "?lang=de" : ""}" lang="${o.lang}" hreflang="${o.lang}">${t.andere}</a></nav></header>
 <noscript><p class="ohnejs">${t.noscript}</p></noscript>
 <main id="inhalt">
 ${inhalt}
