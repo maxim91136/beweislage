@@ -1,5 +1,18 @@
 [
   {
+    "id": "bsd-clay-active",
+    "datum": "2026-12-28",
+    "link": "akte/birch-swinnerton-dyer",
+    "titel": {
+      "de": "Birch und Swinnerton-Dyer: Clay führt „Active“, neuer Anspruch zur vollen Formel",
+      "en": "Birch and Swinnerton-Dyer: Clay lists “Active”, new claim on the full formula"
+    },
+    "satz": {
+      "de": "Clay hat sich am 23.12.2026 geäußert. OpenAI beansprucht seit dem 27.12.2026 auch die genauere Formel, eine abgeschlossene unabhängige Nachrechnung dazu ist nicht belegt. Der Stempel bleibt „behauptet“.",
+      "en": "Clay commented on 23 Dec 2026. Since 27 Dec 2026 OpenAI also claims the finer formula; no completed independent replay of it is documented. The stamp stays “claimed”."
+    }
+  },
+  {
     "id": "bsd-behauptet",
     "datum": "2026-12-22",
     "link": "akte/birch-swinnerton-dyer",
