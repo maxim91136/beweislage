@@ -1,5 +1,5 @@
 {
- "stand": "2027-01-01T20:21:14Z",
+ "stand": "2027-01-01T23:31:13Z",
  "zustand": "aus",
  "laeufe": [],
  "guthaben": {
@@ -13,7 +13,7 @@
  "preise_usd_h": {
   "c7a.large": {
    "normal": 0.1099,
-   "spot": 0.0323
+   "spot": 0.0321
   },
   "c7a.xlarge": {
    "normal": 0.2198,
@@ -41,7 +41,7 @@
   },
   "c7a.24xlarge": {
    "normal": 5.2742,
-   "spot": 0.9664
+   "spot": 0.9604
   },
   "c7a.32xlarge": {
    "normal": 7.0323,
